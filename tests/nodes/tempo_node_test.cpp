@@ -111,3 +111,47 @@ TEST_CASE("Globales Tempo: Beat liefert die gemeinsame Uhr, Shot nimmt ihre Schl
     lab.run(1.2, 0.5);
     CHECK(lab.number(shot, "progress") == Approx(0.25));  // 0,5 s von 2 s (30 BPM)
 }
+
+TEST_CASE("Tempo-Node: Quelle \"Eigenes Tempo\" tippt unabhängig von der gemeinsamen Uhr", "[nodes][tempo]") {
+    Lab lab;
+    lab.tempo->setFixedBpm(60.0);  // die gemeinsame Uhr läuft mit 60 BPM, der eigene Takt soll davon nichts merken
+    lab.tempo->setSource(values::TempoClock::Source::Fixed);
+    const NodeId node = lab.add("wh.value.tempo");
+    lab.feed(node, "count");
+    lab.set(node, "source", std::int64_t{1});
+    const auto tap = [&](double at) {
+        lab.set(node, "tap", true);
+        lab.tempo->update(at);
+        lab.run(at, 0.01);
+        lab.set(node, "tap", false);
+        lab.tempo->update(at + 0.05);
+        lab.run(at + 0.05, 0.05);
+    };
+    lab.run(0.0, 0.01);
+    CHECK(lab.number(node, "bpm") == 0.0);  // noch kein Tipp: kein Tempo
+    tap(1.0);
+    tap(1.5);
+    tap(2.0);
+    tap(2.5);
+    CHECK(lab.number(node, "bpm") == Approx(120.0).margin(0.5));
+    CHECK(std::get<std::int64_t>(*lab.store.value(node, "count")) >= 4);  // jeder Tipp ist ein Schlag
+
+    lab.set(node, "manualBpm", 90.0);  // fester Wert hat Vorrang vor dem Getippten
+    lab.run(2.7, 0.1);
+    CHECK(lab.number(node, "bpm") == 90.0);
+
+    lab.set(node, "source", std::int64_t{0});  // zurück auf die gemeinsame Uhr
+    lab.tempo->update(3.0);
+    lab.run(3.0, 0.1);
+    CHECK(lab.number(node, "bpm") == Approx(60.0));
+}
+
+TEST_CASE("Tap Tempo ist in der Palette ausgeblendet, der Tempo-Node nicht", "[nodes][tempo]") {
+    Lab lab;
+    const graph::NodeDescriptor* tap = lab.registry->find("wh.value.tap");
+    const graph::NodeDescriptor* tempo = lab.registry->find("wh.value.tempo");
+    REQUIRE(tap != nullptr);
+    REQUIRE(tempo != nullptr);
+    CHECK(tap->hiddenInPalette);
+    CHECK_FALSE(tempo->hiddenInPalette);
+}

@@ -192,7 +192,9 @@ NodePalette::NodePalette(std::shared_ptr<const graph::INodeRegistry> registry, Q
 void NodePalette::fill(const QString& filter) {
     filling_ = true;
     tree_->clear();
-    const std::vector<const graph::NodeDescriptor*> types = filterNodeTypes(registry_->all(), filter);
+    auto visible = registry_->all();
+    std::erase_if(visible, [](const graph::NodeDescriptor* type) { return type->hiddenInPalette; });
+    const std::vector<const graph::NodeDescriptor*> types = filterNodeTypes(std::move(visible), filter);
     const bool filtered = !filter.trimmed().isEmpty();
 
     QFont bold = tree_->font();

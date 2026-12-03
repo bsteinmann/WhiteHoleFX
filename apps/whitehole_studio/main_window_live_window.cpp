@@ -111,6 +111,9 @@ QString MainWindow::exerciseLiveWindow() {
         stageMenu_->isEnabled() || !player_->liveWorkbench()) {
         return tr("Live-Fenster: Menüleiste oder Editor fehlen, oder Neu/Stage Config sind nicht gesperrt");
     }
+    if (previewController_->editAidsHidden()) {
+        return QStringLiteral("Live-Fenster: Die Auswahlrahmen sind im Editor ausgeblendet, obwohl er bedienbar bleibt");
+    }
     // Bearbeiten neben dem Live-Betrieb: der Effekt im Editor ändert sich, die Ausgabe läuft weiter
     if (!player_->addNode("wh.generator.noise", Vec2{}).ok() || !player_->liveActive()) {
         return QStringLiteral("Live-Fenster: Bearbeiten im Editor scheitert");
