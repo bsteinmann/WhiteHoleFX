@@ -199,7 +199,7 @@ Result<void> Player::setRegionRect(NodeId node, const mapping::Region& rect) {
         return {};
     });
     if (r.ok()) {
-        graphDirty_ = true;
+        editorChanged(EditorChange::Graph);
     }
     return r;
 }

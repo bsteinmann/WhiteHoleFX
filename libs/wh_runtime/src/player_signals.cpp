@@ -7,8 +7,8 @@
 namespace whitehole::runtime {
 
 std::vector<LiveSignal> Player::liveSignals() const {
-    if (!session_) {
-        return {};
+    if (!session_ || live_) {
+        return {};  // im Live-Betrieb gehören die Node-Nummern der Session zum Graphen der Decks, nicht zum Editor
     }
     return collectLiveSignals(session_->values());
 }

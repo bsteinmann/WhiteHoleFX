@@ -53,9 +53,16 @@ Zielverwaltung und ein zweites Ausgabeziel, das nie senden darf. Für den Bühne
 1. **Live-Fenster (umgesetzt, Branch `feat/live-eigenes-fenster`):** `LivePanel` in ein eigenes `LiveWindow` (Strg+F9 öffnet es, F9 und Fensterkreuz beenden; der Vollbild-Live-Modus
    bleibt unverändert). Anders als zuerst geplant bleibt der Editor in dieser Stufe gesperrt: Der Player gibt im Live-Betrieb
    den Live-Graphen aus, und den Editor-Graphen freizugeben ist Stufe 2. Das Hauptfenster behält nur Menüleiste und Vorschau. Nur Qt, Test über die CI (Rauchtest wie `exerciseLive`).
-2. **Player: Live läuft neben dem Editor.** `startLive` sperrt den Editor-Graphen nicht mehr; `activeGraph()` bleibt der
-   Live-Graph, `project_->graph` ist weiter änderbar (Änderungen setzen `graphDirty_` nur für die Werkbank). Tests ohne GPU
-   mit `FakeGpuDevice` wie die Overlay-Tests.
+2. **Player: Live läuft neben dem Editor (umgesetzt).** Alle Editier-Aufrufe melden ihre Änderung über
+   `Player::editorChanged` (`player_edit_live.cpp`). Außerhalb des Live-Betriebs setzt das wie bisher die Markierungen für
+   `step()`; im Live-Betrieb merkt es sich die Änderung nur (`editorPending()`), damit weder der Live-Graph neu übersetzt
+   (die Überblendung hielte an) noch die Session neu aufgebaut wird (die Ausgabe risse ab). `stopLive` übernimmt den
+   Editor-Graphen beim ohnehin fälligen Neuaufbau. Dazu: „Look in den Editor laden“ geht auch im Live-Betrieb; „Look
+   speichern“ macht dort kein Vorschaubild (die Ausgabe zeigt den Live-Look); die Signal-Anzeige am Node bleibt im
+   Live-Betrieb leer (die Node-Nummern der Session gehören zum Live-Graphen). Rückgängig lässt Live-Raster und Look-Liste
+   immer in Ruhe und sperrt im Live-Betrieb Schritte, die eine neue Session bräuchten (Stage Config). Die Oberfläche sperrt
+   den Editor im Live-Betrieb noch; frei wird er mit Stufe 3, wenn die Vorschau den bearbeiteten Effekt zeigen kann.
+   Tests: `tests/runtime/live_edit_test.cpp`.
 3. **Werkbank im Live-Graphen** (Abschnitt 3) mit dem dritten Vorschau-Ziel und Zuordnung der Node-IDs.
 4. **Speichern aktualisiert Felder:** „Look speichern“ lädt die Felder mit diesem Look nach. Die Wahl sofort oder beim
    nächsten Umschalten steht im Live-Fenster (Einstellungen), Vorgabe: beim nächsten Umschalten (sicher auf der Bühne).

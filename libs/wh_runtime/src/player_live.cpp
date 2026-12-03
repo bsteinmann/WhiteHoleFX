@@ -36,8 +36,9 @@ Result<int> Player::saveLook(const std::string& name, std::optional<double> fade
         return look.error();
     }
     modified_ = true;
-    // Standbild der aktuellen Ausgabe für den Look-Knopf; gelingt es nicht, bleibt ein altes erhalten.
-    {
+    // Standbild der aktuellen Ausgabe für den Look-Knopf; gelingt es nicht, bleibt ein altes erhalten. Im Live-Betrieb
+    // zeigt die Ausgabe den Live-Look, nicht den Editor: dann kein neues Standbild.
+    if (!live_) {
         preview::PreviewOptions options;
         options.width = kThumbnailWidth * 4;
         options.height = kThumbnailHeight * 4;
@@ -177,9 +178,6 @@ Result<void> Player::loadLookIntoEditor(int index) {
     if (!inRange(index, project_->looks.size())) {
         return noSuchLook(index);
     }
-    if (live_) {
-        return Error{ErrorCode::InvalidArgument, "Im Live-Betrieb lässt sich nichts bearbeiten; erst den Live-Betrieb beenden"};
-    }
     auto before = beginEdit({});
     const project::Project backup = *project_;
     std::vector<NodeId> old;
@@ -197,8 +195,7 @@ Result<void> Player::loadLookIntoEditor(int index) {
     project_->target = placed.value().output;
     finishEdit(std::move(before), {}, true);
     modified_ = true;
-    graphDirty_ = true;
-    rebuildDirty_ = true;  // das Ziel hat sich geändert
+    editorChanged(EditorChange::Rebuild);  // das Ziel hat sich geändert
     return {};
 }
 
@@ -245,6 +242,7 @@ void Player::stopLive() {
     }
     live_.reset();
     liveLast_.reset();
+    editorPending_ = false;  // der Neuaufbau unten übernimmt den Editor-Graphen samt allen Änderungen
     liveDmxLastIndex_.reset();  // der nächste Live-Betrieb soll sich wieder frisch auf den Kanal einstellen
     clearFlash();
     cueRunner_.stop();

@@ -260,9 +260,9 @@ Result<graph::ParameterValue> Player::setParameter(NodeId node, const std::strin
     }
     // Ein Text steckt im Shader (@text); nur reine Zahlen, Farben und Schalter gehen den billigen Weg
     if (std::holds_alternative<std::string>(project_->graph.findNode(node)->parameters.at(key))) {
-        graphDirty_ = true;
+        editorChanged(EditorChange::Graph);
     } else {
-        valuesDirty_ = true;
+        editorChanged(EditorChange::Values);
     }
     modified_ = true;
     return project_->graph.findNode(node)->parameters.at(key);

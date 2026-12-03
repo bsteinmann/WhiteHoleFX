@@ -27,6 +27,7 @@ wh_add_library(wh_runtime
         src/cue_runner.cpp
         src/player_cues.cpp
         src/player_edit.cpp
+        src/player_edit_live.cpp
         src/player_groups.cpp
         src/group_infos.cpp
         src/live_signals.cpp

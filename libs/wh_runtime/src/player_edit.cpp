@@ -153,12 +153,12 @@ Result<NodeId> Player::addNode(std::string_view typeId, Vec2 position) {
             (void)project_->graph.connect(*project_->target, graph::PortRef{id.value(), "source"});
         }
         project_->target = graph::PortRef{id.value(), "out"};
-        rebuildDirty_ = true;
+        editorChanged(EditorChange::Rebuild);
     }
     finishEdit(std::move(before), {}, id.ok());
     if (id.ok()) {
         modified_ = true;
-        graphDirty_ = true;
+        editorChanged(EditorChange::Graph);
     }
     return id;
 }
@@ -197,9 +197,9 @@ Result<void> Player::removeNode(NodeId node) {
     finishEdit(std::move(before), {}, r.ok());
     if (r.ok()) {
         modified_ = true;
-        graphDirty_ = true;
+        editorChanged(EditorChange::Graph);
         if (wasTarget) {
-            rebuildDirty_ = true;  // das Ziel steckt in der Stage
+            editorChanged(EditorChange::Rebuild);  // das Ziel steckt in der Stage
         }
     }
     return r;
@@ -227,7 +227,7 @@ Result<ConnectionId> Player::connect(const graph::PortRef& from, const graph::Po
     }
     finishEdit(std::move(before), {}, true);
     modified_ = true;
-    graphDirty_ = true;
+    editorChanged(EditorChange::Graph);
     return id;
 }
 
@@ -240,7 +240,7 @@ Result<void> Player::disconnect(ConnectionId connection) {
     finishEdit(std::move(before), {}, r.ok());
     if (r.ok()) {
         modified_ = true;
-        graphDirty_ = true;
+        editorChanged(EditorChange::Graph);
     }
     return r;
 }
@@ -254,7 +254,7 @@ Result<void> Player::setConnectionScale(ConnectionId connection, double scale, d
     finishEdit(std::move(before), "scale:" + std::to_string(connection.value()), r.ok());
     if (r.ok()) {
         modified_ = true;
-        graphDirty_ = true;
+        editorChanged(EditorChange::Graph);
     }
     return r;
 }
@@ -316,7 +316,7 @@ Result<void> Player::setNodesBypassed(const std::vector<NodeId>& nodes, bool byp
     }
     finishEdit(std::move(before), {}, true);
     modified_ = true;
-    graphDirty_ = true;
+    editorChanged(EditorChange::Graph);
     return {};
 }
 
@@ -342,7 +342,7 @@ Result<void> Player::setTarget(const graph::PortRef& port) {
     auto before = beginEdit({});
     project_->target = port;
     finishEdit(std::move(before), {}, true);
-    rebuildDirty_ = true;
+    editorChanged(EditorChange::Rebuild);
     modified_ = true;
     return {};
 }

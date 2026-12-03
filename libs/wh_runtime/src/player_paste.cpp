@@ -50,18 +50,18 @@ Result<std::vector<NodeId>> Player::pasteNodes(const NodeClipboard& clipboard, V
         const graph::NodeInstance* current = project_->target ? project_->graph.findNode(project_->target->node) : nullptr;
         if (current == nullptr) {
             project_->target = graph::PortRef{*output, "out"};
-            rebuildDirty_ = true;
+            editorChanged(EditorChange::Rebuild);
         } else if (current->typeId != "wh.output.canvas") {
             if (project_->graph.findInputConnection(*output, "source") == nullptr) {
                 (void)project_->graph.connect(*project_->target, graph::PortRef{*output, "source"});
             }
             project_->target = graph::PortRef{*output, "out"};
-            rebuildDirty_ = true;
+            editorChanged(EditorChange::Rebuild);
         }
     }
     finishEdit(std::move(before), {}, true);
     modified_ = true;
-    graphDirty_ = true;
+    editorChanged(EditorChange::Graph);
     return ids;
 }
 
