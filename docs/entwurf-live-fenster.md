@@ -61,10 +61,10 @@ Zielverwaltung und ein zweites Ausgabeziel, das nie senden darf. Für den Bühne
    nächsten Umschalten steht im Live-Fenster (Einstellungen), Vorgabe: beim nächsten Umschalten (sicher auf der Bühne).
 5. **Doku und Rauchtests** (`docs/studio.md`, `docs/midi.md`, CHANGELOG).
 
-## 5. Offen
+## 5. Entschieden am 3.12. (vorher offen)
 
-- Was zeigt die Vorschau im Hauptfenster, wenn der Editor keinen Look geladen hat? Vorschlag: leer, nicht der Live-Look.
-- Rückgängig im Hauptfenster: bleibt aktiv, wirkt auf `project_->graph`, nie auf das Raster.
-- Stage Config im Live-Betrieb: heute gesperrt. Vorschlag: erst einmal gesperrt lassen (Neustart der Session), später
-  gesondert klären.
+- **Vorschau im Hauptfenster ohne geladenen Look:** leer. Der Live-Look erscheint nur im Live-Fenster.
+- **Stage Config im Live-Betrieb:** bleibt gesperrt (Änderungen starten die Session neu); später gesondert klären.
+- **Rückgängig im Hauptfenster:** bleibt aktiv, wirkt nur auf den Editor-Graphen (`project_->graph`), nie auf das Raster
+  oder laufende Looks.
 - MIDI/DMX-Belegungen im Live-Fenster bleiben unverändert (gehören zum Auftritt).
