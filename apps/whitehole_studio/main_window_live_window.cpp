@@ -21,6 +21,7 @@
 #include "live_window.hpp"
 #include "look_panel.hpp"
 #include "main_window.hpp"
+#include "preview_controller.hpp"
 
 namespace whitehole::studio {
 
