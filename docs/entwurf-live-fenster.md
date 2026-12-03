@@ -1,0 +1,70 @@
+# Entwurf: Live-Modus im eigenen Fenster (3.12.)
+
+Warum es dieses Dokument gibt: Der Nutzer will im laufenden Live-Betrieb Looks bearbeiten und neu anlegen können. Heute
+ist Live ein Zustand des Hauptfensters (Editor, Docks, Menü weg, Rückgängig gesperrt), und der Player hat genau einen
+aktiven Graphen: im Live-Betrieb den der `LiveDecks`, sonst `project_->graph`. Für den Node-Editor muss die Ausgabe deshalb
+heute gestoppt werden.
+
+## 1. Entscheidungen des Nutzers (3.12.)
+
+1. **Ersetzen eines laufenden Looks nach dem Speichern: wählbar im Live-Fenster** (sofort austauschen oder beim nächsten
+   Umschalten übernehmen).
+2. **Vorschau:** Ist ein Live-Fenster offen, zeigt die Ausgabe (und die Vorschau des Live-Fensters) den Live-Look. Der
+   Editor im Hauptfenster zeigt in seiner Vorschau den Effekt, der gerade bearbeitet wird.
+3. **F9 bleibt**, und der Vollbild-Live-Modus darf bleiben (für zwei Bildschirme bzw. wie bisher). Das Live-Fenster ist
+   zusätzlich nutzbar, kein Ersatz.
+
+## 2. Zielbild
+
+- `LivePanel` (Raster, Master, Blackout, Einstellungen) sitzt in einem eigenen Top-Level-Fenster `LiveWindow`, das man auf
+  einen zweiten Bildschirm ziehen oder maximieren kann.
+- Das Hauptfenster bleibt im Bearbeiten-Modus: Editor, Parameter, Looks-Dock, Menü, Stage Config, Rückgängig.
+- Die Ausgabe (LEDs) zeigt den Live-Graphen, solange das Live-Fenster offen ist; Start/Stopp der Ausgabe bleibt wie bisher
+  im Hauptfenster.
+- Gespeicherte Looks erreichen die Felder des Live-Rasters über „Look speichern“ (Strg+L). Neue Looks legt man danach im
+  Live-Fenster auf ein leeres Feld (das geht heute schon).
+
+## 3. Die technische Kernfrage: zwei Graphen, eine Session
+
+Der Player rechnet pro Session einen Graphen (`activeGraph()`), dazu gibt es ein zweites Vorschau-Ziel
+(`Session::selectSecondary`, heute für die geteilte Vorschau der verdeckten Decks). Für den Editor-Look brauchen wir ein
+**drittes Ziel**: den Arbeitsgraphen des Editors, der gerechnet und angezeigt, aber **nie** an die Ausgabe gemischt wird.
+
+Gewählte Richtung: eine **Werkbank im Live-Graphen**. `LiveDecks` bekommt einen dritten Slot neben A und B, der eine Kopie
+des Editor-Graphen enthält. Sein Ausgang ist nur Vorschau-Ziel, nicht am Mischer verbunden. Der Editor ändert weiter
+`project_->graph`; bei jeder Änderung wird die Werkbank neu aufgebaut (derselbe Weg wie `LiveDecks::load`).
+
+Folgen, die man vorher wissen muss:
+
+- Die Knoten der Kopie haben andere IDs als die im Editor. Live-Anzeigen am Node (Wertstreifen, Kanalanzeige) und die
+  Auswahl der Vorschau am Node brauchen eine Zuordnung Editor-ID → Werkbank-ID.
+- Werte-Knoten (Audio, DMX, MIDI, Tempo) laufen doppelt: einmal im Live-Look, einmal in der Werkbank. Das ist gewollt
+  (der Editor soll die Eingaben sehen), kostet aber Rechenzeit. Die gemeinsame Tempo-Uhr (`values::TempoClock`) ist schon
+  global und bleibt für beide gleich.
+- Zeitkritisch ist der Shader: Jede Änderung am Editor-Graphen übersetzt einen neuen Shader. Das darf die Ausgabe nicht
+  anhalten. `graphPending` hält heute die Überblendung an; es muss für die Werkbank getrennt gelten, damit ein Editieren
+  keine Live-Überblendung einfriert.
+
+Verworfene Alternative: eine **zweite Session** nur für den Editor. Sauberer getrennt, aber zwei GPU-Pipelines, doppelte
+Zielverwaltung und ein zweites Ausgabeziel, das nie senden darf. Für den Bühnenbetrieb zu riskant.
+
+## 4. Stufen (kleine Schritte, je ein Branch und PR)
+
+1. **Live-Fenster:** `LivePanel` in ein eigenes `LiveWindow` (F9 öffnet/schließt es, Vollbild-Live-Modus bleibt als
+   Variante). Das Hauptfenster bleibt bearbeitbar, die Ausgabe zeigt aber noch den Editor-Graphen, solange nichts anderes
+   da ist. Nur Qt, Test über die CI (Rauchtest wie `exerciseLive`).
+2. **Player: Live läuft neben dem Editor.** `startLive` sperrt den Editor-Graphen nicht mehr; `activeGraph()` bleibt der
+   Live-Graph, `project_->graph` ist weiter änderbar (Änderungen setzen `graphDirty_` nur für die Werkbank). Tests ohne GPU
+   mit `FakeGpuDevice` wie die Overlay-Tests.
+3. **Werkbank im Live-Graphen** (Abschnitt 3) mit dem dritten Vorschau-Ziel und Zuordnung der Node-IDs.
+4. **Speichern aktualisiert Felder:** „Look speichern“ lädt die Felder mit diesem Look nach. Die Wahl sofort oder beim
+   nächsten Umschalten steht im Live-Fenster (Einstellungen), Vorgabe: beim nächsten Umschalten (sicher auf der Bühne).
+5. **Doku und Rauchtests** (`docs/studio.md`, `docs/midi.md`, CHANGELOG).
+
+## 5. Offen
+
+- Was zeigt die Vorschau im Hauptfenster, wenn der Editor keinen Look geladen hat? Vorschlag: leer, nicht der Live-Look.
+- Rückgängig im Hauptfenster: bleibt aktiv, wirkt auf `project_->graph`, nie auf das Raster.
+- Stage Config im Live-Betrieb: heute gesperrt. Vorschlag: erst einmal gesperrt lassen (Neustart der Session), später
+  gesondert klären.
+- MIDI/DMX-Belegungen im Live-Fenster bleiben unverändert (gehören zum Auftritt).
