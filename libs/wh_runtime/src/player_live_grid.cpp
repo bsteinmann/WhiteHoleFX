@@ -48,6 +48,9 @@ Result<void> Player::setLiveCell(int cell, project::LiveCell value) {
             return Error{ErrorCode::InvalidArgument, "Die Zeit liegt zwischen 0 und 600 Sekunden"};
         }
     }
+    if (!value.color.empty() && project::liveCellColorHex(value.color).empty()) {
+        return Error{ErrorCode::InvalidArgument, "Unbekannte Feldfarbe \"" + value.color + "\""};
+    }
     if (value.trigger != project::LookTrigger::Flash) {
         value.flashInSeconds.reset();  // ohne Flash gibt es kein Einblenden/Zurückblenden beim Drücken/Loslassen
         value.returnSeconds.reset();
@@ -55,7 +58,8 @@ Result<void> Player::setLiveCell(int cell, project::LiveCell value) {
     }
     project::LiveCell& target = grid.cells[static_cast<std::size_t>(cell)];
     if (target.look == value.look && target.trigger == value.trigger && target.flashInSeconds == value.flashInSeconds &&
-        target.returnSeconds == value.returnSeconds && target.flashOverlay == value.flashOverlay) {
+        target.returnSeconds == value.returnSeconds && target.flashOverlay == value.flashOverlay &&
+        target.color == value.color) {
         return {};
     }
     target = std::move(value);

@@ -29,11 +29,11 @@ namespace {
 QString fromStd(const std::string& text) { return QString::fromUtf8(text.data(), static_cast<qsizetype>(text.size())); }
 
 constexpr const char* kIdle = "#2d2f36";
-constexpr const char* kLive = "#1f9d4c";
-constexpr const char* kArmed = "#d9822b";
-constexpr const char* kIncoming = "#c9b21e";
-constexpr const char* kIdleFlash = "#7a2323";  // Ruhefarbe eines Flash-Feldes, damit es sich von Umschalt-Feldern abhebt
-constexpr const char* kFlashBorder = "#e0443a";
+constexpr const char* kIdleFlash = "#7a2323";  // Standardfläche eines Flash-Feldes ohne gewählte Farbe (wie auf dem Pad)
+// Der Status eines Feldes steht im Rand, die Fläche gehört der gewählten Farbe
+constexpr const char* kBorderLive = "#38e07b";
+constexpr const char* kBorderIncoming = "#ffd83a";
+constexpr const char* kBorderArmed = "#ff9a3c";
 
 }  // namespace
 
@@ -41,13 +41,11 @@ QString LivePanel::emptyStyle() {
     return QStringLiteral("QPushButton { background: transparent; border: 1px dashed #555; border-radius: 6px; color: #777; }");
 }
 
-QString LivePanel::styleFor(const QString& color, bool flash) {
-    // Flash-Felder bekommen einen roten Rahmen (auch wenn sie gerade leuchten): auf einen Blick "nur solange gehalten"
-    const QString border = flash ? QStringLiteral("2px solid %1").arg(QLatin1String(kFlashBorder)) : QStringLiteral("none");
+QString LivePanel::styleFor(const QString& fill, const QString& border) {
     return QStringLiteral(
                "QPushButton { background: %1; color: white; font-size: 16px; font-weight: bold; border-radius: 6px; "
-               "border: %2; padding: 10px; } QPushButton:pressed { background: #555; }")
-        .arg(color, border);
+               "border: 4px solid %2; padding: 6px; } QPushButton:pressed { background: #555; }")
+        .arg(fill, border.isEmpty() ? QStringLiteral("transparent") : border);
 }
 
 LivePanel::LivePanel(runtime::Player& player, QWidget* parent) : QWidget{parent}, player_{player} {
@@ -278,16 +276,19 @@ void LivePanel::refresh() {
         const auto matches = [i, look](int statusCell, int statusLook) {
             return statusCell >= 0 ? statusCell == i : statusLook >= 0 && look == statusLook;
         };
-        const bool flash = player_.liveGrid().cells[static_cast<std::size_t>(i)].trigger == project::LookTrigger::Flash;
-        const char* color = flash ? kIdleFlash : kIdle;
+        const project::LiveCell& cell = player_.liveGrid().cells[static_cast<std::size_t>(i)];
+        const std::string_view chosen = project::liveCellColorHex(cell.color);
+        const QString fill = !chosen.empty() ? QString::fromLatin1(chosen.data(), static_cast<qsizetype>(chosen.size()))
+                                             : QString::fromLatin1(cell.trigger == project::LookTrigger::Flash ? kIdleFlash : kIdle);
+        QString border;
         if ((st.fading && matches(st.incomingCell, st.incoming)) || (st.overlay && matches(st.overlayCell, st.overlayLook))) {
-            color = kIncoming;  // einblendend, oder ein Flash-Overlay über dem laufenden (grünen) Look
+            border = QString::fromLatin1(kBorderIncoming);  // einblendend, oder ein Flash-Overlay über dem laufenden Look
         } else if (matches(st.currentCell, st.current)) {
-            color = kLive;
+            border = QString::fromLatin1(kBorderLive);
         } else if (!st.fading && matches(st.armedCell, st.armed)) {
-            color = kArmed;
+            border = QString::fromLatin1(kBorderArmed);
         }
-        buttons_[static_cast<std::size_t>(i)]->setStyleSheet(styleFor(QString::fromLatin1(color), flash));
+        buttons_[static_cast<std::size_t>(i)]->setStyleSheet(styleFor(fill, border));
     }
     const QString now = nameOf(st.current);
     nowLabel_->setText(st.fading ? tr("%1  →  %2").arg(now, nameOf(st.incoming)) : (now.isEmpty() ? tr("(kein Look)") : now));

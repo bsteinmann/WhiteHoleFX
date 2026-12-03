@@ -66,6 +66,11 @@ void parseLiveCell(Reader& r, LiveGrid& grid) {
             cell.trigger = LookTrigger::Flash;
         } else if (key == "overlay") {
             cell.flashOverlay = true;
+        } else if (key == "color") {
+            cell.color = r.word("Farbe");
+            if (r.ok() && liveCellColorHex(cell.color).empty()) {
+                r.fail("Unbekannte Feldfarbe \"" + cell.color + "\"");
+            }
         } else if (key == "in") {
             cell.flashInSeconds = seconds(r, "in");
         } else if (key == "return") {
@@ -117,6 +122,9 @@ std::string formatLiveGrid(const LiveGrid& grid) {
                 if (cell.returnSeconds) {
                     out << " return " << formatDouble(*cell.returnSeconds);
                 }
+            }
+            if (!cell.color.empty()) {
+                out << " color " << cell.color;
             }
             out << "\n";
         }

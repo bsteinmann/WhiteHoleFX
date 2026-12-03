@@ -101,6 +101,8 @@ public:
     bool setLookFlashIn(int index, std::optional<double> seconds);
     /// Flash-Feld als Overlay: legt sich beim Drücken über den laufenden Look, statt ihn zu ersetzen (LiveCell::flashOverlay).
     bool setFlashOverlay(int index, bool overlay);
+    /// Farbe der Feldfläche (Name aus project::kLiveCellColors, leer = Standardfarbe; LiveCell::color).
+    bool setCellColor(int index, const std::string& colorName);
     /// Legt den Look mit dem Namen `lookName` auf Feld `index` (ein belegtes Feld behält Modus und Zeiten, ein leeres übernimmt
     /// die Vorgaben des Looks) und baut das Raster neu auf. false bei unbekanntem Look oder Feld.
     bool assignLook(int index, const std::string& lookName);
@@ -137,7 +139,8 @@ Q_SIGNALS:
     void splitPreviewChanged(bool on);
 
 private:
-    [[nodiscard]] static QString styleFor(const QString& color, bool flash = false);  // flash: roter Rahmen
+    /// Fläche in `fill`, Rand in `border` (Status des Feldes: läuft, blendet ein, bereit); ohne Status unsichtbarer Rand.
+    [[nodiscard]] static QString styleFor(const QString& fill, const QString& border = {});
     [[nodiscard]] static QString emptyStyle();  // leeres Feld: gestrichelter Rahmen
     void syncGridBoxes();                        // Spalten-/Zeilenfelder auf columns_/rows_ ziehen, ohne Signale
     std::function<bool(int)> confirmShrink_;     // Rückfrage von requestGrid; leer = Dialog
