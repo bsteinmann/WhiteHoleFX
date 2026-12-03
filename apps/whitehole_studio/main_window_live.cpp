@@ -133,13 +133,15 @@ bool MainWindow::enterLive(int first, bool inWindow) {
     }
     player_->setSplitPreview(appSettings_.liveSplitPreview);  // vor dem Start: kein zusätzlicher Neuaufbau
     livePanel_->setSplitPreview(appSettings_.liveSplitPreview);
+    player_->setLiveWorkbench(inWindow);  // vor dem Start: die Werkbank kommt gleich mit in den Live-Graphen
     const Result<void> r = player_->startLive(first);
     if (!r.ok()) {
+        player_->setLiveWorkbench(false);
         statusBar()->showMessage(fromStd(r.error().message), 8000);
         setChecked(false);
         return false;
     }
-    hideEditDocks();
+    hideEditDocks(inWindow);
     showLiveSurface(inWindow);
     livePanel_->setDefaultGrid(appSettings_.liveColumns, appSettings_.liveRows);  // gilt nur für Projekte ohne Raster
     liveMode_ = true;
@@ -158,6 +160,7 @@ void MainWindow::leaveLive() {
         return;
     }
     player_->stopLive();
+    player_->setLiveWorkbench(false);
     liveMode_ = false;
     restoreLivePanel();
     setLiveChrome(false);
@@ -176,7 +179,7 @@ void MainWindow::setLiveChrome(bool live) {
     menuBar()->setVisible(!live || liveInWindow_);  // im eigenen Fenster bleibt das Hauptfenster bedienbar
 }
 
-void MainWindow::hideEditDocks() {
+void MainWindow::hideEditDocks(bool keepEditor) {
     for (QAction* action : liveLockedActions_) {
         action->setEnabled(false);
     }
@@ -186,6 +189,9 @@ void MainWindow::hideEditDocks() {
     stageWasOpen_ = stageSetup_->isVisible();  // auch das Fenster Stage Config: auf der Bühne wird nichts umgebaut
     stageSetup_->hide();
     stageMenu_->setEnabled(false);
+    if (keepEditor) {
+        return;  // Live-Fenster: Editor, Parameter und Looks bleiben, die Vorschau zeigt den Effekt im Editor
+    }
     for (QDockWidget* dock : {editorDock_, dock_, lookDock_}) {
         if (dock->isVisible()) {
             hiddenByLive_.push_back(dock);
@@ -217,6 +223,7 @@ void MainWindow::resetLive() {
     // Ein Projekt wurde geladen (der Player hat den Live-Betrieb schon beendet): Oberfläche nachziehen.
     if (liveMode_) {
         liveMode_ = false;
+        player_->setLiveWorkbench(false);
         restoreLivePanel();
         setLiveChrome(false);
         showEditDocks();

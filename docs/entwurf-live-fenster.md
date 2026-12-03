@@ -63,7 +63,16 @@ Zielverwaltung und ein zweites Ausgabeziel, das nie senden darf. Für den Bühne
    immer in Ruhe und sperrt im Live-Betrieb Schritte, die eine neue Session bräuchten (Stage Config). Die Oberfläche sperrt
    den Editor im Live-Betrieb noch; frei wird er mit Stufe 3, wenn die Vorschau den bearbeiteten Effekt zeigen kann.
    Tests: `tests/runtime/live_edit_test.cpp`.
-3. **Werkbank im Live-Graphen** (Abschnitt 3) mit dem dritten Vorschau-Ziel und Zuordnung der Node-IDs.
+3. **Werkbank im Live-Graphen (umgesetzt).** `LiveDecks::setWorkbench` (`live_workbench.cpp`) legt eine Kopie des
+   Editor-Graphen ohne Kabel zum Mischer in den Live-Graphen; mehrere Output-Nodes werden wie im Editor zusammengefasst,
+   `wh.output.dmx`/`dmxcolor` bleiben draußen (sie sendeten sonst mit). Die Session rechnet sie als Zusatzausgang; der
+   Platz dafür ist im Live-Betrieb immer reserviert (`SessionOptions::secondaryColors`), damit das Einschalten keinen
+   Neuaufbau braucht. Regler wirken sofort (`syncWorkbenchParameters`), Änderungen am Aufbau nach 0,4 s Ruhe und nie
+   während einer Überblendung (`Player::advanceWorkbench`); danach verfallen die vorab übersetzten Felder. Signale am
+   Node erscheinen über die Zuordnung Editor-Node → Kopie. „Look speichern“ nimmt das Vorschaubild aus der Werkbank.
+   Oberfläche: im Live-Fenster bleiben Editor, Parameter, Looks und Rückgängig frei, die Vorschau des Hauptfensters zeigt
+   `workbenchImage`, das Live-Fenster oben ein Bild der Ausgabe. „Vorschau teilen“ gibt es dann nicht (ein
+   Zusatzausgang). Tests: `tests/runtime/live_workbench_test.cpp`.
 4. **Speichern aktualisiert Felder:** „Look speichern“ lädt die Felder mit diesem Look nach. Die Wahl sofort oder beim
    nächsten Umschalten steht im Live-Fenster (Einstellungen), Vorgabe: beim nächsten Umschalten (sicher auf der Bühne).
 5. **Doku und Rauchtests** (`docs/studio.md`, `docs/midi.md`, CHANGELOG).

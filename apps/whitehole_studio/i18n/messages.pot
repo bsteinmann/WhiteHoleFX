@@ -10,7 +10,7 @@ msgstr ""
 msgid "\nRechtsklick: Favorit umschalten"
 msgstr ""
 
-#: main_window.cpp:299
+#: main_window.cpp:300
 msgid "   |   AUSGABE AN"
 msgstr ""
 
@@ -22,11 +22,11 @@ msgstr ""
 msgid "   |   Audio: %1"
 msgstr ""
 
-#: main_window.cpp:299
+#: main_window.cpp:300
 msgid "   |   Ausgabe aus (%1 Pakete nicht gesendet)"
 msgstr ""
 
-#: main_window.cpp:289
+#: main_window.cpp:290
 msgid "   |   BLACKOUT"
 msgstr ""
 
@@ -38,15 +38,15 @@ msgstr ""
 msgid "   |   DMX-Nodes im Projekt, Eingang aus (Einstellungen)"
 msgstr ""
 
-#: main_window.cpp:294
+#: main_window.cpp:295
 msgid "   |   EINGANG FEHLT – LEDs aus"
 msgstr ""
 
-#: main_window.cpp:291
+#: main_window.cpp:292
 msgid "   |   Master %1 %"
 msgstr ""
 
-#: main_window.cpp:286
+#: main_window.cpp:287
 msgid "   |   TESTMODUS"
 msgstr ""
 
@@ -150,11 +150,11 @@ msgstr ""
 msgid "%1 LEDs · Größe %2 × %3 × %4 · %5 Kanäle (RGB), rund %6 Universe(s)"
 msgstr ""
 
-#: main_window.cpp:275
+#: main_window.cpp:276
 msgid "%1 LEDs, Frame %2 (verworfen %3), Pakete %4, Sendefehler %5"
 msgstr ""
 
-#: main_window.cpp:273
+#: main_window.cpp:274
 msgid "%1 LEDs, angehalten"
 msgstr ""
 
@@ -1658,7 +1658,7 @@ msgstr ""
 msgid "Fragt bei GitHub nach der neuesten Version (nur die Versionsnummer, nichts wird installiert)"
 msgstr ""
 
-#: main_window.cpp:348
+#: main_window.cpp:349
 msgid "Frame"
 msgstr ""
 
@@ -1962,7 +1962,7 @@ msgstr ""
 msgid "Kein Look vorgeladen"
 msgstr ""
 
-#: main_window.cpp:271
+#: main_window.cpp:272
 msgid "Kein Projekt"
 msgstr ""
 
@@ -2042,7 +2042,7 @@ msgstr ""
 msgid "LEDs x y z"
 msgstr ""
 
-#: main_window.cpp:283
+#: main_window.cpp:284
 msgid "LIVE   |   "
 msgstr ""
 
@@ -2174,11 +2174,11 @@ msgstr ""
 msgid "Live beenden"
 msgstr ""
 
-#: main_window_live_window.cpp:33
+#: main_window_live_window.cpp:42
 msgid "Live-&Fenster"
 msgstr ""
 
-#: main_window_live_window.cpp:35
+#: main_window_live_window.cpp:44
 msgid "Live-Betrieb in einem eigenen Fenster, z. B. auf dem zweiten Bildschirm (Strg+F9)"
 msgstr ""
 
@@ -3082,7 +3082,7 @@ msgstr ""
 msgid "Standardgerät des Systems"
 msgstr ""
 
-#: cue_panel.cpp:67 cue_panel.cpp:145 main_window.cpp:317
+#: cue_panel.cpp:67 cue_panel.cpp:145 main_window.cpp:318
 msgid "Start"
 msgstr ""
 

@@ -3,16 +3,19 @@
 // Warum eine eigene Datei: main_window_live.cpp liegt über der 400-Zeilen-Grenze. Hier steht alles, was nur das Fenster
 // betrifft: Aktion, Umziehen des Panels zwischen Dock und Fenster und der Rauchtest dafür.
 //
-// Stufe 1 des Entwurfs (docs/entwurf-live-fenster.md): Der Live-Betrieb selbst bleibt unverändert (Editor-Docks versteckt,
-// Rückgängig und Datei-Einträge gesperrt). Neu ist nur, dass die Menüleiste im Hauptfenster sichtbar bleibt und das Panel auf
-// einen zweiten Bildschirm wandern kann. Die Sperren fallen erst in Stufe 2 und 3 weg.
+// Im Live-Fenster bleibt das Hauptfenster ein Editor (docs/entwurf-live-fenster.md, Stufe 3): Editor, Parameter, Looks und
+// Rückgängig bleiben, die Vorschau zeigt den Effekt im Editor (Werkbank des Players), das Live-Fenster die Ausgabe. Gesperrt
+// bleiben wie im Vollbild-Live-Modus Stage Config, Neu/Öffnen und die Leertaste als Start/Stopp.
 #include <QAction>
 #include <QApplication>
+#include <QImage>
 #include <QDockWidget>
 #include <QKeySequence>
+#include <QMenu>
 #include <QMenuBar>
 
 #include <algorithm>
+#include <string>
 
 #include "live_panel.hpp"
 #include "live_window.hpp"
@@ -20,6 +23,12 @@
 #include "main_window.hpp"
 
 namespace whitehole::studio {
+
+namespace {
+
+QString fromStd(const std::string& text) { return QString::fromUtf8(text.data(), static_cast<qsizetype>(text.size())); }
+
+}  // namespace
 
 void MainWindow::buildLiveWindow() {
     liveWindow_ = new LiveWindow{this};
@@ -65,6 +74,25 @@ void MainWindow::restoreLivePanel() {
     liveDock_->setWidget(livePanel_);  // zurück an den alten Platz, damit F9 wieder das Dock zeigt
 }
 
+void MainWindow::refreshLiveWindowImage() {
+    if (!liveInWindow_ || !liveWindow_->isVisible()) {
+        return;
+    }
+    const QSize size = liveWindow_->previewSize();
+    preview::PreviewOptions options;
+    options.width = static_cast<std::uint32_t>(std::clamp(size.width(), 64, 4096));
+    options.height = static_cast<std::uint32_t>(std::clamp(size.height(), 64, 4096));
+    const auto image = player_->image(options);
+    if (!image.ok()) {
+        liveWindow_->showMessage(fromStd(image.error().message));
+        return;
+    }
+    const preview::Image& img = image.value();
+    const QImage view{img.rgba.data(), static_cast<int>(img.width), static_cast<int>(img.height),
+                      static_cast<qsizetype>(img.width) * 4, QImage::Format_RGBA8888};
+    liveWindow_->showImage(view.copy());  // eigener Speicher: das Bild überlebt den Rückgabewert
+}
+
 QString MainWindow::exerciseLiveWindow() {
     if (!newProject(false)) {
         return tr("Live-Fenster: Vorlage lässt sich nicht anlegen: %1").arg(problem());
@@ -76,15 +104,31 @@ QString MainWindow::exerciseLiveWindow() {
         liveDock_->isVisible()) {
         return tr("Live-Fenster: Öffnen scheitert");
     }
-    if (!menuBar()->isVisibleTo(this) || editorDock_->isVisible() || newAction_->isEnabled()) {
-        return tr("Live-Fenster: Menüleiste fehlt oder der Editor ist nicht gesperrt");
+    if (!menuBar()->isVisibleTo(this) || !editorDock_->isVisible() || !lookDock_->isVisible() || newAction_->isEnabled() ||
+        stageMenu_->isEnabled() || !player_->liveWorkbench()) {
+        return tr("Live-Fenster: Menüleiste oder Editor fehlen, oder Neu/Stage Config sind nicht gesperrt");
+    }
+    // Bearbeiten neben dem Live-Betrieb: der Effekt im Editor ändert sich, die Ausgabe läuft weiter
+    if (!player_->addNode("wh.generator.noise", Vec2{}).ok() || !player_->liveActive()) {
+        return QStringLiteral("Live-Fenster: Bearbeiten im Editor scheitert");
+    }
+    updateActions();
+    if (!undoAction_->isEnabled() || !saveLookAction_->isEnabled()) {
+        return QStringLiteral("Live-Fenster: Rückgängig oder Look speichern sind gesperrt");
+    }
+    if (!lookPanel_->saveLookAs(QStringLiteral("Zwei")) || player_->looks().size() != 2) {
+        return QStringLiteral("Live-Fenster: Look speichern im Live-Betrieb scheitert");
     }
     for (int i = 0; i < 3; ++i) {
         tick();
         QApplication::processEvents();
     }
+    if (const auto* preview = liveWindow_->findChild<QWidget*>(QStringLiteral("liveWindowPreview"));
+        preview == nullptr || !preview->isVisible()) {
+        return QStringLiteral("Live-Fenster: Bild der Ausgabe fehlt");
+    }
     liveWindow_->close();  // wie das Fensterkreuz: das Hauptfenster beendet den Live-Betrieb
-    if (player_->liveActive() || liveWindow_->isVisible() || livePanel_->window() != this) {
+    if (player_->liveActive() || player_->liveWorkbench() || liveWindow_->isVisible() || livePanel_->window() != this) {
         return tr("Live-Fenster: Schließen beendet den Live-Betrieb nicht oder lässt das Panel im Fenster");
     }
     if (!newAction_->isEnabled() || !editorDock_->isVisible() || runAction_->shortcut().isEmpty()) {

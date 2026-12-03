@@ -154,7 +154,7 @@ void MainWindow::updateActions() {
     saveAsAction_->setEnabled(s.loaded);
     runAction_->setEnabled(s.loaded);
     runAction_->setChecked(s.running);
-    saveLookAction_->setEnabled(s.loaded && !liveMode_);
+    saveLookAction_->setEnabled(s.loaded && (!liveMode_ || liveInWindow_));  // im Live-Fenster läuft der Editor weiter
     runAction_->setText(s.running ? tr("&Stopp") : tr("&Start"));
     sendAction_->setChecked(gate_->enabled());
     updateUndoActions();
@@ -225,8 +225,9 @@ bool MainWindow::confirmDiscard() {
 }
 
 void MainWindow::updateUndoActions() {
-    undoAction_->setEnabled(player_->canUndo() && !liveMode_);  // im Live-Betrieb ruht der Editor-Graph
-    redoAction_->setEnabled(player_->canRedo() && !liveMode_);
+    // Vollbild-Live: der Editor ruht. Im Live-Fenster wirkt Rückgängig auf den Editor (der Player sperrt Schritte an der Bühne).
+    undoAction_->setEnabled(player_->canUndo() && (!liveMode_ || liveInWindow_));
+    redoAction_->setEnabled(player_->canRedo() && (!liveMode_ || liveInWindow_));
 }
 
 void MainWindow::onLayoutEdited() {
@@ -381,14 +382,18 @@ void MainWindow::refreshImage() {
     preview::PreviewOptions options;
     options.width = static_cast<std::uint32_t>(std::clamp(preview_->width(), 64, 4096));
     options.height = static_cast<std::uint32_t>(std::clamp(preview_->height(), 64, 4096));
-    if (liveMode_ && player_->splitPreview()) {
+    if (liveMode_ && !liveInWindow_ && player_->splitPreview()) {
         refreshSplitImage(options);
         return;
     }
+    refreshLiveWindowImage();  // im Live-Fenster: dort die Ausgabe, hier der Effekt im Editor (Werkbank)
     if (previewController_ != nullptr) {
         options.frame = previewController_->frozenFrame();  // während des Ziehens bleibt die Ansicht stehen
     }
-    const auto image = preview_->view3d() ? player_->image3d(preview_->camera(), options) : player_->image(options);
+    const bool bench = liveMode_ && liveInWindow_;
+    const auto image = bench ? (preview_->view3d() ? player_->workbenchImage3d(preview_->camera(), options)
+                                                   : player_->workbenchImage(options))
+                             : (preview_->view3d() ? player_->image3d(preview_->camera(), options) : player_->image(options));
     if (!image.ok()) {
         preview_->setMessage(fromStd(image.error().message));
         return;

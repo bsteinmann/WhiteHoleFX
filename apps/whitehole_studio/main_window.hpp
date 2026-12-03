@@ -169,6 +169,7 @@ private:
     void buildLiveWindow();     // Fenster und Aktion "Live-Fenster" (main_window_live_window.cpp)
     void showLiveSurface(bool inWindow);  // Dock oder eigenes Fenster zeigen
     void restoreLivePanel();              // Panel zurück ins Dock, Fenster zu
+    void refreshLiveWindowImage();        // Bild der Ausgabe im Live-Fenster
     /// Fenster "Stage Config" (main_window_stage.cpp): Menü Stage Config, Layout und Patch = F4.
     void buildStageConfig(QMenu* menu);
     void refreshStageViews();  // beide Bühnenansichten (groß und klein) neu zeichnen, mit der aktuellen Auswahl  // Menü "Stage Config": Fixture hinzufügen, Layout und Patch (F4), Testmodus
@@ -184,7 +185,7 @@ private:
     /// Cuelist (main_window_cues.cpp): Start wechselt in den Live-Modus, Stopp lässt den Live-Modus stehen.
     void startCues();
     void stopCues();
-    void hideEditDocks();  // Live-Modus: Editor-Docks verstecken ...
+    void hideEditDocks(bool keepEditor = false);  // Live-Modus: Editor-Docks verstecken (im Live-Fenster nicht) ...
     void showEditDocks();  // ... und danach wieder zeigen
     /// Dock "Nodes": Palette und Node-Editor (main_window_editor.cpp).
     void buildEditorDock();
