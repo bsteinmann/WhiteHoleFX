@@ -62,6 +62,7 @@ void NodeEditor::buildConnectMenu(QMenu& menu, const Hit& hit) {
         return;
     }
     std::vector<const graph::NodeDescriptor*> types = project->graph.registry().all();
+    std::erase_if(types, [](const graph::NodeDescriptor* type) { return type->hiddenInPalette; });
     std::ranges::sort(types, [](const graph::NodeDescriptor* a, const graph::NodeDescriptor* b) {
         return std::tie(a->category, a->displayName) < std::tie(b->category, b->displayName);
     });

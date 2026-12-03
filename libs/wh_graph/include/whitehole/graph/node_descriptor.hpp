@@ -70,6 +70,8 @@ struct NodeDescriptor {
     std::vector<PortDescriptor> ports;
     std::vector<ParameterDescriptor> parameters;
     LiveView liveView{LiveView::None};
+    /// Veraltet: erscheint nicht mehr in Palette, Menü und Suche, bestehende Projekte laden ihn aber weiter.
+    bool hiddenInPalette{false};
 
     [[nodiscard]] const PortDescriptor* findPort(std::string_view key) const noexcept {
         for (const auto& port : ports) {

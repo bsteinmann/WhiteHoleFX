@@ -68,7 +68,8 @@ void NodeEditor::showSearch(const QPointF& scenePos) {
     if (project == nullptr) {
         return;
     }
-    const std::vector<const graph::NodeDescriptor*> all = project->graph.registry().all();
+    std::vector<const graph::NodeDescriptor*> all = project->graph.registry().all();
+    std::erase_if(all, [](const graph::NodeDescriptor* type) { return type->hiddenInPalette; });
 
     QDialog dialog{this, Qt::Popup};
     auto* layout = new QVBoxLayout{&dialog};

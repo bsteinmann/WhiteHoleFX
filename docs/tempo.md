@@ -14,7 +14,16 @@ im Programm: sie überlebt Look- und Projektwechsel, und alle Looks teilen dasse
 | `bpm` | das aktuelle Tempo |
 | `count` | Nummer des laufenden Beats |
 
-Der Node hat keinen eigenen Zustand: ein neu geladener Look sieht sofort dasselbe Tempo, dieselbe Phase und denselben Zähler.
+Der Node hat in der Quelle **Gemeinsame Uhr** (Vorgabe) keinen eigenen Zustand: ein neu geladener Look sieht sofort dasselbe Tempo,
+dieselbe Phase und denselben Zähler.
+
+### Quelle „Eigenes Tempo (Tap / fest)“
+
+Soll ein Look sein eigenes Tempo haben, unabhängig von der gemeinsamen Uhr, stellt man am Node **Quelle** auf *Eigenes Tempo*.
+Dann gelten **Tap** (jedes Einschalten des Schalters zählt als Tipp; sinnvoll mit einem Kabel von MIDI-, DMX- oder Trigger-Quelle) und
+**Festes Tempo** (BPM, 0 = aus den Tipps; ein fester Wert hat Vorrang). Dieser Zustand gehört zum Node und beginnt nach einem
+Look-Wechsel von vorn. Das ersetzt den früheren Node **Tap Tempo** (`wh.value.tap`): er ist aus Palette, Menü und Suche
+ausgeblendet, bestehende Projekte laden und laufen aber unverändert weiter.
 
 ## Quellen
 
