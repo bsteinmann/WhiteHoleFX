@@ -10,6 +10,10 @@
 #pragma once
 
 #include <QColor>
+#include <QString>
+#include <functional>
+
+class QWidget;
 
 #include "whitehole/runtime/dmx_listener.hpp"
 #include "whitehole/runtime/dmx_output_usage.hpp"
@@ -21,6 +25,12 @@ enum class DmxCellCategory { None, Fixture, Pool, Master, Live, Node };
 /// Standardfarbe einer Kategorie; None liefert eine ungültige QColor (QColor::isValid() == false) - der
 /// Aufrufer setzt dann den normalen Tabellenhintergrund zurück, statt eine Farbe zu malen.
 [[nodiscard]] QColor dmxCellColor(DmxCellCategory category);
+
+/// Farbwahl für eine Zelle, ohne zu blockieren: ein nicht-modaler Qt-Farbdialog (kein natives Fenster), der dem
+/// Fenster von `owner` gehört. Warum nicht `QColorDialog::getColor`: dieser modale Aufruf sperrt das Eltern-Fenster,
+/// und taucht der (native) Dialog unter Windows hinter dem DMX-Monitor auf, ließ sich dieser nicht mehr schließen.
+/// `onChosen` läuft nur bei "OK" und nur, solange `owner` noch lebt.
+void pickDmxCellColor(QWidget* owner, const QColor& initial, const QString& title, std::function<void(const QColor&)> onChosen);
 
 /// Kategorie eines Eingangs-Hörers: Master/Live Kanal bleiben eigene Kategorien, ein Graph-Node (auch über
 /// "DMX Out" gepatcht) zählt als Node.

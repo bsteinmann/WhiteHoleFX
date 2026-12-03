@@ -1,7 +1,29 @@
 // dmx_cell_colors.cpp: Umsetzung zu dmx_cell_colors.hpp.
 #include "dmx_cell_colors.hpp"
 
+#include <QColorDialog>
+#include <QPointer>
+#include <QWidget>
+
 namespace whitehole::studio {
+
+void pickDmxCellColor(QWidget* owner, const QColor& initial, const QString& title, std::function<void(const QColor&)> onChosen) {
+    // Dem Fenster des Eigentümers anhängen (nicht dem Panel): schließt man den Monitor, geht der Dialog mit.
+    auto* dialog = new QColorDialog{initial, owner != nullptr ? owner->window() : nullptr};
+    dialog->setAttribute(Qt::WA_DeleteOnClose);
+    dialog->setOption(QColorDialog::DontUseNativeDialog);
+    dialog->setWindowModality(Qt::NonModal);
+    dialog->setWindowTitle(title);
+    const QPointer<QWidget> guard{owner};
+    QObject::connect(dialog, &QColorDialog::colorSelected, dialog, [guard, onChosen = std::move(onChosen)](const QColor& color) {
+        if (guard && color.isValid()) {
+            onChosen(color);
+        }
+    });
+    dialog->show();
+    dialog->raise();
+    dialog->activateWindow();
+}
 
 QColor dmxCellColor(DmxCellCategory category) {
     switch (category) {
