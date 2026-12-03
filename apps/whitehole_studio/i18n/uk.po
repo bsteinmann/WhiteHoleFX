@@ -258,11 +258,11 @@ msgstr "&Світіння (адитивно)"
 msgid "&Live"
 msgstr "&Live"
 
-#: main_window_live.cpp:107
+#: main_window_live.cpp:108
 msgid "&Live-Modus"
 msgstr "&Режим Live"
 
-#: main_window_live.cpp:101
+#: main_window_live.cpp:102
 msgid "&Look speichern …"
 msgstr "&Зберегти Look …"
 
@@ -922,7 +922,7 @@ msgstr "Редагувати Cue"
 msgid "Cue −"
 msgstr "Cue −"
 
-#: main_window_live.cpp:84
+#: main_window_live.cpp:85
 msgid "Cuelist"
 msgstr "Cuelist"
 
@@ -1050,15 +1050,15 @@ msgstr "Тривалість переходу; попередній Look одн�
 msgid "Delay"
 msgstr "Delay"
 
-#: look_panel.cpp:259
+#: look_panel.cpp:266
 msgid "Den Look „%1“ durch den aktuellen Effekt ersetzen?"
 msgstr "Замінити Look «%1» поточним ефектом?"
 
-#: look_panel.cpp:285
+#: look_panel.cpp:292
 msgid "Den Look „%1“ löschen?"
 msgstr "Видалити Look «%1»?"
 
-#: main_window_live.cpp:103
+#: main_window_live.cpp:104
 msgid "Den aktuellen Effekt als Look in die Liste legen (Strg+L)"
 msgstr "Додати поточний ефект до списку як Look (Ctrl+L)"
 
@@ -1458,7 +1458,7 @@ msgstr "Звіту про збій немає: програму закрито �
 msgid "Es gibt schon ein Preset \"%1\". Ersetzen?"
 msgstr "Пресет «%1» уже існує. Замінити?"
 
-#: look_panel.cpp:246
+#: look_panel.cpp:253
 msgid "Es gibt schon einen Look „%1“. Mit dem aktuellen Effekt überschreiben?"
 msgstr "Look «%1» уже існує. Перезаписати поточним ефектом?"
 
@@ -1682,7 +1682,7 @@ msgstr "Мерехтіння: окремі комірки спалахують �
 msgid "Färbt ein Bild nach seiner Helligkeit mit bis zu vier Farben um (von dunkel nach hell). „Shift“ lässt die Farben wandern."
 msgstr "Перефарбовує зображення за його яскравістю чотирма кольорами (від темного до світлого). «Shift» зсуває кольори."
 
-#: main_window_live.cpp:130
+#: main_window_live.cpp:131
 msgid "Für den Live-Modus erst Looks speichern (Dock „Looks“)."
 msgstr "Для режиму Live спершу збережіть Look (док «Looks»)."
 
@@ -2162,7 +2162,7 @@ msgstr "Ліворуч вихід, праворуч завантажений loo
 msgid "Liste leeren"
 msgstr "Очистити список"
 
-#: main_window_live.cpp:94
+#: main_window_live.cpp:95
 msgid "Live"
 msgstr "Live"
 
@@ -2174,6 +2174,10 @@ msgstr "Канал прямого ефіру"
 msgid "Live beenden"
 msgstr "Завершити Live"
 
+#: look_panel.cpp:77
+msgid "Live im eigenen Fenster  ▶"
+msgstr "Live в окремому вікні  ▶"
+
 #: main_window_live_window.cpp:42
 msgid "Live-&Fenster"
 msgstr "Live-&вікно"
@@ -2181,6 +2185,10 @@ msgstr "Live-&вікно"
 #: main_window_live_window.cpp:44
 msgid "Live-Betrieb in einem eigenen Fenster, z. B. auf dem zweiten Bildschirm (Strg+F9)"
 msgstr "Режим live в окремому вікні, наприклад на другому екрані (Ctrl+F9)"
+
+#: look_panel.cpp:79
+msgid "Live-Betrieb in einem eigenen Fenster, z. B. auf dem zweiten Bildschirm; der Editor bleibt bedienbar (Strg+F9)"
+msgstr "Режим live в окремому вікні, напр. на другому екрані; редактор залишається доступним (Ctrl+F9)"
 
 #: settings_dialog.cpp:195
 msgid "Live-Look: Auswahl-Kanal (1 bis 512):"
@@ -2214,11 +2222,11 @@ msgstr "Localhost"
 msgid "Look"
 msgstr "Look"
 
-#: look_panel.cpp:161
+#: look_panel.cpp:168
 msgid "Look %1"
 msgstr "Look %1"
 
-#: look_panel.cpp:246
+#: look_panel.cpp:253
 msgid "Look ersetzen"
 msgstr "Замінити Look"
 
@@ -2226,15 +2234,15 @@ msgstr "Замінити Look"
 msgid "Look hierher legen"
 msgstr "Покласти сюди Look"
 
-#: look_panel.cpp:285
+#: look_panel.cpp:292
 msgid "Look löschen"
 msgstr "Видалити Look"
 
-#: look_panel.cpp:239
+#: look_panel.cpp:246
 msgid "Look speichern"
 msgstr "Зберегти Look"
 
-#: look_panel.cpp:271
+#: look_panel.cpp:278
 msgid "Look umbenennen"
 msgstr "Перейменувати Look"
 
@@ -2242,7 +2250,7 @@ msgstr "Перейменувати Look"
 msgid "Look wechseln"
 msgstr "Змінити Look"
 
-#: look_panel.cpp:259
+#: look_panel.cpp:266
 msgid "Look überschreiben"
 msgstr "Перезаписати Look"
 
@@ -2250,7 +2258,7 @@ msgstr "Перезаписати Look"
 msgid "Look-Auswahl im Live-Betrieb über einen DMX-Kanal steuern"
 msgstr "Керувати вибором луку в live-режимі через канал DMX"
 
-#: main_window_live.cpp:89
+#: main_window_live.cpp:90
 msgid "Looks"
 msgstr "Looks"
 
@@ -2426,7 +2434,7 @@ msgstr "Назва регіону"
 msgid "Name des Controllers:"
 msgstr "Назва контролера:"
 
-#: look_panel.cpp:239
+#: look_panel.cpp:246
 msgid "Name des Looks:"
 msgstr "Назва Look:"
 
@@ -2474,7 +2482,7 @@ msgstr "Нові ноди починаються з цих значень, а н
 msgid "Neue Version %1 verfügbar – Hilfe > Auf Updates prüfen …"
 msgstr "Доступна нова версія %1 – Довідка > Перевірити оновлення …"
 
-#: look_panel.cpp:271 midi_profile_box.cpp:107
+#: look_panel.cpp:278 midi_profile_box.cpp:107
 msgid "Neuer Name:"
 msgstr "Нова назва:"
 
@@ -3706,7 +3714,7 @@ msgstr "Повернення з власним часом (%1 с) …"
 msgid "Zurückblenden mit eigener Zeit …"
 msgstr "Повернення з власним часом …"
 
-#: main_window_live.cpp:111
+#: main_window_live.cpp:112
 msgid "Zwischen Bearbeiten und Live-Betrieb wechseln (F9)"
 msgstr "Перемикання між редагуванням і режимом Live (F9)"
 

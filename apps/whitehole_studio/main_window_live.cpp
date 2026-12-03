@@ -53,6 +53,7 @@ void MainWindow::buildLive() {
     });
     connect(lookPanel_, &LookPanel::loadedIntoEditor, this, &MainWindow::afterRestore);
     connect(lookPanel_, &LookPanel::liveRequested, this, [this](int first) { enterLive(first); });
+    connect(lookPanel_, &LookPanel::liveWindowRequested, this, [this](int first) { enterLive(first, true); });
     connect(livePanel_, &LivePanel::gridChanged, this, [this](int columns, int rows) {
         appSettings_.liveColumns = columns;
         appSettings_.liveRows = rows;

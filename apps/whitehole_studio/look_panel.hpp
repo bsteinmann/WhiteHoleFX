@@ -51,6 +51,8 @@ Q_SIGNALS:
     void loadedIntoEditor();
     /// Der Knopf "Live-Modus starten" wurde gedrückt; `first` ist der gewählte Look (oder 0).
     void liveRequested(int first);
+    /// Der Knopf "Live im eigenen Fenster" wurde gedrückt; `first` wie bei liveRequested.
+    void liveWindowRequested(int first);
     void failed(const QString& message);
 
 private:
@@ -73,6 +75,7 @@ private:
     QPushButton* upButton_{nullptr};
     QPushButton* downButton_{nullptr};
     QPushButton* liveButton_{nullptr};
+    QPushButton* liveWindowButton_{nullptr};
     bool updating_{false};
 };
 

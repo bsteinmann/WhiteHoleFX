@@ -258,11 +258,11 @@ msgstr ""
 msgid "&Live"
 msgstr ""
 
-#: main_window_live.cpp:107
+#: main_window_live.cpp:108
 msgid "&Live-Modus"
 msgstr ""
 
-#: main_window_live.cpp:101
+#: main_window_live.cpp:102
 msgid "&Look speichern …"
 msgstr ""
 
@@ -922,7 +922,7 @@ msgstr ""
 msgid "Cue −"
 msgstr ""
 
-#: main_window_live.cpp:84
+#: main_window_live.cpp:85
 msgid "Cuelist"
 msgstr ""
 
@@ -1050,15 +1050,15 @@ msgstr ""
 msgid "Delay"
 msgstr ""
 
-#: look_panel.cpp:259
+#: look_panel.cpp:266
 msgid "Den Look „%1“ durch den aktuellen Effekt ersetzen?"
 msgstr ""
 
-#: look_panel.cpp:285
+#: look_panel.cpp:292
 msgid "Den Look „%1“ löschen?"
 msgstr ""
 
-#: main_window_live.cpp:103
+#: main_window_live.cpp:104
 msgid "Den aktuellen Effekt als Look in die Liste legen (Strg+L)"
 msgstr ""
 
@@ -1458,7 +1458,7 @@ msgstr ""
 msgid "Es gibt schon ein Preset \"%1\". Ersetzen?"
 msgstr ""
 
-#: look_panel.cpp:246
+#: look_panel.cpp:253
 msgid "Es gibt schon einen Look „%1“. Mit dem aktuellen Effekt überschreiben?"
 msgstr ""
 
@@ -1682,7 +1682,7 @@ msgstr ""
 msgid "Färbt ein Bild nach seiner Helligkeit mit bis zu vier Farben um (von dunkel nach hell). „Shift“ lässt die Farben wandern."
 msgstr ""
 
-#: main_window_live.cpp:130
+#: main_window_live.cpp:131
 msgid "Für den Live-Modus erst Looks speichern (Dock „Looks“)."
 msgstr ""
 
@@ -2162,7 +2162,7 @@ msgstr ""
 msgid "Liste leeren"
 msgstr ""
 
-#: main_window_live.cpp:94
+#: main_window_live.cpp:95
 msgid "Live"
 msgstr ""
 
@@ -2174,12 +2174,20 @@ msgstr ""
 msgid "Live beenden"
 msgstr ""
 
+#: look_panel.cpp:77
+msgid "Live im eigenen Fenster  ▶"
+msgstr ""
+
 #: main_window_live_window.cpp:42
 msgid "Live-&Fenster"
 msgstr ""
 
 #: main_window_live_window.cpp:44
 msgid "Live-Betrieb in einem eigenen Fenster, z. B. auf dem zweiten Bildschirm (Strg+F9)"
+msgstr ""
+
+#: look_panel.cpp:79
+msgid "Live-Betrieb in einem eigenen Fenster, z. B. auf dem zweiten Bildschirm; der Editor bleibt bedienbar (Strg+F9)"
 msgstr ""
 
 #: settings_dialog.cpp:195
@@ -2214,11 +2222,11 @@ msgstr ""
 msgid "Look"
 msgstr ""
 
-#: look_panel.cpp:161
+#: look_panel.cpp:168
 msgid "Look %1"
 msgstr ""
 
-#: look_panel.cpp:246
+#: look_panel.cpp:253
 msgid "Look ersetzen"
 msgstr ""
 
@@ -2226,15 +2234,15 @@ msgstr ""
 msgid "Look hierher legen"
 msgstr ""
 
-#: look_panel.cpp:285
+#: look_panel.cpp:292
 msgid "Look löschen"
 msgstr ""
 
-#: look_panel.cpp:239
+#: look_panel.cpp:246
 msgid "Look speichern"
 msgstr ""
 
-#: look_panel.cpp:271
+#: look_panel.cpp:278
 msgid "Look umbenennen"
 msgstr ""
 
@@ -2242,7 +2250,7 @@ msgstr ""
 msgid "Look wechseln"
 msgstr ""
 
-#: look_panel.cpp:259
+#: look_panel.cpp:266
 msgid "Look überschreiben"
 msgstr ""
 
@@ -2250,7 +2258,7 @@ msgstr ""
 msgid "Look-Auswahl im Live-Betrieb über einen DMX-Kanal steuern"
 msgstr ""
 
-#: main_window_live.cpp:89
+#: main_window_live.cpp:90
 msgid "Looks"
 msgstr ""
 
@@ -2426,7 +2434,7 @@ msgstr ""
 msgid "Name des Controllers:"
 msgstr ""
 
-#: look_panel.cpp:239
+#: look_panel.cpp:246
 msgid "Name des Looks:"
 msgstr ""
 
@@ -2474,7 +2482,7 @@ msgstr ""
 msgid "Neue Version %1 verfügbar – Hilfe > Auf Updates prüfen …"
 msgstr ""
 
-#: look_panel.cpp:271 midi_profile_box.cpp:107
+#: look_panel.cpp:278 midi_profile_box.cpp:107
 msgid "Neuer Name:"
 msgstr ""
 
@@ -3706,7 +3714,7 @@ msgstr ""
 msgid "Zurückblenden mit eigener Zeit …"
 msgstr ""
 
-#: main_window_live.cpp:111
+#: main_window_live.cpp:112
 msgid "Zwischen Bearbeiten und Live-Betrieb wechseln (F9)"
 msgstr ""
 
