@@ -124,8 +124,10 @@ Result<void> Player::start() {
     auto clock = std::make_unique<engine::SteadyFrameClock>();
     SessionOptions options;
     options.keepLatestColors = true;
-    // Geteilte Vorschau: Platz für das verdeckte Deck nur im Live-Betrieb (player_live_preview.cpp)
-    options.secondaryColors = live_.has_value() && splitPreview_;
+    // Platz für einen Zusatzausgang im Live-Betrieb: das verdeckte Deck (geteilte Vorschau) oder die Werkbank des Editors
+    // (player_live_preview.cpp, player_edit_live.cpp). Kostet nur Speicher, gerechnet wird er nur, wenn einer gewählt ist;
+    // so braucht das Einschalten der Werkbank keinen Neuaufbau (der die Ausgabe kurz unterbräche).
+    options.secondaryColors = live_.has_value();
     options.secondaryTargets = previewTargets();
     // Im Live-Betrieb rechnet die Session den Graphen der Decks, nicht den des Editors.
     std::optional<project::Project> liveProject;
@@ -186,6 +188,7 @@ Result<void> Player::step() {
     if (live_) {
         // Die Überblendung läuft mit der Uhrzeit, nicht mit der Zahl der Frames
         const double now = liveNow();
+        advanceWorkbench(now);
         // Solange der Shader mit dem neuen Look noch übersetzt wird, zeigt die Ausgabe den bisherigen Stand: die
         // Überblendung wartet, statt unsichtbar weiterzulaufen und beim Umschalten zu springen
         const double elapsed = liveLast_ && !session_->graphPending() ? now - *liveLast_ : 0.0;

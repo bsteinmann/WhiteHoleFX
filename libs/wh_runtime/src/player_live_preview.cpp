@@ -18,18 +18,18 @@ void Player::setSplitPreview(bool on) {
     }
 }
 
-std::vector<graph::PortRef> Player::previewTargets() const {
-    if (!live_ || !splitPreview_) {
-        return {};
-    }
-    return live_->deckOutputs();
-}
+std::vector<graph::PortRef> Player::previewTargets() const { return live_ ? extrasOf(*live_) : std::vector<graph::PortRef>{}; }
 
 void Player::selectPreview(bool reloaded) {
     if (!session_) {
         return;
     }
-    const std::optional<std::uint32_t> deck = live_ && splitPreview_ ? live_->previewDeck() : std::nullopt;
+    // Die Werkbank geht vor: Im Live-Fenster zeigt das Hauptfenster den Editor, nicht das verdeckte Deck. Sie steht in
+    // den Zusatzausgängen hinter den beiden Decks (extrasOf).
+    std::optional<std::uint32_t> deck = live_ && splitPreview_ ? live_->previewDeck() : std::nullopt;
+    if (live_ && workbench_ && live_->workbenchOutput()) {
+        deck = splitPreview_ ? 2U : 0U;
+    }
     // Nach dem Laden eines Looks (neuer Shader) gilt auch beim selben Deck eine neue Kennung: ältere Readbacks
     // zeigen sonst noch kurz den vorherigen Look.
     if (!reloaded && previewSelected_ && *previewSelected_ == deck) {
@@ -41,8 +41,8 @@ void Player::selectPreview(bool reloaded) {
 }
 
 std::optional<int> Player::previewLook() const noexcept {
-    if (!live_ || !splitPreview_ || !live_->previewDeck()) {
-        return std::nullopt;
+    if (!live_ || !splitPreview_ || !live_->previewDeck() || (workbench_ && live_->workbenchOutput())) {
+        return std::nullopt;  // ohne Platz im Zusatzausgang (die Werkbank belegt ihn) keine geteilte Vorschau
     }
     const LiveStatus status = live_->status();
     return status.fading ? status.incoming : status.armed;
@@ -68,6 +68,34 @@ Result<preview::Image> Player::previewImage3d(const preview::Camera3d& camera, c
     std::vector<ColorRgba> colors = session_ && previewLook() ? session_->latestSecondaryColors() : std::vector<ColorRgba>{};
     if (colors.empty()) {
         return Error{ErrorCode::NotFound, "Kein Look vorgeladen"};
+    }
+    preview::PreviewOptions options = given;
+    previewGamma(options);
+    return preview::renderPreview3d(map_, colors, camera, options);
+}
+
+Result<preview::Image> Player::workbenchImage(const preview::PreviewOptions& given) const {
+    if (!project_) {
+        return Error{ErrorCode::InvalidArgument, "Es ist kein Projekt geladen"};
+    }
+    const bool shown = session_ && live_ && workbench_ && live_->workbenchOutput();
+    std::vector<ColorRgba> colors = shown ? session_->latestSecondaryColors() : std::vector<ColorRgba>{};
+    if (colors.empty()) {
+        return Error{ErrorCode::NotFound, "Der Editor zeigt im Live-Betrieb noch nichts"};
+    }
+    preview::PreviewOptions options = given;
+    previewGamma(options);
+    return preview::renderPreview(map_, colors, options);
+}
+
+Result<preview::Image> Player::workbenchImage3d(const preview::Camera3d& camera, const preview::PreviewOptions& given) const {
+    if (!project_) {
+        return Error{ErrorCode::InvalidArgument, "Es ist kein Projekt geladen"};
+    }
+    const bool shown = session_ && live_ && workbench_ && live_->workbenchOutput();
+    std::vector<ColorRgba> colors = shown ? session_->latestSecondaryColors() : std::vector<ColorRgba>{};
+    if (colors.empty()) {
+        return Error{ErrorCode::NotFound, "Der Editor zeigt im Live-Betrieb noch nichts"};
     }
     preview::PreviewOptions options = given;
     previewGamma(options);

@@ -69,8 +69,7 @@ void Player::prefetchLive() {
     if (!preview.arm(project_->looks[static_cast<std::size_t>(look)], look, -1).ok()) {
         return;
     }
-    const std::vector<graph::PortRef> extras = splitPreview_ ? preview.deckOutputs() : std::vector<graph::PortRef>{};
-    (void)session_->prefetchGraph(preview.graph(), extras);  // ein Fehler hier meldet sich, falls der Look wirklich kommt
+    (void)session_->prefetchGraph(preview.graph(), extrasOf(preview));  // ein Fehler hier meldet sich, falls der Look wirklich kommt
 }
 
 }  // namespace whitehole::runtime

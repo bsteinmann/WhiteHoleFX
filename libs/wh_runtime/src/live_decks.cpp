@@ -31,6 +31,7 @@ Result<void> LiveDecks::start(const project::Look& look, int index, int cell) {
     graph_ = graph::Graph{graph_.registryPtr()};
     a_ = Slot{};
     b_ = Slot{};
+    bench_ = Bench{};  // der neue Graph hat keine Werkbank; der Player legt sie bei Bedarf neu an
     auto mixer = graph_.addNode(kMixerType, Vec2{});
     if (!mixer.ok()) {
         return mixer.error();
@@ -78,20 +79,7 @@ Result<void> LiveDecks::load(Deck deck, const project::Look& look, int index, in
     clear(deck);
     auto placed = placeLook(graph_, look, Vec2{});
     if (!placed.ok()) {
-        // Halb eingesetzte Nodes wieder entfernen: alle, die nicht zu den bekannten gehören
-        std::vector<NodeId> known{mixer_};
-        for (const NodeId id : slot(other(deck)).nodes) {
-            known.push_back(id);
-        }
-        std::vector<NodeId> stray;
-        for (const graph::NodeInstance& node : graph_.nodes()) {
-            if (std::ranges::find(known, node.id) == known.end()) {
-                stray.push_back(node.id);
-            }
-        }
-        for (const NodeId id : stray) {
-            (void)graph_.removeNode(id);
-        }
+        removeStray();  // halb eingesetzte Nodes wieder entfernen (das Deck selbst ist schon leer)
         fill(deck);
         return placed.error();
     }

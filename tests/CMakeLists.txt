@@ -160,6 +160,7 @@ add_executable(wh_tests
     runtime/live_cells_test.cpp
     runtime/live_overlay_test.cpp
     runtime/live_edit_test.cpp
+    runtime/live_workbench_test.cpp
     runtime/player_tempo_test.cpp
     runtime/live_manual_fade_test.cpp
     runtime/midi_live_test.cpp

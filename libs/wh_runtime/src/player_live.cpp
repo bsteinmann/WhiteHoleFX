@@ -37,13 +37,19 @@ Result<int> Player::saveLook(const std::string& name, std::optional<double> fade
     }
     modified_ = true;
     // Standbild der aktuellen Ausgabe für den Look-Knopf; gelingt es nicht, bleibt ein altes erhalten. Im Live-Betrieb
-    // zeigt die Ausgabe den Live-Look, nicht den Editor: dann kein neues Standbild.
-    if (!live_) {
+    // zeigt die Ausgabe den Live-Look: dann das Bild der Werkbank (gibt es keines oder ist es veraltet, kein neues Standbild).
+    {
         preview::PreviewOptions options;
         options.width = kThumbnailWidth * 4;
         options.height = kThumbnailHeight * 4;
         options.margin = 4;
-        if (const auto shot = image(options); shot.ok()) {
+        Result<preview::Image> shot = Error{ErrorCode::NotFound, "kein Standbild"};
+        if (!live_) {
+            shot = image(options);
+        } else if (!editorPending_) {
+            shot = workbenchImage(options);
+        }
+        if (shot.ok()) {
             look.value().thumbnail = makeLookThumbnail(shot.value());
         }
     }
@@ -214,6 +220,10 @@ Result<void> Player::startLiveLook(int index) {
         live_.reset();
         return started;
     }
+    if (workbench_) {
+        (void)live_->setWorkbench(project_->graph, project_->target);  // ein Fehler zeigt sich als leere Vorschau
+    }
+    benchDirty_ = false;
     return {};
 }
 

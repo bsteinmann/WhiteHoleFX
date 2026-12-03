@@ -7,10 +7,23 @@
 namespace whitehole::runtime {
 
 std::vector<LiveSignal> Player::liveSignals() const {
-    if (!session_ || live_) {
-        return {};  // im Live-Betrieb gehören die Node-Nummern der Session zum Graphen der Decks, nicht zum Editor
+    if (!session_) {
+        return {};
     }
-    return collectLiveSignals(session_->values());
+    std::vector<LiveSignal> signals = collectLiveSignals(session_->values());
+    if (!live_) {
+        return signals;
+    }
+    // Im Live-Betrieb gehören die Nummern der Session zum Live-Graphen: nur die Kopien der Werkbank zählen, unter der
+    // Nummer ihres Editor-Nodes; alles andere (die Decks) kennt der Editor nicht.
+    std::vector<LiveSignal> mapped;
+    for (LiveSignal& signal : signals) {
+        if (const std::optional<NodeId> editor = live_->editorNodeOf(signal.node)) {
+            signal.node = *editor;
+            mapped.push_back(std::move(signal));
+        }
+    }
+    return mapped;
 }
 
 }  // namespace whitehole::runtime
