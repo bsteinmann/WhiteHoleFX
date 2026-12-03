@@ -32,8 +32,8 @@ constexpr const char* kIdle = "#2d2f36";
 constexpr const char* kLive = "#1f9d4c";
 constexpr const char* kArmed = "#d9822b";
 constexpr const char* kIncoming = "#c9b21e";
-constexpr const char* kIdleFlash = "#3b2f5c";  // Ruhefarbe eines Flash-Feldes, damit es sich von Umschalt-Feldern abhebt
-constexpr const char* kFlashBorder = "#a77bf0";
+constexpr const char* kIdleFlash = "#7a2323";  // Ruhefarbe eines Flash-Feldes, damit es sich von Umschalt-Feldern abhebt
+constexpr const char* kFlashBorder = "#e0443a";
 
 }  // namespace
 
@@ -42,7 +42,7 @@ QString LivePanel::emptyStyle() {
 }
 
 QString LivePanel::styleFor(const QString& color, bool flash) {
-    // Flash-Felder bekommen einen violetten Rahmen (auch wenn sie gerade leuchten): auf einen Blick "nur solange gehalten"
+    // Flash-Felder bekommen einen roten Rahmen (auch wenn sie gerade leuchten): auf einen Blick "nur solange gehalten"
     const QString border = flash ? QStringLiteral("2px solid %1").arg(QLatin1String(kFlashBorder)) : QStringLiteral("none");
     return QStringLiteral(
                "QPushButton { background: %1; color: white; font-size: 16px; font-weight: bold; border-radius: 6px; "

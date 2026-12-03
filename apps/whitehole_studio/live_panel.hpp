@@ -137,7 +137,7 @@ Q_SIGNALS:
     void splitPreviewChanged(bool on);
 
 private:
-    [[nodiscard]] static QString styleFor(const QString& color, bool flash = false);  // flash: violetter Rahmen
+    [[nodiscard]] static QString styleFor(const QString& color, bool flash = false);  // flash: roter Rahmen
     [[nodiscard]] static QString emptyStyle();  // leeres Feld: gestrichelter Rahmen
     void syncGridBoxes();                        // Spalten-/Zeilenfelder auf columns_/rows_ ziehen, ohne Signale
     std::function<bool(int)> confirmShrink_;     // Rückfrage von requestGrid; leer = Dialog
