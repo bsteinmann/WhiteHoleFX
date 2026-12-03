@@ -32,6 +32,8 @@ constexpr const char* kIdle = "#2d2f36";
 constexpr const char* kLive = "#1f9d4c";
 constexpr const char* kArmed = "#d9822b";
 constexpr const char* kIncoming = "#c9b21e";
+constexpr const char* kIdleFlash = "#3b2f5c";  // Ruhefarbe eines Flash-Feldes, damit es sich von Umschalt-Feldern abhebt
+constexpr const char* kFlashBorder = "#a77bf0";
 
 }  // namespace
 
@@ -39,11 +41,13 @@ QString LivePanel::emptyStyle() {
     return QStringLiteral("QPushButton { background: transparent; border: 1px dashed #555; border-radius: 6px; color: #777; }");
 }
 
-QString LivePanel::styleFor(const QString& color) {
+QString LivePanel::styleFor(const QString& color, bool flash) {
+    // Flash-Felder bekommen einen violetten Rahmen (auch wenn sie gerade leuchten): auf einen Blick "nur solange gehalten"
+    const QString border = flash ? QStringLiteral("2px solid %1").arg(QLatin1String(kFlashBorder)) : QStringLiteral("none");
     return QStringLiteral(
                "QPushButton { background: %1; color: white; font-size: 16px; font-weight: bold; border-radius: 6px; "
-               "padding: 10px; } QPushButton:pressed { background: #555; }")
-        .arg(color);
+               "border: %2; padding: 10px; } QPushButton:pressed { background: #555; }")
+        .arg(color, border);
 }
 
 LivePanel::LivePanel(runtime::Player& player, QWidget* parent) : QWidget{parent}, player_{player} {
@@ -274,7 +278,8 @@ void LivePanel::refresh() {
         const auto matches = [i, look](int statusCell, int statusLook) {
             return statusCell >= 0 ? statusCell == i : statusLook >= 0 && look == statusLook;
         };
-        const char* color = kIdle;
+        const bool flash = player_.liveGrid().cells[static_cast<std::size_t>(i)].trigger == project::LookTrigger::Flash;
+        const char* color = flash ? kIdleFlash : kIdle;
         if ((st.fading && matches(st.incomingCell, st.incoming)) || (st.overlay && matches(st.overlayCell, st.overlayLook))) {
             color = kIncoming;  // einblendend, oder ein Flash-Overlay über dem laufenden (grünen) Look
         } else if (matches(st.currentCell, st.current)) {
@@ -282,7 +287,7 @@ void LivePanel::refresh() {
         } else if (!st.fading && matches(st.armedCell, st.armed)) {
             color = kArmed;
         }
-        buttons_[static_cast<std::size_t>(i)]->setStyleSheet(styleFor(QString::fromLatin1(color)));
+        buttons_[static_cast<std::size_t>(i)]->setStyleSheet(styleFor(QString::fromLatin1(color), flash));
     }
     const QString now = nameOf(st.current);
     nowLabel_->setText(st.fading ? tr("%1  →  %2").arg(now, nameOf(st.incoming)) : (now.isEmpty() ? tr("(kein Look)") : now));

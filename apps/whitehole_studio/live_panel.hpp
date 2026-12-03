@@ -82,6 +82,8 @@ public:
     bool go();
     /// Zahl der Felder des Rasters (belegte und leere).
     [[nodiscard]] int buttonCount() const { return static_cast<int>(buttons_.size()); }
+    /// Stilvorlage des Feldknopfes (für den Rauchtest: Flash-Felder haben einen eigenen Rahmen).
+    [[nodiscard]] QString buttonStyle(int index) const { return buttons_[static_cast<std::size_t>(index)]->styleSheet(); }
     void setUseGo(bool useGo);
     [[nodiscard]] bool useGo() const;
     /// Eigene Überblendzeit statt der des Looks; leer = Zeit des Looks.
@@ -135,7 +137,7 @@ Q_SIGNALS:
     void splitPreviewChanged(bool on);
 
 private:
-    [[nodiscard]] static QString styleFor(const QString& color);
+    [[nodiscard]] static QString styleFor(const QString& color, bool flash = false);  // flash: violetter Rahmen
     [[nodiscard]] static QString emptyStyle();  // leeres Feld: gestrichelter Rahmen
     void syncGridBoxes();                        // Spalten-/Zeilenfelder auf columns_/rows_ ziehen, ohne Signale
     std::function<bool(int)> confirmShrink_;     // Rückfrage von requestGrid; leer = Dialog
