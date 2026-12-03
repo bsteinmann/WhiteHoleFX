@@ -28,6 +28,7 @@
 #include "live_panel.hpp"
 #include "look_button.hpp"
 #include "look_panel.hpp"
+#include "preview_controller.hpp"
 #include <memory>
 #include "main_window.hpp"
 #include "stage_setup_window.hpp"
