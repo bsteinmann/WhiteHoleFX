@@ -13,6 +13,7 @@
 #include <optional>
 
 #include "builtin_internal.hpp"
+#include "builtin_tap_tempo.hpp"
 #include "whitehole/audio/audio_store.hpp"
 
 namespace whitehole::nodes::detail {
@@ -205,27 +206,6 @@ private:
 
 // --- Beat -------------------------------------------------------------------------------------
 
-/// Gemeinsame Ausgabe für Beat und Tap-Tempo: Puls, Phase und Trigger aus Schlagzeit und Tempo.
-struct BeatClock {
-    double lastBeat{-1e9};  // Engine-Zeit des letzten Schlags
-
-    /// `beatNow`: in diesem Bild fällt ein Schlag, zur Zeit `beatTime`.
-    void emit(const KernelContext& context, bool beatNow, double beatTime, double bpm, double decay,
-              KernelOutputs& outputs) {
-        const double now = context.time.time.count();
-        if (beatNow) {
-            lastBeat = beatTime;
-        }
-        const double elapsed = std::max(0.0, now - lastBeat);
-        const double pulse = decay > 1e-6 ? std::exp(-elapsed / decay) : (beatNow ? 1.0 : 0.0);
-        const double phase = bpm > 0.0 ? std::fmod(elapsed * bpm / 60.0, 1.0) : 0.0;
-        outputs.set("beat", beatNow);
-        outputs.set("pulse", pulse);
-        outputs.set("phase", phase);
-        outputs.set("bpm", bpm);
-    }
-};
-
 class AudioBeatKernel final : public values::ICpuKernel {
 public:
     AudioBeatKernel(std::shared_ptr<AudioStore> store, std::shared_ptr<values::TempoClock> tempo)
@@ -372,62 +352,6 @@ private:
     double accent_{1.0};
 };
 
-// --- Tap-Tempo --------------------------------------------------------------------------------
-
-class TapTempoKernel final : public values::ICpuKernel {
-public:
-    void evaluate(const KernelContext& context, KernelOutputs& outputs) override {
-        const auto& in = context.inputs;
-        const double now = context.time.time.count();
-
-        const bool tap = in.boolean("tap", false);
-        const bool tapped = tap && !wasTapping_;  // steigende Flanke zählt
-        wasTapping_ = tap;
-        if (tapped) {
-            if (haveTap_ && now - lastTap_ <= 2.0) {
-                intervals_.push_back(now - lastTap_);
-                if (intervals_.size() > 4) {
-                    intervals_.erase(intervals_.begin());
-                }
-                double sum = 0.0;
-                for (const double v : intervals_) {
-                    sum += v;
-                }
-                tapBpm_ = std::clamp(60.0 / (sum / static_cast<double>(intervals_.size())), 30.0, 300.0);
-            } else {
-                intervals_.clear();  // zu lange Pause: neue Folge
-            }
-            lastTap_ = now;
-            haveTap_ = true;
-            periodsDone_ = 0.0;
-        }
-
-        const double manual = in.number("manualBpm", 0.0);
-        const double bpm = manual > 0.0 ? manual : tapBpm_;
-        bool beatNow = tapped;
-        double beatTime = now;
-        if (!tapped && haveTap_ && bpm > 0.0) {
-            // Nach dem letzten Tipp läuft der Takt weiter: ein Schlag je ganzer Periode.
-            const double periods = std::floor((now - lastTap_) * bpm / 60.0);
-            if (periods > periodsDone_) {
-                beatNow = true;
-                periodsDone_ = periods;
-                beatTime = lastTap_ + periods * 60.0 / bpm;
-            }
-        }
-        clock_.emit(context, beatNow, beatTime, bpm, in.number("decay", 0.25), outputs);
-    }
-
-private:
-    BeatClock clock_;
-    bool wasTapping_{false};
-    bool haveTap_{false};
-    double lastTap_{0.0};
-    double tapBpm_{0.0};
-    double periodsDone_{0.0};
-    std::vector<double> intervals_;
-};
-
 const std::vector<std::string> kLevelScale{"Linear", "dB"};
 const std::vector<std::string> kOnsetBand{"Kick", "Snare", "Hi-Hat", "Custom range (From / To)"};
 
@@ -489,12 +413,14 @@ std::vector<values::CpuNodeDefinition> audioNodes(std::shared_ptr<audio::AudioSt
                             [store] { return std::make_unique<AudioOnsetKernel>(store); }));
     nodes.back().descriptor.liveView = graph::LiveView::Spectrum;
 
+    // Veraltet: der Node Tempo (builtin_tempo.cpp) kann dasselbe ("Eigenes Tempo"); hier nur, damit alte Projekte laden.
     nodes.push_back(cpuNode("wh.value.tap", "Tap Tempo", "Audio",
                             {valueOutput("beat", "Beat", PortType::Trigger), valueOutput("pulse", "Pulse", PortType::Scalar),
                              valueOutput("phase", "Phase", PortType::Scalar), valueOutput("bpm", "BPM", PortType::Scalar)},
                             {toggle("tap", "Tap (each switch on counts)", false), number("manualBpm", "Fixed tempo (BPM, 0 = from taps)", 0.0, 0.0, 300.0),
                              number("decay", "Pulse decay (s)", 0.25, 0.0, 5.0)},
                             kernelFactory<TapTempoKernel>()));
+    nodes.back().descriptor.hiddenInPalette = true;
     return nodes;
 }
 
