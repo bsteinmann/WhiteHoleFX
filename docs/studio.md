@@ -489,6 +489,16 @@ Neu, Öffnen, Zuletzt geöffnet und Beispiele im Menü Datei. Es zeigt ein feste
 bleiben in der Werkzeugleiste, F9 beendet den Live-Modus weiterhin. Rückgängig ist gesperrt, und die Leertaste ist GO statt Start/Stopp, damit auf der Bühne
 nichts versehentlich angehalten oder geändert wird.
 
+**Live-Fenster (Strg+F9 oder Menü Live):** zeigt dasselbe Live-Panel in einem eigenen Fenster, das sich auf einen zweiten Bildschirm ziehen oder maximieren lässt; oben darin ein Bild der Ausgabe. Das Hauptfenster bleibt dabei ein Editor: Nodes, Parameter, Looks-Dock, Rückgängig und „Look speichern“ (Strg+L) gehen weiter, und seine Vorschau zeigt den Effekt im Editor statt der Ausgabe (leer, solange der Editor nichts zeigt). So lassen sich Looks auf der Bühne nachbessern oder neu anlegen, ohne die Ausgabe anzuhalten:
+
+- Regler wirken in der Vorschau sofort. Änderungen am Aufbau (Nodes, Kabel) erscheinen, sobald eine knappe halbe Sekunde nichts mehr geändert wurde und keine Überblendung läuft; ein neuer Shader würde eine laufende Überblendung sonst kurz anhalten.
+- Ein gespeicherter Look ist sofort im Raster abrufbar; ein neuer landet im ersten freien Feld. Ein Feld, dessen Look gerade läuft, zeigt die neue Fassung beim nächsten Abrufen.
+- Nur der Editor sieht die Änderungen, nie die Ausgabe. DMX-Ausgangs-Nodes des Editors senden im Live-Betrieb nicht.
+- Gesperrt bleiben wie im Vollbild-Live-Modus Stage Config, Neu/Öffnen, der strenge Modus, Looks löschen und umsortieren sowie die Leertaste als Start/Stopp (sie ist im Live-Fenster GO). Rückgängig nimmt nur Änderungen im Editor zurück, nie das Raster oder die Bühne.
+- „Vorschau teilen“ gibt es nur im Vollbild-Live-Modus; im Live-Fenster belegt der Editor den Platz dafür.
+
+F9, Strg+F9 und das Fensterkreuz beenden den Live-Betrieb; dabei übernimmt die Ausgabe wieder den Editor-Graphen.
+
 | Bedienung | Wirkung |
 |---|---|
 | Klick auf ein Feld oder Taste 1 bis 9 (die ersten neun Felder, zeilenweise) | blendet in der Zeit des Looks zu seinem Look über; ein leeres Feld tut nichts |

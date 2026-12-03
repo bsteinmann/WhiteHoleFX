@@ -10,7 +10,7 @@ msgstr ""
 msgid "\nRechtsklick: Favorit umschalten"
 msgstr "\nПравий клік: додати/прибрати з обраного"
 
-#: main_window.cpp:299
+#: main_window.cpp:300
 msgid "   |   AUSGABE AN"
 msgstr "   |   ВИВІД УВІМКНЕНО"
 
@@ -22,11 +22,11 @@ msgstr "   |   У проєкті є аудіо-ноди, вхід вимкнен
 msgid "   |   Audio: %1"
 msgstr "   |   Аудіо: %1"
 
-#: main_window.cpp:299
+#: main_window.cpp:300
 msgid "   |   Ausgabe aus (%1 Pakete nicht gesendet)"
 msgstr "   |   Вивід вимкнено (%1 пакетів не надіслано)"
 
-#: main_window.cpp:289
+#: main_window.cpp:290
 msgid "   |   BLACKOUT"
 msgstr "   |   BLACKOUT"
 
@@ -38,15 +38,15 @@ msgstr "   |   Вхід DMX %1: %2 пакетів"
 msgid "   |   DMX-Nodes im Projekt, Eingang aus (Einstellungen)"
 msgstr "   |   У проєкті є DMX-ноди, вхід вимкнено (Налаштування)"
 
-#: main_window.cpp:294
+#: main_window.cpp:295
 msgid "   |   EINGANG FEHLT – LEDs aus"
 msgstr "   |   ВХОДУ НЕМАЄ – СВІТЛОДІОДИ ВИМКНЕНО"
 
-#: main_window.cpp:291
+#: main_window.cpp:292
 msgid "   |   Master %1 %"
 msgstr "   |   Master %1 %"
 
-#: main_window.cpp:286
+#: main_window.cpp:287
 msgid "   |   TESTMODUS"
 msgstr "   |   ТЕСТОВИЙ РЕЖИМ"
 
@@ -150,11 +150,11 @@ msgstr "Введено %1 фікстур."
 msgid "%1 LEDs · Größe %2 × %3 × %4 · %5 Kanäle (RGB), rund %6 Universe(s)"
 msgstr "%1 LED · Розмір %2 × %3 × %4 · %5 каналів (RGB), приблизно %6 universe"
 
-#: main_window.cpp:275
+#: main_window.cpp:276
 msgid "%1 LEDs, Frame %2 (verworfen %3), Pakete %4, Sendefehler %5"
 msgstr "%1 LED, кадр %2 (відкинуто %3), пакети %4, помилки надсилання %5"
 
-#: main_window.cpp:273
+#: main_window.cpp:274
 msgid "%1 LEDs, angehalten"
 msgstr "%1 LED, зупинено"
 
@@ -238,7 +238,7 @@ msgstr "&Повідомити про помилку або запропонув�
 msgid "&Fixtures …"
 msgstr "&Фікстури …"
 
-#: main_window_actions.cpp:122
+#: main_window_actions.cpp:123
 msgid "&Hilfe"
 msgstr "&Довідка"
 
@@ -258,11 +258,11 @@ msgstr "&Світіння (адитивно)"
 msgid "&Live"
 msgstr "&Live"
 
-#: main_window_live.cpp:106
+#: main_window_live.cpp:108
 msgid "&Live-Modus"
 msgstr "&Режим Live"
 
-#: main_window_live.cpp:101
+#: main_window_live.cpp:102
 msgid "&Look speichern …"
 msgstr "&Зберегти Look …"
 
@@ -382,7 +382,7 @@ msgstr "2D-матриця"
 msgid "2D-Matrix 8x8"
 msgstr "2D-матриця 8x8"
 
-#: main_window_actions.cpp:169
+#: main_window_actions.cpp:170
 msgid "3D"
 msgstr "3D"
 
@@ -642,7 +642,7 @@ msgstr "Art-Net, sACN і DDP виходять через цю карту. За �
 msgid "Art-Net-Port (UDP):"
 msgstr "Порт Art-Net (UDP):"
 
-#: main_window_actions.cpp:166 settings_dialog.cpp:69
+#: main_window_actions.cpp:167 settings_dialog.cpp:69
 msgid "Audio"
 msgstr "Аудіо"
 
@@ -830,7 +830,7 @@ msgstr "Готово: %1 - натисніть GO"
 msgid "Beschriftung auf der Kachel"
 msgstr "Підпис на плитці"
 
-#: main_window_actions.cpp:129
+#: main_window_actions.cpp:130
 msgid "Betrieb"
 msgstr "Робота"
 
@@ -922,7 +922,7 @@ msgstr "Редагувати Cue"
 msgid "Cue −"
 msgstr "Cue −"
 
-#: main_window_live.cpp:84
+#: main_window_live.cpp:85
 msgid "Cuelist"
 msgstr "Cuelist"
 
@@ -942,7 +942,7 @@ msgstr "Зміщення DDP"
 msgid "DDP-Offset (Byte)"
 msgstr "Зміщення DDP (байт)"
 
-#: main_window_actions.cpp:172
+#: main_window_actions.cpp:173
 msgid "DMX"
 msgstr "DMX"
 
@@ -1050,15 +1050,15 @@ msgstr "Тривалість переходу; попередній Look одн�
 msgid "Delay"
 msgstr "Delay"
 
-#: look_panel.cpp:259
+#: look_panel.cpp:266
 msgid "Den Look „%1“ durch den aktuellen Effekt ersetzen?"
 msgstr "Замінити Look «%1» поточним ефектом?"
 
-#: look_panel.cpp:285
+#: look_panel.cpp:292
 msgid "Den Look „%1“ löschen?"
 msgstr "Видалити Look «%1»?"
 
-#: main_window_live.cpp:103
+#: main_window_live.cpp:104
 msgid "Den aktuellen Effekt als Look in die Liste legen (Strg+L)"
 msgstr "Додати поточний ефект до списку як Look (Ctrl+L)"
 
@@ -1250,7 +1250,7 @@ msgstr "Дублювати\tCtrl+D"
 msgid "Ebene Welle: Streifen, die in eine Richtung wandern (Frequenz, Tempo, zwei Farben)."
 msgstr "Плоска хвиля: смуги, що рухаються в одному напрямку (частота, темп, два кольори)."
 
-#: main_window_actions.cpp:160
+#: main_window_actions.cpp:161
 msgid "Effekte (2D)"
 msgstr "Ефекти (2D)"
 
@@ -1390,7 +1390,7 @@ msgstr "Налаштування"
 msgid "Einstellungen übernommen"
 msgstr "Налаштування застосовано"
 
-#: main_window_actions.cpp:157
+#: main_window_actions.cpp:158
 msgid "Einstieg"
 msgstr "Початок"
 
@@ -1458,7 +1458,7 @@ msgstr "Звіту про збій немає: програму закрито �
 msgid "Es gibt schon ein Preset \"%1\". Ersetzen?"
 msgstr "Пресет «%1» уже існує. Замінити?"
 
-#: look_panel.cpp:246
+#: look_panel.cpp:253
 msgid "Es gibt schon einen Look „%1“. Mit dem aktuellen Effekt überschreiben?"
 msgstr "Look «%1» уже існує. Перезаписати поточним ефектом?"
 
@@ -1658,7 +1658,7 @@ msgstr "Форма"
 msgid "Fragt bei GitHub nach der neuesten Version (nur die Versionsnummer, nichts wird installiert)"
 msgstr "Запитує на GitHub останню версію (лише номер версії; нічого не встановлюється)"
 
-#: main_window.cpp:348
+#: main_window.cpp:349
 msgid "Frame"
 msgstr "Frame"
 
@@ -1682,7 +1682,7 @@ msgstr "Мерехтіння: окремі комірки спалахують �
 msgid "Färbt ein Bild nach seiner Helligkeit mit bis zu vier Farben um (von dunkel nach hell). „Shift“ lässt die Farben wandern."
 msgstr "Перефарбовує зображення за його яскравістю чотирма кольорами (від темного до світлого). «Shift» зсуває кольори."
 
-#: main_window_live.cpp:129
+#: main_window_live.cpp:131
 msgid "Für den Live-Modus erst Looks speichern (Dock „Looks“)."
 msgstr "Для режиму Live спершу збережіть Look (док «Looks»)."
 
@@ -1962,7 +1962,7 @@ msgstr "Немає GPU-адаптера: %1"
 msgid "Kein Look vorgeladen"
 msgstr "Жоден look не завантажено"
 
-#: main_window.cpp:271
+#: main_window.cpp:272
 msgid "Kein Projekt"
 msgstr "Немає проєкту"
 
@@ -2042,7 +2042,7 @@ msgstr "Світлодіодів у кільці"
 msgid "LEDs x y z"
 msgstr "LED x y z"
 
-#: main_window.cpp:283
+#: main_window.cpp:284
 msgid "LIVE   |   "
 msgstr "LIVE   |   "
 
@@ -2162,7 +2162,7 @@ msgstr "Ліворуч вихід, праворуч завантажений loo
 msgid "Liste leeren"
 msgstr "Очистити список"
 
-#: main_window_live.cpp:94
+#: main_window_live.cpp:95
 msgid "Live"
 msgstr "Live"
 
@@ -2173,6 +2173,22 @@ msgstr "Канал прямого ефіру"
 #: live_learn.cpp:16
 msgid "Live beenden"
 msgstr "Завершити Live"
+
+#: look_panel.cpp:77
+msgid "Live im eigenen Fenster  ▶"
+msgstr "Live в окремому вікні  ▶"
+
+#: main_window_live_window.cpp:42
+msgid "Live-&Fenster"
+msgstr "Live-&вікно"
+
+#: main_window_live_window.cpp:44
+msgid "Live-Betrieb in einem eigenen Fenster, z. B. auf dem zweiten Bildschirm (Strg+F9)"
+msgstr "Режим live в окремому вікні, наприклад на другому екрані (Ctrl+F9)"
+
+#: look_panel.cpp:79
+msgid "Live-Betrieb in einem eigenen Fenster, z. B. auf dem zweiten Bildschirm; der Editor bleibt bedienbar (Strg+F9)"
+msgstr "Режим live в окремому вікні, напр. на другому екрані; редактор залишається доступним (Ctrl+F9)"
 
 #: settings_dialog.cpp:195
 msgid "Live-Look: Auswahl-Kanal (1 bis 512):"
@@ -2206,11 +2222,11 @@ msgstr "Localhost"
 msgid "Look"
 msgstr "Look"
 
-#: look_panel.cpp:161
+#: look_panel.cpp:168
 msgid "Look %1"
 msgstr "Look %1"
 
-#: look_panel.cpp:246
+#: look_panel.cpp:253
 msgid "Look ersetzen"
 msgstr "Замінити Look"
 
@@ -2218,15 +2234,15 @@ msgstr "Замінити Look"
 msgid "Look hierher legen"
 msgstr "Покласти сюди Look"
 
-#: look_panel.cpp:285
+#: look_panel.cpp:292
 msgid "Look löschen"
 msgstr "Видалити Look"
 
-#: look_panel.cpp:239
+#: look_panel.cpp:246
 msgid "Look speichern"
 msgstr "Зберегти Look"
 
-#: look_panel.cpp:271
+#: look_panel.cpp:278
 msgid "Look umbenennen"
 msgstr "Перейменувати Look"
 
@@ -2234,7 +2250,7 @@ msgstr "Перейменувати Look"
 msgid "Look wechseln"
 msgstr "Змінити Look"
 
-#: look_panel.cpp:259
+#: look_panel.cpp:266
 msgid "Look überschreiben"
 msgstr "Перезаписати Look"
 
@@ -2242,7 +2258,7 @@ msgstr "Перезаписати Look"
 msgid "Look-Auswahl im Live-Betrieb über einen DMX-Kanal steuern"
 msgstr "Керувати вибором луку в live-режимі через канал DMX"
 
-#: main_window_live.cpp:89
+#: main_window_live.cpp:90
 msgid "Looks"
 msgstr "Looks"
 
@@ -2418,7 +2434,7 @@ msgstr "Назва регіону"
 msgid "Name des Controllers:"
 msgstr "Назва контролера:"
 
-#: look_panel.cpp:239
+#: look_panel.cpp:246
 msgid "Name des Looks:"
 msgstr "Назва Look:"
 
@@ -2466,7 +2482,7 @@ msgstr "Нові ноди починаються з цих значень, а н
 msgid "Neue Version %1 verfügbar – Hilfe > Auf Updates prüfen …"
 msgstr "Доступна нова версія %1 – Довідка > Перевірити оновлення …"
 
-#: look_panel.cpp:271 midi_profile_box.cpp:107
+#: look_panel.cpp:278 midi_profile_box.cpp:107
 msgid "Neuer Name:"
 msgstr "Нова назва:"
 
@@ -3046,7 +3062,7 @@ msgstr "Спектр (32 смуги) аудіовходу. Підключаєт�
 msgid "Spiegelt das Bild an einer Linie in x, y und/oder z. Mit „Use other half“ ist die andere Hälfte die Vorlage."
 msgstr "Віддзеркалює зображення відносно лінії по x, y та/або z. З «Use other half» зразком слугує інша половина."
 
-#: main_window_actions.cpp:163
+#: main_window_actions.cpp:164
 msgid "Spiele"
 msgstr "Ігри"
 
@@ -3074,7 +3090,7 @@ msgstr "Stage Config"
 msgid "Standardgerät des Systems"
 msgstr "Пристрій системи за замовчуванням"
 
-#: cue_panel.cpp:67 cue_panel.cpp:145 main_window.cpp:317
+#: cue_panel.cpp:67 cue_panel.cpp:145 main_window.cpp:318
 msgid "Start"
 msgstr "Старт"
 
@@ -3698,7 +3714,7 @@ msgstr "Повернення з власним часом (%1 с) …"
 msgid "Zurückblenden mit eigener Zeit …"
 msgstr "Повернення з власним часом …"
 
-#: main_window_live.cpp:110
+#: main_window_live.cpp:112
 msgid "Zwischen Bearbeiten und Live-Betrieb wechseln (F9)"
 msgstr "Перемикання між редагуванням і режимом Live (F9)"
 

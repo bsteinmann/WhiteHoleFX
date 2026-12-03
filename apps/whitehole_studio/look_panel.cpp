@@ -74,6 +74,10 @@ LookPanel::LookPanel(runtime::Player& player, QWidget* parent) : QWidget{parent}
     liveButton_->setMinimumHeight(40);
     liveButton_->setToolTip(tr("Blendet die Bearbeitung aus und zeigt große Knöpfe für alle Looks (F9)"));
     layout->addWidget(liveButton_);
+    liveWindowButton_ = new QPushButton{tr("Live im eigenen Fenster  ▶"), this};
+    liveWindowButton_->setToolTip(
+        tr("Live-Betrieb in einem eigenen Fenster, z. B. auf dem zweiten Bildschirm; der Editor bleibt bedienbar (Strg+F9)"));
+    layout->addWidget(liveWindowButton_);
 
     connect(saveButton_, &QPushButton::clicked, this, [this]() { askSaveNew(); });
     connect(overwriteButton_, &QPushButton::clicked, this, [this]() { askOverwrite(); });
@@ -83,6 +87,8 @@ LookPanel::LookPanel(runtime::Player& player, QWidget* parent) : QWidget{parent}
     connect(upButton_, &QPushButton::clicked, this, [this]() { moveSelected(-1); });
     connect(downButton_, &QPushButton::clicked, this, [this]() { moveSelected(1); });
     connect(liveButton_, &QPushButton::clicked, this, [this]() { Q_EMIT liveRequested(std::max(selectedIndex(), 0)); });
+    connect(liveWindowButton_, &QPushButton::clicked, this,
+            [this]() { Q_EMIT liveWindowRequested(std::max(selectedIndex(), 0)); });
     connect(list_, &QListWidget::currentRowChanged, this, [this](int) { onSelectionChanged(); });
     connect(list_, &QListWidget::itemDoubleClicked, this, [this](QListWidgetItem*) { loadIntoEditor(selectedIndex()); });
     connect(fade_, &QDoubleSpinBox::valueChanged, this, [this](double seconds) {
@@ -154,6 +160,7 @@ void LookPanel::updateButtons() {
     downButton_->setEnabled(any && selectedIndex() + 1 < list_->count());
     fade_->setEnabled(any);
     liveButton_->setEnabled(list_->count() > 0);
+    liveWindowButton_->setEnabled(list_->count() > 0);
 }
 
 QString LookPanel::suggestedName() const {

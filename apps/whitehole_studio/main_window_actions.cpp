@@ -117,6 +117,7 @@ void MainWindow::buildActions() {
 
     QMenu* live = menuBar()->addMenu(tr("&Live"));
     live->addAction(liveAction_);
+    live->addAction(liveWindowAction_);
     live->addAction(saveLookAction_);
 
     buildHelp(menuBar()->addMenu(tr("&Hilfe")));

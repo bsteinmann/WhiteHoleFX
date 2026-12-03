@@ -182,7 +182,8 @@ TEST_CASE("Player/Live: Trigger nimmt die Zeit des Looks, Liste ist gesperrt, Be
     CHECK(rig.player.liveStatus().fadeSeconds == Approx(0.5));
     CHECK(rig.player.removeLook(0).error().code == ErrorCode::InvalidArgument);
     CHECK(rig.player.moveLook(0, 1).error().code == ErrorCode::InvalidArgument);
-    CHECK(rig.player.loadLookIntoEditor(0).error().code == ErrorCode::InvalidArgument);
+    CHECK(rig.player.loadLookIntoEditor(0).ok());  // seit dem Live-Fenster (Stufe 2) erlaubt: der Editor läuft nebenher
+    CHECK(rig.player.liveActive());
     CHECK(rig.player.renameLook(1, "Blitz").ok());  // Umbenennen ändert keinen Index
 
     rig.player.stopLive();

@@ -45,14 +45,14 @@ void Player::finishEdit(std::optional<project::Project> before, const std::strin
 }
 
 Result<void> Player::restored(const std::optional<graph::PortRef>& previousTarget, bool rebuild) {
-    graphDirty_ = true;
+    editorChanged(EditorChange::Graph);
     modified_ = true;
     lastEditKey_.clear();
     // Die Look-Liste gehört nicht zum Verlauf, der strenge Modus (Issue #25) schon: Looks angleichen.
     project::applyStrictInputs(*project_, project_->strictInputs);
     refreshCompleteness();
     if (previousTarget != project_->target) {
-        rebuildDirty_ = true;
+        editorChanged(EditorChange::Rebuild);
     }
     if (rebuild) {
         // Layout oder Ausgabe haben sich geändert: Vorschau-Map neu berechnen, Session neu aufbauen.
@@ -62,7 +62,7 @@ Result<void> Player::restored(const std::optional<graph::PortRef>& previousTarge
             return parts.error();
         }
         map_ = std::move(parts.value().map);
-        rebuildDirty_ = true;
+        rebuildDirty_ = true;  // nur außerhalb des Live-Betriebs (undo/redo sperren solche Schritte im Live-Betrieb)
     }
     return {};
 }
@@ -71,13 +71,19 @@ Result<void> Player::undo() {
     if (!project_ || undo_.empty()) {
         return Error{ErrorCode::InvalidArgument, "Nichts zum Rückgängigmachen"};
     }
+    if (live_ && undo_.back().rebuild) {
+        return Error{ErrorCode::InvalidArgument, "Im Live-Betrieb lässt sich nur der Effekt bearbeiten; Stage Config erst danach"};
+    }
     const auto previousTarget = project_->target;
     Snapshot top = std::move(undo_.back());
     undo_.pop_back();
-    auto looks = std::move(project_->looks);  // die Look-Liste gehört nicht zum Rückgängig-Verlauf
+    // Look-Liste und Live-Raster gehören nicht zum Verlauf: Ein Rückgängig im Editor darf auf der Bühne nichts verschieben
+    auto looks = std::move(project_->looks);
+    auto liveGrid = std::move(project_->liveGrid);
     redo_.push_back(Snapshot{std::move(*project_), top.rebuild});
     project_.emplace(std::move(top.project));
     project_->looks = std::move(looks);
+    project_->liveGrid = std::move(liveGrid);
     return restored(previousTarget, top.rebuild);
 }
 
@@ -85,13 +91,19 @@ Result<void> Player::redo() {
     if (!project_ || redo_.empty()) {
         return Error{ErrorCode::InvalidArgument, "Nichts zum Wiederholen"};
     }
+    if (live_ && redo_.back().rebuild) {
+        return Error{ErrorCode::InvalidArgument, "Im Live-Betrieb lässt sich nur der Effekt bearbeiten; Stage Config erst danach"};
+    }
     const auto previousTarget = project_->target;
     Snapshot top = std::move(redo_.back());
     redo_.pop_back();
+    // Look-Liste und Live-Raster gehören nicht zum Verlauf: Ein Rückgängig im Editor darf auf der Bühne nichts verschieben
     auto looks = std::move(project_->looks);
+    auto liveGrid = std::move(project_->liveGrid);
     undo_.push_back(Snapshot{std::move(*project_), top.rebuild});
     project_.emplace(std::move(top.project));
     project_->looks = std::move(looks);
+    project_->liveGrid = std::move(liveGrid);
     return restored(previousTarget, top.rebuild);
 }
 
@@ -122,7 +134,7 @@ Result<void> Player::editProject(const std::string& key,
     (void)project::applyOutputTargets(*project_, map_);
     finishEdit(std::move(before), key, true, true);
     modified_ = true;
-    rebuildDirty_ = true;
+    editorChanged(EditorChange::Rebuild);
     return {};
 }
 

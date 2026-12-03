@@ -10,7 +10,7 @@ msgstr ""
 msgid "\nRechtsklick: Favorit umschalten"
 msgstr ""
 
-#: main_window.cpp:299
+#: main_window.cpp:300
 msgid "   |   AUSGABE AN"
 msgstr ""
 
@@ -22,11 +22,11 @@ msgstr ""
 msgid "   |   Audio: %1"
 msgstr ""
 
-#: main_window.cpp:299
+#: main_window.cpp:300
 msgid "   |   Ausgabe aus (%1 Pakete nicht gesendet)"
 msgstr ""
 
-#: main_window.cpp:289
+#: main_window.cpp:290
 msgid "   |   BLACKOUT"
 msgstr ""
 
@@ -38,15 +38,15 @@ msgstr ""
 msgid "   |   DMX-Nodes im Projekt, Eingang aus (Einstellungen)"
 msgstr ""
 
-#: main_window.cpp:294
+#: main_window.cpp:295
 msgid "   |   EINGANG FEHLT – LEDs aus"
 msgstr ""
 
-#: main_window.cpp:291
+#: main_window.cpp:292
 msgid "   |   Master %1 %"
 msgstr ""
 
-#: main_window.cpp:286
+#: main_window.cpp:287
 msgid "   |   TESTMODUS"
 msgstr ""
 
@@ -150,11 +150,11 @@ msgstr ""
 msgid "%1 LEDs · Größe %2 × %3 × %4 · %5 Kanäle (RGB), rund %6 Universe(s)"
 msgstr ""
 
-#: main_window.cpp:275
+#: main_window.cpp:276
 msgid "%1 LEDs, Frame %2 (verworfen %3), Pakete %4, Sendefehler %5"
 msgstr ""
 
-#: main_window.cpp:273
+#: main_window.cpp:274
 msgid "%1 LEDs, angehalten"
 msgstr ""
 
@@ -238,7 +238,7 @@ msgstr ""
 msgid "&Fixtures …"
 msgstr ""
 
-#: main_window_actions.cpp:122
+#: main_window_actions.cpp:123
 msgid "&Hilfe"
 msgstr ""
 
@@ -258,11 +258,11 @@ msgstr ""
 msgid "&Live"
 msgstr ""
 
-#: main_window_live.cpp:106
+#: main_window_live.cpp:108
 msgid "&Live-Modus"
 msgstr ""
 
-#: main_window_live.cpp:101
+#: main_window_live.cpp:102
 msgid "&Look speichern …"
 msgstr ""
 
@@ -382,7 +382,7 @@ msgstr ""
 msgid "2D-Matrix 8x8"
 msgstr ""
 
-#: main_window_actions.cpp:169
+#: main_window_actions.cpp:170
 msgid "3D"
 msgstr ""
 
@@ -642,7 +642,7 @@ msgstr ""
 msgid "Art-Net-Port (UDP):"
 msgstr ""
 
-#: main_window_actions.cpp:166 settings_dialog.cpp:69
+#: main_window_actions.cpp:167 settings_dialog.cpp:69
 msgid "Audio"
 msgstr ""
 
@@ -830,7 +830,7 @@ msgstr ""
 msgid "Beschriftung auf der Kachel"
 msgstr ""
 
-#: main_window_actions.cpp:129
+#: main_window_actions.cpp:130
 msgid "Betrieb"
 msgstr ""
 
@@ -922,7 +922,7 @@ msgstr ""
 msgid "Cue −"
 msgstr ""
 
-#: main_window_live.cpp:84
+#: main_window_live.cpp:85
 msgid "Cuelist"
 msgstr ""
 
@@ -942,7 +942,7 @@ msgstr ""
 msgid "DDP-Offset (Byte)"
 msgstr ""
 
-#: main_window_actions.cpp:172
+#: main_window_actions.cpp:173
 msgid "DMX"
 msgstr ""
 
@@ -1050,15 +1050,15 @@ msgstr ""
 msgid "Delay"
 msgstr ""
 
-#: look_panel.cpp:259
+#: look_panel.cpp:266
 msgid "Den Look „%1“ durch den aktuellen Effekt ersetzen?"
 msgstr ""
 
-#: look_panel.cpp:285
+#: look_panel.cpp:292
 msgid "Den Look „%1“ löschen?"
 msgstr ""
 
-#: main_window_live.cpp:103
+#: main_window_live.cpp:104
 msgid "Den aktuellen Effekt als Look in die Liste legen (Strg+L)"
 msgstr ""
 
@@ -1250,7 +1250,7 @@ msgstr ""
 msgid "Ebene Welle: Streifen, die in eine Richtung wandern (Frequenz, Tempo, zwei Farben)."
 msgstr ""
 
-#: main_window_actions.cpp:160
+#: main_window_actions.cpp:161
 msgid "Effekte (2D)"
 msgstr ""
 
@@ -1390,7 +1390,7 @@ msgstr ""
 msgid "Einstellungen übernommen"
 msgstr ""
 
-#: main_window_actions.cpp:157
+#: main_window_actions.cpp:158
 msgid "Einstieg"
 msgstr ""
 
@@ -1458,7 +1458,7 @@ msgstr ""
 msgid "Es gibt schon ein Preset \"%1\". Ersetzen?"
 msgstr ""
 
-#: look_panel.cpp:246
+#: look_panel.cpp:253
 msgid "Es gibt schon einen Look „%1“. Mit dem aktuellen Effekt überschreiben?"
 msgstr ""
 
@@ -1658,7 +1658,7 @@ msgstr ""
 msgid "Fragt bei GitHub nach der neuesten Version (nur die Versionsnummer, nichts wird installiert)"
 msgstr ""
 
-#: main_window.cpp:348
+#: main_window.cpp:349
 msgid "Frame"
 msgstr ""
 
@@ -1682,7 +1682,7 @@ msgstr ""
 msgid "Färbt ein Bild nach seiner Helligkeit mit bis zu vier Farben um (von dunkel nach hell). „Shift“ lässt die Farben wandern."
 msgstr ""
 
-#: main_window_live.cpp:129
+#: main_window_live.cpp:131
 msgid "Für den Live-Modus erst Looks speichern (Dock „Looks“)."
 msgstr ""
 
@@ -1962,7 +1962,7 @@ msgstr ""
 msgid "Kein Look vorgeladen"
 msgstr ""
 
-#: main_window.cpp:271
+#: main_window.cpp:272
 msgid "Kein Projekt"
 msgstr ""
 
@@ -2042,7 +2042,7 @@ msgstr ""
 msgid "LEDs x y z"
 msgstr ""
 
-#: main_window.cpp:283
+#: main_window.cpp:284
 msgid "LIVE   |   "
 msgstr ""
 
@@ -2162,7 +2162,7 @@ msgstr ""
 msgid "Liste leeren"
 msgstr ""
 
-#: main_window_live.cpp:94
+#: main_window_live.cpp:95
 msgid "Live"
 msgstr ""
 
@@ -2172,6 +2172,22 @@ msgstr ""
 
 #: live_learn.cpp:16
 msgid "Live beenden"
+msgstr ""
+
+#: look_panel.cpp:77
+msgid "Live im eigenen Fenster  ▶"
+msgstr ""
+
+#: main_window_live_window.cpp:42
+msgid "Live-&Fenster"
+msgstr ""
+
+#: main_window_live_window.cpp:44
+msgid "Live-Betrieb in einem eigenen Fenster, z. B. auf dem zweiten Bildschirm (Strg+F9)"
+msgstr ""
+
+#: look_panel.cpp:79
+msgid "Live-Betrieb in einem eigenen Fenster, z. B. auf dem zweiten Bildschirm; der Editor bleibt bedienbar (Strg+F9)"
 msgstr ""
 
 #: settings_dialog.cpp:195
@@ -2206,11 +2222,11 @@ msgstr ""
 msgid "Look"
 msgstr ""
 
-#: look_panel.cpp:161
+#: look_panel.cpp:168
 msgid "Look %1"
 msgstr ""
 
-#: look_panel.cpp:246
+#: look_panel.cpp:253
 msgid "Look ersetzen"
 msgstr ""
 
@@ -2218,15 +2234,15 @@ msgstr ""
 msgid "Look hierher legen"
 msgstr ""
 
-#: look_panel.cpp:285
+#: look_panel.cpp:292
 msgid "Look löschen"
 msgstr ""
 
-#: look_panel.cpp:239
+#: look_panel.cpp:246
 msgid "Look speichern"
 msgstr ""
 
-#: look_panel.cpp:271
+#: look_panel.cpp:278
 msgid "Look umbenennen"
 msgstr ""
 
@@ -2234,7 +2250,7 @@ msgstr ""
 msgid "Look wechseln"
 msgstr ""
 
-#: look_panel.cpp:259
+#: look_panel.cpp:266
 msgid "Look überschreiben"
 msgstr ""
 
@@ -2242,7 +2258,7 @@ msgstr ""
 msgid "Look-Auswahl im Live-Betrieb über einen DMX-Kanal steuern"
 msgstr ""
 
-#: main_window_live.cpp:89
+#: main_window_live.cpp:90
 msgid "Looks"
 msgstr ""
 
@@ -2418,7 +2434,7 @@ msgstr ""
 msgid "Name des Controllers:"
 msgstr ""
 
-#: look_panel.cpp:239
+#: look_panel.cpp:246
 msgid "Name des Looks:"
 msgstr ""
 
@@ -2466,7 +2482,7 @@ msgstr ""
 msgid "Neue Version %1 verfügbar – Hilfe > Auf Updates prüfen …"
 msgstr ""
 
-#: look_panel.cpp:271 midi_profile_box.cpp:107
+#: look_panel.cpp:278 midi_profile_box.cpp:107
 msgid "Neuer Name:"
 msgstr ""
 
@@ -3046,7 +3062,7 @@ msgstr ""
 msgid "Spiegelt das Bild an einer Linie in x, y und/oder z. Mit „Use other half“ ist die andere Hälfte die Vorlage."
 msgstr ""
 
-#: main_window_actions.cpp:163
+#: main_window_actions.cpp:164
 msgid "Spiele"
 msgstr ""
 
@@ -3074,7 +3090,7 @@ msgstr ""
 msgid "Standardgerät des Systems"
 msgstr ""
 
-#: cue_panel.cpp:67 cue_panel.cpp:145 main_window.cpp:317
+#: cue_panel.cpp:67 cue_panel.cpp:145 main_window.cpp:318
 msgid "Start"
 msgstr ""
 
@@ -3698,7 +3714,7 @@ msgstr ""
 msgid "Zurückblenden mit eigener Zeit …"
 msgstr ""
 
-#: main_window_live.cpp:110
+#: main_window_live.cpp:112
 msgid "Zwischen Bearbeiten und Live-Betrieb wechseln (F9)"
 msgstr ""
 

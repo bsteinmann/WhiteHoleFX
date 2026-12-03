@@ -43,7 +43,7 @@ Result<void> Player::setOutputTargets(NodeId node, std::vector<std::string> targ
     (void)project::applyOutputTargets(*project_, map_);
     finishEdit(std::move(before), {}, true);
     modified_ = true;
-    graphDirty_ = true;
+    editorChanged(EditorChange::Graph);
     return {};
 }
 
@@ -64,7 +64,7 @@ Result<void> Player::setGroups(std::vector<project::FixtureGroup> groups) {
     (void)project::applyOutputTargets(*project_, map_);
     finishEdit(std::move(before), {}, true);
     modified_ = true;
-    graphDirty_ = true;
+    editorChanged(EditorChange::Graph);
     return {};
 }
 
@@ -87,7 +87,7 @@ Result<void> Player::setRegions(std::vector<project::StageRegion> regions) {
     (void)project::applyOutputTargets(*project_, map_);
     finishEdit(std::move(before), {}, true);
     modified_ = true;
-    graphDirty_ = true;
+    editorChanged(EditorChange::Graph);
     return {};
 }
 

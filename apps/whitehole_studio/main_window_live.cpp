@@ -53,6 +53,7 @@ void MainWindow::buildLive() {
     });
     connect(lookPanel_, &LookPanel::loadedIntoEditor, this, &MainWindow::afterRestore);
     connect(lookPanel_, &LookPanel::liveRequested, this, [this](int first) { enterLive(first); });
+    connect(lookPanel_, &LookPanel::liveWindowRequested, this, [this](int first) { enterLive(first, true); });
     connect(livePanel_, &LivePanel::gridChanged, this, [this](int columns, int rows) {
         appSettings_.liveColumns = columns;
         appSettings_.liveRows = rows;
@@ -66,7 +67,7 @@ void MainWindow::buildLive() {
     connect(livePanel_, &LivePanel::leaveRequested, this, [this]() { leaveLive(); });
     // Die Schaltfläche "Einstellungen" im Live-Fenster blendet mit den Einstellungen auch die Menüleiste ein und aus
     connect(livePanel_, &LivePanel::settingsToggled, this, [this](bool shown) {
-        if (liveMode_) {
+        if (liveMode_ && !liveInWindow_) {
             menuBar()->setVisible(shown);
         }
     });
@@ -103,6 +104,7 @@ void MainWindow::buildLive() {
     saveLookAction_->setToolTip(tr("Den aktuellen Effekt als Look in die Liste legen (Strg+L)"));
     connect(saveLookAction_, &QAction::triggered, this, [this]() { lookPanel_->promptSave(); });
 
+    buildLiveWindow();
     liveAction_ = new QAction{tr("&Live-Modus"), this};
     liveAction_->setCheckable(true);
     liveAction_->setShortcut(QKeySequence{Qt::Key_F9});
@@ -117,7 +119,7 @@ void MainWindow::buildLive() {
     });
 }
 
-bool MainWindow::enterLive(int first) {
+bool MainWindow::enterLive(int first, bool inWindow) {
     if (liveMode_) {
         return true;
     }
@@ -132,16 +134,16 @@ bool MainWindow::enterLive(int first) {
     }
     player_->setSplitPreview(appSettings_.liveSplitPreview);  // vor dem Start: kein zusätzlicher Neuaufbau
     livePanel_->setSplitPreview(appSettings_.liveSplitPreview);
+    player_->setLiveWorkbench(inWindow);  // vor dem Start: die Werkbank kommt gleich mit in den Live-Graphen
     const Result<void> r = player_->startLive(first);
     if (!r.ok()) {
+        player_->setLiveWorkbench(false);
         statusBar()->showMessage(fromStd(r.error().message), 8000);
         setChecked(false);
         return false;
     }
-    hideEditDocks();
-    liveDock_->show();
-    // Das vorschaubild darf klein sein: das Look-Raster bekommt den größten Teil der Höhe
-    resizeDocks({liveDock_}, {std::max(320, height() * 2 / 3)}, Qt::Vertical);
+    hideEditDocks(inWindow);
+    showLiveSurface(inWindow);
     livePanel_->setDefaultGrid(appSettings_.liveColumns, appSettings_.liveRows);  // gilt nur für Projekte ohne Raster
     liveMode_ = true;
     setLiveChrome(true);
@@ -159,7 +161,9 @@ void MainWindow::leaveLive() {
         return;
     }
     player_->stopLive();
+    player_->setLiveWorkbench(false);
     liveMode_ = false;
+    restoreLivePanel();
     setLiveChrome(false);
     showEditDocks();
     {
@@ -173,11 +177,13 @@ void MainWindow::leaveLive() {
 void MainWindow::setLiveChrome(bool live) {
     // Erst die Einstellungen zu (liveMode_ entscheidet, ob das die Menüleiste anfasst), dann die Menüleiste selbst.
     livePanel_->setSettingsShown(false);
-    previewController_->setEditAidsHidden(live);  // Auswahlrahmen aus dem Layout gehören nicht auf die Live-Vorschau
-    menuBar()->setVisible(!live);
+    // Auswahlrahmen aus dem Layout gehören nicht auf die Live-Vorschau; im eigenen Fenster bleibt der Editor bedienbar,
+    // dort sieht man sie weiter.
+    previewController_->setEditAidsHidden(live && !liveInWindow_);
+    menuBar()->setVisible(!live || liveInWindow_);  // im eigenen Fenster bleibt das Hauptfenster bedienbar
 }
 
-void MainWindow::hideEditDocks() {
+void MainWindow::hideEditDocks(bool keepEditor) {
     for (QAction* action : liveLockedActions_) {
         action->setEnabled(false);
     }
@@ -187,6 +193,9 @@ void MainWindow::hideEditDocks() {
     stageWasOpen_ = stageSetup_->isVisible();  // auch das Fenster Stage Config: auf der Bühne wird nichts umgebaut
     stageSetup_->hide();
     stageMenu_->setEnabled(false);
+    if (keepEditor) {
+        return;  // Live-Fenster: Editor, Parameter und Looks bleiben, die Vorschau zeigt den Effekt im Editor
+    }
     for (QDockWidget* dock : {editorDock_, dock_, lookDock_}) {
         if (dock->isVisible()) {
             hiddenByLive_.push_back(dock);
@@ -218,6 +227,8 @@ void MainWindow::resetLive() {
     // Ein Projekt wurde geladen (der Player hat den Live-Betrieb schon beendet): Oberfläche nachziehen.
     if (liveMode_) {
         liveMode_ = false;
+        player_->setLiveWorkbench(false);
+        restoreLivePanel();
         setLiveChrome(false);
         showEditDocks();
         const QSignalBlocker blocker{liveAction_};

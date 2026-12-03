@@ -52,6 +52,7 @@ class DmxMonitorPanel;
 class DmxMonitorWindow;
 class DmxOutputMonitorPanel;
 class LivePanel;
+class LiveWindow;
 class LookPanel;
 class NodeEditor;
 class NodePalette;
@@ -122,6 +123,8 @@ public:
     /// Rauchtest: Looks speichern/ordnen/umbenennen, Live-Modus mit Überblendung, GO und Rückkehr.
     QString exerciseLive();
     QString exerciseLiveGrid();  // Teil von exerciseLive: Raster, Felder belegen und leeren (main_window_live_grid.cpp)
+    /// Rauchtest: Live-Panel im eigenen Fenster öffnen, Fenster schließen, zurück ins Dock (main_window_live_window.cpp).
+    QString exerciseLiveWindow();
     QString exerciseCues();
     /// Rauchtest: Fenster "DMX-Monitor" (main_window_dmx_monitor.cpp) öffnet sich mit den Reitern Eingang/
     /// Ausgang; der Eingangs-Reiter zeigt geschriebene Werte an der richtigen Zelle.
@@ -146,7 +149,8 @@ public:
     QString exerciseView3d();
     QString exerciseTestButton();  // Teil von exerciseView3d
     /// Live-Modus ein- und ausschalten (F9). Eintritt scheitert ohne Looks.
-    bool enterLive(int first = 0);
+    /// inWindow: das Live-Panel läuft in einem eigenen Fenster (Strg+F9, main_window_live_window.cpp) statt im Dock.
+    bool enterLive(int first = 0, bool inWindow = false);
     void leaveLive();
     /// Auftrittsansicht an/aus: im Live-Modus ohne Menüleiste (Schaltfläche "Einstellungen" im Live-Fenster blendet sie ein).
     void setLiveChrome(bool live);
@@ -162,6 +166,10 @@ private:
     void buildActions();
     /// Looks und Live-Betrieb (main_window_live.cpp).
     void buildLive();
+    void buildLiveWindow();     // Fenster und Aktion "Live-Fenster" (main_window_live_window.cpp)
+    void showLiveSurface(bool inWindow);  // Dock oder eigenes Fenster zeigen
+    void restoreLivePanel();              // Panel zurück ins Dock, Fenster zu
+    void refreshLiveWindowImage();        // Bild der Ausgabe im Live-Fenster
     /// Fenster "Stage Config" (main_window_stage.cpp): Menü Stage Config, Layout und Patch = F4.
     void buildStageConfig(QMenu* menu);
     void refreshStageViews();  // beide Bühnenansichten (groß und klein) neu zeichnen, mit der aktuellen Auswahl  // Menü "Stage Config": Fixture hinzufügen, Layout und Patch (F4), Testmodus
@@ -177,7 +185,7 @@ private:
     /// Cuelist (main_window_cues.cpp): Start wechselt in den Live-Modus, Stopp lässt den Live-Modus stehen.
     void startCues();
     void stopCues();
-    void hideEditDocks();  // Live-Modus: Editor-Docks verstecken ...
+    void hideEditDocks(bool keepEditor = false);  // Live-Modus: Editor-Docks verstecken (im Live-Fenster nicht) ...
     void showEditDocks();  // ... und danach wieder zeigen
     /// Dock "Nodes": Palette und Node-Editor (main_window_editor.cpp).
     void buildEditorDock();
@@ -342,12 +350,15 @@ private:
     QAction* dmxMonitorAction_{nullptr};           // "DMX-Monitor …" (F6)
     QDockWidget* liveDock_{nullptr};
     QAction* liveAction_{nullptr};
+    QAction* liveWindowAction_{nullptr};  // "Live-Fenster" (Strg+F9)
+    LiveWindow* liveWindow_{nullptr};
     QAction* saveLookAction_{nullptr};
     std::vector<QAction*> liveLockedActions_;  // Datei-Einträge, die im Live-Modus gesperrt sind
     QToolButton* sendButton_{nullptr};  // "Ausgabe senden" in der Leiste: rot, solange wirklich gesendet wird
     QKeySequence runShortcut_;  // Leertaste: im Live-Modus gehört sie dem GO-Knopf
     std::vector<QDockWidget*> hiddenByLive_;  // Docks, die der Live-Modus versteckt hat (kommen danach zurück)
     bool liveMode_{false};
+    bool liveInWindow_{false};  // das Live-Panel steckt im eigenen Fenster; die Menüleiste bleibt dann sichtbar
     ViewMode viewMode_{ViewMode::Edit2d};
     QActionGroup* viewGroup_{nullptr};
     std::array<QAction*, 5> viewActions_{};

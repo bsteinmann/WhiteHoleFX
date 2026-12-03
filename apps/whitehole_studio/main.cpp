@@ -235,7 +235,9 @@ int main(int argc, char** argv) {
         std::printf("Node-Palette: %s\n", palette.isEmpty() ? "ok" : "FEHLER");
         const QString live = palette.isEmpty() ? window.exerciseLive() : QString{};
         std::printf("Looks/Live: %s\n", live.isEmpty() ? "ok" : "FEHLER");
-        const QString settingsResult = live.isEmpty() ? window.exerciseSettings() : QString{};
+        const QString liveWindow = live.isEmpty() ? window.exerciseLiveWindow() : QString{};
+        std::printf("Live-Fenster: %s\n", liveWindow.isEmpty() ? "ok" : "FEHLER");
+        const QString settingsResult = liveWindow.isEmpty() ? window.exerciseSettings() : QString{};
         std::printf("Einstellungen: %s\n", settingsResult.isEmpty() ? "ok" : "FEHLER");
         const QString stage = settingsResult.isEmpty() ? window.exerciseStageSetup() : QString{};
         std::printf("Stage Config: %s\n", stage.isEmpty() ? "ok" : "FEHLER");

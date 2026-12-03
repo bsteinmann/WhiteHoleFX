@@ -22,6 +22,7 @@
 #include <cstdint>
 #include <memory>
 #include <optional>
+#include <utility>
 #include <vector>
 
 #include "whitehole/core/result.hpp"
@@ -110,6 +111,23 @@ public:
     /// vorgeladen ist und nichts einblendet. Der Look dazu steht in status() (armed bzw. incoming, -1 = Schwarz).
     [[nodiscard]] std::optional<std::uint32_t> previewDeck() const noexcept;
 
+    // --- Werkbank (Live-Fenster, docs/entwurf-live-fenster.md Stufe 3, live_workbench.cpp) ---------------------------
+    // Eine Kopie des Editor-Graphen im Live-Graphen, damit der Editor im Live-Betrieb seinen Effekt sieht. Sie hängt nie
+    // am Mischer, die Ausgabe sieht sie also nicht; die Session rechnet sie nur als Zusatzausgang (workbenchOutput).
+    // Mehrere Output-Nodes werden wie im Editor zusammengefasst. Nodes mit Wirkung nach außen (DMX-Ausgang) bleiben
+    // draußen, sonst sendete der Editor auf der Bühne mit.
+
+    /// Ersetzt die Werkbank durch eine Kopie von `editor` mit Ausgang `target`. Ohne (gültigen) Ausgang bleibt sie leer.
+    /// Fehler: die von applyClipboard; die Werkbank ist dann leer, die Decks bleiben unberührt.
+    Result<void> setWorkbench(const graph::Graph& editor, const std::optional<graph::PortRef>& target);
+    void clearWorkbench();
+    /// Übernimmt die Parameter der Editor-Nodes in ihre Kopien (nur Werte, die Struktur bleibt): ein Regler im Editor
+    /// braucht so keinen neuen Shader.
+    void syncWorkbenchParameters(const graph::Graph& editor);
+    [[nodiscard]] std::optional<graph::PortRef> workbenchOutput() const noexcept { return bench_.output; }
+    /// Der Editor-Node, dessen Kopie `liveNode` ist; nullopt, wenn `liveNode` nicht zur Werkbank gehört.
+    [[nodiscard]] std::optional<NodeId> editorNodeOf(NodeId liveNode) const;
+
 private:
     enum class Deck { A, B };
     struct Slot {
@@ -128,6 +146,14 @@ private:
     void setMode(std::int64_t mode) noexcept;  // Modus des Mischers (0 Linear, 2/3 Overlay, builtin_blends.cpp)
     bool advanceOverlay(double seconds);
     [[nodiscard]] static Deck other(Deck deck) noexcept { return deck == Deck::A ? Deck::B : Deck::A; }
+    /// Entfernt alle Nodes, die weder Mischer noch Deck noch Werkbank sind (Reste eines gescheiterten Einsetzens).
+    void removeStray();
+
+    struct Bench {
+        std::vector<NodeId> nodes;                       // die Kopien im Live-Graphen
+        std::vector<std::pair<NodeId, NodeId>> editor;   // Editor-Node -> Kopie
+        std::optional<graph::PortRef> output;
+    };
 
     graph::Graph graph_;
     graph::PortRef target_;
@@ -146,7 +172,8 @@ private:
     double overlayLevel_{0.0};
     double overlayTarget_{0.0};
     double overlaySeconds_{0.0};
-    std::optional<double> overlayCarry_;  // Deckkraft eines von arm() beendeten Overlays, für ein direkt folgendes goOverlay
+    std::optional<double> overlayCarry_;
+    Bench bench_;  // Deckkraft eines von arm() beendeten Overlays, für ein direkt folgendes goOverlay
 };
 
 }  // namespace whitehole::runtime

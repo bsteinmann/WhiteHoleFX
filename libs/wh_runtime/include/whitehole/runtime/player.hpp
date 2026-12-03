@@ -213,8 +213,10 @@ public:
     // Jede Änderung am Projekt (Parameter, Graph, Lage) merkt sich vorher den alten Stand. Viele
     // Änderungen desselben Reglers oder desselben Nodes hintereinander (Ziehen) zählen als eine.
     // Laden löscht beide Listen, Speichern nicht.
-    [[nodiscard]] bool canUndo() const noexcept { return !undo_.empty(); }
-    [[nodiscard]] bool canRedo() const noexcept { return !redo_.empty(); }
+    // Im Live-Betrieb wirkt Rückgängig nur auf den Editor-Graphen: Schritte, die eine neue Session bräuchten (Stage
+    // Config), sind dann gesperrt. Das Live-Raster und die Look-Liste gehören nie zum Verlauf.
+    [[nodiscard]] bool canUndo() const noexcept { return !undo_.empty() && !(live_ && undo_.back().rebuild); }
+    [[nodiscard]] bool canRedo() const noexcept { return !redo_.empty() && !(live_ && redo_.back().rebuild); }
     /// Fehler: InvalidArgument, wenn nichts zurückzunehmen ist.
     Result<void> undo();
     /// Beendet das Zusammenfassen gleichartiger Änderungen: die nächste Änderung bekommt einen
@@ -426,6 +428,22 @@ public:
     /// Zurück zum Editor-Graphen (wieder ein Neuaufbau). Ohne Live-Betrieb ein No-op.
     void stopLive();
     [[nodiscard]] bool liveActive() const noexcept { return live_.has_value(); }
+    /// Der Editor-Graph wurde im Live-Betrieb geändert, die Änderung ist aber noch nirgends zu sehen: ohne Werkbank bis
+    /// zum Ende des Live-Betriebs (der Neuaufbau übernimmt sie), mit Werkbank bis zu deren nächstem Neuaufbau.
+    [[nodiscard]] bool editorPending() const noexcept { return editorPending_; }
+
+    /// Werkbank (Live-Fenster, docs/entwurf-live-fenster.md Stufe 3, player_edit_live.cpp): Im Live-Betrieb rechnet die
+    /// Session zusätzlich eine Kopie des Editor-Graphen, die nie an die Ausgabe geht; workbenchImage zeigt sie. Regler im
+    /// Editor wirken sofort, Änderungen am Aufbau erst, wenn kWorkbenchSettleSeconds lang nichts mehr geändert wurde und
+    /// keine Überblendung läuft (ein neuer Shader hält eine laufende Überblendung sonst an). Standard: aus.
+    void setLiveWorkbench(bool on);
+    [[nodiscard]] bool liveWorkbench() const noexcept { return workbench_; }
+    static constexpr double kWorkbenchSettleSeconds = 0.4;
+    /// Bild des Editor-Effekts im Live-Betrieb. Fehler: InvalidArgument (nichts geladen), NotFound (Werkbank aus, leer
+    /// oder noch kein Bild).
+    [[nodiscard]] Result<preview::Image> workbenchImage(const preview::PreviewOptions& options) const;
+    [[nodiscard]] Result<preview::Image> workbenchImage3d(const preview::Camera3d& camera,
+                                                          const preview::PreviewOptions& options) const;
     /// Lädt den Look ins verdeckte Deck (Vorschau-Look, "Next"). Fehler: NotFound, InvalidArgument (nicht live).
     Result<void> liveArm(int index);
     /// Startet die Überblendung zum vorgeladenen Look. Ohne Zeit gilt die Zeit des Looks.
@@ -661,6 +679,20 @@ private:
     std::function<double()> liveClock_;
     std::optional<double> liveLast_;  // Zeitpunkt des letzten Schritts, solange ein Fade läuft
     bool rebuildDirty_{false};  // Ausgang, Layout oder Ausgabe geändert: Session neu aufbauen
+    bool editorPending_{false};  // im Live-Betrieb geänderter Editor-Graph, siehe editorPending()
+    bool workbench_{false};      // siehe setLiveWorkbench
+    bool benchDirty_{false};     // der Aufbau des Editor-Graphen hat sich geändert, die Werkbank noch nicht
+    double benchEditedAt_{0.0};  // liveNow() der letzten solchen Änderung
+    /// step(): baut die Werkbank neu, wenn eine Änderung am Aufbau ansteht und sich die Lage beruhigt hat.
+    void advanceWorkbench(double now);
+    /// Zusatzausgänge der Session für diese Decks: die Decks (geteilte Vorschau), dahinter die Werkbank.
+    [[nodiscard]] std::vector<graph::PortRef> extrasOf(const LiveDecks& decks) const;
+    /// Was eine Änderung am Editor-Graphen (project_->graph, project_->target) braucht. Außerhalb des Live-Betriebs setzt
+    /// editorChanged die passende Markierung für step(); im Live-Betrieb rechnet die Session den Graphen der Decks, und
+    /// jede dieser Markierungen würde ihn neu übersetzen (die Überblendung hielte an) oder die Session neu aufbauen (die
+    /// Ausgabe risse ab). Dann merkt sich editorChanged die Änderung nur (player_edit_live.cpp).
+    enum class EditorChange : std::uint8_t { Values, Graph, Rebuild };
+    void editorChanged(EditorChange change);
     bool modified_{false};     // seit Laden/Speichern verändert
     struct Snapshot {
         project::Project project;

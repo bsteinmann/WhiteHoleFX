@@ -52,7 +52,7 @@ Result<NodeId> Player::addNodeDocked(std::string_view typeId, Vec2 position, con
     }
     finishEdit(std::move(before), {}, true);
     modified_ = true;
-    graphDirty_ = true;
+    editorChanged(EditorChange::Graph);
     return id;
 }
 
