@@ -50,9 +50,9 @@ Zielverwaltung und ein zweites Ausgabeziel, das nie senden darf. Für den Bühne
 
 ## 4. Stufen (kleine Schritte, je ein Branch und PR)
 
-1. **Live-Fenster:** `LivePanel` in ein eigenes `LiveWindow` (F9 öffnet/schließt es, Vollbild-Live-Modus bleibt als
-   Variante). Das Hauptfenster bleibt bearbeitbar, die Ausgabe zeigt aber noch den Editor-Graphen, solange nichts anderes
-   da ist. Nur Qt, Test über die CI (Rauchtest wie `exerciseLive`).
+1. **Live-Fenster (umgesetzt, Branch `feat/live-eigenes-fenster`):** `LivePanel` in ein eigenes `LiveWindow` (Strg+F9 öffnet es, F9 und Fensterkreuz beenden; der Vollbild-Live-Modus
+   bleibt unverändert). Anders als zuerst geplant bleibt der Editor in dieser Stufe gesperrt: Der Player gibt im Live-Betrieb
+   den Live-Graphen aus, und den Editor-Graphen freizugeben ist Stufe 2. Das Hauptfenster behält nur Menüleiste und Vorschau. Nur Qt, Test über die CI (Rauchtest wie `exerciseLive`).
 2. **Player: Live läuft neben dem Editor.** `startLive` sperrt den Editor-Graphen nicht mehr; `activeGraph()` bleibt der
    Live-Graph, `project_->graph` ist weiter änderbar (Änderungen setzen `graphDirty_` nur für die Werkbank). Tests ohne GPU
    mit `FakeGpuDevice` wie die Overlay-Tests.

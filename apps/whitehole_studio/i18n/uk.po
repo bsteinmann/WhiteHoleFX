@@ -238,7 +238,7 @@ msgstr "&Повідомити про помилку або запропонув�
 msgid "&Fixtures …"
 msgstr "&Фікстури …"
 
-#: main_window_actions.cpp:122
+#: main_window_actions.cpp:123
 msgid "&Hilfe"
 msgstr "&Довідка"
 
@@ -258,7 +258,7 @@ msgstr "&Світіння (адитивно)"
 msgid "&Live"
 msgstr "&Live"
 
-#: main_window_live.cpp:106
+#: main_window_live.cpp:107
 msgid "&Live-Modus"
 msgstr "&Режим Live"
 
@@ -382,7 +382,7 @@ msgstr "2D-матриця"
 msgid "2D-Matrix 8x8"
 msgstr "2D-матриця 8x8"
 
-#: main_window_actions.cpp:169
+#: main_window_actions.cpp:170
 msgid "3D"
 msgstr "3D"
 
@@ -642,7 +642,7 @@ msgstr "Art-Net, sACN і DDP виходять через цю карту. За �
 msgid "Art-Net-Port (UDP):"
 msgstr "Порт Art-Net (UDP):"
 
-#: main_window_actions.cpp:166 settings_dialog.cpp:69
+#: main_window_actions.cpp:167 settings_dialog.cpp:69
 msgid "Audio"
 msgstr "Аудіо"
 
@@ -830,7 +830,7 @@ msgstr "Готово: %1 - натисніть GO"
 msgid "Beschriftung auf der Kachel"
 msgstr "Підпис на плитці"
 
-#: main_window_actions.cpp:129
+#: main_window_actions.cpp:130
 msgid "Betrieb"
 msgstr "Робота"
 
@@ -942,7 +942,7 @@ msgstr "Зміщення DDP"
 msgid "DDP-Offset (Byte)"
 msgstr "Зміщення DDP (байт)"
 
-#: main_window_actions.cpp:172
+#: main_window_actions.cpp:173
 msgid "DMX"
 msgstr "DMX"
 
@@ -1250,7 +1250,7 @@ msgstr "Дублювати\tCtrl+D"
 msgid "Ebene Welle: Streifen, die in eine Richtung wandern (Frequenz, Tempo, zwei Farben)."
 msgstr "Плоска хвиля: смуги, що рухаються в одному напрямку (частота, темп, два кольори)."
 
-#: main_window_actions.cpp:160
+#: main_window_actions.cpp:161
 msgid "Effekte (2D)"
 msgstr "Ефекти (2D)"
 
@@ -1390,7 +1390,7 @@ msgstr "Налаштування"
 msgid "Einstellungen übernommen"
 msgstr "Налаштування застосовано"
 
-#: main_window_actions.cpp:157
+#: main_window_actions.cpp:158
 msgid "Einstieg"
 msgstr "Початок"
 
@@ -1682,7 +1682,7 @@ msgstr "Мерехтіння: окремі комірки спалахують �
 msgid "Färbt ein Bild nach seiner Helligkeit mit bis zu vier Farben um (von dunkel nach hell). „Shift“ lässt die Farben wandern."
 msgstr "Перефарбовує зображення за його яскравістю чотирма кольорами (від темного до світлого). «Shift» зсуває кольори."
 
-#: main_window_live.cpp:129
+#: main_window_live.cpp:130
 msgid "Für den Live-Modus erst Looks speichern (Dock „Looks“)."
 msgstr "Для режиму Live спершу збережіть Look (док «Looks»)."
 
@@ -2173,6 +2173,14 @@ msgstr "Канал прямого ефіру"
 #: live_learn.cpp:16
 msgid "Live beenden"
 msgstr "Завершити Live"
+
+#: main_window_live_window.cpp:33
+msgid "Live-&Fenster"
+msgstr "Live-&вікно"
+
+#: main_window_live_window.cpp:35
+msgid "Live-Betrieb in einem eigenen Fenster, z. B. auf dem zweiten Bildschirm (Strg+F9)"
+msgstr "Режим live в окремому вікні, наприклад на другому екрані (Ctrl+F9)"
 
 #: settings_dialog.cpp:195
 msgid "Live-Look: Auswahl-Kanal (1 bis 512):"
@@ -3046,7 +3054,7 @@ msgstr "Спектр (32 смуги) аудіовходу. Підключаєт�
 msgid "Spiegelt das Bild an einer Linie in x, y und/oder z. Mit „Use other half“ ist die andere Hälfte die Vorlage."
 msgstr "Віддзеркалює зображення відносно лінії по x, y та/або z. З «Use other half» зразком слугує інша половина."
 
-#: main_window_actions.cpp:163
+#: main_window_actions.cpp:164
 msgid "Spiele"
 msgstr "Ігри"
 
@@ -3698,7 +3706,7 @@ msgstr "Повернення з власним часом (%1 с) …"
 msgid "Zurückblenden mit eigener Zeit …"
 msgstr "Повернення з власним часом …"
 
-#: main_window_live.cpp:110
+#: main_window_live.cpp:111
 msgid "Zwischen Bearbeiten und Live-Betrieb wechseln (F9)"
 msgstr "Перемикання між редагуванням і режимом Live (F9)"
 

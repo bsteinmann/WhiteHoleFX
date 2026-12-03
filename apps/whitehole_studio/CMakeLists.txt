@@ -49,6 +49,7 @@ add_executable(whitehole_studio
     main_window_editor.cpp
     main_window_live.cpp
     main_window_live_grid.cpp
+    main_window_live_window.cpp
     main_window_split_preview.cpp
     main_window_help.cpp
     main_window_update.cpp
@@ -84,6 +85,8 @@ add_executable(whitehole_studio
     live_panel_cells.cpp
     live_panel_looks.cpp
     live_panel.hpp
+    live_window.cpp
+    live_window.hpp
     look_button.cpp
     look_button.hpp
     look_panel.cpp

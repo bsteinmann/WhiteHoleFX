@@ -489,6 +489,8 @@ Neu, Öffnen, Zuletzt geöffnet und Beispiele im Menü Datei. Es zeigt ein feste
 bleiben in der Werkzeugleiste, F9 beendet den Live-Modus weiterhin. Rückgängig ist gesperrt, und die Leertaste ist GO statt Start/Stopp, damit auf der Bühne
 nichts versehentlich angehalten oder geändert wird.
 
+**Live-Fenster (Strg+F9 oder Menü Live):** zeigt dasselbe Live-Panel in einem eigenen Fenster, das sich auf einen zweiten Bildschirm ziehen oder maximieren lässt. Das Hauptfenster behält dabei die Menüleiste und die Vorschau; Editor, Looks-Dock, Stage Config und Rückgängig sind wie im Vollbild-Live-Modus noch gesperrt (das Bearbeiten während des Live-Betriebs ist in Arbeit, siehe `docs/entwurf-live-fenster.md`). F9, Strg+F9 und das Fensterkreuz beenden den Live-Betrieb.
+
 | Bedienung | Wirkung |
 |---|---|
 | Klick auf ein Feld oder Taste 1 bis 9 (die ersten neun Felder, zeilenweise) | blendet in der Zeit des Looks zu seinem Look über; ein leeres Feld tut nichts |

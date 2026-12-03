@@ -238,7 +238,7 @@ msgstr ""
 msgid "&Fixtures …"
 msgstr ""
 
-#: main_window_actions.cpp:122
+#: main_window_actions.cpp:123
 msgid "&Hilfe"
 msgstr ""
 
@@ -258,7 +258,7 @@ msgstr ""
 msgid "&Live"
 msgstr ""
 
-#: main_window_live.cpp:106
+#: main_window_live.cpp:107
 msgid "&Live-Modus"
 msgstr ""
 
@@ -382,7 +382,7 @@ msgstr ""
 msgid "2D-Matrix 8x8"
 msgstr ""
 
-#: main_window_actions.cpp:169
+#: main_window_actions.cpp:170
 msgid "3D"
 msgstr ""
 
@@ -642,7 +642,7 @@ msgstr ""
 msgid "Art-Net-Port (UDP):"
 msgstr ""
 
-#: main_window_actions.cpp:166 settings_dialog.cpp:69
+#: main_window_actions.cpp:167 settings_dialog.cpp:69
 msgid "Audio"
 msgstr ""
 
@@ -830,7 +830,7 @@ msgstr ""
 msgid "Beschriftung auf der Kachel"
 msgstr ""
 
-#: main_window_actions.cpp:129
+#: main_window_actions.cpp:130
 msgid "Betrieb"
 msgstr ""
 
@@ -942,7 +942,7 @@ msgstr ""
 msgid "DDP-Offset (Byte)"
 msgstr ""
 
-#: main_window_actions.cpp:172
+#: main_window_actions.cpp:173
 msgid "DMX"
 msgstr ""
 
@@ -1250,7 +1250,7 @@ msgstr ""
 msgid "Ebene Welle: Streifen, die in eine Richtung wandern (Frequenz, Tempo, zwei Farben)."
 msgstr ""
 
-#: main_window_actions.cpp:160
+#: main_window_actions.cpp:161
 msgid "Effekte (2D)"
 msgstr ""
 
@@ -1390,7 +1390,7 @@ msgstr ""
 msgid "Einstellungen übernommen"
 msgstr ""
 
-#: main_window_actions.cpp:157
+#: main_window_actions.cpp:158
 msgid "Einstieg"
 msgstr ""
 
@@ -1682,7 +1682,7 @@ msgstr ""
 msgid "Färbt ein Bild nach seiner Helligkeit mit bis zu vier Farben um (von dunkel nach hell). „Shift“ lässt die Farben wandern."
 msgstr ""
 
-#: main_window_live.cpp:129
+#: main_window_live.cpp:130
 msgid "Für den Live-Modus erst Looks speichern (Dock „Looks“)."
 msgstr ""
 
@@ -2172,6 +2172,14 @@ msgstr ""
 
 #: live_learn.cpp:16
 msgid "Live beenden"
+msgstr ""
+
+#: main_window_live_window.cpp:33
+msgid "Live-&Fenster"
+msgstr ""
+
+#: main_window_live_window.cpp:35
+msgid "Live-Betrieb in einem eigenen Fenster, z. B. auf dem zweiten Bildschirm (Strg+F9)"
 msgstr ""
 
 #: settings_dialog.cpp:195
@@ -3046,7 +3054,7 @@ msgstr ""
 msgid "Spiegelt das Bild an einer Linie in x, y und/oder z. Mit „Use other half“ ist die andere Hälfte die Vorlage."
 msgstr ""
 
-#: main_window_actions.cpp:163
+#: main_window_actions.cpp:164
 msgid "Spiele"
 msgstr ""
 
@@ -3698,7 +3706,7 @@ msgstr ""
 msgid "Zurückblenden mit eigener Zeit …"
 msgstr ""
 
-#: main_window_live.cpp:110
+#: main_window_live.cpp:111
 msgid "Zwischen Bearbeiten und Live-Betrieb wechseln (F9)"
 msgstr ""
 
