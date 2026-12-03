@@ -47,6 +47,9 @@ public:
     void imageRendered(const preview::ViewFrame& frame);
     /// Zeichnet Auswahl- und Bereichsrahmen neu (nach Auswahl- oder Projektänderung).
     void refreshOverlay();
+    /// Blendet die Bearbeitungsrahmen (Fixture-Auswahl, Bereich) aus, solange der Live-Betrieb die Vorschau nur zeigt.
+    void setEditAidsHidden(bool hidden);
+    [[nodiscard]] bool editAidsHidden() const { return editAidsHidden_; }
 
     /// Setzt den Region-Node, dessen Rechteck die Vorschau zeigt und bearbeitbar macht (nullopt: keiner).
     void setRegionNode(std::optional<NodeId> node);
@@ -94,6 +97,7 @@ private:
 
     std::optional<NodeId> regionNode_;
     bool haveFrame_{false};
+    bool editAidsHidden_{false};
     preview::ViewFrame lastFrame_;
     std::optional<preview::ViewFrame> frozen_;
 

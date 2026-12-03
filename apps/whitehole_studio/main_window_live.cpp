@@ -173,6 +173,7 @@ void MainWindow::leaveLive() {
 void MainWindow::setLiveChrome(bool live) {
     // Erst die Einstellungen zu (liveMode_ entscheidet, ob das die Menüleiste anfasst), dann die Menüleiste selbst.
     livePanel_->setSettingsShown(false);
+    previewController_->setEditAidsHidden(live);  // Auswahlrahmen aus dem Layout gehören nicht auf die Live-Vorschau
     menuBar()->setVisible(!live);
 }
 
@@ -258,6 +259,9 @@ QString MainWindow::exerciseLive() {
     }
     if (!enterLive(0) || !player_->liveActive() || !liveDock_->isVisible() || editorDock_->isVisible()) {
         return tr("Live: Wechsel in den Live-Modus scheitert");
+    }
+    if (!previewController_->editAidsHidden()) {
+        return QStringLiteral("Live: Auswahlrahmen aus dem Layout bleiben in der Live-Vorschau sichtbar");
     }
     if (newAction_->isEnabled() || openAction_->isEnabled() || !runAction_->shortcut().isEmpty() || undoAction_->isEnabled()) {
         return tr("Live: Neu/Öffnen, Leertaste oder Rückgängig sind im Live-Modus nicht gesperrt");
@@ -369,6 +373,10 @@ QString MainWindow::exerciseLive() {
     if (!livePanel_->setLookFlashIn(0, 0.0) || player_->liveGrid().cells[0].flashInSeconds != 0.0) {
         return QStringLiteral("Live: Die Einblendzeit eines Flash-Looks lässt sich nicht einstellen");
     }
+    livePanel_->refresh();
+    if (!livePanel_->buttonStyle(0).contains(QStringLiteral("#e0443a"))) {
+        return QStringLiteral("Live: ein Flash-Feld hebt sich farblich nicht ab");
+    }
     if (const std::unique_ptr<QMenu> menu{livePanel_->lookMenu(0)}; menu->actions().size() < 6) {
         return QStringLiteral("Live: das Rechtsklick-Menü eines Looks ist unvollständig");
     }
@@ -382,6 +390,10 @@ QString MainWindow::exerciseLive() {
     }
     livePanel_->setUseGo(false);
     (void)livePanel_->setLookTrigger(0, project::LookTrigger::Toggle, std::nullopt);
+    livePanel_->refresh();
+    if (livePanel_->buttonStyle(0).contains(QStringLiteral("#e0443a"))) {
+        return QStringLiteral("Live: ein Umschalt-Feld hat den Flash-Rahmen");
+    }
     if (player_->liveGrid().cells[0].flashInSeconds.has_value()) {
         return QStringLiteral("Live: Umschalten behält die Einblendzeit eines Flash-Looks");
     }
@@ -389,6 +401,9 @@ QString MainWindow::exerciseLive() {
     leaveLive();
     if (player_->liveActive() || liveDock_->isVisible()) {
         return tr("Live: Zurück zum Editor scheitert");
+    }
+    if (previewController_->editAidsHidden()) {
+        return QStringLiteral("Live: Nach dem Live-Modus bleiben die Auswahlrahmen ausgeblendet");
     }
     if (!menuBar()->isVisibleTo(this) || livePanel_->settingsShown()) {
         return QStringLiteral("Live: Nach dem Live-Modus fehlt die Menüleiste oder die Einstellungen sind noch offen");

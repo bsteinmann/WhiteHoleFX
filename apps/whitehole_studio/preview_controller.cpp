@@ -118,10 +118,17 @@ QPointF PreviewController::toFraction(QPointF position) const {
     return QPointF{(position.x() - wall.left()) / wall.width(), (position.y() - wall.top()) / wall.height()};
 }
 
+void PreviewController::setEditAidsHidden(bool hidden) {
+    if (editAidsHidden_ != hidden) {
+        editAidsHidden_ = hidden;
+        refreshOverlay();
+    }
+}
+
 void PreviewController::refreshOverlay() {
     PreviewOverlay overlay;
     const project::Project* project = player_.project();
-    if (haveFrame_ && project != nullptr) {
+    if (haveFrame_ && project != nullptr && !editAidsHidden_) {
         for (const mapping::FixtureId id : panel_->selectedIds()) {
             if (const mapping::Fixture* fixture = project->layout.find(id)) {
                 overlay.selected.push_back(toQRect(preview::toPixels(lastFrame_, preview::worldBox(*fixture))));
