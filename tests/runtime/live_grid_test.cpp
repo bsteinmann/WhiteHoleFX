@@ -156,6 +156,14 @@ TEST_CASE("Live-Raster: Felder belegen und prüfen", "[live][livegrid]") {
     CHECK(rig.player.liveGrid().cells[3].returnSeconds == 2.0);
     CHECK(rig.player.modified());
 
+    project::LiveCell colored = flash;
+    colored.color = "purple";
+    REQUIRE(rig.player.setLiveCell(3, colored).ok());
+    CHECK(rig.player.liveGrid().cells[3].color == "purple");
+    colored.color = "gibtesnicht";
+    CHECK_FALSE(rig.player.setLiveCell(3, colored).ok());  // keine der Feldfarben
+    CHECK(rig.player.liveGrid().cells[3].color == "purple");
+
     CHECK_FALSE(rig.player.setLiveCell(9, flash).ok());
     project::LiveCell unknown;
     unknown.look = "Gibtsnicht";

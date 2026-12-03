@@ -22,6 +22,26 @@ enum class LookTrigger : std::uint8_t { Toggle, Flash };
 
 inline constexpr int kMaxLiveGridSide = 16;  // Spalten und Zeilen, je 1 bis 16
 
+/// Die wählbaren Feldfarben (Wunsch vom 3.12.): Name in der Projektdatei und Anzeigefarbe (#rrggbb).
+struct LiveCellColor {
+    std::string_view name;
+    std::string_view hex;
+};
+inline constexpr LiveCellColor kLiveCellColors[] = {
+    {"red", "#b03a3a"},   {"orange", "#c7731d"}, {"yellow", "#a8921a"}, {"green", "#2e8b57"},
+    {"cyan", "#1f8fa8"},  {"blue", "#2f5fc4"},   {"purple", "#7b4fc4"}, {"pink", "#c0508f"},
+};
+
+/// Anzeigefarbe zu einem Farbnamen; leer, wenn der Name keine der Feldfarben ist.
+[[nodiscard]] inline std::string_view liveCellColorHex(std::string_view name) noexcept {
+    for (const LiveCellColor& color : kLiveCellColors) {
+        if (color.name == name) {
+            return color.hex;
+        }
+    }
+    return {};
+}
+
 /// Ein Feld des Rasters. Leerer `look` = Feld nicht belegt (die übrigen Angaben zählen dann nicht).
 struct LiveCell {
     std::string look;  // Name eines Looks der Datei
@@ -33,6 +53,8 @@ struct LiveCell {
     /// Nur Flash: der Flash liegt über dem laufenden Look (der weiterläuft und aktiv bleibt), statt ihn zu ersetzen. Wirkt nur
     /// bei Looks mit durchsichtigen Stellen; Ein- und Zurückblendzeit gelten dann als Verlauf der Deckkraft.
     bool flashOverlay{false};
+    /// Farbe der Feldfläche im Live-Fenster (Name aus `kLiveCellColors`); leer = Standardfarbe. Reine Anzeige.
+    std::string color;
 
     [[nodiscard]] bool empty() const noexcept { return look.empty(); }
 };

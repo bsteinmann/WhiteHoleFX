@@ -7,6 +7,7 @@
 // nur über den Player (setLiveCell). Eigene Datei, damit live_panel.cpp klein bleibt.
 #include <QActionGroup>
 #include <QCheckBox>
+#include <QColor>
 #include <QGridLayout>
 #include <QIcon>
 #include <QImage>
@@ -15,9 +16,11 @@
 #include <QPixmap>
 #include <QPushButton>
 #include <QSignalBlocker>
+#include <QStringList>
 #include <QVBoxLayout>
 
 #include <algorithm>
+#include <iterator>
 #include <string>
 #include <utility>
 
@@ -147,6 +150,19 @@ bool LivePanel::setFlashOverlay(int index, bool overlay) {
     return true;
 }
 
+bool LivePanel::setCellColor(int index, const std::string& colorName) {
+    if (player_.cellLook(index) < 0) {
+        return false;
+    }
+    project::LiveCell cell = player_.liveGrid().cells[static_cast<std::size_t>(index)];
+    cell.color = colorName;
+    if (!changeCell(index, cell)) {
+        return false;
+    }
+    refresh();  // die Farbe soll sofort sichtbar sein, nicht erst mit dem nächsten Takt
+    return true;
+}
+
 bool LivePanel::assignLook(int index, const std::string& lookName) {
     const std::vector<project::Look>& looks = player_.looks();
     const auto found = std::find_if(looks.begin(), looks.end(), [&](const project::Look& l) { return l.name == lookName; });
@@ -223,6 +239,25 @@ QMenu* LivePanel::lookMenu(int index) {
     menu->addSeparator();
     const project::Look& look = player_.looks()[static_cast<std::size_t>(lookIndex)];
     const project::LiveCell& cell = player_.liveGrid().cells[static_cast<std::size_t>(index)];
+    // Farbe der Feldfläche: Auswahl aus einer kleinen Palette; der Rand des Feldes bleibt dem Status vorbehalten
+    QMenu* colors = menu->addMenu(tr("Farbe"));
+    auto* colorGroup = new QActionGroup{colors};
+    const auto addColor = [&](const QString& text, const std::string& name, const QColor& swatch) {
+        QPixmap pixmap{16, 16};
+        pixmap.fill(swatch);
+        QAction* action = colors->addAction(QIcon{pixmap}, text);
+        action->setCheckable(true);
+        action->setChecked(cell.color == name);
+        colorGroup->addAction(action);
+        connect(action, &QAction::triggered, this, [this, index, name]() { (void)setCellColor(index, name); });
+    };
+    addColor(tr("Standard"), {}, QColor{QLatin1String("#2d2f36")});
+    const QStringList colorNames{tr("Rot"), tr("Orange"), tr("Gelb"), tr("Grün"), tr("Cyan"), tr("Blau"), tr("Lila"), tr("Rosa")};
+    for (std::size_t i = 0; i < std::size(project::kLiveCellColors); ++i) {
+        const project::LiveCellColor& color = project::kLiveCellColors[i];
+        addColor(colorNames[static_cast<qsizetype>(i)], std::string{color.name}, QColor{QString::fromLatin1(color.hex.data(), static_cast<qsizetype>(color.hex.size()))});
+    }
+    menu->addSeparator();
     const bool flash = cell.trigger == project::LookTrigger::Flash;
     auto* modes = new QActionGroup{menu};
     QAction* toggle = menu->addAction(tr("Umschalten (bleibt an)"));

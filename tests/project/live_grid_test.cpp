@@ -105,6 +105,27 @@ TEST_CASE("livegrid: ältere Dateien ohne Raster bleiben gültig und schreiben k
     CHECK(text.value().find("livegrid") == std::string::npos);
 }
 
+TEST_CASE("livegrid: Feldfarbe wird gelesen, geschrieben und geprüft", "[project][livegrid]") {
+    Library lib;
+    const auto parsed = project::parseProject(
+        kHead + "\nlivegrid 2 2\ncell 1 1 look Nebel flash color red\ncell 1 2 look \"Bunte Welle\" color blue\ncell 2 1 look Nebel\n", lib.registry);
+    REQUIRE(parsed.ok());
+    const LiveGrid& grid = parsed.value().liveGrid;
+    CHECK(grid.cells[0].color == "red");
+    CHECK(grid.cells[1].color == "blue");
+    CHECK(grid.cells[2].color.empty());  // ohne Angabe: Standardfarbe
+    const auto text = project::writeProject(parsed.value());
+    REQUIRE(text.ok());
+    CHECK(text.value().find("cell 1 2 look \"Bunte Welle\" color blue\n") != std::string::npos);
+    CHECK(text.value().find("cell 2 1 look Nebel\n") != std::string::npos);  // keine Farbe, keine Zeile
+    const auto again = project::parseProject(text.value(), lib.registry);
+    REQUIRE(again.ok());
+    CHECK(again.value().liveGrid.cells[0].color == "red");
+    CHECK_FALSE(project::parseProject(kHead + "livegrid 2 2\ncell 1 1 look Nebel color gibtesnicht\n", lib.registry).ok());
+    CHECK(project::liveCellColorHex("blue") == "#2f5fc4");
+    CHECK(project::liveCellColorHex("gibtesnicht").empty());
+}
+
 TEST_CASE("livegrid: Fehlermeldungen", "[project][livegrid]") {
     Library lib;
     const auto bad = [&](const std::string& tail) { return project::parseProject(kHead + tail, lib.registry); };
