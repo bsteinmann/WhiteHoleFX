@@ -73,8 +73,9 @@ Zielverwaltung und ein zweites Ausgabeziel, das nie senden darf. Für den Bühne
    Oberfläche: im Live-Fenster bleiben Editor, Parameter, Looks und Rückgängig frei, die Vorschau des Hauptfensters zeigt
    `workbenchImage`, das Live-Fenster oben ein Bild der Ausgabe. „Vorschau teilen“ gibt es dann nicht (ein
    Zusatzausgang). Tests: `tests/runtime/live_workbench_test.cpp`.
-4. **Speichern aktualisiert Felder:** „Look speichern“ lädt die Felder mit diesem Look nach. Die Wahl sofort oder beim
-   nächsten Umschalten steht im Live-Fenster (Einstellungen), Vorgabe: beim nächsten Umschalten (sicher auf der Bühne).
+4. **Speichern aktualisiert Felder:** „Look speichern“ lädt die Felder mit diesem Look nach. Entscheidung des Nutzers
+   (3.12.): ausschließlich beim nächsten Aufruf, keine Umschalt-Option (sicher auf der Bühne). Das ist bereits so
+   umgesetzt; der laufende Look wird nie ersetzt.
 5. **Doku und Rauchtests** (`docs/studio.md`, `docs/midi.md`, CHANGELOG).
 
 ## 5. Entschieden am 3.12. (vorher offen)
