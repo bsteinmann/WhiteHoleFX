@@ -31,7 +31,10 @@ QString fromStd(const std::string& text) { return QString::fromUtf8(text.data(),
 }  // namespace
 
 void MainWindow::buildLiveWindow() {
-    liveWindow_ = new LiveWindow{this};
+    // Ohne Elternfenster: ein Kindfenster hält das Betriebssystem immer über dem Hauptfenster, hier soll es frei dahinter
+    // und auf einen zweiten Bildschirm wandern können. Es wird mit dem Hauptfenster zusammen aufgeräumt.
+    liveWindow_ = new LiveWindow{nullptr};
+    connect(this, &QObject::destroyed, liveWindow_, &QObject::deleteLater);
     connect(liveWindow_, &LiveWindow::closeRequested, this, [this]() {
         if (liveMode_) {
             leaveLive();
