@@ -373,6 +373,10 @@ QString MainWindow::exerciseLive() {
     if (!livePanel_->setLookFlashIn(0, 0.0) || player_->liveGrid().cells[0].flashInSeconds != 0.0) {
         return QStringLiteral("Live: Die Einblendzeit eines Flash-Looks lässt sich nicht einstellen");
     }
+    livePanel_->refresh();
+    if (!livePanel_->buttonStyle(0).contains(QStringLiteral("#e0443a"))) {
+        return QStringLiteral("Live: ein Flash-Feld hebt sich farblich nicht ab");
+    }
     if (const std::unique_ptr<QMenu> menu{livePanel_->lookMenu(0)}; menu->actions().size() < 6) {
         return QStringLiteral("Live: das Rechtsklick-Menü eines Looks ist unvollständig");
     }
@@ -386,6 +390,10 @@ QString MainWindow::exerciseLive() {
     }
     livePanel_->setUseGo(false);
     (void)livePanel_->setLookTrigger(0, project::LookTrigger::Toggle, std::nullopt);
+    livePanel_->refresh();
+    if (livePanel_->buttonStyle(0).contains(QStringLiteral("#e0443a"))) {
+        return QStringLiteral("Live: ein Umschalt-Feld hat den Flash-Rahmen");
+    }
     if (player_->liveGrid().cells[0].flashInSeconds.has_value()) {
         return QStringLiteral("Live: Umschalten behält die Einblendzeit eines Flash-Looks");
     }
