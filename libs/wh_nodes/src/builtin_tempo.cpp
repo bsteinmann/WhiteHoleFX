@@ -32,7 +32,7 @@ public:
             // Eigenes Tempo: dieser Node tippt oder hält sein eigenes Tempo, unabhängig von der gemeinsamen Uhr. Der Zustand
             // gehört zum Node und beginnt nach einem Look-Wechsel von vorn (wie beim früheren Node Tap Tempo).
             own_.evaluate(context, outputs);
-            outputs.set("count", own_.beats());
+            outputs.set("count", wrapCount(own_.beats(), context.inputs.integer("countUntil", 0)));
             return;
         }
         const values::TempoClock::Snapshot s = clock_->snapshot();
@@ -42,7 +42,7 @@ public:
         outputs.set("pulse", pulse);
         outputs.set("phase", s.phase);
         outputs.set("bpm", s.bpm);
-        outputs.set("count", static_cast<std::int64_t>(s.beat));
+        outputs.set("count", wrapCount(static_cast<std::int64_t>(s.beat), context.inputs.integer("countUntil", 0)));
     }
 
 private:
@@ -64,7 +64,7 @@ std::vector<values::CpuNodeDefinition> tempoNodes(std::shared_ptr<values::TempoC
                              valueOutput("count", "Count", PortType::Integer)},
                             {number("decay", "Pulse decay (s)", 0.25, 0.0, 5.0), choice("source", "Source", kTempoSource, 0),
                              toggle("tap", "Tap (own tempo; each switch on counts)", false),
-                             number("manualBpm", "Fixed tempo (BPM, own tempo; 0 = from taps)", 0.0, 0.0, 300.0)},
+                             number("manualBpm", "Fixed tempo (BPM, own tempo; 0 = from taps)", 0.0, 0.0, 300.0), countUntil()},
                             [clock] { return std::make_unique<TempoKernel>(clock); }));
     return nodes;
 }

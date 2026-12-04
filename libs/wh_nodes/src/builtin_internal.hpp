@@ -231,4 +231,20 @@ ColorRgba adjustColor(const ColorRgba& color, double hueShift, double saturation
 /// Der Node "Color Ramp" (wh.value.colorramp): überblendet zwischen 2 bis 4 Farben.
 values::CpuNodeDefinition colorRampNode();
 
+/// Parameter "Count until" für Nodes mit Ausgang "Count" (Clock, Tempo, Shot): 0 = unbegrenzt zählen, N > 0 = der Zähler läuft
+/// 0 .. N-1 und beginnt dann wieder bei 0. Ohne das wächst der Zähler ewig und ist ab einer gewissen Größe zum Schalten
+/// nicht mehr brauchbar (z. B. "welcher Beat im Takt", "welcher von vier Zuständen").
+inline graph::ParameterDescriptor countUntil() {
+    return integer("countUntil", "Count until (0 = no limit; counts 0 ... N-1, then starts over)", 0, 0.0, 100000.0);
+}
+
+/// Wendet `countUntil` auf einen Zählerstand an (nur für den Ausgang; interne Zähler laufen unverändert weiter).
+[[nodiscard]] inline std::int64_t wrapCount(std::int64_t count, std::int64_t until) {
+    if (until <= 0) {
+        return count;
+    }
+    const std::int64_t wrapped = count % until;
+    return wrapped < 0 ? wrapped + until : wrapped;
+}
+
 }  // namespace whitehole::nodes::detail

@@ -598,3 +598,40 @@ TEST_CASE("Shot: Kurven und neuer Trigger mitten im Lauf") {
     CHECK(lab.number(shot, "progress") == Approx(0.0));
     CHECK(flag(lab, shot, "active"));
 }
+
+TEST_CASE("Count until: Clock, Tempo und Shot zählen 0 bis N-1 und beginnen dann von vorn") {
+    // Clock: 2 Schläge je Sekunde, Frames zu 0,5 s = ein Zählschritt je Frame; bei "Count until" 3: 1, 2, 0, 1, 2, 0 ...
+    Lab lab;
+    const NodeId clock = lab.add("wh.value.clock");
+    lab.feed(clock, "phase");
+    lab.set(clock, "bpm", 120.0);
+    lab.set(clock, "countUntil", std::int64_t{3});
+    std::vector<std::int64_t> counts;
+    for (int frame = 1; frame <= 6; ++frame) {
+        lab.run(0.5 * frame, 0.5);
+        counts.push_back(whole(lab, clock, "count"));
+    }
+    CHECK(counts == std::vector<std::int64_t>{1, 2, 0, 1, 2, 0});
+
+    // 0 = unbegrenzt wie bisher
+    lab.set(clock, "countUntil", std::int64_t{0});
+    lab.run(3.5, 0.5);
+    CHECK(whole(lab, clock, "count") == 7);
+
+    // Shot: vier Auslösungen mit "Count until" 3 ergeben 1, 2, 0, 1; der Wechselausgang folgt weiter dem echten Zählerstand
+    const NodeId shot = lab.add("wh.value.shot");
+    lab.feed(shot, "progress");
+    lab.set(shot, "countUntil", std::int64_t{3});
+    std::vector<std::int64_t> shots;
+    std::vector<bool> flips;
+    for (int i = 0; i < 4; ++i) {
+        lab.set(shot, "trigger", true);
+        lab.run(0.0, 0.125);
+        shots.push_back(whole(lab, shot, "count"));
+        flips.push_back(flag(lab, shot, "flip"));
+        lab.set(shot, "trigger", false);
+        lab.run(0.0, 0.125);
+    }
+    CHECK(shots == std::vector<std::int64_t>{1, 2, 0, 1});
+    CHECK(flips == std::vector<bool>{true, false, true, false});
+}
