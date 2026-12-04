@@ -218,14 +218,12 @@ void DmxMonitorPanel::refresh() {
 void DmxMonitorPanel::changeCellColor(std::uint32_t channel) {
     const int r = static_cast<int>(channel - 1) / kColumns;
     const int c = static_cast<int>(channel - 1) % kColumns;
-    QTableWidgetItem* item = grid_->item(r, c);
-    const QColor initial = item->background().color();
-    const QColor chosen = QColorDialog::getColor(initial.isValid() ? initial : Qt::white, this, tr("Farbe für Kanal %1").arg(channel));
-    if (!chosen.isValid()) {
-        return;  // abgebrochen
-    }
-    colorOverrides_[channel] = chosen;
-    item->setBackground(chosen);
+    const QColor initial = grid_->item(r, c)->background().color();
+    pickDmxCellColor(this, initial.isValid() ? initial : QColor{Qt::white}, tr("Farbe für Kanal %1").arg(channel),
+                     [this, channel, r, c](const QColor& chosen) {
+                         colorOverrides_[channel] = chosen;
+                         grid_->item(r, c)->setBackground(chosen);
+                     });
 }
 
 QString DmxMonitorPanel::exercise() {
@@ -307,6 +305,18 @@ QString DmxMonitorPanel::exercise() {
     delete masterMenu;
     if (!masterMenuOk) {
         return QStringLiteral("DMX-Monitor: Kontextmenü für eine belegte Zelle bietet nicht \"Farbe ändern…\" an");
+    }
+
+    // Farbwahl blockiert nicht: der Dialog ist ein nicht-modaler Kindfenster; "OK" färbt die Zelle, ohne exec().
+    changeCellColor(1);
+    auto* colorDialog = window()->findChild<QColorDialog*>();
+    if (colorDialog == nullptr || colorDialog->isModal()) {
+        return QStringLiteral("DMX-Monitor: \"Farbe ändern\" öffnet keinen nicht-modalen Farbdialog");
+    }
+    colorDialog->setCurrentColor(QColor{10, 20, 30});
+    colorDialog->accept();
+    if (grid_->item(0, 0)->background().color() != QColor{10, 20, 30}) {
+        return QStringLiteral("DMX-Monitor: die gewählte Zellenfarbe wird nicht übernommen");
     }
 
     // Ab hier Kanal 2 statt Kanal 1 verwenden: der obige Trigger hat die echte requestMasterDmx-Verbindung

@@ -3,7 +3,6 @@
 
 #include <QAction>
 #include <QBrush>
-#include <QColorDialog>
 #include <QComboBox>
 #include <QFormLayout>
 #include <QHeaderView>
@@ -221,14 +220,12 @@ void DmxOutputMonitorPanel::refresh() {
 void DmxOutputMonitorPanel::changeCellColor(std::uint32_t channel) {
     const int r = static_cast<int>(channel - 1) / kColumns;
     const int c = static_cast<int>(channel - 1) % kColumns;
-    QTableWidgetItem* item = grid_->item(r, c);
-    const QColor initial = item->background().color();
-    const QColor chosen = QColorDialog::getColor(initial.isValid() ? initial : Qt::white, this, tr("Farbe für Kanal %1").arg(channel));
-    if (!chosen.isValid()) {
-        return;  // abgebrochen
-    }
-    colorOverrides_[channel] = chosen;
-    item->setBackground(chosen);
+    const QColor initial = grid_->item(r, c)->background().color();
+    pickDmxCellColor(this, initial.isValid() ? initial : QColor{Qt::white}, tr("Farbe für Kanal %1").arg(channel),
+                     [this, channel, r, c](const QColor& chosen) {
+                         colorOverrides_[channel] = chosen;
+                         grid_->item(r, c)->setBackground(chosen);
+                     });
 }
 
 QString DmxOutputMonitorPanel::exercise() {
