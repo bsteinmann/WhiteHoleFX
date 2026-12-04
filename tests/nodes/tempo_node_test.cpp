@@ -156,7 +156,7 @@ TEST_CASE("Tap Tempo ist in der Palette ausgeblendet, der Tempo-Node nicht", "[n
     CHECK_FALSE(tempo->hiddenInPalette);
 }
 
-TEST_CASE("Tempo-Node: Count until lässt den Beat-Zähler von vorn beginnen", "[nodes][tempo]") {
+TEST_CASE("Tempo-Node: Count until zählt die Beats 1 bis N und beginnt dann von vorn", "[nodes][tempo]") {
     Lab lab;
     lab.tempo->setFixedBpm(60.0);
     lab.tempo->setSource(values::TempoClock::Source::Fixed);
@@ -170,5 +170,5 @@ TEST_CASE("Tempo-Node: Count until lässt den Beat-Zähler von vorn beginnen", "
         lab.run(static_cast<double>(beat) + 0.1);
         counts.push_back(std::get<std::int64_t>(*lab.store.value(node, "count")));
     }
-    CHECK(counts == std::vector<std::int64_t>{1, 2, 3, 0, 1, 2});
+    CHECK(counts == std::vector<std::int64_t>{2, 3, 4, 1, 2, 3});  // beim sechsten Beat-Wechsel: der wievielte von 4
 }

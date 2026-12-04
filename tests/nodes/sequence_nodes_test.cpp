@@ -600,28 +600,34 @@ TEST_CASE("Shot: Kurven und neuer Trigger mitten im Lauf") {
 }
 
 TEST_CASE("Count until: Clock, Tempo und Shot zählen 0 bis N-1 und beginnen dann von vorn") {
-    // Clock: 2 Schläge je Sekunde, Frames zu 0,5 s = ein Zählschritt je Frame; bei "Count until" 3: 1, 2, 0, 1, 2, 0 ...
+    // Clock: 2 Schläge je Sekunde, Frames zu 0,5 s = ein Zählschritt je Frame; bei "Count until" 3 zählt der Ausgang 1 .. 3:
+    // zu Beginn läuft der erste Takt (1), nach den Frames 2, 3, 1, 2, 3, 1 ...
     Lab lab;
     const NodeId clock = lab.add("wh.value.clock");
     lab.feed(clock, "phase");
     lab.set(clock, "bpm", 120.0);
     lab.set(clock, "countUntil", std::int64_t{3});
+    lab.run(0.0, 0.0);
+    CHECK(whole(lab, clock, "count") == 1);
     std::vector<std::int64_t> counts;
     for (int frame = 1; frame <= 6; ++frame) {
         lab.run(0.5 * frame, 0.5);
         counts.push_back(whole(lab, clock, "count"));
     }
-    CHECK(counts == std::vector<std::int64_t>{1, 2, 0, 1, 2, 0});
+    CHECK(counts == std::vector<std::int64_t>{2, 3, 1, 2, 3, 1});
 
     // 0 = unbegrenzt wie bisher
     lab.set(clock, "countUntil", std::int64_t{0});
     lab.run(3.5, 0.5);
     CHECK(whole(lab, clock, "count") == 7);
 
-    // Shot: vier Auslösungen mit "Count until" 3 ergeben 1, 2, 0, 1; der Wechselausgang folgt weiter dem echten Zählerstand
+    // Shot: vier Auslösungen mit "Count until" 3 ergeben 1, 2, 3, 1 (vor der ersten bleibt es 0); der Wechselausgang folgt weiter
+    // dem echten Zählerstand
     const NodeId shot = lab.add("wh.value.shot");
     lab.feed(shot, "progress");
     lab.set(shot, "countUntil", std::int64_t{3});
+    lab.run(0.0, 0.125);
+    CHECK(whole(lab, shot, "count") == 0);
     std::vector<std::int64_t> shots;
     std::vector<bool> flips;
     for (int i = 0; i < 4; ++i) {
@@ -632,6 +638,6 @@ TEST_CASE("Count until: Clock, Tempo und Shot zählen 0 bis N-1 und beginnen dan
         lab.set(shot, "trigger", false);
         lab.run(0.0, 0.125);
     }
-    CHECK(shots == std::vector<std::int64_t>{1, 2, 0, 1});
+    CHECK(shots == std::vector<std::int64_t>{1, 2, 3, 1});
     CHECK(flips == std::vector<bool>{true, false, true, false});
 }

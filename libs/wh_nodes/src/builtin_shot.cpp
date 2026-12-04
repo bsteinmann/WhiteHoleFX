@@ -93,7 +93,7 @@ public:
         outputs.set("active", running_);
         outputs.set("done", done);
         outputs.set("run", count_ > 0 ? run + 1 : std::int64_t{0});
-        outputs.set("count", wrapCount(count_, in.integer("countUntil", 0)));
+        outputs.set("count", wrapTally(count_, in.integer("countUntil", 0)));
         outputs.set("flip", count_ % 2 == 1);
     }
 
