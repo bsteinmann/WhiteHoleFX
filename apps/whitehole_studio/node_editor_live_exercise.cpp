@@ -105,7 +105,8 @@ QString NodeEditor::exerciseLive() {
 }
 
 /// Zahlen neben den Ports: Schreibweise je Typ, Weitergabe des Werts ans Ende des Kabels (Eingang), Aufräumen,
-/// gebremste Kommazahlen und tatsächliches Zeichnen (eigene kleine Nodes, damit die Namen kurz und der Platz sicher sind).
+/// gebremste Kommazahlen und tatsächliches Zeichnen (eigene kleine Nodes mit einbuchstabigen Namen: der Platz neben dem
+/// Namen hängt von der Schrift ab, und die ist offscreen unter Windows ungewöhnlich breit).
 QString NodeEditor::exerciseLiveNumbers() {
     using Style = LiveDisplay::Style;
     const auto fails = [](const QString& what) { return QStringLiteral("Live-Zahlen: ") + what; };
@@ -174,8 +175,10 @@ QString NodeEditor::exerciseLiveNumbers() {
     // Zeichnen: ein Node mit kurzen Namen; mit Zahl sieht das Bild anders aus als ohne, am Ein- wie am Ausgang.
     graph::NodeDescriptor desc;
     desc.typeId = "test.live";
-    desc.ports = {graph::PortDescriptor{"in", "In", graph::PortType::Integer, graph::PortDirection::Input, false},
-                  graph::PortDescriptor{"count", "Count", graph::PortType::Integer, graph::PortDirection::Output, false}};
+    // Einbuchstabige Namen: Die Zahl bleibt weg, wenn neben dem Namen kein Platz ist, und die Ersatzschrift von Qt
+    // unter Windows (offscreen, ohne Systemschriften) ist so breit, dass schon "Count" (60 px) keinen Platz mehr lässt.
+    desc.ports = {graph::PortDescriptor{"in", "I", graph::PortType::Integer, graph::PortDirection::Input, false},
+                  graph::PortDescriptor{"count", "N", graph::PortType::Integer, graph::PortDirection::Output, false}};
     NodeItem item{NodeId{1}, desc, QStringLiteral("Test")};
     const auto render = [&] {
         QImage image{220, 120, QImage::Format_ARGB32};
@@ -203,11 +206,11 @@ QString NodeEditor::exerciseLiveNumbers() {
             const QFont base = QGuiApplication::font();
             QFont small = base;
             small.setPixelSize(9);
-            return fails(QStringLiteral("die Zahl am Port \"%1\" wird nicht gezeichnet (Schrift %2 %3 pt, \"Count\" %4 px, "
+            return fails(QStringLiteral("die Zahl am Port \"%1\" wird nicht gezeichnet (Schrift %2 %3 pt, \"N\" %4 px, "
                                         "\"12\" bei 9 px %5 px, Node %6 x %7, Text \"%8\")")
                              .arg(QString::fromLatin1(port), base.family())
                              .arg(base.pointSizeF())
-                             .arg(QFontMetrics{base}.horizontalAdvance(QStringLiteral("Count")))
+                             .arg(QFontMetrics{base}.horizontalAdvance(QStringLiteral("N")))
                              .arg(QFontMetrics{small}.horizontalAdvance(QStringLiteral("12")))
                              .arg(item.size().width())
                              .arg(item.size().height())
