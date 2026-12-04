@@ -2,14 +2,17 @@
 //
 // Warum es das gibt: Beim Einstellen von Audio-, LFO- und Mathe-Nodes sieht man sonst nicht, was an den Ausgängen
 // ankommt. Das Hauptfenster ruft refreshLive() nach jedem Frame; der Editor holt die Werte vom Player und gibt sie
-// an die Nodes (Balken) und Kabel (Helligkeit) weiter. Nur Ausgänge von CPU-Nodes haben Werte; Bild-Nodes bleiben
+// an die Nodes (Balken und Zahl am Ausgang), die Eingänge (derselbe Wert am Ende des Kabels: was in den Node
+// hineingeht) und die Kabel (Helligkeit) weiter. Nur Ausgänge von CPU-Nodes haben Werte; Bild-Nodes bleiben
 // unverändert. Ein Gruppen-Kachel zeigt die Werte der Mitglieder an ihren herausgeführten Ausgängen.
 #include <QSettings>
 
 #include <algorithm>
 #include <cmath>
+#include <set>
 #include <string>
 #include <unordered_map>
+#include <utility>
 
 #include "node_editor.hpp"
 
@@ -24,12 +27,25 @@ std::string keyOf(std::uint64_t node, const std::string& port) { return std::to_
 /// Linear nach sRGB (grob), damit die Farbe so aussieht wie auf den LEDs und in der Vorschau.
 double toDisplay(float linear) { return std::sqrt(std::clamp(static_cast<double>(linear), 0.0, 1.0)); }
 
+/// Wie der Wert eines Ports als Zahl geschrieben wird. Trigger bekommen keine: ein Impuls dauert einen Frame und wäre
+/// nicht lesbar (der Balken mit seiner stehenden Spitze zeigt ihn).
+LiveDisplay::Style styleOf(graph::PortType type) {
+    switch (type) {
+        case graph::PortType::Integer: return LiveDisplay::Style::Integer;
+        case graph::PortType::Boolean: return LiveDisplay::Style::Boolean;
+        case graph::PortType::Scalar: return LiveDisplay::Style::Scalar;
+        default: return LiveDisplay::Style::None;
+    }
+}
+
 LiveDisplay displayOf(const runtime::LiveSignal& signal, graph::PortType type, runtime::LiveRange& range) {
     LiveDisplay display;
     switch (signal.kind) {
         case runtime::LiveSignalKind::Number:
             display.kind = LiveDisplay::Kind::Level;
             display.level = range.update(signal.number);
+            display.number = signal.number;
+            display.style = styleOf(type);
             break;
         case runtime::LiveSignalKind::Bars: {
             display.kind = LiveDisplay::Kind::Bars;
@@ -40,7 +56,6 @@ LiveDisplay displayOf(const runtime::LiveSignal& signal, graph::PortType type, r
                 peak = std::max(peak, display.bars[i]);
             }
             display.level = peak;
-            (void)type;
             break;
         }
         case runtime::LiveSignalKind::Monitor:
@@ -107,6 +122,25 @@ void NodeEditor::clearLive() {
     }
 }
 
+void NodeEditor::feedLiveInputs() {
+    // Ein Eingang zeigt dieselbe Anzeige wie der Ausgang am anderen Ende seines Kabels.
+    std::set<std::pair<const NodeItem*, std::string>> fed;
+    for (const WireItem* wire : wires_) {
+        const PortSlot* source = wire->fromNode()->findPort(wire->fromKey());
+        if (source != nullptr && source->live.kind != LiveDisplay::Kind::None) {
+            wire->targetNode()->setLive(wire->toKey(), source->live);
+            fed.emplace(wire->targetNode(), wire->toKey());
+        }
+    }
+    for (const auto& entry : nodes_) {
+        for (const PortSlot& port : entry.second->ports()) {
+            if (!port.output && port.live.kind != LiveDisplay::Kind::None && fed.count({entry.second, port.key}) == 0) {
+                entry.second->setLive(port.key, LiveDisplay{});
+            }
+        }
+    }
+}
+
 void NodeEditor::refreshLive() {
     if (!liveEnabled_) {
         return;
@@ -144,6 +178,7 @@ void NodeEditor::refreshLive() {
             item->setLive(port.key, displayOf(*found->second, port.type, liveRanges_[id]));
         }
     }
+    feedLiveInputs();
     liveShown_ = true;
     for (WireItem* wire : wires_) {
         wire->syncLive();

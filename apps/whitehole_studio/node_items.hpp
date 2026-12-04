@@ -53,10 +53,15 @@ inline constexpr double kNodeTitleHeight = 26.0;
 inline constexpr double kNodeRowHeight = 22.0;
 
 /// Was ein Ausgang gerade liefert (Live-Anzeige): ein Pegelbalken, 32 Balken (Spektrum, Welle) oder eine Farbe.
-/// `level` (0..1) gilt für alle Arten und färbt auch das Kabel.
+/// `level` (0..1) gilt für alle Arten und färbt auch das Kabel. `number` ist der echte Wert (nicht auf 0..1 gedehnt),
+/// `style` sagt, wie er als Zahl geschrieben wird (None = keine Zahl, zum Beispiel bei Triggern, Farben, Spektren).
+/// Eingänge bekommen eine Kopie der Anzeige ihres Ausgangs, damit man sieht, was in den Node hineingeht.
 struct LiveDisplay {
     enum class Kind { None, Level, Bars, Color };
+    enum class Style { None, Integer, Boolean, Scalar };
     Kind kind{Kind::None};
+    Style style{Style::None};
+    double number{0.0};
     float level{0.0F};
     std::array<float, 32> bars{};
     QColor color;
@@ -92,12 +97,18 @@ struct PortSlot {
     std::uint64_t realNode{0};
     std::string realKey;
     LiveDisplay live;
+    std::int64_t numberAtMs{0};  // wann `live.number` zuletzt übernommen wurde (Zahlen mit Komma erneuern sich nur ~8-mal je Sekunde)
     WireFit fit{WireFit::Off};
 };
 
-/// Zeichnet die Live-Anzeige eines Ausgangs (Balken, Spektrum, Farbstreifen) unter oder hinter seinem Namen;
-/// `width` ist die Breite des Namensfelds. Eingänge und Ausgänge ohne Live-Wert zeichnet es nicht.
-void drawPortLive(QPainter* painter, const PortSlot& port, double width);
+/// Die Zahl, wie sie neben einem Port steht: ganze Zahlen ohne Komma, Schalter als 0 oder 1, Kommazahlen mit so vielen
+/// Stellen, dass die Anzeige schmal bleibt. Leer, wenn `style` None ist.
+[[nodiscard]] QString formatLiveNumber(double value, LiveDisplay::Style style);
+
+/// Zeichnet die Live-Anzeige eines Ports (Balken, Farbstreifen unter dem Namen, dazu der Wert als Zahl daneben);
+/// `width` ist die Breite des Namensfelds, `nameWidth` die tatsächliche Breite des Namens (dahinter steht die Zahl).
+/// Ports ohne Live-Wert zeichnet es nicht. Ausgänge und Eingänge (mit der Anzeige des angeschlossenen Ausgangs).
+void drawPortLive(QPainter* painter, const PortSlot& port, double width, double nameWidth);
 
 class NodeItem : public QGraphicsItem {
 public:
@@ -159,6 +170,8 @@ public:
     [[nodiscard]] const MonitorDisplay& monitor() const noexcept { return monitor_; }
     /// Pegel 0..1 am Ausgang oder -1, wenn dort nichts Live anliegt.
     [[nodiscard]] float liveLevel(const std::string& portKey) const;
+    /// Die Zahl, die neben dem Port steht (leer = keine).
+    [[nodiscard]] QString liveText(const std::string& portKey) const;
 
     /// Markiert den Ausgang, der auf die LEDs abgetastet wird (Orange).
     void setTargetKey(std::optional<std::string> key);
@@ -227,6 +240,9 @@ public:
     [[nodiscard]] const NodeItem* fromNode() const noexcept { return from_; }
     [[nodiscard]] const NodeItem* toNode() const noexcept { return to_; }
     [[nodiscard]] const std::string& fromKey() const noexcept { return fromKey_; }
+    [[nodiscard]] const std::string& toKey() const noexcept { return toKey_; }
+    /// Der Node am Eingang (der Editor gibt ihm die Live-Anzeige des Ausgangs weiter).
+    [[nodiscard]] NodeItem* targetNode() const noexcept { return to_; }
     /// Pegel der Live-Anzeige 0..1 oder -1 (nichts Live).
     [[nodiscard]] float liveLevel() const noexcept { return live_; }
     /// Zieht das Kabel an die aktuellen Port-Positionen nach.

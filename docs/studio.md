@@ -153,6 +153,14 @@ eines Reglers oder des Mikrofons sofort sieht:
 
 - **Zahl, Schalter, Trigger:** schmaler Balken unter dem Namen des Ausgangs. Werte von 0 bis 1 zeigen direkt
   ihren Wert; größere oder negative Werte weiten den Bereich auf, der danach langsam wieder auf 0 bis 1 zurückfällt.
+- **Genauer Wert als Zahl:** vor dem Namen des Ausgangs steht der Wert selbst, nicht nur der Balken, zum Beispiel der
+  Zähler „Count“ (1, 2, 3 …) oder ein LFO (0.42). Ganze Zahlen stehen ohne Komma, Schalter als 0 oder 1, Kommazahlen mit
+  zwei Stellen (ab 100 eine, ab 1000 keine) und erneuern sich etwa achtmal je Sekunde, damit sie lesbar bleiben. Trigger,
+  Farben, Spektren und Wellen haben keine Zahl (ein Trigger dauert nur einen Frame; sein Balken bleibt kurz stehen).
+- **Eingänge:** was durch ein Kabel in einen Node hineingeht, steht am Eingang, mit Balken und Zahl wie am Ausgang am
+  anderen Ende des Kabels. Das ist der Wert vor einer eventuellen Umwandlung (ein Schalter an einem Zahlenfeld zeigt 0 oder 1).
+  Eingänge ohne Kabel (nur ein eingestellter Parameter) und Bild-Eingänge zeigen nichts. Ist der Name eines Ports so lang,
+  dass die Zahl nicht mehr neben ihn passt, bleibt die Zahl weg und der Balken zeigt den Wert weiter.
 - **Spektrum und Wellenform:** ein eigener Anzeigestreifen unten im Node (siehe unten), nicht mehr hinter dem Namen.
 - **Farbe:** ein Farbstreifen.
 - **Kabel:** je höher der Pegel, desto heller, dicker und mit Schein; ohne Signal gedämpft. Ein ausgewähltes Kabel
@@ -170,7 +178,7 @@ Bild-Nodes (GPU) zeigen nichts, und ein Rechen-Node, den niemand verbraucht, wir
 auch nichts. Zugeklappte Gruppen zeigen die Pegel an ihren herausgeführten Ausgängen. Abschalten unter
 **Ansicht → Pegel im Editor** (die Einstellung bleibt erhalten).
 
-Die CI prüft mit `--exercise` auch das Abdunkeln beim Kabelziehen und den Anzeigestreifen (Node wird höher, Balken, markierter Bereich, Welle, Aufräumen). Außerdem prüft sie den Editor: Zwei Nodes anlegen, ein Kabel auf dem Weg der Maus
+Die CI prüft mit `--exercise` auch das Abdunkeln beim Kabelziehen, den Anzeigestreifen (Node wird höher, Balken, markierter Bereich, Welle, Aufräumen) und die Zahlen an Ein- und Ausgängen (Schreibweise, Weitergabe ans Kabelende, Bremse für Kommazahlen, Zeichnen). Außerdem prüft sie den Editor: Zwei Nodes anlegen, ein Kabel auf dem Weg der Maus
 ziehen (Treffer auf Ports), verschieben, Kabel und Nodes wieder löschen.
 
 ## Layout-Editor

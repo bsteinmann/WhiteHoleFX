@@ -2,12 +2,14 @@
 //
 // Setzt Werte von Hand an einen Ausgang (ohne laufende Wiedergabe), prüft, dass das Kabel folgt, die Spitze
 // stehen bleibt, alle drei Zeichenarten malen und das Aufräumen alles zurücknimmt; danach der Anzeigestreifen
-// der Audio-Nodes (exerciseMonitor).
+// der Audio-Nodes (exerciseMonitor) und die Zahlen an Aus- und Eingängen (exerciseLiveNumbers).
 #include <QGraphicsScene>
 #include <QImage>
 #include <QPainter>
 
+#include <chrono>
 #include <cmath>
+#include <thread>
 
 #include "node_editor.hpp"
 
@@ -92,7 +94,112 @@ QString NodeEditor::exerciseLive() {
         return QStringLiteral("Live-Anzeige: nach dem Aufräumen sieht das Bild anders aus");
     }
     const QString monitor = exerciseMonitor();
-    return monitor.isEmpty() ? exerciseWireFit() : monitor;
+    if (!monitor.isEmpty()) {
+        return monitor;
+    }
+    const QString numbers = exerciseLiveNumbers();
+    return numbers.isEmpty() ? exerciseWireFit() : numbers;
+}
+
+/// Zahlen neben den Ports: Schreibweise je Typ, Weitergabe des Werts ans Ende des Kabels (Eingang), Aufräumen,
+/// gebremste Kommazahlen und tatsächliches Zeichnen (eigene kleine Nodes, damit die Namen kurz und der Platz sicher sind).
+QString NodeEditor::exerciseLiveNumbers() {
+    using Style = LiveDisplay::Style;
+    const auto fails = [](const QString& what) { return QStringLiteral("Live-Zahlen: ") + what; };
+    if (formatLiveNumber(7.0, Style::Integer) != QStringLiteral("7") ||
+        formatLiveNumber(7.6, Style::Integer) != QStringLiteral("8") ||
+        formatLiveNumber(2.0, Style::Boolean) != QStringLiteral("1") ||
+        formatLiveNumber(0.0, Style::Boolean) != QStringLiteral("0") ||
+        formatLiveNumber(0.5, Style::Scalar) != QStringLiteral("0.50") ||
+        formatLiveNumber(-0.25, Style::Scalar) != QStringLiteral("-0.25") ||
+        formatLiveNumber(123.456, Style::Scalar) != QStringLiteral("123.5") ||
+        formatLiveNumber(1234.6, Style::Scalar) != QStringLiteral("1235") || !formatLiveNumber(1.0, Style::None).isEmpty()) {
+        return fails(QStringLiteral("Schreibweise stimmt nicht"));
+    }
+
+    clearLive();
+    WireItem* wire = wires_.empty() ? nullptr : wires_.front();
+    NodeItem* source = nullptr;
+    for (const auto& entry : nodes_) {
+        if (wire != nullptr && entry.second == wire->fromNode()) {
+            source = entry.second;
+        }
+    }
+    if (wire != nullptr && source != nullptr) {
+        NodeItem* target = wire->targetNode();
+        const std::string key = wire->fromKey();
+        const std::string inKey = wire->toKey();
+        LiveDisplay count;
+        count.kind = LiveDisplay::Kind::Level;
+        count.style = Style::Integer;
+        count.number = 42.0;
+        count.level = 0.5F;
+        source->setLive(key, count);
+        feedLiveInputs();
+        if (source->liveText(key) != QStringLiteral("42") || target->liveText(inKey) != QStringLiteral("42")) {
+            return fails(QStringLiteral("der Wert kommt nicht am Eingang am Ende des Kabels an"));
+        }
+        source->setLive(key, LiveDisplay{});
+        feedLiveInputs();
+        if (!target->liveText(inKey).isEmpty() || target->liveLevel(inKey) >= 0.0F) {
+            return fails(QStringLiteral("der Eingang behält den Wert, obwohl der Ausgang nichts mehr liefert"));
+        }
+
+        // Kommazahlen erneuern sich nur ein paar Mal je Sekunde: ein Wert gleich nach dem ersten bleibt aus, später gilt er.
+        LiveDisplay scalar;
+        scalar.kind = LiveDisplay::Kind::Level;
+        scalar.style = Style::Scalar;
+        scalar.number = 0.25;
+        source->setLive(key, scalar);
+        scalar.number = 0.75;
+        source->setLive(key, scalar);
+        if (source->liveText(key) != QStringLiteral("0.25")) {
+            return fails(QStringLiteral("Kommazahl wird nicht gebremst (") + source->liveText(key) + QLatin1Char(')'));
+        }
+        std::this_thread::sleep_for(std::chrono::milliseconds{150});
+        source->setLive(key, scalar);
+        if (source->liveText(key) != QStringLiteral("0.75")) {
+            return fails(QStringLiteral("Kommazahl erneuert sich nach der Pause nicht (") + source->liveText(key) + QLatin1Char(')'));
+        }
+        liveShown_ = true;  // von Hand gesetzte Werte: clearLive() räumt nur auf, wenn der Editor Live-Werte zeigt
+        clearLive();
+        if (!source->liveText(key).isEmpty() || wire->liveLevel() >= 0.0F) {
+            return fails(QStringLiteral("Aufräumen lässt Reste stehen"));
+        }
+    }
+
+    // Zeichnen: ein Node mit kurzen Namen; mit Zahl sieht das Bild anders aus als ohne, am Ein- wie am Ausgang.
+    graph::NodeDescriptor desc;
+    desc.typeId = "test.live";
+    desc.ports = {graph::PortDescriptor{"in", "In", graph::PortType::Integer, graph::PortDirection::Input, false},
+                  graph::PortDescriptor{"count", "Count", graph::PortType::Integer, graph::PortDirection::Output, false}};
+    NodeItem item{NodeId{1}, desc, QStringLiteral("Test")};
+    const auto render = [&] {
+        QImage image{220, 120, QImage::Format_ARGB32};
+        image.fill(Qt::black);
+        QPainter painter{&image};
+        QGraphicsScene scene;
+        scene.addItem(&item);
+        scene.render(&painter, QRectF{0, 0, 220, 120}, item.sceneBoundingRect());
+        scene.removeItem(&item);
+        return image;
+    };
+    const QImage plain = render();
+    for (const char* port : {"count", "in"}) {
+        LiveDisplay bar;
+        bar.kind = LiveDisplay::Kind::Level;
+        bar.level = 0.5F;
+        item.setLive(port, bar);
+        const QImage barOnly = render();
+        bar.style = Style::Integer;
+        bar.number = 12.0;
+        item.setLive(port, bar);
+        if (render() == barOnly) {
+            return fails(QStringLiteral("die Zahl am Port \"") + QString::fromLatin1(port) + QStringLiteral("\" wird nicht gezeichnet"));
+        }
+        item.clearLive();
+    }
+    return render() == plain ? QString{} : fails(QStringLiteral("nach dem Aufräumen sieht das Bild anders aus"));
 }
 
 /// Kabel ziehen: passende Ports bleiben hell, Umwandlungen sind dezenter, unpassende dunkel, Aufräumen nimmt alles zurück.
