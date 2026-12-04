@@ -92,7 +92,7 @@ TEST_CASE("Eine Strukturänderung baut eine neue Pipeline und gibt die alte frei
 
     // Der Parameterpuffer hat die neue Größe, der alte ist freigegeben.
     CHECK(parametersOf(fx).size() == sizeAfter);
-    CHECK(fx.device.liveBufferCount() == 2U);  // Frame-Daten + Parameter
+    CHECK(fx.device.liveBufferCount() == 3U);  // Frame-Daten + Parameter + wh_assets
 }
 
 TEST_CASE("Bleibt die Parametergröße gleich, behält die Stage ihren Parameterpuffer") {
@@ -112,7 +112,7 @@ TEST_CASE("Bleibt die Parametergröße gleich, behält die Stage ihren Parameter
 
     CHECK(fx.lastDispatch().pipeline != before);
     CHECK(bufferAt(fx.lastDispatch(), 0, 1) == params);
-    CHECK(fx.device.liveBufferCount() == 2U);
+    CHECK(fx.device.liveBufferCount() == 3U);  // Frame-Daten + Parameter + wh_assets
 }
 
 TEST_CASE("Die alte Struktur zurückzubauen erzeugt wieder eine Pipeline, kein Leck") {
@@ -127,7 +127,7 @@ TEST_CASE("Die alte Struktur zurückzubauen erzeugt wieder eine Pipeline, kein L
 
     CHECK(fx.stage->stats().pipelinesBuilt == 3U);
     CHECK(fx.device.livePipelineCount() == 1U);
-    CHECK(fx.device.liveBufferCount() == 2U);
+    CHECK(fx.device.liveBufferCount() == 2U);  // Frame-Daten + Parameter (wh_assets entsteht erst beim ersten Frame)
 }
 
 TEST_CASE("Ein Compilerfehler lässt die letzte gute Ausgabe weiterlaufen") {
@@ -198,7 +198,7 @@ TEST_CASE("Scheitert der Pipeline-Bau, bleibt die alte Pipeline aktiv") {
 
     CHECK(fx.device.isPipelineAlive(good));
     CHECK(fx.device.livePipelineCount() == 1U);
-    CHECK(fx.device.liveBufferCount() == 2U);
+    CHECK(fx.device.liveBufferCount() == 3U);  // Frame-Daten + Parameter + wh_assets
     fx.render(1.0);
     CHECK(fx.lastDispatch().pipeline == good);
 
@@ -247,7 +247,7 @@ TEST_CASE("Scheitert der neue Parameterpuffer, bleibt der alte Zustand vollstän
 
     CHECK(fx.device.livePipelineCount() == 1U);
     CHECK(fx.device.isPipelineAlive(good));
-    CHECK(fx.device.liveBufferCount() == 2U);
+    CHECK(fx.device.liveBufferCount() == 3U);  // Frame-Daten + Parameter + wh_assets
     fx.render(1.0);
     CHECK(fx.lastDispatch().pipeline == good);
     CHECK(fx.stage->stats().pipelinesBuilt == 1U);

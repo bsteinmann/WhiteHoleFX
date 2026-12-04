@@ -88,14 +88,14 @@ TEST_CASE("Ohne Graph zeichnet record nichts auf") {
     CHECK(fx.stage->stats().framesRecorded == 0U);
 }
 
-TEST_CASE("Ein Frame ist ein Dispatch mit drei Bindungen") {
+TEST_CASE("Ein Frame ist ein Dispatch mit vier Bindungen") {
     StageFixture fx{Extent3{16, 8, 1}};
     REQUIRE(fx.stage->setGraph(fx.lab.graph).ok());
     fx.render(1.0);
 
     REQUIRE(fx.device.dispatches().size() == 1U);
     const auto& dispatch = fx.lastDispatch();
-    REQUIRE(dispatch.bindings.size() == 3U);
+    REQUIRE(dispatch.bindings.size() == 4U);  // Frame, Parameter, wh_assets, Bild
     CHECK(dispatch.pipeline.value() != 0U);
     CHECK(fx.device.isPipelineAlive(dispatch.pipeline));
 

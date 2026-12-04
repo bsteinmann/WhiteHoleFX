@@ -101,7 +101,7 @@ Result<std::string> expandSnippet(std::string_view body, const SnippetBindings& 
             continue;
         }
         if (name != "in" && name != "param" && name != "phase" && name != "spectrum" && name != "text" &&
-            name != "textlen" && name != "shape" && name != "shapelen") {
+            name != "textlen" && name != "shape" && name != "shapelen" && name != "mesh") {
             return invalid("unbekannter Platzhalter '@" + std::string{name} + "'");
         }
         if (nameEnd >= body.size() || body[nameEnd] != '(') {
@@ -128,7 +128,8 @@ Result<std::string> expandSnippet(std::string_view body, const SnippetBindings& 
                 return value;
             }
             result += value.value();
-        } else if (name == "param" || name == "text" || name == "textlen" || name == "shape" || name == "shapelen") {
+        } else if (name == "param" || name == "text" || name == "textlen" || name == "shape" || name == "shapelen" ||
+                   name == "mesh") {
             const std::string_view key = trim(args);
             if (key.empty()) {
                 return invalid("@" + std::string{name} + " ohne Schlüssel");
@@ -137,6 +138,7 @@ Result<std::string> expandSnippet(std::string_view body, const SnippetBindings& 
                                  : name == "text"     ? bindings.text
                                  : name == "textlen"  ? bindings.textLength
                                  : name == "shape"    ? bindings.shape
+                                 : name == "mesh"     ? bindings.mesh
                                                       : bindings.shapeLength;
             if (!resolve) {
                 return invalid("@" + std::string{name} + " wird hier nicht unterstützt");

@@ -146,7 +146,7 @@ msgstr "%1 (не знайдено)"
 msgid "%1 Fixtures importiert."
 msgstr "Введено %1 фікстур."
 
-#: parameter_file_editor.cpp:34
+#: parameter_file_editor.cpp:35
 msgid "%1 KB"
 msgstr "%1 КБ"
 
@@ -430,11 +430,15 @@ msgstr "3D-матриця"
 msgid "3D-Matrix 4x4x4"
 msgstr "3D-матриця 4x4x4"
 
+#: node_info_texts.cpp:149
+msgid "3D-Modell aus einer OBJ- oder STL-Datei. Auf einem LED-Würfel als Hülle oder Volumen, auf einer flachen Matrix als schattierte Ansicht von vorn. Füllung aus einer Farbe oder vom Eingang „Fill“ (jeder Generator, an der 3D-Stelle abgefragt). Größe, Lage, Drehung um drei Achsen und fortlaufendes Drehen einstellbar. Die Datei wird ins Projekt übernommen."
+msgstr "3D-модель з файлу OBJ або STL. На LED-кубі як оболонка або об’єм, на пласкій матриці як затінений вигляд спереду. Заливка кольором або з входу «Fill» (будь-який генератор, у 3D-позиції). Розмір, положення, обертання навколо трьох осей і безперервне обертання налаштовуються. Файл вбудовується в проєкт."
+
 #: preview_widget.cpp:73
 msgid "3D: ziehen = drehen · Rechtsklick oder Umschalt+Ziehen = verschieben · Rad = Zoom · Doppelklick = Zoom zurücksetzen"
 msgstr "3D: тягнути = обертати · правий клік або Shift+тягнути = переміщувати · колесо = масштаб · подвійний клік = скинути масштаб"
 
-#: parameter_file_editor.cpp:71
+#: parameter_file_editor.cpp:80
 msgid ";;Alle Dateien (*)"
 msgstr ";;Усі файли (*)"
 
@@ -1014,7 +1018,7 @@ msgstr "Кабель починається з цього боку, а не з �
 msgid "Das Kabel läuft ohne Rücksprung von Ring zu Ring: unten vorwärts, den nächsten Ring rückwärts ..."
 msgstr "Кабель переходить від кільця до кільця без повернення: нижнє вперед, наступне назад ..."
 
-#: node_info_texts.cpp:185
+#: node_info_texts.cpp:187
 msgid "Das Pong-Spiel als Rechen-Node: Ball, Schläger, Punkte und Treffer als Werte. Computer oder Eingang spielen, auch im Takt der Musik. Gezeichnet wird es von „Pong Display“."
 msgstr "Гра Pong як обчислювальний вузол: м'яч, ракетки, рахунок і удари як значення. Грає комп'ютер або вхід, також у такт музики. Малює її «Pong Display»."
 
@@ -1038,11 +1042,11 @@ msgstr "Минулого разу студію закрито неправиль
 msgid "Das Testbild ersetzt den Effekt in der Vorschau und, wenn „Ausgabe senden“ an ist, auch auf den LEDs. Es wird nicht im Projekt gespeichert.\n\nAchtung: Weiß und Farbe leuchten mit voller Helligkeit. Prüfe vorher, ob die Netzteile die ganze Wand auf 100 % tragen."
 msgstr "Тестове зображення замінює ефект у попередньому перегляді, а коли «Надсилати вивід» увімкнено, то й на LED. У проєкті воно не зберігається.\n\nУвага: білий і кольори світять на повну яскравість. Спершу переконайтеся, що блоки живлення витримують усю стіну на 100 %."
 
-#: parameter_file_editor.cpp:70 parameter_file_editor.cpp:78 parameter_file_editor.cpp:82
+#: parameter_file_editor.cpp:79 parameter_file_editor.cpp:87 parameter_file_editor.cpp:91
 msgid "Datei laden"
 msgstr "Завантажити файл"
 
-#: parameter_file_editor.cpp:55
+#: parameter_file_editor.cpp:64
 msgid "Datei laden …"
 msgstr "Завантажити файл …"
 
@@ -1078,11 +1082,11 @@ msgstr "Видалити Look «%1»?"
 msgid "Den aktuellen Effekt als Look in die Liste legen (Strg+L)"
 msgstr "Додати поточний ефект до списку як Look (Ctrl+L)"
 
-#: parameter_file_editor.cpp:60
+#: parameter_file_editor.cpp:69
 msgid "Den eingebauten Standardinhalt wiederherstellen."
 msgstr "Відновити вбудований стандартний вміст."
 
-#: node_info_texts.cpp:159
+#: node_info_texts.cpp:161
 msgid "Der Ausgang: Was hier ankommt, wird auf die LEDs gesendet. Mit „Mode“ in einen Bereich skalieren oder als Fenster ausschneiden, plus Helligkeit."
 msgstr "Вихід: усе, що сюди надходить, надсилається на LED. Через «Mode» масштабується в область або вирізається як вікно, плюс яскравість."
 
@@ -1142,15 +1146,15 @@ msgstr "Cuelist працює й сам перемикає Look. Спершу н�
 msgid "Die DMX-Nodes im Projekt lesen ihre Werte aus dem Empfang. Standard-Ports sind 6454 (Art-Net) und 5568 (sACN); nur ändern, wenn ein anderes Programm sie belegt. Nach der Installation ist der Empfang aus; unter Windows fragt die Firewall beim ersten Einschalten nach."
 msgstr "DMX-ноди в проєкті читають свої значення з приймання. Стандартні порти: 6454 (Art-Net) і 5568 (sACN); змінюйте лише якщо їх займає інша програма. Після встановлення приймання вимкнене; у Windows брандмауер запитає при першому вмиканні."
 
-#: parameter_file_editor.cpp:83
+#: parameter_file_editor.cpp:92
 msgid "Die Datei ist zu groß (höchstens %1 MB)."
 msgstr "Файл завеликий (щонайбільше %1 МБ)."
 
-#: parameter_file_editor.cpp:78
+#: parameter_file_editor.cpp:87
 msgid "Die Datei lässt sich nicht öffnen:\n%1"
 msgstr "Не вдається відкрити файл:\n%1"
 
-#: parameter_file_editor.cpp:89
+#: parameter_file_editor.cpp:99
 msgid "Die Datei wurde nicht übernommen:\n%1"
 msgstr "Файл не завантажено:\n%1"
 
@@ -1198,7 +1202,7 @@ msgstr "Нова мова діятиме після перезапуску White
 msgid "Die unten gewählten Fixtures; alle anderen bleiben dunkel."
 msgstr "Прилади, вибрані нижче; решта залишаються темними."
 
-#: node_info_texts.cpp:193
+#: node_info_texts.cpp:195
 msgid "Die vergangene Zeit in Sekunden, mit Tempo-Faktor und Versatz. Zum Antreiben von Bewegungen."
 msgstr "Минулий час у секундах, з коефіцієнтом темпу та зсувом. Для керування рухом."
 
@@ -1314,7 +1318,7 @@ msgstr "Голова біжить уздовж вибраної осі, за н�
 msgid "Ein Look ist ein fertiger Effekt (vom Generator bis zum Ausgang). Speichere deine Effekte hier und rufe sie im Live-Modus mit einem Klick ab."
 msgstr "Look — це готовий ефект (від генератора до виходу). Зберігайте тут свої ефекти й викликайте їх у режимі Live одним кліком."
 
-#: node_info_texts.cpp:187
+#: node_info_texts.cpp:189
 msgid "Ein Trigger startet einen Durchlauf von 0 nach 1, im Tempo der Musik (Schläge oder gemessener Abstand der Trigger, mit „Global tempo“ das der gemeinsamen Tempo-Uhr). Mehrfach wiederholbar. Mit Map auf Radius, Position oder Helligkeit legen."
 msgstr "Тригер запускає прохід від 0 до 1 у темпі музики (долі або виміряний інтервал між тригерами, із «Global tempo» — темп спільного годинника). Можна повторювати кілька разів. Через Map подайте його на радіус, позицію або яскравість."
 
@@ -1350,7 +1354,7 @@ msgstr "Бокс (прямокутник або паралелепіпед) з �
 msgid "Eine Einführung in die Bedienung, in der gewählten Sprache"
 msgstr "Вступ до роботи з програмою обраною мовою"
 
-#: node_info_texts.cpp:167
+#: node_info_texts.cpp:169
 msgid "Eine Farbe als Wert, mit Farbton-Verschiebung, Sättigung und Helligkeit. Speist Farb-Eingänge anderer Nodes."
 msgstr "Колір як значення, зі зсувом відтінку, насиченістю та яскравістю. Живить колірні входи інших нод."
 
@@ -1378,7 +1382,7 @@ msgstr "Спіраль (геліс) з однієї чи кількох нито
 msgid "Eine einfarbige Fläche. Der einfachste Generator, gut als Hintergrund oder Test."
 msgstr "Однокольорова поверхня. Найпростіший генератор, добре підходить як тло або для тесту."
 
-#: node_info_texts.cpp:181
+#: node_info_texts.cpp:183
 msgid "Eine feste Zahl. Praktisch, um mehrere Parameter mit demselben Wert zu speisen."
 msgstr "Фіксоване число. Зручно, щоб живити кілька параметрів одним значенням."
 
@@ -1410,7 +1414,7 @@ msgstr "З’єднати вхід із новим нодом"
 msgid "Eingang: %1"
 msgstr "Вхід: %1"
 
-#: parameter_file_editor.cpp:35
+#: parameter_file_editor.cpp:36
 msgid "Eingebettet (%1)"
 msgstr "Вбудовано (%1)"
 
@@ -1562,7 +1566,7 @@ msgstr "Кольорові точки перед нодами в палітрі:
 msgid "Farbreihenfolge"
 msgstr "Порядок кольорів"
 
-#: node_info_texts.cpp:169
+#: node_info_texts.cpp:171
 msgid "Farbverlauf aus bis zu vier Farben. „Position“ wählt die Stelle, oder er läuft von selbst im eingestellten Tempo. „Mode“ legt fest, was am Ende passiert: Pendulum kehrt um, Loop springt zurück zum Anfang. Mit „Hard steps“ springt er wie ein Sequencer statt zu überblenden. „Advance“ schaltet per Taster einen Schritt weiter, unabhängig von Position/Tempo, immer hart."
 msgstr "Градієнт з до чотирьох кольорів. «Position» вибирає точку, або він рухається сам у заданому темпі. «Mode» визначає, що відбувається в кінці: Pendulum розвертається, Loop повертається до початку. З «Hard steps» він перескакує, як секвенсор, замість переходу. «Advance» перемикає на крок кнопкою, незалежно від позиції/темпу, завжди різко."
 
@@ -1802,7 +1806,7 @@ msgstr "Вибраний нод"
 msgid "Gewählter Node: nur der Node, den du im Editor gewählt hast, und angeheftete Nodes. Alle Nodes: jede Gruppe, aufgeklappt nur die des gewählten und der angehefteten Nodes."
 msgstr "Вибраний нод: лише нод, вибраний у редакторі, та закріплені ноди. Усі ноди: кожна група, розгорнута лише для вибраного та закріплених нод."
 
-#: node_info_texts.cpp:191
+#: node_info_texts.cpp:193
 msgid "Glättet einen Wert: Er folgt dem Eingang mit einer Zeitkonstante, statt zu springen."
 msgstr "Згладжує значення: воно слідує за входом із постійною часу, замість того щоб стрибати."
 
@@ -1902,7 +1906,7 @@ msgstr "Залишає цей нод у вікні, навіть якщо в р�
 msgid "Höhe"
 msgstr "Висота"
 
-#: node_info_texts.cpp:173
+#: node_info_texts.cpp:175
 msgid "Hüllkurve (ADSR): Aus einem Schalter wird ein weicher Verlauf mit Attack, Decay, Sustain und Release. Auch als Einzelimpuls."
 msgstr "Огинаюча (ADSR): із перемикача робить м'який перебіг з Attack, Decay, Sustain і Release. Також як одиночний імпульс."
 
@@ -2030,7 +2034,7 @@ msgstr "Немає DMX-вузлів виходу у проєкті"
 msgid "Keine DMX-Wert-Nodes im Projekt"
 msgstr "Немає DMX-вузлів значень у проєкті"
 
-#: parameter_file_editor.cpp:32
+#: parameter_file_editor.cpp:33
 msgid "Keine Datei geladen"
 msgstr "Файл не завантажено"
 
@@ -2162,19 +2166,19 @@ msgstr "Світні LED з м'яким сяйвом, кольори додаю�
 msgid "Liest die gemeinsame Tempo-Uhr des Programms: Beat, Pulse, Phase, BPM und Zähler. Überlebt Look-Wechsel; Quelle und Tap in Einstellungen → Steuerung bzw. Taste TAP im Live-Fenster."
 msgstr "Читає спільний годинник темпу програми: долю, імпульс, фазу, BPM і лічильник. Не скидається при зміні луку; джерело й тап — у Налаштування → Керування або кнопкою TAP у живому вікні."
 
-#: node_info_texts.cpp:153
+#: node_info_texts.cpp:155
 msgid "Liest drei oder vier DMX-Kanäle (Art-Net oder sACN) als Farbe, wahlweise RGB oder RGB mit Dimmer."
 msgstr "Читає три або чотири канали DMX (Art-Net чи sACN) як колір, на вибір RGB або RGB із діммером."
 
-#: node_info_texts.cpp:157
+#: node_info_texts.cpp:159
 msgid "Liest eine Taste oder ein Pad eines MIDI-Controllers: „On“ ist an, solange sie gedrückt ist, „Velocity“ ist die Anschlagstärke des letzten Drucks. „Lernen“ trägt Kanal und Note ein: Knopf drücken, dann die Taste drücken."
 msgstr "Читає клавішу чи пад MIDI-контролера: «On» активний, поки її утримують, «Velocity» — сила останнього натискання. «Навчити» вписує канал і ноту: натисніть кнопку, потім клавішу."
 
-#: node_info_texts.cpp:151
+#: node_info_texts.cpp:153
 msgid "Liest einen DMX-Kanal (Art-Net oder sACN) als Zahl. Mit Umrechnung auf einen Bereich, 16-Bit-Betrieb und Verhalten bei Signalverlust."
 msgstr "Читає один канал DMX (Art-Net чи sACN) як число. З перерахунком у діапазон, 16-бітним режимом і поведінкою при втраті сигналу."
 
-#: node_info_texts.cpp:155
+#: node_info_texts.cpp:157
 msgid "Liest einen Regler (Control Change) eines MIDI-Controllers als Zahl, mit Umrechnung auf einen Bereich. „Lernen“ trägt Kanal und Reglernummer ein: Knopf drücken, dann den Regler bewegen. Ohne Zeitlimit bleibt der letzte Wert stehen."
 msgstr "Читає регулятор (Control Change) MIDI-контролера як число з перерахунком у діапазон. «Навчити» вписує канал і номер: натисніть кнопку, потім поверніть регулятор. Без обмеження часу останнє значення зберігається."
 
@@ -2906,11 +2910,11 @@ msgstr "Ширина сітки (стовпці):"
 msgid "Rasterweite in Layout-Einheiten"
 msgstr "Крок сітки в одиницях Layout"
 
-#: node_info_texts.cpp:177
+#: node_info_texts.cpp:179
 msgid "Rechnet einen Wert von einem Bereich in einen anderen um (In min/max auf Out min/max), auf Wunsch begrenzt."
 msgstr "Перераховує значення з одного діапазону в інший (з In min/max в Out min/max), за бажанням з обмеженням."
 
-#: node_info_texts.cpp:179
+#: node_info_texts.cpp:181
 msgid "Rechnet mit zwei Zahlen: Addieren, Subtrahieren, Multiplizieren, Dividieren, Minimum, Maximum und weitere."
 msgstr "Рахує з двома числами: додавання, віднімання, множення, ділення, мінімум, максимум та інше."
 
@@ -2994,15 +2998,15 @@ msgstr "Перемикач"
 msgid "Schnellwahl"
 msgstr "Швидкий вибір"
 
-#: node_info_texts.cpp:161
+#: node_info_texts.cpp:163
 msgid "Schreibt bis zu acht Werte auf aufeinanderfolgende Kanäle eines internen Kanal-Pools (nicht mehr direkt auf Controller/Universe). „Low“/„High“ legen die DMX-Werte für 0 und 1 fest, „16 Bit“ belegt je Kanal zwei Pool-Kanäle. Wohin der Pool wirklich geht, legt „dmxpatch“ in der Projektdatei fest. Hat keinen Ausgang und wird darum immer ausgewertet; der Streifen im Node zeigt die gerade gesendeten Bytes je Kanal."
 msgstr "Записує до восьми значень у послідовні канали внутрішнього пулу каналів (більше не напряму на контролер/універсум). «Low»/«High» задають значення DMX для 0 і 1, «16 bit» займає по два канали пулу на канал. Куди саме йде пул, визначає «dmxpatch» у файлі проєкту. Не має виходу, тому обчислюється завжди; смуга на вузлі показує байти, які надсилаються зараз, по каналах."
 
-#: node_info_texts.cpp:163
+#: node_info_texts.cpp:165
 msgid "Schreibt eine Farbe in den internen Kanal-Pool: RGB oder RGBW, davor auf Wunsch ein Dimmer-Kanal. Wohin der Pool wirklich geht, legt „dmxpatch“ in der Projektdatei fest. Hat keinen Ausgang und wird darum immer ausgewertet; der Streifen im Node zeigt die gerade gesendeten Bytes je Kanal."
 msgstr "Записує колір у внутрішній пул каналів: RGB або RGBW, за бажанням попередньо канал димера. Куди саме йде пул, визначає «dmxpatch» у файлі проєкту. Не має виходу, тому обчислюється завжди; смуга на вузлі показує байти, які надсилаються зараз, по каналах."
 
-#: node_info_texts.cpp:189
+#: node_info_texts.cpp:191
 msgid "Schrittfolge mit bis zu acht Werten. Jedes Einschalten von „Advance“ geht einen Schritt weiter (vorwärts, rückwärts, hin und her oder zufällig)."
 msgstr "Послідовність до восьми значень. Кожне вмикання «Advance» робить крок далі (вперед, назад, туди й назад або випадково)."
 
@@ -3010,7 +3014,7 @@ msgstr "Послідовність до восьми значень. Кожне 
 msgid "Schwarz"
 msgstr "Чорний"
 
-#: node_info_texts.cpp:175
+#: node_info_texts.cpp:177
 msgid "Schwingung (LFO): Sinus, Dreieck, Sägezahn oder Rechteck mit Frequenz, Phase und Wertebereich. Der Klassiker zum Bewegen von Parametern."
 msgstr "Коливання (LFO): синус, трикутник, пилка або прямокутник із частотою, фазою та діапазоном значень. Класика для руху параметрів."
 
@@ -3142,7 +3146,7 @@ msgstr "Мова"
 msgid "Stage Config"
 msgstr "Stage Config"
 
-#: live_panel_cells.cpp:254 parameter_file_editor.cpp:59 parameter_file_editor.cpp:106
+#: live_panel_cells.cpp:254 parameter_file_editor.cpp:68 parameter_file_editor.cpp:116
 msgid "Standard"
 msgstr "Стандартний"
 
@@ -3226,7 +3230,7 @@ msgstr "TAP  %1 BPM"
 msgid "TESTMODUS: %1"
 msgstr "ТЕСТОВИЙ РЕЖИМ: %1"
 
-#: node_info_texts.cpp:165
+#: node_info_texts.cpp:167
 msgid "Taktgeber: Liefert im eingestellten Tempo (BPM) Impulse, Phase und Zähler. Läuft ohne Audio; mit „Global tempo“ im Takt der gemeinsamen Tempo-Uhr (alle Looks gleich)."
 msgstr "Тактовий генератор: видає імпульси, фазу та лічильник із заданим темпом (BPM). Працює без аудіо; із «Global tempo» — у такт спільного годинника темпу (однаково в усіх луках)."
 
@@ -3398,7 +3402,7 @@ msgstr "Розірвати зв'язок"
 msgid "Verdreht das Bild entlang einer Achse, je weiter weg, desto stärker (Winkel pro Einheit)."
 msgstr "Закручує зображення вздовж осі, тим сильніше, чим далі (кут на одиницю)."
 
-#: node_info_texts.cpp:171
+#: node_info_texts.cpp:173
 msgid "Vergleicht einen Wert mit einer Schwelle (mit Hysterese): darüber, darunter, zwischen zwei Grenzen oder gleich (mit Toleranz). Liefert Ja/Nein sowie Impulse beim Einschalten und Ausschalten."
 msgstr "Порівнює значення з порогом (з гістерезисом): вище, нижче, між двома межами або дорівнює (з допуском). Видає так/ні та імпульси під час вмикання й вимикання."
 
@@ -3498,7 +3502,7 @@ msgstr "Очікування після завершення попереднь�
 msgid "Weiche, ineinanderfließende Kugeln (Metaballs), die sich bewegen. Anzahl, Größe und Tempo einstellbar."
 msgstr "М'які кулі (метаболи), що перетікають одна в одну й рухаються. Кількість, розмір і темп налаштовуються."
 
-#: node_info_texts.cpp:149
+#: node_info_texts.cpp:151
 msgid "Weiches Rauschen (Value Noise) als Muster aus zwei Farben. Skalierung, Tempo, Dichte und Weichheit einstellbar."
 msgstr "М'який шум (Value Noise) як візерунок із двох кольорів. Масштаб, темп, щільність і м'якість налаштовуються."
 
@@ -3730,7 +3734,7 @@ msgstr "Спершу створіть проєкт (Ctrl+N) або відкри�
 msgid "Zuerst entlang"
 msgstr "Спочатку вздовж"
 
-#: node_info_texts.cpp:183
+#: node_info_texts.cpp:185
 msgid "Zufallswert, der sich im eingestellten Takt ändert, auf Wunsch weich überblendet. Mit Seed wiederholbar."
 msgstr "Випадкове значення, що змінюється в заданому такті, за бажанням плавно. Відтворюється через Seed."
 

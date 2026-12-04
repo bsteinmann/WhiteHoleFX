@@ -145,6 +145,8 @@ std::span<const NodeInfoEntry> nodeInfoEntries() {
      QT_TR_NOOP("Text als Laufschrift oder statisch. Tempo, Ausrichtung, Höhe und Farben einstellbar.")},
     {"wh.generator.svgshape",
      QT_TR_NOOP("Form aus einer SVG-Datei (einfache Formen wie Zahnrad oder Logo), als Fläche oder Kontur. Die Füllung kommt aus einer Farbe oder vom Eingang „Fill“ (jeder Generator). Größe, Position, Drehung und weicher Rand einstellbar. Die Datei wird ins Projekt übernommen.")},
+    {"wh.generator.mesh",
+     QT_TR_NOOP("3D-Modell aus einer OBJ- oder STL-Datei. Auf einem LED-Würfel als Hülle oder Volumen, auf einer flachen Matrix als schattierte Ansicht von vorn. Füllung aus einer Farbe oder vom Eingang „Fill“ (jeder Generator, an der 3D-Stelle abgefragt). Größe, Lage, Drehung um drei Achsen und fortlaufendes Drehen einstellbar. Die Datei wird ins Projekt übernommen.")},
     {"wh.generator.noise",
      QT_TR_NOOP("Weiches Rauschen (Value Noise) als Muster aus zwei Farben. Skalierung, Tempo, Dichte und Weichheit einstellbar.")},
     {"wh.value.dmx",

@@ -65,6 +65,7 @@ add_executable(wh_tests
     nodes/example_projects_test.cpp
     nodes/text_node_test.cpp
     nodes/svg_shape_node_test.cpp
+    nodes/mesh_node_test.cpp
     nodes/sequence_nodes_test.cpp
     nodes/tempo_node_test.cpp
     nodes/dmx_out_nodes_test.cpp
@@ -236,6 +237,7 @@ if(TARGET wh_gpu_webgpu)
         gpu_device/pong_display_on_device_test.cpp
         gpu_device/text_on_device_test.cpp
         gpu_device/svg_shape_on_device_test.cpp
+        gpu_device/mesh_on_device_test.cpp
         gpu_device/text_session_on_device_test.cpp
         gpu_device/warps_on_device_test.cpp
         gpu_device/volume_on_device_test.cpp

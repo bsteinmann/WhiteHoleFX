@@ -22,6 +22,7 @@ std::vector<compiler::NodeDefinition> builtinNodeDefinitions() {
     append(detail::mazeNodes());
     append(detail::textNodes());
     append(detail::svgShapeNodes());
+    append(detail::meshNodes());
     append(detail::transformNodes());
     append(detail::warpNodes());
     append(detail::volumeNodes());
