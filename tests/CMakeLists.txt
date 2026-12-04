@@ -26,6 +26,7 @@ add_executable(wh_tests
     graph/port_family_test.cpp
     geometry/mesh_io_test.cpp
     geometry/distance_field_test.cpp
+    geometry/svg_shape_test.cpp
     values/cpu_kernel_test.cpp
     values/value_evaluator_test.cpp
     values/value_store_test.cpp

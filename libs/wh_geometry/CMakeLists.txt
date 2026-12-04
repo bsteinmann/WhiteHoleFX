@@ -7,5 +7,8 @@ wh_add_library(wh_geometry
         src/mesh_stl.cpp
         src/distance_field.cpp
         src/triangle_bvh.cpp
+        src/svg_path.cpp
+        src/svg_parse.cpp
+        src/shape_field.cpp
     PUBLIC_DEPS
         wh_core)
