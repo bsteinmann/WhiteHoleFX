@@ -309,7 +309,13 @@ jobs:
           $env:PATH = "$env:PATH_QT;$env:PATH"
           $exe = "./build/apps/whitehole_studio/Release/whitehole_studio.exe"
           # Ohne GPU-Lauf: Das Fenster, alle Formulare und der Editor werden bedient.
-          $p = Start-Process -FilePath $exe -ArgumentList "examples/einstieg/regler.whfx","--exercise","--grab","fenster-regler.png" -Wait -PassThru
+          # Ausgabe in Dateien umleiten: sonst bleibt die Fehlermeldung des Rauchtests (stderr) unter Windows unsichtbar.
+          $p = Start-Process -FilePath $exe -ArgumentList "examples/einstieg/regler.whfx","--exercise","--grab","fenster-regler.png" -Wait -PassThru -RedirectStandardOutput rauchtest-out.txt -RedirectStandardError rauchtest-err.txt
+          $out = Get-Content rauchtest-out.txt -Raw -ErrorAction SilentlyContinue
+          $err = Get-Content rauchtest-err.txt -Raw -ErrorAction SilentlyContinue
+          Write-Output $out
+          Write-Output $err
+          if ($p.ExitCode -ne 0 -and $err) { Write-Output "::error title=Rauchtest ohne Lauf::$(($err.Trim()) -replace "`r?`n", '%0A')" }
           Write-Output "::notice title=Rauchtest ohne Lauf::Exit-Code $($p.ExitCode)"
           if ($p.ExitCode -ne 0) { exit 1 }
           # Mit Lauf auf dem Software-Adapter, falls einer da ist (kein Fehler, wenn nicht).

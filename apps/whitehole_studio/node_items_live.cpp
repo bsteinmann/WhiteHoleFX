@@ -2,9 +2,11 @@
 //
 // Warum es das gibt: Wer einen Regler oder Audio-Eingang einstellt, sieht sonst nicht, was am Ausgang ankommt.
 // Die Balken sitzen unter dem Namen des Ausgangs (kein Platz im Layout nötig), das Kabel wird heller und dicker,
-// je höher der Pegel ist. Ausgänge ohne Live-Wert (Bildknoten auf der GPU) bleiben unverändert.
-// Die Daten kommen vom Editor (node_editor_live.cpp); hier wird nur gespeichert und gezeichnet.
+// je höher der Pegel ist; der genaue Wert steht als Zahl vor dem Namen (zum Beispiel der Zähler „Count“).
+// Eingänge zeigen dasselbe für den Wert, der durch ihr Kabel hereinkommt. Ports ohne Live-Wert (Bildknoten auf der
+// GPU) bleiben unverändert. Die Daten kommen vom Editor (node_editor_live.cpp); hier wird nur gespeichert und gezeichnet.
 #include <algorithm>
+#include <chrono>
 #include <cmath>
 #include <initializer_list>
 #include <utility>
@@ -21,6 +23,12 @@ namespace {
 // Wie schnell eine Spitze abfällt (Faktor je Aktualisierung; bei 60 Frames/s etwa 0,1 s bis zur Hälfte).
 constexpr float kRelease = 0.88F;
 constexpr float kMinStep = 0.004F;  // kleinere Änderungen zeichnen nicht neu
+constexpr std::int64_t kNumberPeriodMs = 120;  // Kommazahlen erneuern sich so oft höchstens (sonst flimmern sie unlesbar)
+
+std::int64_t nowMs() {
+    using namespace std::chrono;
+    return duration_cast<milliseconds>(steady_clock::now().time_since_epoch()).count();
+}
 
 float held(float now, float before) { return std::max(now, before * kRelease); }
 
@@ -30,7 +38,8 @@ QColor mixed(const QColor& a, const QColor& b, double t) {
 }
 
 bool differs(const LiveDisplay& a, const LiveDisplay& b) {
-    if (a.kind != b.kind || a.color != b.color || std::abs(a.level - b.level) > kMinStep) {
+    if (a.kind != b.kind || a.style != b.style || a.number != b.number || a.color != b.color ||
+        std::abs(a.level - b.level) > kMinStep) {
         return true;
     }
     for (std::size_t i = 0; i < a.bars.size(); ++i) {
@@ -43,6 +52,20 @@ bool differs(const LiveDisplay& a, const LiveDisplay& b) {
 
 }  // namespace
 
+QString formatLiveNumber(double value, LiveDisplay::Style style) {
+    switch (style) {
+        case LiveDisplay::Style::None: return {};
+        case LiveDisplay::Style::Boolean: return value != 0.0 ? QStringLiteral("1") : QStringLiteral("0");
+        case LiveDisplay::Style::Integer: return QString::number(static_cast<qlonglong>(std::llround(value)));
+        case LiveDisplay::Style::Scalar: break;
+    }
+    const double size = std::abs(value);
+    if (size >= 1.0e7) {
+        return QString::number(value, 'g', 4);
+    }
+    return QString::number(value, 'f', size >= 1000.0 ? 0 : (size >= 100.0 ? 1 : 2));
+}
+
 void NodeItem::setLive(const std::string& portKey, LiveDisplay display) {
     for (PortSlot& port : ports_) {
         if (port.key != portKey) {
@@ -53,6 +76,15 @@ void NodeItem::setLive(const std::string& portKey, LiveDisplay display) {
             display.level = held(display.level, before.level);
             for (std::size_t i = 0; i < display.bars.size(); ++i) {
                 display.bars[i] = held(display.bars[i], before.bars[i]);
+            }
+        }
+        if (port.output && display.style == LiveDisplay::Style::Scalar) {
+            // Nur die Zahl wird gebremst; der Balken folgt weiter jedem Frame. Eingänge übernehmen die Zahl ihres Ausgangs.
+            const std::int64_t now = nowMs();
+            if (before.style == LiveDisplay::Style::Scalar && now - port.numberAtMs < kNumberPeriodMs) {
+                display.number = before.number;
+            } else {
+                port.numberAtMs = now;
             }
         }
         if (differs(before, display)) {
@@ -113,14 +145,56 @@ float NodeItem::liveLevel(const std::string& portKey) const {
     return port != nullptr && port->live.kind != LiveDisplay::Kind::None ? port->live.level : -1.0F;
 }
 
-void drawPortLive(QPainter* painter, const PortSlot& port, double width) {
-    const LiveDisplay& live = port.live;
-    if (!port.output || live.kind == LiveDisplay::Kind::None) {
+QString NodeItem::liveText(const std::string& portKey) const {
+    const PortSlot* port = findPort(portKey);
+    return port != nullptr && port->live.kind != LiveDisplay::Kind::None
+               ? formatLiveNumber(port->live.number, port->live.style)
+               : QString{};
+}
+
+namespace {
+
+/// Die Zahl steht in der Zeile des Ports zwischen Namen und Mitte des Nodes (Ausgang: links vom Namen, Eingang: rechts
+/// davon); ist dort kein Platz, bleibt sie weg, der Balken zeigt den Wert trotzdem.
+void drawPortNumber(QPainter* painter, const PortSlot& port, double nameWidth) {
+    const QString text = formatLiveNumber(port.live.number, port.live.style);
+    if (text.isEmpty()) {
         return;
     }
-    const double right = port.anchor.x() - 10.0;
-    const double left = right - width;
-    const double base = port.anchor.y() + 8.5;  // unter dem Namen des Ausgangs
+    constexpr double kGap = 6.0;
+    const double middle = kNodeWidth / 2.0;
+    const double nameEdge = port.output ? port.anchor.x() - 10.0 - nameWidth : port.anchor.x() + 10.0 + nameWidth;
+    QFont font = painter->font();
+    font.setPixelSize(9);
+    painter->setFont(font);
+    const double room = port.output ? nameEdge - kGap - (middle + 4.0) : (middle - 4.0) - (nameEdge + kGap);
+    constexpr double kPad = 3.0;
+    const double wanted = painter->fontMetrics().horizontalAdvance(text);
+    if (room < wanted + kPad) {
+        return;
+    }
+    const double left = port.output ? nameEdge - kGap - room : nameEdge + kGap;
+    // Dunkler Grund unter der Zahl (wie die Rinne des Pegelbalkens): lesbar auf jedem Node, auch über einer Kabelkante.
+    const double edge = port.output ? nameEdge - kGap : nameEdge + kGap;
+    const double chipLeft = port.output ? edge - wanted - kPad : edge - kPad;
+    painter->setPen(Qt::NoPen);
+    painter->setBrush(QColor{28, 30, 36, 220});
+    painter->drawRoundedRect(QRectF{chipLeft, port.anchor.y() - 6.5, wanted + 2.0 * kPad, 13.0}, 3.0, 3.0);
+    painter->setPen(mixed(portColor(port.type), QColor{255, 255, 255}, 0.55));
+    painter->drawText(QRectF{left, port.anchor.y() - kNodeRowHeight / 2.0, room, kNodeRowHeight},
+                      (port.output ? Qt::AlignRight : Qt::AlignLeft) | Qt::AlignVCenter, text);
+}
+
+}  // namespace
+
+void drawPortLive(QPainter* painter, const PortSlot& port, double width, double nameWidth) {
+    const LiveDisplay& live = port.live;
+    if (live.kind == LiveDisplay::Kind::None) {
+        return;
+    }
+    // Ausgang: Balken unter dem Namen rechts vom Port; Eingang: unter dem Namen links vom Port.
+    const double left = port.output ? port.anchor.x() - 10.0 - width : port.anchor.x() + 10.0;
+    const double base = port.anchor.y() + 8.5;
     const QColor accent = portColor(port.type);
     painter->save();
     painter->setPen(Qt::NoPen);
@@ -143,6 +217,7 @@ void drawPortLive(QPainter* painter, const PortSlot& port, double width) {
         }
         case LiveDisplay::Kind::None: break;
     }
+    drawPortNumber(painter, port, nameWidth);
     painter->restore();
 }
 

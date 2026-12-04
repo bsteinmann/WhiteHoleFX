@@ -368,9 +368,9 @@ void NodeItem::paint(QPainter* painter, const QStyleOptionGraphicsItem*, QWidget
         }
         drawPortMarker(painter, port.anchor, port.type, port.output, kPortRadius);
 
-        drawPortLive(painter, port, labelWidth);  // hinter bzw. unter dem Namen
-        painter->setPen(QColor{205, 207, 214});
         const QString text = painter->fontMetrics().elidedText(port.label, Qt::ElideRight, labelWidth);
+        drawPortLive(painter, port, labelWidth, painter->fontMetrics().horizontalAdvance(text));  // Balken und Zahl
+        painter->setPen(QColor{205, 207, 214});
         if (port.output) {
             painter->drawText(QRectF{port.anchor.x() - 10.0 - labelWidth, port.anchor.y() - kRowHeight / 2.0,
                                      static_cast<double>(labelWidth), kRowHeight},
