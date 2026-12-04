@@ -4,6 +4,7 @@
 // SVG-Form darauf aufbaut. Das Zahnrad-Beispiel ist ein Quadrat mit rundem Loch (gerade-ungerade-Regel) plus benannter Ebene.
 #include <catch2/catch_approx.hpp>
 #include <catch2/catch_test_macros.hpp>
+#include <algorithm>
 #include <cmath>
 
 #include "whitehole/geometry/svg_shape.hpp"
@@ -74,4 +75,27 @@ TEST_CASE("SVG: kaputte Dateien melden Fehler statt abzustürzen", "[geometry][s
     CHECK_FALSE(geometry::parseSvg("<svg></svg>").ok());
     CHECK_FALSE(geometry::parseSvg("<html></html>").ok());
     CHECK_FALSE(geometry::bakeShapeField({}).ok());
+}
+
+TEST_CASE("SVG: Strecken für den Shader sind normiert und ausgedünnt", "[geometry][svg]") {
+    const auto shape = geometry::parseSvg(kPlate);
+    REQUIRE(shape.ok());
+    const auto all = geometry::shapeSegments(shape.value(), 10000);
+    std::size_t points = 0;
+    for (const auto& c : shape.value().contours) {
+        points += c.points.size();
+    }
+    CHECK(all.size() == points);  // geschlossene Umrisse: so viele Strecken wie Punkte
+    float lo = 1.0F;
+    float hi = -1.0F;
+    for (const auto& s : all) {
+        lo = std::min({lo, s[0], s[1]});
+        hi = std::max({hi, s[0], s[1]});
+    }
+    CHECK(lo == Approx(-0.5F));
+    CHECK(hi == Approx(0.5F));
+    const auto few = geometry::shapeSegments(shape.value(), 40);
+    CHECK(few.size() <= 40);
+    CHECK(few.size() >= 9);  // jeder der drei Umrisse behält mindestens drei Strecken
+    CHECK(geometry::shapeSegments({}, 100).empty());
 }

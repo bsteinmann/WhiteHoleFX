@@ -5,6 +5,7 @@
 // (Qt-frei, vollständig testbar). Nicht unterstützt: Verläufe, Filter, Text, Masken, Beschneidung, Stile (Farben werden ignoriert).
 #pragma once
 
+#include <array>
 #include <cstdint>
 #include <string>
 #include <string_view>
@@ -39,6 +40,11 @@ struct SvgShape {
 
 /// Pfaddaten (das Attribut `d`) in Linienzüge; Teil des SVG-Lesers, einzeln testbar. Fehler: unbekannter Befehl, fehlende Zahlen.
 [[nodiscard]] Result<std::vector<std::vector<Point2>>> parseSvgPathData(std::string_view d);
+
+/// Strecken (ax, ay, bx, by) aller Umrisse für den Shader: um die Mitte der Form zentriert, die längere Seite hat die
+/// Länge 1 (Werte also in -0,5..0,5). Mehr als `maxSegments` Strecken werden ausgedünnt (jeder k-te Punkt bleibt, jeder
+/// Umriss behält mindestens drei). Leere Form = leere Liste.
+[[nodiscard]] std::vector<std::array<float, 4>> shapeSegments(const SvgShape& shape, std::size_t maxSegments);
 
 struct ShapeField {
     int nx{0};

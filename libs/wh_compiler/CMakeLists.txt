@@ -9,6 +9,8 @@ wh_add_library(wh_compiler
         src/parameter_layout.cpp
         src/phase_tracker.cpp
         src/snippet_expander.cpp
+        src/shape_bindings.cpp
         src/text_bindings.cpp
     PUBLIC_DEPS
-        wh_graph)
+        wh_graph
+        wh_geometry)

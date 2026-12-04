@@ -131,6 +131,7 @@ add_executable(whitehole_studio
     output_form_library.cpp
     output_form.hpp
     parameter_editors.cpp
+    parameter_file_editor.cpp
     parameter_editors.hpp
     parameter_panel.cpp
     parameter_panel_midi.cpp
@@ -181,6 +182,7 @@ target_link_libraries(whitehole_studio PRIVATE
     Qt6::Widgets
     Qt6::Network
     whitehole::audio
+    whitehole::geometry
     whitehole::i18n
     whitehole::input
     whitehole::midi

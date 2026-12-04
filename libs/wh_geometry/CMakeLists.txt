@@ -10,5 +10,6 @@ wh_add_library(wh_geometry
         src/svg_path.cpp
         src/svg_parse.cpp
         src/shape_field.cpp
+        src/svg_segments.cpp
     PUBLIC_DEPS
         wh_core)

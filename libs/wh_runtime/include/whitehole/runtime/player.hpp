@@ -81,6 +81,8 @@ struct ParameterInfo {
     /// Siehe graph::ParameterDescriptor::visibleWhenAtLeastKey/-AtLeast: steuert nur die Oberfläche.
     std::string visibleWhenAtLeastKey;
     std::optional<double> visibleWhenAtLeast;
+    /// Siehe graph::ParameterDescriptor::fileFilter: Textparameter wird aus einer Datei geladen (nur Oberfläche).
+    std::string fileFilter;
     /// Ein Eingang mit demselben Schlüssel ist verbunden: Der Wert kommt aus dem Graphen, ein
     /// Regler hätte keine Wirkung.
     bool driven{false};

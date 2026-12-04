@@ -29,6 +29,12 @@ struct SnippetBindings {
     std::function<Result<std::string>(std::string_view key)> text;
     /// @textlen(schluessel): die Zahl der Zeichen des Textparameters als u32-Literal (`5u`).
     std::function<Result<std::string>(std::string_view key)> textLength;
+    /// @shape(schluessel): die Umrisse einer SVG (Textparameter mit dem Dateiinhalt) als WGSL-Ausdruck
+    /// `array<vec4<f32>, N>(...)`, je Strecke (ax, ay, bx, by), normiert auf -0,5..0,5 (N ist mindestens 1).
+    /// Optional: ohne Funktion ist der Platzhalter ein Fehler.
+    std::function<Result<std::string>(std::string_view key)> shape;
+    /// @shapelen(schluessel): die Zahl der Strecken als u32-Literal; 0, solange keine Datei geladen ist.
+    std::function<Result<std::string>(std::string_view key)> shapeLength;
     /// @time
     std::string time;
     /// @volume: WGSL-Ausdruck vom Typ bool, wahr bei einer räumlichen LED-Karte (Auto-Einstellung von "Space").
@@ -43,7 +49,7 @@ struct SnippetBindings {
 };
 
 /// Platzhalter: @in(port, koordinate), @param(schluessel), @phase(schluessel[, kurve]), @spectrum(port, band),
-/// @text(schluessel), @textlen(schluessel), @time, @volume, @aspect, @aspectZ, @columns, @rows.
+/// @text(schluessel), @textlen(schluessel), @shape(schluessel), @shapelen(schluessel), @time, @volume, @aspect, @aspectZ, @columns, @rows.
 /// - Klammern in `koordinate` dürfen verschachtelt sein, auch weitere Platzhalter.
 /// - Alles außerhalb von Platzhaltern bleibt unverändert.
 /// Fehler (InvalidArgument): unbekannter Platzhalter, fehlende oder unpassende

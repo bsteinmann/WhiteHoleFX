@@ -36,4 +36,7 @@ struct Editor {
 Editor makeEditor(const runtime::ParameterInfo& info, const Commit& commit, QWidget* parent,
                   std::optional<std::array<double, 2>> sliderRange);
 
+/// Textparameter mit `fileFilter`: Knopf zum Laden einer Datei, deren Inhalt der Wert wird (parameter_file_editor.cpp).
+Editor makeFileEditor(const runtime::ParameterInfo& info, const Commit& commit, QWidget* parent);
+
 }  // namespace whitehole::studio

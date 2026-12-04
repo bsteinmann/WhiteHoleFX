@@ -36,6 +36,7 @@ std::vector<NodeInfo> Player::nodes() const {
             parameter.maxValue = p.maxValue;
             parameter.choices = p.choices;
             parameter.visibleWhenAtLeastKey = p.visibleWhenAtLeastKey;
+            parameter.fileFilter = p.fileFilter;
             parameter.visibleWhenAtLeast = p.visibleWhenAtLeast;
             if (const graph::Connection* wire = g.findInputConnection(node.id, p.key)) {
                 parameter.driven = true;
