@@ -153,7 +153,7 @@ eines Reglers oder des Mikrofons sofort sieht:
 
 - **Zahl, Schalter, Trigger:** schmaler Balken unter dem Namen des Ausgangs. Werte von 0 bis 1 zeigen direkt
   ihren Wert; größere oder negative Werte weiten den Bereich auf, der danach langsam wieder auf 0 bis 1 zurückfällt.
-- **Genauer Wert als Zahl:** vor dem Namen des Ausgangs steht der Wert selbst, nicht nur der Balken, zum Beispiel der
+- **Genauer Wert als Zahl:** vor dem Namen des Ausgangs steht, auf kleinem dunklem Grund, der Wert selbst, nicht nur der Balken, zum Beispiel der
   Zähler „Count“ (1, 2, 3 …) oder ein LFO (0.42). Ganze Zahlen stehen ohne Komma, Schalter als 0 oder 1, Kommazahlen mit
   zwei Stellen (ab 100 eine, ab 1000 keine) und erneuern sich etwa achtmal je Sekunde, damit sie lesbar bleiben. Trigger,
   Farben, Spektren und Wellen haben keine Zahl (ein Trigger dauert nur einen Frame; sein Balken bleibt kurz stehen).

@@ -168,11 +168,18 @@ void drawPortNumber(QPainter* painter, const PortSlot& port, double nameWidth) {
     font.setPixelSize(9);
     painter->setFont(font);
     const double room = port.output ? nameEdge - kGap - (middle + 4.0) : (middle - 4.0) - (nameEdge + kGap);
+    constexpr double kPad = 3.0;
     const double wanted = painter->fontMetrics().horizontalAdvance(text);
-    if (room < wanted) {
+    if (room < wanted + kPad) {
         return;
     }
     const double left = port.output ? nameEdge - kGap - room : nameEdge + kGap;
+    // Dunkler Grund unter der Zahl (wie die Rinne des Pegelbalkens): lesbar auf jedem Node, auch über einer Kabelkante.
+    const double edge = port.output ? nameEdge - kGap : nameEdge + kGap;
+    const double chipLeft = port.output ? edge - wanted - kPad : edge - kPad;
+    painter->setPen(Qt::NoPen);
+    painter->setBrush(QColor{28, 30, 36, 220});
+    painter->drawRoundedRect(QRectF{chipLeft, port.anchor.y() - 6.5, wanted + 2.0 * kPad, 13.0}, 3.0, 3.0);
     painter->setPen(mixed(portColor(port.type), QColor{255, 255, 255}, 0.55));
     painter->drawText(QRectF{left, port.anchor.y() - kNodeRowHeight / 2.0, room, kNodeRowHeight},
                       (port.output ? Qt::AlignRight : Qt::AlignLeft) | Qt::AlignVCenter, text);
