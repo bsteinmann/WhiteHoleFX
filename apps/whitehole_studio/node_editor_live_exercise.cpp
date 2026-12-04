@@ -3,7 +3,10 @@
 // Setzt Werte von Hand an einen Ausgang (ohne laufende Wiedergabe), prüft, dass das Kabel folgt, die Spitze
 // stehen bleibt, alle drei Zeichenarten malen und das Aufräumen alles zurücknimmt; danach der Anzeigestreifen
 // der Audio-Nodes (exerciseMonitor) und die Zahlen an Aus- und Eingängen (exerciseLiveNumbers).
+#include <QFont>
+#include <QFontMetrics>
 #include <QGraphicsScene>
+#include <QGuiApplication>
 #include <QImage>
 #include <QPainter>
 
@@ -195,7 +198,20 @@ QString NodeEditor::exerciseLiveNumbers() {
         bar.number = 12.0;
         item.setLive(port, bar);
         if (render() == barOnly) {
-            return fails(QStringLiteral("die Zahl am Port \"") + QString::fromLatin1(port) + QStringLiteral("\" wird nicht gezeichnet"));
+            // Maße der Schrift mitmelden: Ob die Zahl neben den Namen passt, hängt davon ab (offscreen unter Windows
+            // war die Meldung bisher das Einzige, was man von einem Fehlschlag sah).
+            const QFont base = QGuiApplication::font();
+            QFont small = base;
+            small.setPixelSize(9);
+            return fails(QStringLiteral("die Zahl am Port \"%1\" wird nicht gezeichnet (Schrift %2 %3 pt, \"Count\" %4 px, "
+                                        "\"12\" bei 9 px %5 px, Node %6 x %7, Text \"%8\")")
+                             .arg(QString::fromLatin1(port), base.family())
+                             .arg(base.pointSizeF())
+                             .arg(QFontMetrics{base}.horizontalAdvance(QStringLiteral("Count")))
+                             .arg(QFontMetrics{small}.horizontalAdvance(QStringLiteral("12")))
+                             .arg(item.size().width())
+                             .arg(item.size().height())
+                             .arg(item.liveText(port)));
         }
         item.clearLive();
     }
