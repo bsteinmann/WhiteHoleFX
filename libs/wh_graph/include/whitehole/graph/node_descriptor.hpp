@@ -56,6 +56,9 @@ struct ParameterDescriptor {
     /// hat (z. B. "Step 5" nur, wenn `steps` >= 5). Leeres `visibleWhenAtLeastKey` = immer sichtbar.
     std::string visibleWhenAtLeastKey{};
     std::optional<double> visibleWhenAtLeast{};
+    /// Nur für die Oberfläche: Ein Textparameter, dessen Wert der *Inhalt* einer Datei ist (nicht ihr Pfad). Die Oberfläche
+    /// zeigt dann statt eines Textfelds einen Knopf zum Laden; der Wert ist ein Dateifilter wie "SVG (*.svg)". Leer = Textfeld.
+    std::string fileFilter{};
 };
 
 /// Ob der Node im Editor einen Anzeigestreifen bekommt (Platz unter den Ports), den sein Kernel füllt (KernelOutputs::setMonitor).

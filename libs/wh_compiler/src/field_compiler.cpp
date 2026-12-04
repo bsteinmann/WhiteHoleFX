@@ -11,6 +11,7 @@
 #include <vector>
 
 #include "shader_text.hpp"
+#include "shape_bindings.hpp"
 #include "text_bindings.hpp"
 #include "whitehole/compiler/snippet_expander.hpp"
 #include "whitehole/core/hash.hpp"
@@ -324,6 +325,7 @@ private:
             return member + "[" + idx + " / 4u][" + idx + " % 4u]";
         };
         detail::bindTextPlaceholders(bindings, node, descriptor);
+        detail::bindShapePlaceholders(bindings, node, descriptor);
         bindings.parameter = [&](std::string_view key) -> Result<std::string> {
             const graph::ParameterDescriptor* parameter = descriptor.findParameter(key);
             if (parameter == nullptr || !gpuTypeOf(parameter->defaultValue).has_value()) {

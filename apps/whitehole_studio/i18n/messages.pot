@@ -146,6 +146,10 @@ msgstr ""
 msgid "%1 Fixtures importiert."
 msgstr ""
 
+#: parameter_file_editor.cpp:34
+msgid "%1 KB"
+msgstr ""
+
 #: add_fixture_dialog.cpp:278
 msgid "%1 LEDs · Größe %2 × %3 × %4 · %5 Kanäle (RGB), rund %6 Universe(s)"
 msgstr ""
@@ -258,11 +262,11 @@ msgstr ""
 msgid "&Live"
 msgstr ""
 
-#: main_window_live.cpp:108
+#: main_window_live.cpp:109
 msgid "&Live-Modus"
 msgstr ""
 
-#: main_window_live.cpp:102
+#: main_window_live.cpp:103
 msgid "&Look speichern …"
 msgstr ""
 
@@ -430,6 +434,10 @@ msgstr ""
 msgid "3D: ziehen = drehen · Rechtsklick oder Umschalt+Ziehen = verschieben · Rad = Zoom · Doppelklick = Zoom zurücksetzen"
 msgstr ""
 
+#: parameter_file_editor.cpp:71
+msgid ";;Alle Dateien (*)"
+msgstr ""
+
 #: shape_form.cpp:76
 msgid "<b>2D-Matrix</b>"
 msgstr ""
@@ -514,7 +522,7 @@ msgstr ""
 msgid "Adressraum"
 msgstr ""
 
-#: dmx_output_monitor_panel.cpp:206
+#: dmx_output_monitor_panel.cpp:205
 msgid "Aktiv (letzter gesendeter Frame vor %1 s)."
 msgstr ""
 
@@ -922,7 +930,7 @@ msgstr ""
 msgid "Cue −"
 msgstr ""
 
-#: main_window_live.cpp:85
+#: main_window_live.cpp:86
 msgid "Cuelist"
 msgstr ""
 
@@ -1006,7 +1014,7 @@ msgstr ""
 msgid "Das Kabel läuft ohne Rücksprung von Ring zu Ring: unten vorwärts, den nächsten Ring rückwärts ..."
 msgstr ""
 
-#: node_info_texts.cpp:183
+#: node_info_texts.cpp:185
 msgid "Das Pong-Spiel als Rechen-Node: Ball, Schläger, Punkte und Treffer als Werte. Computer oder Eingang spielen, auch im Takt der Musik. Gezeichnet wird es von „Pong Display“."
 msgstr ""
 
@@ -1028,6 +1036,14 @@ msgstr ""
 
 #: test_panel.cpp:105
 msgid "Das Testbild ersetzt den Effekt in der Vorschau und, wenn „Ausgabe senden“ an ist, auch auf den LEDs. Es wird nicht im Projekt gespeichert.\n\nAchtung: Weiß und Farbe leuchten mit voller Helligkeit. Prüfe vorher, ob die Netzteile die ganze Wand auf 100 % tragen."
+msgstr ""
+
+#: parameter_file_editor.cpp:70 parameter_file_editor.cpp:78 parameter_file_editor.cpp:82
+msgid "Datei laden"
+msgstr ""
+
+#: parameter_file_editor.cpp:55
+msgid "Datei laden …"
 msgstr ""
 
 #: fixture_library_export.cpp:57
@@ -1058,11 +1074,15 @@ msgstr ""
 msgid "Den Look „%1“ löschen?"
 msgstr ""
 
-#: main_window_live.cpp:104
+#: main_window_live.cpp:105
 msgid "Den aktuellen Effekt als Look in die Liste legen (Strg+L)"
 msgstr ""
 
-#: node_info_texts.cpp:157
+#: parameter_file_editor.cpp:60
+msgid "Den eingebauten Standardinhalt wiederherstellen."
+msgstr ""
+
+#: node_info_texts.cpp:159
 msgid "Der Ausgang: Was hier ankommt, wird auf die LEDs gesendet. Mit „Mode“ in einen Bereich skalieren oder als Fenster ausschneiden, plus Helligkeit."
 msgstr ""
 
@@ -1122,6 +1142,18 @@ msgstr ""
 msgid "Die DMX-Nodes im Projekt lesen ihre Werte aus dem Empfang. Standard-Ports sind 6454 (Art-Net) und 5568 (sACN); nur ändern, wenn ein anderes Programm sie belegt. Nach der Installation ist der Empfang aus; unter Windows fragt die Firewall beim ersten Einschalten nach."
 msgstr ""
 
+#: parameter_file_editor.cpp:83
+msgid "Die Datei ist zu groß (höchstens %1 MB)."
+msgstr ""
+
+#: parameter_file_editor.cpp:78
+msgid "Die Datei lässt sich nicht öffnen:\n%1"
+msgstr ""
+
+#: parameter_file_editor.cpp:89
+msgid "Die Datei wurde nicht übernommen:\n%1"
+msgstr ""
+
 #: settings_dialog.cpp:101
 msgid "Die Einstellungen sofort anwenden, ohne den Dialog zu schließen"
 msgstr ""
@@ -1166,7 +1198,7 @@ msgstr ""
 msgid "Die unten gewählten Fixtures; alle anderen bleiben dunkel."
 msgstr ""
 
-#: node_info_texts.cpp:191
+#: node_info_texts.cpp:193
 msgid "Die vergangene Zeit in Sekunden, mit Tempo-Faktor und Versatz. Zum Antreiben von Bewegungen."
 msgstr ""
 
@@ -1282,7 +1314,7 @@ msgstr ""
 msgid "Ein Look ist ein fertiger Effekt (vom Generator bis zum Ausgang). Speichere deine Effekte hier und rufe sie im Live-Modus mit einem Klick ab."
 msgstr ""
 
-#: node_info_texts.cpp:185
+#: node_info_texts.cpp:187
 msgid "Ein Trigger startet einen Durchlauf von 0 nach 1, im Tempo der Musik (Schläge oder gemessener Abstand der Trigger, mit „Global tempo“ das der gemeinsamen Tempo-Uhr). Mehrfach wiederholbar. Mit Map auf Radius, Position oder Helligkeit legen."
 msgstr ""
 
@@ -1318,7 +1350,7 @@ msgstr ""
 msgid "Eine Einführung in die Bedienung, in der gewählten Sprache"
 msgstr ""
 
-#: node_info_texts.cpp:165
+#: node_info_texts.cpp:167
 msgid "Eine Farbe als Wert, mit Farbton-Verschiebung, Sättigung und Helligkeit. Speist Farb-Eingänge anderer Nodes."
 msgstr ""
 
@@ -1346,7 +1378,7 @@ msgstr ""
 msgid "Eine einfarbige Fläche. Der einfachste Generator, gut als Hintergrund oder Test."
 msgstr ""
 
-#: node_info_texts.cpp:179
+#: node_info_texts.cpp:181
 msgid "Eine feste Zahl. Praktisch, um mehrere Parameter mit demselben Wert zu speisen."
 msgstr ""
 
@@ -1376,6 +1408,10 @@ msgstr ""
 
 #: group_dialog.cpp:65
 msgid "Eingang: %1"
+msgstr ""
+
+#: parameter_file_editor.cpp:35
+msgid "Eingebettet (%1)"
 msgstr ""
 
 #: layout_panel_grid.cpp:38
@@ -1466,7 +1502,7 @@ msgstr ""
 msgid "Es ist kein Projekt geladen. Mit Strg+N ein neues anlegen oder mit Strg+O eins öffnen."
 msgstr ""
 
-#: dmx_output_monitor_panel.cpp:201
+#: dmx_output_monitor_panel.cpp:200
 msgid "Es wurde noch nichts auf dieses Universe gesendet."
 msgstr ""
 
@@ -1502,11 +1538,11 @@ msgstr ""
 msgid "Farbe der Kachel"
 msgstr ""
 
-#: dmx_monitor_panel.cpp:223 dmx_output_monitor_panel.cpp:226
+#: dmx_monitor_panel.cpp:222 dmx_output_monitor_panel.cpp:224
 msgid "Farbe für Kanal %1"
 msgstr ""
 
-#: dmx_monitor_panel.cpp:129 dmx_output_monitor_panel.cpp:132
+#: dmx_monitor_panel.cpp:129 dmx_output_monitor_panel.cpp:131
 msgid "Farbe ändern…"
 msgstr ""
 
@@ -1526,7 +1562,7 @@ msgstr ""
 msgid "Farbreihenfolge"
 msgstr ""
 
-#: node_info_texts.cpp:167
+#: node_info_texts.cpp:169
 msgid "Farbverlauf aus bis zu vier Farben. „Position“ wählt die Stelle, oder er läuft von selbst im eingestellten Tempo. „Mode“ legt fest, was am Ende passiert: Pendulum kehrt um, Loop springt zurück zum Anfang. Mit „Hard steps“ springt er wie ein Sequencer statt zu überblenden. „Advance“ schaltet per Taster einen Schritt weiter, unabhängig von Position/Tempo, immer hart."
 msgstr ""
 
@@ -1602,7 +1638,7 @@ msgstr ""
 msgid "Fixture „%1“ exportiert nach: %2"
 msgstr ""
 
-#: dmx_output_monitor_panel.cpp:135
+#: dmx_output_monitor_panel.cpp:134
 msgid "Fixture-Patch bearbeiten: %1…"
 msgstr ""
 
@@ -1654,6 +1690,10 @@ msgstr ""
 msgid "Form"
 msgstr ""
 
+#: node_info_texts.cpp:147
+msgid "Form aus einer SVG-Datei (einfache Formen wie Zahnrad oder Logo), als Fläche oder Kontur. Die Füllung kommt aus einer Farbe oder vom Eingang „Fill“ (jeder Generator). Größe, Position, Drehung und weicher Rand einstellbar. Die Datei wird ins Projekt übernommen."
+msgstr ""
+
 #: main_window_update.cpp:31
 msgid "Fragt bei GitHub nach der neuesten Version (nur die Versionsnummer, nichts wird installiert)"
 msgstr ""
@@ -1682,7 +1722,7 @@ msgstr ""
 msgid "Färbt ein Bild nach seiner Helligkeit mit bis zu vier Farben um (von dunkel nach hell). „Shift“ lässt die Farben wandern."
 msgstr ""
 
-#: main_window_live.cpp:131
+#: main_window_live.cpp:132
 msgid "Für den Live-Modus erst Looks speichern (Dock „Looks“)."
 msgstr ""
 
@@ -1762,7 +1802,7 @@ msgstr ""
 msgid "Gewählter Node: nur der Node, den du im Editor gewählt hast, und angeheftete Nodes. Alle Nodes: jede Gruppe, aufgeklappt nur die des gewählten und der angehefteten Nodes."
 msgstr ""
 
-#: node_info_texts.cpp:189
+#: node_info_texts.cpp:191
 msgid "Glättet einen Wert: Er folgt dem Eingang mit einer Zeitkonstante, statt zu springen."
 msgstr ""
 
@@ -1862,7 +1902,7 @@ msgstr ""
 msgid "Höhe"
 msgstr ""
 
-#: node_info_texts.cpp:171
+#: node_info_texts.cpp:173
 msgid "Hüllkurve (ADSR): Aus einem Schalter wird ein weicher Verlauf mit Attack, Decay, Sustain und Release. Auch als Einzelimpuls."
 msgstr ""
 
@@ -1926,15 +1966,15 @@ msgstr ""
 msgid "Kanal"
 msgstr ""
 
-#: dmx_monitor_panel.cpp:96 dmx_output_monitor_panel.cpp:98
+#: dmx_monitor_panel.cpp:96 dmx_output_monitor_panel.cpp:97
 msgid "Kanal %1"
 msgstr ""
 
-#: dmx_output_monitor_panel.cpp:102
+#: dmx_output_monitor_panel.cpp:101
 msgid "Kanal %1 — belegt vom DMX-Kanal-Pool (Pool-Kanal %2)"
 msgstr ""
 
-#: dmx_output_monitor_panel.cpp:101
+#: dmx_output_monitor_panel.cpp:100
 msgid "Kanal %1 — belegt von Fixture: %2"
 msgstr ""
 
@@ -1982,12 +2022,16 @@ msgstr ""
 msgid "Keine Aufnahmegeräte gefunden. Ein Audio-Interface anschließen und das Fenster neu öffnen."
 msgstr ""
 
-#: dmx_output_monitor_panel.cpp:157
+#: dmx_output_monitor_panel.cpp:156
 msgid "Keine DMX-Ausgabe-Nodes im Projekt"
 msgstr ""
 
 #: dmx_monitor_panel.cpp:155
 msgid "Keine DMX-Wert-Nodes im Projekt"
+msgstr ""
+
+#: parameter_file_editor.cpp:32
+msgid "Keine Datei geladen"
 msgstr ""
 
 #: parameter_panel.cpp:209
@@ -2102,7 +2146,7 @@ msgstr ""
 msgid "Letzte Nachricht: noch keine empfangen"
 msgstr ""
 
-#: dmx_output_monitor_panel.cpp:205
+#: dmx_output_monitor_panel.cpp:204
 msgid "Letzter gesendeter Frame vor %1 s (veraltet)."
 msgstr ""
 
@@ -2118,19 +2162,19 @@ msgstr ""
 msgid "Liest die gemeinsame Tempo-Uhr des Programms: Beat, Pulse, Phase, BPM und Zähler. Überlebt Look-Wechsel; Quelle und Tap in Einstellungen → Steuerung bzw. Taste TAP im Live-Fenster."
 msgstr ""
 
-#: node_info_texts.cpp:151
+#: node_info_texts.cpp:153
 msgid "Liest drei oder vier DMX-Kanäle (Art-Net oder sACN) als Farbe, wahlweise RGB oder RGB mit Dimmer."
 msgstr ""
 
-#: node_info_texts.cpp:155
+#: node_info_texts.cpp:157
 msgid "Liest eine Taste oder ein Pad eines MIDI-Controllers: „On“ ist an, solange sie gedrückt ist, „Velocity“ ist die Anschlagstärke des letzten Drucks. „Lernen“ trägt Kanal und Note ein: Knopf drücken, dann die Taste drücken."
 msgstr ""
 
-#: node_info_texts.cpp:149
+#: node_info_texts.cpp:151
 msgid "Liest einen DMX-Kanal (Art-Net oder sACN) als Zahl. Mit Umrechnung auf einen Bereich, 16-Bit-Betrieb und Verhalten bei Signalverlust."
 msgstr ""
 
-#: node_info_texts.cpp:153
+#: node_info_texts.cpp:155
 msgid "Liest einen Regler (Control Change) eines MIDI-Controllers als Zahl, mit Umrechnung auf einen Bereich. „Lernen“ trägt Kanal und Reglernummer ein: Knopf drücken, dann den Regler bewegen. Ohne Zeitlimit bleibt der letzte Wert stehen."
 msgstr ""
 
@@ -2166,7 +2210,7 @@ msgstr ""
 msgid "Liste leeren"
 msgstr ""
 
-#: main_window_live.cpp:95
+#: main_window_live.cpp:96
 msgid "Live"
 msgstr ""
 
@@ -2182,11 +2226,11 @@ msgstr ""
 msgid "Live im eigenen Fenster  ▶"
 msgstr ""
 
-#: main_window_live_window.cpp:45
+#: main_window_live_window.cpp:46
 msgid "Live-&Fenster"
 msgstr ""
 
-#: main_window_live_window.cpp:47
+#: main_window_live_window.cpp:48
 msgid "Live-Betrieb in einem eigenen Fenster, z. B. auf dem zweiten Bildschirm (Strg+F9)"
 msgstr ""
 
@@ -2262,7 +2306,7 @@ msgstr ""
 msgid "Look-Auswahl im Live-Betrieb über einen DMX-Kanal steuern"
 msgstr ""
 
-#: main_window_live.cpp:90
+#: main_window_live.cpp:91
 msgid "Looks"
 msgstr ""
 
@@ -2530,7 +2574,7 @@ msgstr ""
 msgid "Noch nicht im Layout gepatcht."
 msgstr ""
 
-#: dmx_monitor_panel.cpp:152 dmx_output_monitor_panel.cpp:142 dmx_output_monitor_panel.cpp:154
+#: dmx_monitor_panel.cpp:152 dmx_output_monitor_panel.cpp:141 dmx_output_monitor_panel.cpp:153
 msgid "Node"
 msgstr ""
 
@@ -2686,11 +2730,11 @@ msgstr ""
 msgid "Patch +"
 msgstr ""
 
-#: dmx_output_monitor_panel.cpp:146
+#: dmx_output_monitor_panel.cpp:145
 msgid "Patch aufheben"
 msgstr ""
 
-#: dmx_output_monitor_panel.cpp:144
+#: dmx_output_monitor_panel.cpp:143
 msgid "Patch bearbeiten (Pool-Kanal %1)…"
 msgstr ""
 
@@ -2818,7 +2862,7 @@ msgstr ""
 msgid "Protokoll"
 msgstr ""
 
-#: dmx_monitor_panel.cpp:39 dmx_output_monitor_panel.cpp:41
+#: dmx_monitor_panel.cpp:39 dmx_output_monitor_panel.cpp:40
 msgid "Protokoll:"
 msgstr ""
 
@@ -2862,11 +2906,11 @@ msgstr ""
 msgid "Rasterweite in Layout-Einheiten"
 msgstr ""
 
-#: node_info_texts.cpp:175
+#: node_info_texts.cpp:177
 msgid "Rechnet einen Wert von einem Bereich in einen anderen um (In min/max auf Out min/max), auf Wunsch begrenzt."
 msgstr ""
 
-#: node_info_texts.cpp:177
+#: node_info_texts.cpp:179
 msgid "Rechnet mit zwei Zahlen: Addieren, Subtrahieren, Multiplizieren, Dividieren, Minimum, Maximum und weitere."
 msgstr ""
 
@@ -2950,15 +2994,15 @@ msgstr ""
 msgid "Schnellwahl"
 msgstr ""
 
-#: node_info_texts.cpp:159
+#: node_info_texts.cpp:161
 msgid "Schreibt bis zu acht Werte auf aufeinanderfolgende Kanäle eines internen Kanal-Pools (nicht mehr direkt auf Controller/Universe). „Low“/„High“ legen die DMX-Werte für 0 und 1 fest, „16 Bit“ belegt je Kanal zwei Pool-Kanäle. Wohin der Pool wirklich geht, legt „dmxpatch“ in der Projektdatei fest. Hat keinen Ausgang und wird darum immer ausgewertet; der Streifen im Node zeigt die gerade gesendeten Bytes je Kanal."
 msgstr ""
 
-#: node_info_texts.cpp:161
+#: node_info_texts.cpp:163
 msgid "Schreibt eine Farbe in den internen Kanal-Pool: RGB oder RGBW, davor auf Wunsch ein Dimmer-Kanal. Wohin der Pool wirklich geht, legt „dmxpatch“ in der Projektdatei fest. Hat keinen Ausgang und wird darum immer ausgewertet; der Streifen im Node zeigt die gerade gesendeten Bytes je Kanal."
 msgstr ""
 
-#: node_info_texts.cpp:187
+#: node_info_texts.cpp:189
 msgid "Schrittfolge mit bis zu acht Werten. Jedes Einschalten von „Advance“ geht einen Schritt weiter (vorwärts, rückwärts, hin und her oder zufällig)."
 msgstr ""
 
@@ -2966,7 +3010,7 @@ msgstr ""
 msgid "Schwarz"
 msgstr ""
 
-#: node_info_texts.cpp:173
+#: node_info_texts.cpp:175
 msgid "Schwingung (LFO): Sinus, Dreieck, Sägezahn oder Rechteck mit Frequenz, Phase und Wertebereich. Der Klassiker zum Bewegen von Parametern."
 msgstr ""
 
@@ -3098,7 +3142,7 @@ msgstr ""
 msgid "Stage Config"
 msgstr ""
 
-#: live_panel_cells.cpp:254
+#: live_panel_cells.cpp:254 parameter_file_editor.cpp:59 parameter_file_editor.cpp:106
 msgid "Standard"
 msgstr ""
 
@@ -3182,7 +3226,7 @@ msgstr ""
 msgid "TESTMODUS: %1"
 msgstr ""
 
-#: node_info_texts.cpp:163
+#: node_info_texts.cpp:165
 msgid "Taktgeber: Liefert im eingestellten Tempo (BPM) Impulse, Phase und Zähler. Läuft ohne Audio; mit „Global tempo“ im Takt der gemeinsamen Tempo-Uhr (alle Looks gleich)."
 msgstr ""
 
@@ -3318,7 +3362,7 @@ msgstr ""
 msgid "Universe (Art-Net ab 0, sACN ab 1)"
 msgstr ""
 
-#: dmx_monitor_panel.cpp:42 dmx_output_monitor_panel.cpp:44
+#: dmx_monitor_panel.cpp:42 dmx_output_monitor_panel.cpp:43
 msgid "Universe:"
 msgstr ""
 
@@ -3354,7 +3398,7 @@ msgstr ""
 msgid "Verdreht das Bild entlang einer Achse, je weiter weg, desto stärker (Winkel pro Einheit)."
 msgstr ""
 
-#: node_info_texts.cpp:169
+#: node_info_texts.cpp:171
 msgid "Vergleicht einen Wert mit einer Schwelle (mit Hysterese): darüber, darunter, zwischen zwei Grenzen oder gleich (mit Toleranz). Liefert Ja/Nein sowie Impulse beim Einschalten und Ausschalten."
 msgstr ""
 
@@ -3454,7 +3498,7 @@ msgstr ""
 msgid "Weiche, ineinanderfließende Kugeln (Metaballs), die sich bewegen. Anzahl, Größe und Tempo einstellbar."
 msgstr ""
 
-#: node_info_texts.cpp:147
+#: node_info_texts.cpp:149
 msgid "Weiches Rauschen (Value Noise) als Muster aus zwei Farben. Skalierung, Tempo, Dichte und Weichheit einstellbar."
 msgstr ""
 
@@ -3686,7 +3730,7 @@ msgstr ""
 msgid "Zuerst entlang"
 msgstr ""
 
-#: node_info_texts.cpp:181
+#: node_info_texts.cpp:183
 msgid "Zufallswert, der sich im eingestellten Takt ändert, auf Wunsch weich überblendet. Mit Seed wiederholbar."
 msgstr ""
 
@@ -3730,7 +3774,7 @@ msgstr ""
 msgid "Zurückblenden mit eigener Zeit …"
 msgstr ""
 
-#: main_window_live.cpp:112
+#: main_window_live.cpp:113
 msgid "Zwischen Bearbeiten und Live-Betrieb wechseln (F9)"
 msgstr ""
 

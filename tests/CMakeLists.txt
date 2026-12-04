@@ -24,6 +24,9 @@ add_executable(wh_tests
     graph/node_docking_test.cpp
     graph/node_placement_test.cpp
     graph/port_family_test.cpp
+    geometry/mesh_io_test.cpp
+    geometry/distance_field_test.cpp
+    geometry/svg_shape_test.cpp
     values/cpu_kernel_test.cpp
     values/value_evaluator_test.cpp
     values/value_store_test.cpp
@@ -61,6 +64,7 @@ add_executable(wh_tests
     nodes/perf_bench_test.cpp
     nodes/example_projects_test.cpp
     nodes/text_node_test.cpp
+    nodes/svg_shape_node_test.cpp
     nodes/sequence_nodes_test.cpp
     nodes/tempo_node_test.cpp
     nodes/dmx_out_nodes_test.cpp
@@ -183,6 +187,7 @@ target_link_libraries(wh_tests PRIVATE
     whitehole::input
     whitehole::audio
     whitehole::midi
+    whitehole::geometry
     whitehole::compiler
     whitehole::nodes
     whitehole::engine
@@ -230,6 +235,7 @@ if(TARGET wh_gpu_webgpu)
         gpu_device/expanding_on_device_test.cpp
         gpu_device/pong_display_on_device_test.cpp
         gpu_device/text_on_device_test.cpp
+        gpu_device/svg_shape_on_device_test.cpp
         gpu_device/text_session_on_device_test.cpp
         gpu_device/warps_on_device_test.cpp
         gpu_device/volume_on_device_test.cpp

@@ -143,6 +143,8 @@ std::span<const NodeInfoEntry> nodeInfoEntries() {
      QT_TR_NOOP("Sternenhimmel: Funkelnde Sterne mit einstellbarer Dichte, Größe und Funkeltempo, auf Wunsch langsam abwärts driftend. „Motion“ = Warp lässt die Sterne stattdessen wie beim Sprung auf Warp-Geschwindigkeit radial von der Mitte weg zu Streifen werden („warpSpeed“, „trail“ für die Streifenlänge).")},
     {"wh.generator.text",
      QT_TR_NOOP("Text als Laufschrift oder statisch. Tempo, Ausrichtung, Höhe und Farben einstellbar.")},
+    {"wh.generator.svgshape",
+     QT_TR_NOOP("Form aus einer SVG-Datei (einfache Formen wie Zahnrad oder Logo), als Fläche oder Kontur. Die Füllung kommt aus einer Farbe oder vom Eingang „Fill“ (jeder Generator). Größe, Position, Drehung und weicher Rand einstellbar. Die Datei wird ins Projekt übernommen.")},
     {"wh.generator.noise",
      QT_TR_NOOP("Weiches Rauschen (Value Noise) als Muster aus zwei Farben. Skalierung, Tempo, Dichte und Weichheit einstellbar.")},
     {"wh.value.dmx",

@@ -362,7 +362,7 @@ Editor makeEditor(const runtime::ParameterInfo& info, const Commit& commit, QWid
         case 3: return vectorEditor(info, commit, parent, 2);
         case 4: return vectorEditor(info, commit, parent, 3);
         case 5: return colorEditor(info, commit, parent);
-        default: return textEditor(info, commit, parent);
+        default: return info.fileFilter.empty() ? textEditor(info, commit, parent) : makeFileEditor(info, commit, parent);
     }
 }
 

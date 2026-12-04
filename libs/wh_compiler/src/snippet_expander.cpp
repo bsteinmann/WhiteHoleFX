@@ -101,7 +101,7 @@ Result<std::string> expandSnippet(std::string_view body, const SnippetBindings& 
             continue;
         }
         if (name != "in" && name != "param" && name != "phase" && name != "spectrum" && name != "text" &&
-            name != "textlen") {
+            name != "textlen" && name != "shape" && name != "shapelen") {
             return invalid("unbekannter Platzhalter '@" + std::string{name} + "'");
         }
         if (nameEnd >= body.size() || body[nameEnd] != '(') {
@@ -128,12 +128,16 @@ Result<std::string> expandSnippet(std::string_view body, const SnippetBindings& 
                 return value;
             }
             result += value.value();
-        } else if (name == "param" || name == "text" || name == "textlen") {
+        } else if (name == "param" || name == "text" || name == "textlen" || name == "shape" || name == "shapelen") {
             const std::string_view key = trim(args);
             if (key.empty()) {
                 return invalid("@" + std::string{name} + " ohne Schlüssel");
             }
-            const auto& resolve = name == "param" ? bindings.parameter : name == "text" ? bindings.text : bindings.textLength;
+            const auto& resolve = name == "param"      ? bindings.parameter
+                                 : name == "text"     ? bindings.text
+                                 : name == "textlen"  ? bindings.textLength
+                                 : name == "shape"    ? bindings.shape
+                                                      : bindings.shapeLength;
             if (!resolve) {
                 return invalid("@" + std::string{name} + " wird hier nicht unterstützt");
             }

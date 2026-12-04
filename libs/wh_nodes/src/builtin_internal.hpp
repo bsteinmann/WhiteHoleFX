@@ -198,6 +198,7 @@ std::vector<compiler::NodeDefinition> expandingNodes();  // Expanding Shapes
 std::vector<compiler::NodeDefinition> sparkNodes();  // Lightning, Particles
 std::vector<compiler::NodeDefinition> mazeNodes();   // Labyrinth
 std::vector<compiler::NodeDefinition> textNodes();   // Text / Laufschrift
+std::vector<compiler::NodeDefinition> svgShapeNodes();  // SVG Shape
 std::vector<compiler::NodeDefinition> transformNodes();
 std::vector<compiler::NodeDefinition> warpNodes();  // Kaleidoscope, Tunnel, Vortex
 std::vector<compiler::NodeDefinition> volumeNodes();  // Box, Helix, Position Test, Twist (3D)
