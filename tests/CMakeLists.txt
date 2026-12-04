@@ -24,6 +24,8 @@ add_executable(wh_tests
     graph/node_docking_test.cpp
     graph/node_placement_test.cpp
     graph/port_family_test.cpp
+    geometry/mesh_io_test.cpp
+    geometry/distance_field_test.cpp
     values/cpu_kernel_test.cpp
     values/value_evaluator_test.cpp
     values/value_store_test.cpp
@@ -183,6 +185,7 @@ target_link_libraries(wh_tests PRIVATE
     whitehole::input
     whitehole::audio
     whitehole::midi
+    whitehole::geometry
     whitehole::compiler
     whitehole::nodes
     whitehole::engine
