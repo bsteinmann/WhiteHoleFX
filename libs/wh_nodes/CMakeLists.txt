@@ -23,6 +23,7 @@ wh_add_library(wh_nodes
         src/builtin_maze.cpp
         src/builtin_text.cpp
         src/builtin_svg_shape.cpp
+        src/builtin_mesh.cpp
         src/builtin_nodes.cpp
         src/builtin_transforms.cpp
         src/builtin_volume.cpp

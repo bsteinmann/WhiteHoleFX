@@ -147,6 +147,10 @@ private:
     /// modus) oder wird freigegeben. Bei einem Fehler wird `pipeline` freigegeben und der alte Zustand bleibt.
     Result<void> installPipeline(gpu::ComputePipelineHandle pipeline, const compiler::CompiledField& compiled, bool fresh);
     void releasePipeline() noexcept;
+    /// Merkt den Inhalt von wh_assets der neuen Struktur vor (field_pass_assets.cpp); hochgeladen wird in record().
+    void setAssets(const std::vector<std::uint32_t>& assets);
+    /// Lädt vorgemerkte Daten in den Speicherpuffer (legt ihn bei Bedarf größer an). Fehler: die des Geräts.
+    Result<void> uploadAssets();
     void cancelPending() noexcept;
     void pollPending();     // in record(): fertige Hintergrund-Pipeline einsetzen
     void pollPrefetches();  // in record(): fertige Vorab-Pipelines in den Zwischenspeicher
@@ -185,6 +189,11 @@ private:
     std::uint64_t structureHash_{0};
     std::optional<gpu::ComputePipelineHandle> pipeline_;
     std::optional<gpu::BufferHandle> parameterBuffer_;
+    /// Speicherpuffer wh_assets (Distanzfelder der 3D-Modelle); immer gebunden, mindestens 16 Byte.
+    std::optional<gpu::BufferHandle> assetBuffer_;
+    std::uint64_t assetBufferBytes_{0};
+    std::vector<std::uint32_t> assets_;
+    bool assetsDirty_{true};
 
     struct Pending {
         gpu::PipelineTicket ticket;

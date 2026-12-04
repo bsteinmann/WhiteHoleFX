@@ -11,6 +11,7 @@
 #include <vector>
 
 #include "shader_text.hpp"
+#include "mesh_bindings.hpp"
 #include "shape_bindings.hpp"
 #include "text_bindings.hpp"
 #include "whitehole/compiler/snippet_expander.hpp"
@@ -326,6 +327,7 @@ private:
         };
         detail::bindTextPlaceholders(bindings, node, descriptor);
         detail::bindShapePlaceholders(bindings, node, descriptor);
+        detail::bindMeshPlaceholders(bindings, node, descriptor, assets_);
         bindings.parameter = [&](std::string_view key) -> Result<std::string> {
             const graph::ParameterDescriptor* parameter = descriptor.findParameter(key);
             if (parameter == nullptr || !gpuTypeOf(parameter->defaultValue).has_value()) {
@@ -379,7 +381,8 @@ private:
             "aspect: f32,\n    aspectZ: f32,\n    columns: f32,\n    rows: f32,\n}\n" +
             bindingLine(kFrameBinding, "wh_frame: WhFrame") + "\n" +
             wgslParameterStruct(result.layout) +
-            bindingLine(kParametersBinding, "wh_params: WhParams") + "\n" + preludes_ + functions_ +
+            bindingLine(kParametersBinding, "wh_params: WhParams") + "\n" + "@group(" + std::to_string(kFieldBindGroup) +
+            ") @binding(" + std::to_string(kAssetsBinding) + ") var<storage, read> wh_assets: array<u32>;\n\n" + preludes_ + functions_ +
             "fn wh_field(p: vec3<f32>) -> vec4<f32> {\n    return " + functionName(target) +
             "(p);\n}\n";
         for (std::size_t i = 0; i < extras.size(); ++i) {
@@ -389,7 +392,9 @@ private:
 
         // Namen nach Ausgabereihenfolge statt Node-Nummer: gleiche Struktur, gleicher Text (shader_text.hpp)
         detail::resolveShaderNames(result.wgsl, result.layout, order_);
-        result.structureHash = fnv1a64(result.wgsl);
+        result.assets = assets_.words;
+        result.structureHash = fnv1a64(result.wgsl) ^
+                               (fnv1a64({reinterpret_cast<const char*>(result.assets.data()), result.assets.size() * 4}) * 31U);
         return result;
     }
 
@@ -403,6 +408,7 @@ private:
     std::set<std::string> seenPreludes_;
     std::string preludes_;
     std::string functions_;
+    detail::AssetPool assets_;
 };
 
 }  // namespace

@@ -1,4 +1,4 @@
-// parameter_file_editor.cpp: Bedienelement für einen Textparameter, dessen Wert der Inhalt einer Datei ist (z. B. SVG Shape).
+// parameter_file_editor.cpp: Bedienelement für einen Textparameter, dessen Wert der Inhalt einer Datei ist (SVG Shape, Mesh).
 //
 // Warum es diese Datei gibt: Eine SVG-Datei in einem einzeiligen Textfeld zu zeigen wäre unbrauchbar. Ein Parameter mit
 // `fileFilter` bekommt stattdessen einen Knopf „Datei laden …“ und eine Zeile, was gerade eingebettet ist. Der Dateiinhalt
@@ -18,6 +18,7 @@
 
 #include "parameter_editors.hpp"
 #include "stall_watchdog.hpp"
+#include "whitehole/geometry/mesh_io.hpp"
 #include "whitehole/geometry/svg_shape.hpp"
 
 namespace whitehole::studio {
@@ -35,15 +36,23 @@ QString describe(const std::string& content, const QString& name) {
     return name.isEmpty() ? QObject::tr("Eingebettet (%1)").arg(size) : QStringLiteral("%1 (%2)").arg(name, size);
 }
 
-/// Prüft den Inhalt vor dem Übernehmen, soweit das Format bekannt ist; leer = in Ordnung.
-QString check(const std::string& filter, const std::string& content) {
+/// Prüft den Inhalt vor dem Übernehmen, soweit das Format bekannt ist, und bringt ihn in die gespeicherte Form: 3D-Modelle
+/// (OBJ, STL auch binär) werden als OBJ-Text übernommen, damit die Projektdatei Text bleibt. Fehler: Grund als Text.
+Result<std::string> convert(const std::string& filter, const QString& path, std::string content) {
     if (filter.find(".svg") != std::string::npos) {
         const Result<geometry::SvgShape> shape = geometry::parseSvg(content);
         if (!shape.ok()) {
-            return QString::fromStdString(shape.error().message);
+            return shape.error();
         }
+    } else if (filter.find(".obj") != std::string::npos || filter.find(".stl") != std::string::npos) {
+        const bool stl = path.endsWith(QStringLiteral(".stl"), Qt::CaseInsensitive);
+        const Result<geometry::Mesh> mesh = stl ? geometry::parseStl(content) : geometry::parseObj(content);
+        if (!mesh.ok()) {
+            return mesh.error();
+        }
+        return geometry::writeObj(mesh.value());
     }
-    return {};
+    return content;
 }
 
 }  // namespace
@@ -84,13 +93,14 @@ Editor makeFileEditor(const runtime::ParameterInfo& info, const Commit& commit, 
             return;
         }
         const QByteArray bytes = file.readAll();
-        std::string content{bytes.constData(), static_cast<std::size_t>(bytes.size())};
-        if (const QString problem = check(filter, content); !problem.isEmpty()) {
-            QMessageBox::warning(box, QObject::tr("Datei laden"), QObject::tr("Die Datei wurde nicht übernommen:\n%1").arg(problem));
+        Result<std::string> content = convert(filter, path, std::string{bytes.constData(), static_cast<std::size_t>(bytes.size())});
+        if (!content.ok()) {
+            QMessageBox::warning(box, QObject::tr("Datei laden"),
+                                 QObject::tr("Die Datei wurde nicht übernommen:\n%1").arg(QString::fromStdString(content.error().message)));
             return;
         }
         *lastName = QFileInfo{path}.fileName();
-        commit(std::move(content));
+        commit(std::move(content.value()));
     });
     QObject::connect(reset, &QToolButton::clicked, box, [=]() {
         lastName->clear();

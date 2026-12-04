@@ -7,6 +7,7 @@ wh_add_library(wh_executor
         src/canvas_render_stage.cpp
         src/canvas_shader.cpp
         src/field_pass.cpp
+        src/field_pass_assets.cpp
         src/sampling_render_stage.cpp
         src/sampling_shader.cpp
     PUBLIC_DEPS

@@ -251,9 +251,10 @@ TEST_CASE("Der Dispatch bindet Feldbibliothek (Gruppe 0) und LED-Puffer (Gruppe 
         CHECK(fx.last().groupsY == 1U);
     }
     CHECK(fx.last().groupsZ == 1U);
-    REQUIRE(fx.last().bindings.size() == 5U);
+    REQUIRE(fx.last().bindings.size() == 6U);
     CHECK(bufferAt(fx.last(), 0, 0).value() != 0U);
     CHECK(bufferAt(fx.last(), 0, 1).value() != 0U);
+    CHECK(bufferAt(fx.last(), 0, 2).value() != 0U);  // wh_assets
     CHECK(bufferAt(fx.last(), 1, 0).value() != 0U);
     CHECK(bufferAt(fx.last(), 1, 1) == fx.stage->output());
     CHECK(bufferAt(fx.last(), 1, 2).value() != 0U);

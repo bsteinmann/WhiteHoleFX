@@ -5,6 +5,7 @@
 // (nie ein Absturz bei kaputten Dateien: die Daten kommen von außen).
 #pragma once
 
+#include <string>
 #include <string_view>
 
 #include "whitehole/core/result.hpp"
@@ -18,5 +19,12 @@ namespace whitehole::geometry {
 
 /// STL, automatisch erkannt: Binär (Größe passt zu 80 + 4 + 50 * Anzahl) oder Text ("solid" mit "facet"). Eine einzige Gruppe.
 [[nodiscard]] Result<Mesh> parseStl(std::string_view bytes);
+
+/// Schreibt ein Netz als OBJ-Text (v, g, f). Das Studio speichert jedes geladene Modell so im Projekt, auch eine binäre
+/// STL-Datei: Die Projektdatei bleibt Text, und parseObj liest es mit allen Gruppen wieder ein.
+[[nodiscard]] std::string writeObj(const Mesh& mesh);
+
+/// Verschiebt und skaliert das Netz so, dass seine Hülle (Bounding Box) um 0 liegt und die längste Seite 1 lang ist.
+void normalizeMesh(Mesh& mesh);
 
 }  // namespace whitehole::geometry

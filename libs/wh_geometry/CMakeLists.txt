@@ -5,6 +5,7 @@ wh_add_library(wh_geometry
     SOURCES
         src/mesh_obj.cpp
         src/mesh_stl.cpp
+        src/mesh_tools.cpp
         src/distance_field.cpp
         src/triangle_bvh.cpp
         src/svg_path.cpp

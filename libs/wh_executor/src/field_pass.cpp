@@ -33,6 +33,9 @@ FieldPass::~FieldPass() {
         device_.destroy(cached.pipeline);
     }
     releasePipeline();
+    if (assetBuffer_.has_value()) {
+        device_.destroy(*assetBuffer_);
+    }
     device_.destroy(frameBuffer_);
 }
 
@@ -248,6 +251,7 @@ void FieldPass::pollPending() {
     }
     structureHash_ = finished.compiled.structureHash;
     layout_ = finished.compiled.layout;
+    setAssets(finished.compiled.assets);
     phases_.retain(layout_);
     graph_ = std::move(finished.graph);
     graphError_.reset();
@@ -308,6 +312,7 @@ Result<void> FieldPass::setGraph(const graph::Graph& graph, std::span<const grap
     }
     structureHash_ = hash;
     layout_ = field.layout;
+    setAssets(field.assets);
     phases_.retain(layout_);
     graph_ = std::move(compiled.value().graph);
     graphError_.reset();
@@ -373,11 +378,19 @@ bool FieldPass::record(const FrameTime& time, gpu::ICommandRecorder& recorder,
         return false;
     }
 
-    // 4. Dispatch: Gruppe 0 gehört der Feldbibliothek, der Rest dem Konsumenten.
+    // 4. Daten der 3D-Modelle, nur nach einem Wechsel der Struktur
+    if (const Result<void> uploaded = uploadAssets(); !uploaded.ok()) {
+        frameError_ = uploaded.error();
+        ++stats_.framesSkipped;
+        return false;
+    }
+
+    // 5. Dispatch: Gruppe 0 gehört der Feldbibliothek, der Rest dem Konsumenten.
     bindings_.clear();
     bindings_.push_back(gpu::Binding{compiler::kFieldBindGroup, compiler::kFrameBinding, frameBuffer_});
     bindings_.push_back(
         gpu::Binding{compiler::kFieldBindGroup, compiler::kParametersBinding, *parameterBuffer_});
+    bindings_.push_back(gpu::Binding{compiler::kFieldBindGroup, compiler::kAssetsBinding, *assetBuffer_});
     bindings_.insert(bindings_.end(), consumerBindings.begin(), consumerBindings.end());
 
     gpu::DispatchDesc dispatch;

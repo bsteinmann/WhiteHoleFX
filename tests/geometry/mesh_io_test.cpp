@@ -2,6 +2,7 @@
 //
 // Warum es diese Datei gibt: Die Dateien kommen von außen und dürfen das Programm nie zum Absturz bringen; diese Tests prüfen die
 // gültigen Fälle (Vierecke, negative Indizes, Gruppen, Binär und Text) und die Fehlerfälle.
+#include <catch2/catch_approx.hpp>
 #include <catch2/catch_test_macros.hpp>
 #include <cstdint>
 #include <cstring>
@@ -115,4 +116,19 @@ TEST_CASE("STL: Fehlerfälle", "[geometry][stl]") {
     CHECK_FALSE(geometry::parseStl(binaryStl(3, 2)).ok());  // angekündigt 3, vorhanden 2: abgeschnitten
     CHECK_FALSE(geometry::parseStl(binaryStl(0, 0)).ok());  // keine Dreiecke
     CHECK_FALSE(geometry::parseStl("solid x\nfacet normal 0 0 1\nvertex 0 0 0\nvertex 1 0 0\nendfacet\n").ok());  // nur zwei Ecken
+}
+
+TEST_CASE("OBJ: schreiben und wieder lesen behält Dreiecke und Gruppen, Normieren bringt die Hülle auf 1", "[geometry][obj]") {
+    const auto read = geometry::parseObj("v 0 0 0\nv 4 0 0\nv 0 2 0\nv 0 0 1\ng a\nf 1 2 3\ng b\nf 1 2 4\nf 1 3 4\n");
+    REQUIRE(read.ok());
+    geometry::Mesh mesh = read.value();
+    geometry::normalizeMesh(mesh);
+    CHECK(mesh.vertices[1].x == Catch::Approx(0.5F));   // x: 0..4 -> -0,5..0,5
+    CHECK(mesh.vertices[2].y == Catch::Approx(0.25F));  // y: 0..2 -> -0,25..0,25
+    const auto again = geometry::parseObj(geometry::writeObj(mesh));
+    REQUIRE(again.ok());
+    CHECK(again.value().triangles == mesh.triangles);
+    CHECK(again.value().triangleGroup == mesh.triangleGroup);
+    CHECK(again.value().groupNames == mesh.groupNames);
+    CHECK(again.value().vertices[1].x == Catch::Approx(0.5F));
 }

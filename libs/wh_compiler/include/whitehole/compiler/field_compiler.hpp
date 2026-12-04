@@ -19,6 +19,7 @@ namespace whitehole::compiler {
 inline constexpr std::uint32_t kFieldBindGroup = 0;
 inline constexpr std::uint32_t kFrameBinding = 0;       // FrameUniforms
 inline constexpr std::uint32_t kParametersBinding = 1;  // Puffer gemäß ParameterLayout
+inline constexpr std::uint32_t kAssetsBinding = 2;      // Speicherpuffer wh_assets: array<u32> (CompiledField::assets)
 
 struct CompiledField {
     /// WGSL-Bibliothek: Bindings, Structs, Hilfsfunktionen, eine Funktion je Node
@@ -33,6 +34,9 @@ struct CompiledField {
     /// Parameterwerten: Gleicher Hash bedeutet, dass die Pipeline weiterverwendet
     /// werden kann und nur der Parameterpuffer neu zu füllen ist.
     std::uint64_t structureHash{0};
+    /// Inhalt des Speicherpuffers `wh_assets` (Distanzfelder der 3D-Modelle, @mesh); leer, wenn kein Node ihn braucht. Der
+    /// Shader deklariert die Bindung immer; der FieldPass bindet dann einen kleinen leeren Puffer. Geht in structureHash ein.
+    std::vector<std::uint32_t> assets;
 
     /// Beteiligte Nodes in Auswertungsreihenfolge (Eingänge zuerst).
     /// Nicht verbundene Nodes des Graphen kommen hier nicht vor.
