@@ -554,7 +554,7 @@ msgstr ""
 msgid "Alle Tastenkürzel in einer Liste"
 msgstr ""
 
-#: parameter_editors.cpp:311
+#: parameter_editors.cpp:314
 msgid "Alpha 0: an dieser Stelle bleibt die LED aus (die Farbe bleibt gemerkt)."
 msgstr ""
 
@@ -1190,7 +1190,7 @@ msgstr ""
 msgid "Die Sprache wechselt beim nächsten Start."
 msgstr ""
 
-#: parameter_editors.cpp:214
+#: parameter_editors.cpp:217
 msgid "Die Zahl vor dem Namen ist der gespeicherte Wert."
 msgstr ""
 
@@ -1563,7 +1563,7 @@ msgid "Farbreihenfolge"
 msgstr ""
 
 #: node_info_texts.cpp:167
-msgid "Farbverlauf aus bis zu vier Farben. „Position“ wählt die Stelle, oder er läuft von selbst im eingestellten Tempo. „Mode“ legt fest, was am Ende passiert: Pendulum kehrt um, Loop springt zurück zum Anfang. Mit „Hard steps“ springt er wie ein Sequencer statt zu überblenden. „Advance“ schaltet per Taster einen Schritt weiter, unabhängig von Position/Tempo, immer hart."
+msgid "Farbverlauf aus einer bis zu vier Farben (bei einer Farbe gibt er sie nur aus). „Position“ wählt die Stelle, oder er läuft von selbst im eingestellten Tempo. „Mode“ legt fest, was am Ende passiert: Pendulum kehrt um, Loop springt zurück zum Anfang. Mit „Hard steps“ springt er wie ein Sequencer statt zu überblenden. „Advance“ schaltet per Taster einen Schritt weiter, unabhängig von Position/Tempo, immer hart."
 msgstr ""
 
 #: node_palette.cpp:226

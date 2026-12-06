@@ -554,7 +554,7 @@ msgstr "Reset all defaults"
 msgid "Alle Tastenkürzel in einer Liste"
 msgstr "All keyboard shortcuts in one list"
 
-#: parameter_editors.cpp:311
+#: parameter_editors.cpp:314
 msgid "Alpha 0: an dieser Stelle bleibt die LED aus (die Farbe bleibt gemerkt)."
 msgstr "Alpha 0: the LED stays off here (the color is remembered)."
 
@@ -1190,7 +1190,7 @@ msgstr "The source feeds the audio nodes (level, frequency band, beat, spectrum)
 msgid "Die Sprache wechselt beim nächsten Start."
 msgstr "The language changes at the next start."
 
-#: parameter_editors.cpp:214
+#: parameter_editors.cpp:217
 msgid "Die Zahl vor dem Namen ist der gespeicherte Wert."
 msgstr "The number before the name is the stored value."
 
@@ -1563,8 +1563,8 @@ msgid "Farbreihenfolge"
 msgstr "Color order"
 
 #: node_info_texts.cpp:167
-msgid "Farbverlauf aus bis zu vier Farben. „Position“ wählt die Stelle, oder er läuft von selbst im eingestellten Tempo. „Mode“ legt fest, was am Ende passiert: Pendulum kehrt um, Loop springt zurück zum Anfang. Mit „Hard steps“ springt er wie ein Sequencer statt zu überblenden. „Advance“ schaltet per Taster einen Schritt weiter, unabhängig von Position/Tempo, immer hart."
-msgstr "Gradient of up to four colors. \"Position\" picks the spot, or it runs on its own at the set speed. \"Mode\" decides what happens at the end: Pendulum reverses, Loop jumps back to the start. With \"Hard steps\" it jumps like a sequencer instead of fading. \"Advance\" steps forward via a button, independent of position/speed, always hard."
+msgid "Farbverlauf aus einer bis zu vier Farben (bei einer Farbe gibt er sie nur aus). „Position“ wählt die Stelle, oder er läuft von selbst im eingestellten Tempo. „Mode“ legt fest, was am Ende passiert: Pendulum kehrt um, Loop springt zurück zum Anfang. Mit „Hard steps“ springt er wie ein Sequencer statt zu überblenden. „Advance“ schaltet per Taster einen Schritt weiter, unabhängig von Position/Tempo, immer hart."
+msgstr "Gradient of one to four colors (with one color it just outputs it). \"Position\" picks the spot, or it runs on its own at the set speed. \"Mode\" decides what happens at the end: Pendulum reverses, Loop jumps back to the start. With \"Hard steps\" it jumps like a sequencer instead of fading. \"Advance\" steps forward via a button, independent of position/speed, always hard."
 
 #: node_palette.cpp:226
 msgid "Favoriten"
