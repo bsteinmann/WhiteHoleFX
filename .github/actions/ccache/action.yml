@@ -22,7 +22,7 @@ runs:
         sudo apt-get install -y --no-install-recommends ccache \
           || { sudo apt-get update && sudo apt-get install -y --no-install-recommends ccache; }
     - name: Cache wiederherstellen
-      uses: actions/cache@v4
+      uses: actions/cache@v5
       with:
         path: ~/.cache/ccache
         key: ccache-${{ inputs.name }}-${{ github.sha }}
