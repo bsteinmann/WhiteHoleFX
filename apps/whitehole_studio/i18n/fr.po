@@ -554,7 +554,7 @@ msgstr "Réinitialiser toutes les valeurs par défaut"
 msgid "Alle Tastenkürzel in einer Liste"
 msgstr "Tous les raccourcis clavier dans une liste"
 
-#: parameter_editors.cpp:311
+#: parameter_editors.cpp:314
 msgid "Alpha 0: an dieser Stelle bleibt die LED aus (die Farbe bleibt gemerkt)."
 msgstr "Alpha 0 : la LED reste éteinte ici (la couleur est conservée)."
 
@@ -1018,7 +1018,7 @@ msgstr "Le câble commence de ce côté plutôt que du côté opposé"
 msgid "Das Kabel läuft ohne Rücksprung von Ring zu Ring: unten vorwärts, den nächsten Ring rückwärts ..."
 msgstr "Le câble passe d'anneau en anneau sans retour : l'anneau du bas en avant, le suivant en arrière ..."
 
-#: node_info_texts.cpp:183
+#: node_info_texts.cpp:185
 msgid "Das Pong-Spiel als Rechen-Node: Ball, Schläger, Punkte und Treffer als Werte. Computer oder Eingang spielen, auch im Takt der Musik. Gezeichnet wird es von „Pong Display“."
 msgstr "Le jeu Pong comme nœud de calcul : balle, raquettes, score et coups en valeurs. L'ordinateur ou une entrée joue, aussi en rythme avec la musique. Il est dessiné par « Pong Display »."
 
@@ -1190,7 +1190,7 @@ msgstr "La source alimente les nœuds audio (niveau, bande de fréquences, beat,
 msgid "Die Sprache wechselt beim nächsten Start."
 msgstr "La langue changera au prochain démarrage."
 
-#: parameter_editors.cpp:214
+#: parameter_editors.cpp:217
 msgid "Die Zahl vor dem Namen ist der gespeicherte Wert."
 msgstr "Le nombre devant le nom est la valeur enregistrée."
 
@@ -1202,7 +1202,7 @@ msgstr "La nouvelle langue s'applique après le redémarrage de WhiteHoleFX. Red
 msgid "Die unten gewählten Fixtures; alle anderen bleiben dunkel."
 msgstr "Les fixtures sélectionnées ci-dessous ; toutes les autres restent éteintes."
 
-#: node_info_texts.cpp:191
+#: node_info_texts.cpp:193
 msgid "Die vergangene Zeit in Sekunden, mit Tempo-Faktor und Versatz. Zum Antreiben von Bewegungen."
 msgstr "The elapsed time in seconds, with speed factor and offset. For driving motion."
 
@@ -1318,7 +1318,7 @@ msgstr "Une tête parcourt l'axe choisi, suivie d'une queue qui s'estompe. « Sp
 msgid "Ein Look ist ein fertiger Effekt (vom Generator bis zum Ausgang). Speichere deine Effekte hier und rufe sie im Live-Modus mit einem Klick ab."
 msgstr "Un look est un effet complet (du générateur à la sortie). Enregistrez vos effets ici et rappelez-les en mode live d'un clic."
 
-#: node_info_texts.cpp:185
+#: node_info_texts.cpp:187
 msgid "Ein Trigger startet einen Durchlauf von 0 nach 1, im Tempo der Musik (Schläge oder gemessener Abstand der Trigger, mit „Global tempo“ das der gemeinsamen Tempo-Uhr). Mehrfach wiederholbar. Mit Map auf Radius, Position oder Helligkeit legen."
 msgstr "Un déclencheur lance un parcours de 0 à 1 au tempo de la musique (temps ou intervalle mesuré des déclencheurs, avec « Global tempo » celui de l’horloge de tempo commune). Peut se répéter plusieurs fois. Envoyez-le via Map vers un rayon, une position ou une luminosité."
 
@@ -1382,7 +1382,7 @@ msgstr "A helix of one or more strands rotating around a vertical axis. For 3D s
 msgid "Eine einfarbige Fläche. Der einfachste Generator, gut als Hintergrund oder Test."
 msgstr "A single solid color. The simplest generator, good as a background or for testing."
 
-#: node_info_texts.cpp:179
+#: node_info_texts.cpp:181
 msgid "Eine feste Zahl. Praktisch, um mehrere Parameter mit demselben Wert zu speisen."
 msgstr "A fixed number. Handy for feeding the same value to several parameters."
 
@@ -1802,7 +1802,11 @@ msgstr "Node sélectionné"
 msgid "Gewählter Node: nur der Node, den du im Editor gewählt hast, und angeheftete Nodes. Alle Nodes: jede Gruppe, aufgeklappt nur die des gewählten und der angehefteten Nodes."
 msgstr "Node sélectionné : seulement le node choisi dans l'éditeur, plus les nodes épinglés. Tous les nodes : chaque groupe, déplié seulement pour le node sélectionné et les nodes épinglés."
 
-#: node_info_texts.cpp:189
+#: node_info_texts.cpp:171
+msgid "Gibt von einer Folge von Triggern nur jeden N-ten weiter, z. B. bei jedem vierten Schlag. „Offset“ verschiebt, welcher Treffer im Zyklus auslöst, „Position“ zeigt den wievielten Treffer es gerade ist, „Reset“ beginnt das Zählen von vorn."
+msgstr "Ne transmet que chaque N-ième déclencheur d'une série, p. ex. un temps sur quatre. « Offset » décale le coup du cycle qui déclenche, « Position » indique le numéro du coup en cours, « Reset » recommence le comptage."
+
+#: node_info_texts.cpp:191
 msgid "Glättet einen Wert: Er folgt dem Eingang mit einer Zeitkonstante, statt zu springen."
 msgstr "Smooths a value: it follows the input with a time constant instead of jumping."
 
@@ -1902,7 +1906,7 @@ msgstr "Garde ce node dans la fenêtre même si vous en choisissez un autre dans
 msgid "Höhe"
 msgstr "Hauteur"
 
-#: node_info_texts.cpp:171
+#: node_info_texts.cpp:173
 msgid "Hüllkurve (ADSR): Aus einem Schalter wird ein weicher Verlauf mit Attack, Decay, Sustain und Release. Auch als Einzelimpuls."
 msgstr "Envelope (ADSR): turns a switch into a smooth curve with attack, decay, sustain and release. Also as a one-shot."
 
@@ -2906,11 +2910,11 @@ msgstr "Largeur de la grille (colonnes) :"
 msgid "Rasterweite in Layout-Einheiten"
 msgstr "Pas de la grille en unités de layout"
 
-#: node_info_texts.cpp:175
+#: node_info_texts.cpp:177
 msgid "Rechnet einen Wert von einem Bereich in einen anderen um (In min/max auf Out min/max), auf Wunsch begrenzt."
 msgstr "Converts a value from one range to another (In min/max to Out min/max), optionally clamped."
 
-#: node_info_texts.cpp:177
+#: node_info_texts.cpp:179
 msgid "Rechnet mit zwei Zahlen: Addieren, Subtrahieren, Multiplizieren, Dividieren, Minimum, Maximum und weitere."
 msgstr "Calculates with two numbers: add, subtract, multiply, divide, minimum, maximum and more."
 
@@ -3002,15 +3006,15 @@ msgstr "Écrit jusqu'à huit valeurs sur des canaux consécutifs d'un pool de ca
 msgid "Schreibt eine Farbe in den internen Kanal-Pool: RGB oder RGBW, davor auf Wunsch ein Dimmer-Kanal. Wohin der Pool wirklich geht, legt „dmxpatch“ in der Projektdatei fest. Hat keinen Ausgang und wird darum immer ausgewertet; der Streifen im Node zeigt die gerade gesendeten Bytes je Kanal."
 msgstr "Écrit une couleur dans le pool de canaux interne : RGB ou RGBW, précédée si besoin d'un canal de gradateur. La destination réelle du pool est définie par « dmxpatch » dans le fichier de projet. N'a pas de sortie et est donc toujours évalué ; la bande dans le nœud affiche les octets actuellement envoyés, par canal."
 
-#: node_info_texts.cpp:187
-msgid "Schrittfolge mit bis zu acht Werten. Jedes Einschalten von „Advance“ geht einen Schritt weiter (vorwärts, rückwärts, hin und her oder zufällig)."
-msgstr "A step sequence with up to eight values. Each switch-on of \"Advance\" moves one step (forward, backward, ping-pong or random)."
+#: node_info_texts.cpp:189
+msgid "Schrittfolge mit bis zu acht Werten. Jedes Einschalten von „Advance“ geht einen Schritt weiter (vorwärts, rückwärts, hin und her oder zufällig); mit „Advance every N hits“ erst bei jedem N-ten."
+msgstr "Séquence de pas jusqu'à huit valeurs. Chaque activation de « Advance » avance d'un pas (en avant, en arrière, aller-retour ou aléatoire) ; avec « Advance every N hits », seulement à chaque N-ième."
 
 #: main_window_split_preview.cpp:73
 msgid "Schwarz"
 msgstr "Noir"
 
-#: node_info_texts.cpp:173
+#: node_info_texts.cpp:175
 msgid "Schwingung (LFO): Sinus, Dreieck, Sägezahn oder Rechteck mit Frequenz, Phase und Wertebereich. Der Klassiker zum Bewegen von Parametern."
 msgstr "Oscillator (LFO): sine, triangle, saw or square with frequency, phase and value range. The classic for moving parameters."
 
@@ -3726,7 +3730,7 @@ msgstr "Créez d'abord un projet (Ctrl+N) ou ouvrez-en un (Ctrl+O)."
 msgid "Zuerst entlang"
 msgstr "D'abord le long de"
 
-#: node_info_texts.cpp:181
+#: node_info_texts.cpp:183
 msgid "Zufallswert, der sich im eingestellten Takt ändert, auf Wunsch weich überblendet. Mit Seed wiederholbar."
 msgstr "A random value that changes at the set rate, optionally smoothed. Repeatable with a seed."
 

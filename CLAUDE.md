@@ -271,15 +271,10 @@ Fix-Ideen, Tests). Zuerst Punkt 0 dort (`.pdb` vom Nutzer besorgen, läuft am 20
   vor dem Start offen: Angleichzeit beim Einrasten 0,25 s linear auf dem kürzesten Weg (höchstens ein halber Beat); DMX-Kanal
   als BPM = Kanalwert (0 = unverändert, auf 30..255 begrenzt); MIDI-Clock ohne Song Position. Mögliche spätere Wünsche (nicht
   angefordert): Song Position, 16-Bit-DMX-BPM, eigene Angleichzeit einstellbar.
-- **„Jeden N-ten Hit“ reagieren** (vom Nutzer am 6.12. angesprochen, nur Brainstorming, noch nicht freigegeben): Auslöser war der
-  Sequencer-Parameter `advance`, der bei jedem Einschalten weiterschaltet. Heute geht „jeder N-te“ nur über den Umweg Shot
-  (`countUntil` = N) → Compare (Equal, Threshold N) → `rise` → `advance`, bei Beats im Takt auch über Clock-`ratio`. Vom Nutzer
-  gewählt: **beides** — (1) neuer Sequencer-Parameter „Advance every N hits“ (`every`, Vorgabe 1 = wie bisher; Zähler läuft bei
-  Reset zurück, `hits_ >= every` statt `==`, damit eine Änderung im Betrieb nicht hängt) und (2) ein allgemeiner Node **„Divide“**
-  (Trigger rein, jeder N-te raus; Parameter `every`, `offset`, `reset`; Ausgänge `out` (Trigger) und die Position 1..N), nutzbar für
-  Shot, Envelope und Farb-Nodes. Zu bedenken: `EdgeDetector` mit `startsLow` entscheiden (schon anliegender Trigger im ersten Frame
-  zählt wie bei Shot), Eintrag in `builtin_nodes_test.cpp` (`expectedCpu`), `node_info_texts.cpp`, `docs/value-graph.md`,
-  Übersetzungen, Beispielprojekt. Kein Code geschrieben.
+- **„Jeden N-ten Hit“ reagieren: erledigt (6.12., Branch `feat/jeder-n-te-hit`).** Vom Nutzer gewählt und freigegeben: **beides** — neuer
+  Sequencer-Parameter `every` („Advance every N hits“, Vorgabe 1; `hits_ >= every`, Reset zählt neu) und der Node **Divide**
+  (`wh.value.divide`, `builtin_divide.cpp`: `every`, `offset`, `reset`; Ausgänge `out` (Trigger), `position` 1..N; ein beim Start
+  anliegender Trigger zählt wie bei Shot als Treffer). Tests `tests/nodes/divide_node_test.cpp`. Kein Beispielprojekt dazu (nicht angefordert).
 - „Zonen"-Node, Projektions-/HDMI-Ausgabe, Remote-Web-UI, Headless-Player/Pi-Support, ukrainische
   Muttersprachler-Durchsicht der Übersetzungen, GitHub-Releases ab 0.71.0 und Issue #13 schließen — alle
   diese Punkte brauchen vorher die ausdrückliche Freigabe des Nutzers (siehe Sicherheitsregel oben).
