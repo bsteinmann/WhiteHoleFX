@@ -182,6 +182,7 @@ public:
     /// Rauchtest der Live-Anzeige ohne laufende Wiedergabe: Balken setzen, Kabel folgen, Aufräumen. Leer = in Ordnung.
     QString exerciseLive();
     QString exerciseMonitor();
+    QString exerciseLiveNumbers();
     QString exerciseWireFit();
 
     [[nodiscard]] int nodeCount() const noexcept { return static_cast<int>(nodes_.size()); }
@@ -304,6 +305,9 @@ private:
     std::map<std::string, runtime::LiveRange> liveRanges_;  // je Ausgang "Node/Port"
     void loadLiveSetting();
     void clearLive();
+    /// Gibt die Live-Anzeige jedes Ausgangs an den Eingang am anderen Ende seines Kabels weiter (und räumt Eingänge ohne
+    /// Wert auf): so sieht man, was in einen Node hineingeht. Läuft am Ende von refreshLive().
+    void feedLiveInputs();
     std::vector<GroupFrameItem*> frames_;                 // Rahmen aufgeklappter Gruppen
 
     NodeItem* wireNode_{nullptr};
