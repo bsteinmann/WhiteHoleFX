@@ -1,6 +1,6 @@
 # Gemeinsame Tempo-Uhr
 
-Tempo-Nodes wie **Clock**, **Tap Tempo** und **Beat** halten ihren Takt im eigenen Node. Im Live-Modus entfernt ein
+Tempo-Nodes wie **Clock** und **Tempo** halten ihren Takt im eigenen Node. Im Live-Modus entfernt ein
 Look-Wechsel die Nodes des alten Looks; ein Tap-Tempo im neuen Look beginnt dann von vorn. Die **Tempo-Uhr** lebt stattdessen
 im Programm: sie überlebt Look- und Projektwechsel, und alle Looks teilen dasselbe Tempo und denselben Beat.
 
@@ -22,8 +22,8 @@ dieselbe Phase und denselben Zähler.
 Soll ein Look sein eigenes Tempo haben, unabhängig von der gemeinsamen Uhr, stellt man am Node **Quelle** auf *Eigenes Tempo*.
 Dann gelten **Tap** (jedes Einschalten des Schalters zählt als Tipp; sinnvoll mit einem Kabel von MIDI-, DMX- oder Trigger-Quelle) und
 **Festes Tempo** (BPM, 0 = aus den Tipps; ein fester Wert hat Vorrang). Dieser Zustand gehört zum Node und beginnt nach einem
-Look-Wechsel von vorn. Das ersetzt den früheren Node **Tap Tempo** (`wh.value.tap`): er ist aus Palette, Menü und Suche
-ausgeblendet, bestehende Projekte laden und laufen aber unverändert weiter.
+Look-Wechsel von vorn. Das ersetzt den früheren Node **Tap Tempo** (`wh.value.tap`), der entfernt wurde: Projekte, die ihn noch
+enthalten, lassen sich nicht mehr laden (dort einen Tempo-Node mit der Quelle *Eigenes Tempo* einsetzen).
 
 ## Quellen
 

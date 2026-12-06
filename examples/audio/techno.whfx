@@ -6,7 +6,7 @@ whitehole-project 1
 #   whitehole_studio examples/audio/techno.whfx --run   (Einstellungen -> Audio)
 #
 # Aufbau: Der Erkenner "kick" löst bei jedem Bass-Schlag aus. Sein Pulse füllt eine weiße Scheibe in
-# der Mitte (Hit Flash), sein Age lässt einen roten Ring nach außen laufen (Shockwave). Die Hi-Hat
+# der Mitte (Audio Flash), sein Age lässt einen roten Ring nach außen laufen (Audio Shockwave). Die Hi-Hat
 # (Erkenner "hat") blitzt kurz einen dünnen Rahmen. Alles andere bleibt schwarz.
 # Phrasen: Der Sequencer zählt die Kicks und gibt bei jedem vierten das Signal "hit" aus; hängt man
 # es zum Beispiel an "gate" von Strobe oder an einen Cue-Wechsel, passiert dort etwas im Takt.

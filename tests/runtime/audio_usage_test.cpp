@@ -14,11 +14,11 @@ TEST_CASE("findAudioUsage: zählt nur Nodes, die Audio lesen", "[runtime][audio]
     CHECK_FALSE(runtime::findAudioUsage(graph).any());
 
     (void)graph.addNode("wh.value.lfo", Vec2{});
-    (void)graph.addNode("wh.value.tap", Vec2{});             // Tap Tempo braucht kein Audio
+    (void)graph.addNode("wh.value.tempo", Vec2{});           // Tempo braucht kein Audio
     (void)graph.addNode("wh.generator.spectrum", Vec2{});    // bekommt das Spektrum über eine Verbindung
     CHECK_FALSE(runtime::findAudioUsage(graph).any());
 
-    for (const char* type : {"wh.value.audiolevel", "wh.value.audioband", "wh.value.audiospectrum", "wh.value.beat",
+    for (const char* type : {"wh.value.audiolevel", "wh.value.audioband", "wh.value.audiospectrum", "wh.value.onset",
                               "wh.value.audiowave"}) {
         (void)graph.addNode(type, Vec2{});
     }

@@ -116,7 +116,7 @@ Fix-Ideen, Tests). Zuerst Punkt 0 dort (`.pdb` vom Nutzer besorgen, läuft am 20
   `columns`) nutzen sie jetzt automatisch; ein Wert > 0 bleibt als manueller Override erhalten. Digital
   Rain hat dabei wie gewünscht automatisch 1 Pixel pro Spalte als neuen Standard (siehe CHANGELOG). Damit
   ist dieser gesamte Backlog-Punkt abgeschlossen — alle acht betroffenen Nodes (Kaleidoscope, Tunnel,
-  Vortex, Text, Pong, Labyrinth, Random Pixels, Digital Rain) sind umgestellt. **Spectrum Bars**
+  Vortex, Text, Pong, Labyrinth, Random Pixels, Digital Rain) sind umgestellt. **Audio Bars**
   (`builtin_audio_field.cpp`) war von Anfang an **nicht** betroffen — kein `aspect`, keine quadratischen
   Zellen; Balkenbreite/-lücke sind relativ zur Spaltenbreite definiert, Höhe nutzt `p.y` direkt.
 - **DMX-Output-Nodes** (0.88.0, vom Nutzer am 15.11. zur konkreten Umsetzung freigegeben): Anzeige als

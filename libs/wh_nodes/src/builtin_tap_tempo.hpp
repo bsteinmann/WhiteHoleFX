@@ -1,8 +1,8 @@
 // builtin_tap_tempo.hpp: der Takt aus Tipp-Schaltern (und festem Tempo) als eigener Rechenkern.
 //
-// Warum es diese Datei gibt: Den Takt aus Tipps brauchen zwei Nodes: der ältere "Tap Tempo" (wh.value.tap, jetzt in der
-// Palette ausgeblendet) und der Node "Tempo" in der Quelle "Eigenes Tempo". Statt die Rechnung zu kopieren, steht sie hier
-// einmal, zusammen mit BeatClock (Puls und Phase aus Schlagzeit und Tempo), das auch der Node Beat benutzt.
+// Warum es diese Datei gibt: Den Takt aus Tipps rechnet der Node "Tempo" in der Quelle "Eigenes Tempo" (der frühere Node
+// "Tap Tempo", wh.value.tap, ist entfernt). Die Rechnung steht hier, zusammen mit BeatClock (Puls und Phase aus Schlagzeit
+// und Tempo), damit der Tempo-Node sie nicht in seiner eigenen Datei vergraben muss.
 #pragma once
 
 #include <algorithm>
@@ -14,7 +14,7 @@
 
 namespace whitehole::nodes::detail {
 
-/// Gemeinsame Ausgabe für Beat und Tap-Tempo: Puls, Phase und Trigger aus Schlagzeit und Tempo.
+/// Ausgabe des Tipp-Tempos: Puls, Phase und Trigger aus Schlagzeit und Tempo.
 struct BeatClock {
     double lastBeat{-1e9};  // Engine-Zeit des letzten Schlags
 
