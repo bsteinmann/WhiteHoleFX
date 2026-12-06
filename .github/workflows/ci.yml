@@ -116,7 +116,7 @@ jobs:
           ./build/apps/whitehole_cli/whitehole_cli examples/einstieg/wand.whfx --check --snapshot layout.png
           test -s vorschau.png && test -s layout.png
       - name: Vorschau-Bilder bereitstellen
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: vorschau
           path: |
@@ -245,7 +245,7 @@ jobs:
           python3 scripts/check_text_pixels.py fenster-text.png || fail=1
           exit $fail
       - name: Fensterbilder bereitstellen
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: fenster
           path: |
@@ -265,7 +265,7 @@ jobs:
       - uses: actions/checkout@v5
       - name: Qt-Cache wiederherstellen
         id: qt
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: C:\Qt
           key: qt-${{ runner.os }}-${{ env.QT_VERSION }}-msvc2022_64
@@ -362,7 +362,7 @@ jobs:
           # Marke entfernen, damit spätere Läufe auf dem Runner nichts melden
           Remove-Item $pending.FullName
       - name: Absturzbericht bereitstellen
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: absturz-test
           path: absturz
@@ -384,20 +384,20 @@ jobs:
           Get-ChildItem paket/WhiteHoleFX | Select-Object -First 40 Name
       - name: Paket bereitstellen
         if: github.event_name == 'workflow_dispatch'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: WhiteHoleFX-Windows
           path: paket
           retention-days: 14
       - name: Symbole bereitstellen (.pdb zum Auswerten von Absturzberichten)
         if: github.event_name == 'workflow_dispatch'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: WhiteHoleFX-Windows-Symbole
           path: symbole
           retention-days: 14
       - name: Fensterbilder bereitstellen
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: fenster-windows
           path: fenster-*.png
@@ -476,7 +476,7 @@ jobs:
           done
           exit $fail
       - name: Paket bereitstellen
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: WhiteHoleFX-Linux-deb
           path: dist/*.deb
