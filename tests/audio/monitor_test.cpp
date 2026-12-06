@@ -109,7 +109,7 @@ TEST_CASE("Monitor: Spectrum und Waveform liefern ihre Kurve ohne Bereich", "[au
     CHECK(w.rangeFirst == -1);
 }
 
-TEST_CASE("Monitor: nur Nodes mit Anzeigestreifen sind im Descriptor markiert", "[audio][nodes][monitor]") {
+TEST_CASE("Monitor: alle Audio-Nodes (außer Hilfsnodes) haben einen Anzeigestreifen im Descriptor", "[audio][nodes][monitor]") {
     Lab lab;
     const auto liveView = [&](const char* type) {
         const NodeId node = lab.add(type);
@@ -119,9 +119,7 @@ TEST_CASE("Monitor: nur Nodes mit Anzeigestreifen sind im Descriptor markiert", 
     CHECK(liveView("wh.value.audiospectrum") == graph::LiveView::Spectrum);
     CHECK(liveView("wh.value.onset") == graph::LiveView::Spectrum);
     CHECK(liveView("wh.value.audiowave") == graph::LiveView::Wave);
-    CHECK(liveView("wh.value.audiolevel") == graph::LiveView::None);
-    CHECK(liveView("wh.value.beat") == graph::LiveView::None);
-    CHECK(liveView("wh.value.tap") == graph::LiveView::None);
+    CHECK(liveView("wh.value.audiolevel") == graph::LiveView::Spectrum);
 }
 
 TEST_CASE("Monitor: collectLiveSignals reicht den Streifen samt Bereich weiter", "[audio][nodes][monitor]") {

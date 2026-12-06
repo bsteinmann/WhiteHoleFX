@@ -1,4 +1,4 @@
-// audio_nodes_test.cpp: die Audio-Nodes (Pegel, Band, Spektrum, Beat, Tap) und der Weg des Spektrums
+// audio_nodes_test.cpp: die Audio-Nodes (Pegel, Band, Spektrum, Beat als Quelle des Audio Triggers) und der Weg des Spektrums
 // bis in den Parameterpuffer des Shaders. Der AudioStore wird von Hand gefüllt, ohne Gerät.
 #include <catch2/catch_approx.hpp>
 #include <catch2/catch_test_macros.hpp>
@@ -139,7 +139,8 @@ TEST_CASE("Audio Band: vertauschte Grenzen und Bereich zwischen zwei Bandgrenzen
 
 TEST_CASE("Beat: Trigger nur bei neuem Schlag, Puls klingt ab, Stärke-Schwelle filtert", "[audio][nodes]") {
     Lab lab;
-    const NodeId node = watched(lab, "wh.value.beat", "pulse");
+    const NodeId node = watched(lab, "wh.value.onset", "pulse");
+    lab.set(node, "band", std::int64_t{4});  // Quelle "Beat"
     lab.set(node, "decay", 0.5);
 
     audio::AudioFrame frame = frameWith(0.1F);
@@ -178,7 +179,8 @@ TEST_CASE("Beat: Trigger nur bei neuem Schlag, Puls klingt ab, Stärke-Schwelle 
 
 TEST_CASE("Beat: festes Tempo überstimmt die Erkennung; ohne Tempo bleibt die Phase 0", "[audio][nodes]") {
     Lab lab;
-    const NodeId node = watched(lab, "wh.value.beat", "phase");
+    const NodeId node = watched(lab, "wh.value.onset", "phase");
+    lab.set(node, "band", std::int64_t{4});  // Quelle "Beat"
     audio::AudioFrame frame = frameWith(0.1F);
     frame.beat.bpm = 0.0F;
     lab.audio->write(frame);
@@ -191,41 +193,6 @@ TEST_CASE("Beat: festes Tempo überstimmt die Erkennung; ohne Tempo bleibt die P
     lab.run(1.0, 0.016);  // erster Blick mit Zählerstand 1: kein Schlag
     lab.run(1.25, 0.25);
     CHECK(lab.number(node, "bpm") == 60.0);
-}
-
-TEST_CASE("Tap Tempo: Tippen ergibt Tempo und Takt, lange Pause beginnt neu", "[audio][nodes]") {
-    Lab lab;
-    const NodeId node = watched(lab, "wh.value.tap", "phase");
-    const auto tap = [&](double at) {
-        lab.set(node, "tap", true);
-        lab.run(at, 0.01);
-        lab.set(node, "tap", false);
-        lab.run(at + 0.05, 0.05);
-    };
-
-    lab.run(0.0, 0.01);
-    CHECK(lab.number(node, "bpm") == 0.0);
-    tap(1.0);
-    CHECK(lab.number(node, "bpm") == 0.0);  // ein Tipp allein gibt noch kein Tempo
-    tap(1.5);
-    tap(2.0);
-    tap(2.5);
-    CHECK(lab.number(node, "bpm") == Approx(120.0).margin(0.5));
-
-    // Nach dem letzten Tipp läuft der Takt weiter: bei t = 3.0 fällt der nächste Schlag.
-    lab.run(2.9, 0.1);
-    CHECK_FALSE(flag(lab, node, "beat"));
-    lab.run(3.01, 0.11);
-    CHECK(flag(lab, node, "beat"));
-    CHECK(lab.number(node, "phase") == Approx(0.02).margin(0.03));
-
-    tap(10.0);  // mehr als 2 s Pause: neue Folge, Tempo bleibt zunächst das alte
-    tap(10.8);
-    CHECK(lab.number(node, "bpm") == Approx(60.0 / 0.8).margin(0.5));
-
-    lab.set(node, "manualBpm", 90.0);
-    lab.run(11.0, 0.1);
-    CHECK(lab.number(node, "bpm") == 90.0);
 }
 
 TEST_CASE("Audio Spectrum: Ausgang liefert das Spektrum, geglättet und mit Verstärkung", "[audio][nodes]") {

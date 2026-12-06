@@ -212,8 +212,12 @@ std::vector<values::CpuNodeDefinition> sequenceNodes(std::shared_ptr<values::Tem
 /// Shot: Durchlauf 0..1 pro Trigger; mit "Globales Tempo" kommt die Schlaglänge aus `tempo`.
 std::vector<values::CpuNodeDefinition> shotNodes(std::shared_ptr<values::TempoClock> tempo);
 std::vector<values::CpuNodeDefinition> dmxOutNodes();    // DMX Out, DMX Color Out (Senken)
-/// Pegel, Band, Spektrum, Beat, Tap; Beat mit "Globales Tempo" liest `tempo`.
-std::vector<values::CpuNodeDefinition> audioNodes(std::shared_ptr<audio::AudioStore> store, std::shared_ptr<values::TempoClock> tempo);
+/// Pegel, Band, Spektrum.
+std::vector<values::CpuNodeDefinition> audioNodes(std::shared_ptr<audio::AudioStore> store);
+/// Audio Trigger (Beat, Kick, Snare, Hi-Hat, eigener Bereich); mit "Globales Tempo" liest er `tempo`.
+std::vector<values::CpuNodeDefinition> audioTriggerNodes(std::shared_ptr<audio::AudioStore> store, std::shared_ptr<values::TempoClock> tempo);
+/// Die Spektrumbänder [erstes, letztes], die den Bereich [from, to] Hz berühren (der Editor hebt sie hervor).
+std::pair<std::size_t, std::size_t> audioBandRange(double from, double to);
 std::vector<values::CpuNodeDefinition> audioWaveNodes(std::shared_ptr<audio::AudioStore> store);  // Audio Waveform
 std::vector<compiler::NodeDefinition> pongFieldNodes();   // Pong Display
 std::vector<values::CpuNodeDefinition> pongNodes();       // Pong (Spiel)

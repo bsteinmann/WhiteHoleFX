@@ -54,8 +54,10 @@ std::vector<values::CpuNodeDefinition> builtinCpuDefinitions(std::shared_ptr<inp
     all.insert(all.end(), std::make_move_iterator(midiInputs.begin()), std::make_move_iterator(midiInputs.end()));
     std::vector<values::CpuNodeDefinition> tempoValues = detail::tempoNodes(tempo);
     all.insert(all.end(), std::make_move_iterator(tempoValues.begin()), std::make_move_iterator(tempoValues.end()));
-    std::vector<values::CpuNodeDefinition> audioInputs = detail::audioNodes(audio, tempo);
+    std::vector<values::CpuNodeDefinition> audioInputs = detail::audioNodes(audio);
     all.insert(all.end(), std::make_move_iterator(audioInputs.begin()), std::make_move_iterator(audioInputs.end()));
+    std::vector<values::CpuNodeDefinition> audioTriggers = detail::audioTriggerNodes(audio, tempo);
+    all.insert(all.end(), std::make_move_iterator(audioTriggers.begin()), std::make_move_iterator(audioTriggers.end()));
     std::vector<values::CpuNodeDefinition> audioWaves = detail::audioWaveNodes(audio);
     all.insert(all.end(), std::make_move_iterator(audioWaves.begin()), std::make_move_iterator(audioWaves.end()));
     return all;

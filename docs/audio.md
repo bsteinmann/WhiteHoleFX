@@ -35,8 +35,8 @@ einmal pro Bild.
 | Tempo | Median der letzten Schlagabstände, in den Bereich 70–160 BPM gefaltet; erst ab fünf Schlägen |
 
 Die Beat-Erkennung ist eine Heuristik für Musik mit erkennbarem Bass. Bei dichtem Material ohne Kick, bei
-Tempowechseln oder sehr leiser Musik irrt sie sich. Dafür gibt es *Tap Tempo* und das feste Tempo im
-Beat-Node.
+Tempowechseln oder sehr leiser Musik irrt sie sich. Dafür gibt es den Tempo-Node mit *Eigenes Tempo* (Tap) und das feste Tempo im
+Audio Trigger.
 
 ## Kick, Snare, Hi-Hat
 
@@ -55,11 +55,9 @@ Mindestabstand zwischen zwei Treffern: Kick 0,18 s, Snare 0,15 s, Hi-Hat 0,06 s.
 | `wh.value.audioband` | `value` (Scalar), `present` | `from`, `to` (Hz), `gain`, `floor` (Rauschgrenze), `attack`, `release` |
 | `wh.value.audiospectrum` | `spectrum` (AudioSpectrum), `present` | `gain`, `floor`, `attack`, `release` |
 | `wh.value.audiowave` | `wave` (AudioWave), `present` | `span` (Fenster in ms, 2–100), `gain`, `trigger` (steigender Nulldurchgang), `level` (Triggerschwelle), `smooth` |
-| `wh.value.beat` | `beat` (Trigger), `pulse`, `phase`, `bpm` (Scalar), `present` | `threshold` (Mindeststärke), `decay`, `manualBpm` (0 = erkennen), `globalTempo` (Beat, Phase und BPM aus der gemeinsamen [Tempo-Uhr](tempo.md) statt aus dem Audio) |
-| `wh.value.onset` (Audio Trigger, früher „Kick / Snare / Hat“) | `beat` (Trigger), `pulse`, `strength`, `age` (Sekunden seit dem Treffer), `present` | `band` (Kick, Snare, Hi-Hat, Eigener Bereich), `from`/`to` (Hz, nur bei *Eigener Bereich*), `threshold` (Mindeststärke), `decay` |
+| `wh.value.onset` (Audio Trigger, früher „Kick / Snare / Hat“) | `beat` (Trigger), `pulse`, `strength`, `age` (Sekunden seit dem Treffer), `phase`, `bpm` (Scalar), `present` | `band` (Kick, Snare, Hi-Hat, Eigener Bereich, Beat), `from`/`to` (Hz, nur bei *Eigener Bereich*), `threshold` (Mindeststärke), `decay`, `manualBpm` (0 = erkennen, nur bei *Beat*), `globalTempo` (Beat, Phase und BPM aus der gemeinsamen [Tempo-Uhr](tempo.md) statt aus dem Audio) |
 | `wh.generator.hitflash` (Hit Flash) | Field | `level` (0..1), `shape` (Full, Disc, Frame, Bar), `size`, `softness`, `color` |
 | `wh.generator.shockwave` (Shockwave) | Field | `age`, `speed`, `life`, `thickness`, `shape`, `cx`/`cy`/`cz`, `color`, `space` |
-| `wh.value.tap` | `beat` (Trigger), `pulse`, `phase`, `bpm` | `tap` (jedes Einschalten zählt), `manualBpm`, `decay` |
 | `wh.generator.scope` | Field | Eingang `wave`; `amplitude` (halbe Höhe), `thickness`, `glow`, `fill` (Fläche zur Mittellinie), `color` |
 | `wh.generator.spectrum` | Field | Eingang `spectrum`; `bars` (4–32), `gap`, `mode` (von unten / von der Mitte), `softness`, `color`, `colorTop` |
 
@@ -72,12 +70,11 @@ Mindestabstand zwischen zwei Treffern: Kick 0,18 s, Snare 0,15 s, Hi-Hat 0,06 s.
 - **Auto-Gain** (`auto` im Pegel-Node) skaliert auf das Maximum der letzten Sekunden; es sinkt langsam (10 s).
 - **Band:** nimmt den größten Wert unter den Bändern, die `from`…`to` berühren. Richtwerte:
   Bass 40–250 Hz, Mitten 250–2000 Hz, Höhen 2000–16000 Hz.
-- **Beat:** `beat` ist nur im Bild des Schlags wahr (Trigger). `pulse` springt dann auf 1 und klingt mit
-  `decay` ab. `phase` läuft von 0 bis 1 pro Schlag mit dem erkannten (oder festen) Tempo; ein LFO-Ersatz,
-  der im Takt bleibt. Mit `threshold` > 1 zählen nur stärkere Schläge.
-- **Tap Tempo:** `tap` an einen Schalter hängen (zum Beispiel `on` eines DMX-Nodes) oder von Hand ein- und
-  ausschalten; jedes Einschalten ist ein Tipp. Aus den letzten vier Abständen wird das Tempo, danach läuft
-  der Takt weiter. Mit `manualBpm` > 0 bleibt das Tempo fest und ein Tipp richtet nur die Phase aus.
+- **Audio Trigger, Quelle Beat:** `beat` ist nur im Bild des Schlags wahr (Trigger). `pulse` springt dann auf 1 und klingt mit
+  `decay` ab. `phase` läuft von 0 bis 1 pro Schlag mit dem erkannten (oder festen, `manualBpm`) Tempo; ein LFO-Ersatz,
+  der im Takt bleibt. Mit `threshold` > 1 zählen nur stärkere Schläge. `phase` und `bpm` liefert der Node auch bei Kick,
+  Snare, Hi-Hat und eigenem Bereich (aus dem erkannten Tempo).
+- **Eigenes Tempo tippen:** dafür gibt es den Tempo-Node (Quelle *Eigenes Tempo*), siehe [Tempo](tempo.md).
 - **Kein Signal:** Ist der Eingang aus oder der letzte Frame älter als eine halbe Sekunde, wird `present`
   falsch, und alle Werte laufen über ihr Release gegen 0.
 

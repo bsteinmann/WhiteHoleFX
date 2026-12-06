@@ -26,7 +26,8 @@ node balken wh.generator.spectrum
   set bars 16
   set gap 0.2
 end
-node beat wh.value.beat
+node beat wh.value.onset
+  set band 4
   set decay 0.3
 end
 node plasma wh.generator.plasma

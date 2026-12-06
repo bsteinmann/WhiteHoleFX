@@ -8,7 +8,7 @@ whitehole-project 1
 # Schritt weiter; sein Ausgang `hit` feuert nur bei Schritten mit einem Wert über 0 (hier: 1, 0, 0.5, 0 -
 # also bei jedem zweiten Schlag). Die Envelope im Modus One-shot macht aus jedem Hit ein kurzes
 # Aufleuchten mit Ausklingen und steuert die Helligkeit. Tempo ändern: `bpm` an der Clock, oder dort
-# den Ausgang von Tap Tempo (`bpm`) anschließen.
+# den Ausgang `bpm` des Tempo-Nodes (Quelle „Eigenes Tempo“) anschließen.
 
 settings fps 40
 
