@@ -9,7 +9,7 @@ whitehole-project 1
 # Zellen bleiben also auch bei anderer Auflösung quadratisch. Der Kopf leuchtet weiß auf, der Schweif
 # läuft von Farbe A (Pink) nach Farbe B (Blau) und verblasst über 12 Zellen. `grid` 0.08 zeichnet ein
 # schwaches Labyrinth in den Hintergrund. Mit Musik: `speed` an den Audio-Level hängen, `head` an den
-# Audio Trigger.
+# Audio Analyzer.
 
 settings fps 40
 

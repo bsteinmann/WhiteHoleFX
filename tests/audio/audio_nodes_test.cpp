@@ -40,6 +40,13 @@ NodeId watched(Lab& lab, const char* type, const char* port) {
     return node;
 }
 
+/// Der Audio Analyzer als Frequenzbereichs-Messer (früher der Node "Audio Band"): Ausgang "level".
+NodeId watchedBand(Lab& lab) {
+    const NodeId node = watched(lab, "wh.value.audiolevel", "level");
+    lab.set(node, "measure", std::int64_t{1});
+    return node;
+}
+
 }  // namespace
 
 TEST_CASE("Audio Level: dB-Skala, linear, Verstärkung", "[audio][nodes]") {
@@ -91,7 +98,7 @@ TEST_CASE("Audio Level: Auto-Gain skaliert leise Signale auf volle Höhe", "[aud
 
 TEST_CASE("Audio Band: größter Wert der Bänder im Bereich, Verstärkung, Rauschgrenze", "[audio][nodes]") {
     Lab lab;
-    const NodeId node = watched(lab, "wh.value.audioband", "value");
+    const NodeId node = watchedBand(lab);
     lab.set(node, "attack", 0.0);
 
     audio::AudioFrame frame = frameWith(0.1F);
@@ -106,40 +113,40 @@ TEST_CASE("Audio Band: größter Wert der Bänder im Bereich, Verstärkung, Raus
 
     lab.set(node, "from", inBand10);
     lab.set(node, "to", inBand10);
-    CHECK(lab.sample(node, 0.0, "value") == Approx(0.8).margin(0.001));
+    CHECK(lab.sample(node, 0.0, "level") == Approx(0.8).margin(0.001));
 
     lab.set(node, "from", inBand20);
     lab.set(node, "to", inBand20);
-    CHECK(lab.sample(node, 0.1, "value") == Approx(0.4).margin(0.001));
+    CHECK(lab.sample(node, 0.1, "level") == Approx(0.4).margin(0.001));
 
     lab.set(node, "from", inBand10);  // Bereich über beide
     lab.set(node, "to", inBand20);
-    CHECK(lab.sample(node, 0.2, "value") == Approx(0.8).margin(0.001));
+    CHECK(lab.sample(node, 0.2, "level") == Approx(0.8).margin(0.001));
 
     lab.set(node, "from", inBand20);
     lab.set(node, "to", inBand20);
     lab.set(node, "gain", 2.0);
-    CHECK(lab.sample(node, 0.3, "value") == Approx(0.8).margin(0.001));
+    CHECK(lab.sample(node, 0.3, "level") == Approx(0.8).margin(0.001));
     lab.set(node, "gain", 1.0);
     lab.set(node, "floor", 0.4);  // alles bis 0,4 gilt als Rauschen
-    CHECK(lab.sample(node, 0.4, "value") == Approx(0.0).margin(0.001));
+    CHECK(lab.sample(node, 0.4, "level") == Approx(0.0).margin(0.001));
 }
 
 TEST_CASE("Audio Band: vertauschte Grenzen und Bereich zwischen zwei Bandgrenzen funktionieren", "[audio][nodes]") {
     Lab lab;
-    const NodeId node = watched(lab, "wh.value.audioband", "value");
+    const NodeId node = watchedBand(lab);
     lab.set(node, "attack", 0.0);
     audio::AudioFrame frame = frameWith(0.1F);
     frame.spectrum.bands[0] = 0.7F;
     lab.audio->write(frame);
     lab.set(node, "from", 60.0);  // "from" größer als "to": wird getauscht
     lab.set(node, "to", 40.0);
-    CHECK(lab.sample(node, 0.0, "value") == Approx(0.7).margin(0.001));
+    CHECK(lab.sample(node, 0.0, "level") == Approx(0.7).margin(0.001));
 }
 
 TEST_CASE("Beat: Trigger nur bei neuem Schlag, Puls klingt ab, Stärke-Schwelle filtert", "[audio][nodes]") {
     Lab lab;
-    const NodeId node = watched(lab, "wh.value.onset", "pulse");
+    const NodeId node = watched(lab, "wh.value.audiolevel", "pulse");
     lab.set(node, "band", std::int64_t{4});  // Quelle "Beat"
     lab.set(node, "decay", 0.5);
 
@@ -179,7 +186,7 @@ TEST_CASE("Beat: Trigger nur bei neuem Schlag, Puls klingt ab, Stärke-Schwelle 
 
 TEST_CASE("Beat: festes Tempo überstimmt die Erkennung; ohne Tempo bleibt die Phase 0", "[audio][nodes]") {
     Lab lab;
-    const NodeId node = watched(lab, "wh.value.onset", "phase");
+    const NodeId node = watched(lab, "wh.value.audiolevel", "phase");
     lab.set(node, "band", std::int64_t{4});  // Quelle "Beat"
     audio::AudioFrame frame = frameWith(0.1F);
     frame.beat.bpm = 0.0F;

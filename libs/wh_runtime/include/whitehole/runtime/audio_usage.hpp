@@ -14,7 +14,7 @@ struct AudioUsage {
     [[nodiscard]] bool any() const { return nodes > 0; }
 };
 
-/// Zählt die Nodes wh.value.audiolevel, audioband, audiospectrum, audiowave und onset (Audio Trigger). (Der
+/// Zählt die Nodes wh.value.audiolevel (Audio Analyzer) und audiospectrum (Audio Signal). (Der
 /// Tempo-Node braucht kein Audio, Audio Bars bekommt sein Spektrum über eine Verbindung.)
 [[nodiscard]] AudioUsage findAudioUsage(const graph::Graph& graph);
 

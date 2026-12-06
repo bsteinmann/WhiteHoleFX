@@ -1,4 +1,5 @@
-// Audio-Eingang als Nodes: Pegel, Frequenzband und Spektrum (der Audio Trigger steht in builtin_audio_trigger.cpp).
+// Audio-Kernel für Pegel, Frequenzband und Spektrum (die Nodes selbst setzt builtin_audio_nodes.cpp zusammen; Trigger und
+// Wellenform stehen in builtin_audio_trigger.cpp und builtin_audio_wave.cpp).
 //
 // Warum es diese Datei gibt: Die Analyse (wh_audio) kennt keine Nodes. Hier hängen die Kernel am
 // gemeinsamen AudioStore, holen sich pro Frame den aktuellen Zustand und machen daraus Werte, die
@@ -12,6 +13,7 @@
 #include <memory>
 #include <optional>
 
+#include "builtin_audio_kernels.hpp"
 #include "builtin_internal.hpp"
 #include "whitehole/audio/audio_store.hpp"
 
@@ -183,13 +185,6 @@ private:
     std::array<Follower, kSpectrumBands> followers_{};
 };
 
-const std::vector<std::string> kLevelScale{"Linear", "dB"};
-
-std::vector<graph::ParameterDescriptor> followParameters(double release) {
-    return {number("gain", "Gain", 1.0, 0.0, 50.0), number("attack", "Attack (s)", 0.01, 0.0, 5.0),
-            number("release", "Release (s)", release, 0.0, 10.0)};
-}
-
 }  // namespace
 
 /// Die Bänder [first, last], die den Bereich [from, to] Hz berühren; liegt er zwischen zwei Grenzen oder außerhalb, das
@@ -217,40 +212,14 @@ std::pair<std::size_t, std::size_t> audioBandRange(double from, double to) {
     return {first, last};
 }
 
-std::vector<values::CpuNodeDefinition> audioNodes(std::shared_ptr<audio::AudioStore> store) {
-    using graph::PortType;
-    if (!store) {
-        store = std::make_shared<AudioStore>();  // ohne Quelle: dauerhaft "kein Signal"
-    }
-    std::vector<values::CpuNodeDefinition> nodes;
-
-    auto levelParameters = followParameters(0.25);
-    levelParameters.push_back(choice("scale", "Scale", kLevelScale, 1));
-    levelParameters.push_back(toggle("auto", "Auto gain", false));
-    nodes.push_back(cpuNode("wh.value.audiolevel", "Audio Level", "Audio",
-                            {valueOutput("level", "Level", PortType::Scalar), valueOutput("peak", "Peak", PortType::Scalar),
-                             valueOutput("present", "Signal", PortType::Boolean)},
-                            std::move(levelParameters), [store] { return std::make_unique<AudioLevelKernel>(store); }));
-    nodes.back().descriptor.liveView = graph::LiveView::Spectrum;
-
-    auto bandParameters = followParameters(0.2);
-    bandParameters.insert(bandParameters.begin(), number("to", "To (Hz)", 250.0, 40.0, 16000.0));
-    bandParameters.insert(bandParameters.begin(), number("from", "From (Hz)", 60.0, 40.0, 16000.0));
-    bandParameters.push_back(number("floor", "Noise floor", 0.0, 0.0, 0.95));
-    nodes.push_back(cpuNode("wh.value.audioband", "Audio Band", "Audio",
-                            {valueOutput("value", "Value", PortType::Scalar), valueOutput("present", "Signal", PortType::Boolean)},
-                            std::move(bandParameters), [store] { return std::make_unique<AudioBandKernel>(store); }));
-    nodes.back().descriptor.liveView = graph::LiveView::Spectrum;
-
-    auto spectrumParameters = followParameters(0.2);
-    spectrumParameters.push_back(number("floor", "Noise floor", 0.0, 0.0, 0.95));
-    nodes.push_back(cpuNode("wh.value.audiospectrum", "Audio Spectrum", "Audio",
-                            {valueOutput("spectrum", "Spectrum", PortType::AudioSpectrum),
-                             valueOutput("present", "Signal", PortType::Boolean)},
-                            std::move(spectrumParameters), [store] { return std::make_unique<AudioSpectrumKernel>(store); }));
-    nodes.back().descriptor.liveView = graph::LiveView::Spectrum;
-
-    return nodes;
+std::unique_ptr<values::ICpuKernel> makeAudioLevelKernel(std::shared_ptr<audio::AudioStore> store) {
+    return std::make_unique<AudioLevelKernel>(std::move(store));
+}
+std::unique_ptr<values::ICpuKernel> makeAudioBandKernel(std::shared_ptr<audio::AudioStore> store) {
+    return std::make_unique<AudioBandKernel>(std::move(store));
+}
+std::unique_ptr<values::ICpuKernel> makeAudioSpectrumKernel(std::shared_ptr<audio::AudioStore> store) {
+    return std::make_unique<AudioSpectrumKernel>(std::move(store));
 }
 
 }  // namespace whitehole::nodes::detail

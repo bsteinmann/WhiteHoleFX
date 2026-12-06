@@ -1,6 +1,6 @@
 // Audio-Anzeigen als Field-Nodes: Audio Bars (Equalizer) und Audio Scope (Wellenform).
 //
-// Warum es diese Datei gibt: Das Spektrum kommt als 32 Zahlen aus dem Node "Audio Spectrum" (CPU)
+// Warum es diese Datei gibt: Das Spektrum kommt als 32 Zahlen aus dem Node "Audio Signal" (CPU)
 // und liegt im Uniform-Puffer des Feldshaders (Platzhalter @spectrum). Dieser Node zeichnet daraus
 // Balken: Er teilt x in `bars` Spalten, nimmt je Spalte den größten Wert der zugehörigen Bänder und
 // füllt von unten (oder von der Mitte aus) bis zu dieser Höhe. Ohne Verbindung sieht er Stille und

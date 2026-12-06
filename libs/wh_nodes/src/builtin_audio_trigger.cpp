@@ -1,4 +1,5 @@
-// Audio Trigger: ein Node für alles, was bei Musik "einmal etwas auslösen" soll (Beat, Kick, Snare, Hi-Hat, eigener Bereich).
+// Trigger-Kernel: alles, was bei Musik "einmal etwas auslösen" soll (Beat, Kick, Snare, Hi-Hat, eigener Bereich). Der Node dazu
+// ist der Audio Analyzer (builtin_audio_nodes.cpp).
 //
 // Warum es diese Datei gibt: Bisher gab es zwei Nodes mit fast demselben Zweck. "Beat" löste auf den Takt aus und kannte
 // Tempo (Phase, BPM), "Audio Trigger" löste auf ein Instrument aus und kannte Stärke und Alter des Treffers. Wer beides
@@ -16,6 +17,7 @@
 #include <memory>
 #include <optional>
 
+#include "builtin_audio_kernels.hpp"
 #include "builtin_internal.hpp"
 #include "whitehole/audio/analyzer.hpp"
 #include "whitehole/audio/audio_store.hpp"
@@ -32,8 +34,6 @@ using values::KernelOutputs;
 constexpr int kBandCustom = 3;
 constexpr int kBandBeat = 4;
 constexpr double kCustomMinInterval = 0.1;  // kürzester Abstand zweier Treffer im eigenen Bereich (s)
-
-const std::vector<std::string> kSources{"Kick", "Snare", "Hi-Hat", "Custom range (From / To)", "Beat (rhythm)"};
 
 /// 1 = gerade über der Schwelle, 4 und mehr = sehr deutlich -> 0.5 .. 1
 double accentOf(double strength) { return std::clamp((strength - 1.0) / 3.0, 0.0, 1.0) * 0.5 + 0.5; }
@@ -200,25 +200,9 @@ private:
 
 }  // namespace
 
-std::vector<values::CpuNodeDefinition> audioTriggerNodes(std::shared_ptr<audio::AudioStore> store, std::shared_ptr<values::TempoClock> tempo) {
-    using graph::PortType;
-    if (!store) {
-        store = std::make_shared<AudioStore>();  // ohne Quelle: dauerhaft "kein Signal"
-    }
-    std::vector<values::CpuNodeDefinition> nodes;
-    nodes.push_back(cpuNode("wh.value.onset", "Audio Trigger", "Audio",
-                            {valueOutput("beat", "Hit", PortType::Trigger), valueOutput("pulse", "Pulse", PortType::Scalar),
-                             valueOutput("strength", "Strength", PortType::Scalar), valueOutput("age", "Age (s)", PortType::Scalar),
-                             valueOutput("phase", "Phase", PortType::Scalar), valueOutput("bpm", "BPM", PortType::Scalar),
-                             valueOutput("present", "Signal", PortType::Boolean)},
-                            {choice("band", "Listen to", kSources, 0), number("from", "From (Hz, custom range)", 100.0, 40.0, 16000.0),
-                             number("to", "To (Hz, custom range)", 400.0, 40.0, 16000.0), number("threshold", "Min. strength", 1.0, 1.0, 6.0),
-                             number("decay", "Pulse decay (s)", 0.2, 0.0, 5.0),
-                             number("manualBpm", "Fixed tempo (BPM, 0 = detect)", 0.0, 0.0, 300.0),
-                             toggle("globalTempo", "Global tempo (shared tempo clock)", false)},
-                            [store, tempo] { return std::make_unique<AudioTriggerKernel>(store, tempo); }));
-    nodes.back().descriptor.liveView = graph::LiveView::Spectrum;
-    return nodes;
+std::unique_ptr<values::ICpuKernel> makeAudioTriggerKernel(std::shared_ptr<audio::AudioStore> store,
+                                                           std::shared_ptr<values::TempoClock> tempo) {
+    return std::make_unique<AudioTriggerKernel>(std::move(store), std::move(tempo));
 }
 
 }  // namespace whitehole::nodes::detail
