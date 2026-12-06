@@ -11,7 +11,9 @@
 #include "recording_sink.hpp"
 #include "test_field_nodes.hpp"
 #include "whitehole/compiler/field_compiler.hpp"
+#include "whitehole/graph/node_registry_impl.hpp"
 #include "whitehole/nodes/builtin_library.hpp"
+#include "whitehole/nodes/builtin_nodes.hpp"
 #include "whitehole/project/project.hpp"
 #include "whitehole/runtime/gated_sink.hpp"
 #include "whitehole/runtime/player.hpp"
@@ -156,4 +158,81 @@ TEST_CASE("Player: mehrere Nodes überbrücken ist ein Schritt, alles oder nicht
     const std::vector<NodeId> mixed{rig.id("wh.transform.mirror"), rig.id("wh.value.lfo")};
     CHECK_FALSE(rig.player.setNodesBypassed(mixed, true).ok());
     CHECK_FALSE(rig.bypassed("wh.transform.mirror"));
+}
+
+namespace {
+
+const char* const kOutputProject = R"(whitehole-project 1
+destination 0 10.0.0.5
+fixture Panel
+  matrix 4 2
+  patch artnet destination 0 universe 1
+end
+node plasma wh.generator.plasma
+end
+node ausgabe wh.output.canvas
+end
+connect plasma.out -> ausgabe.source
+output ausgabe.out
+)";
+
+}  // namespace
+
+TEST_CASE("Output: Überbrücken heißt aus, der Parameter active wird gesetzt, ein Schritt Rückgängig", "[bypass][output][player]") {
+    auto library = nodes::BuiltinLibrary::create().value();
+    FakeGpuDevice device;
+    RecordingSink recording;
+    runtime::GatedPacketSink gate{recording};
+    runtime::Player player{&device, *library, gate};
+    REQUIRE(player.loadText(kOutputProject).ok());
+
+    NodeId output{};
+    for (const auto& node : player.project()->graph.nodes()) {
+        if (node.typeId == "wh.output.canvas") {
+            output = node.id;
+        }
+    }
+    const auto active = [&]() {
+        return std::get<bool>(player.project()->graph.findNode(output)->parameters.at("active"));
+    };
+    CHECK(active());
+    REQUIRE(player.setNodeBypassed(output, true).ok());
+    CHECK_FALSE(active());
+    CHECK_FALSE(player.project()->graph.findNode(output)->bypassed);  // kein Bypass-Flag, nur der Parameter
+    REQUIRE(player.undo().ok());
+    CHECK(active());
+}
+
+TEST_CASE("Output: ältere Datei mit bypass am Output lädt als ausgeschaltet", "[bypass][output][project]") {
+    auto library = nodes::BuiltinLibrary::create().value();
+    FakeGpuDevice device;
+    RecordingSink recording;
+    runtime::GatedPacketSink gate{recording};
+    runtime::Player player{&device, *library, gate};
+    std::string text = kOutputProject;
+    const std::string marker = "node ausgabe wh.output.canvas\n";
+    text.insert(text.find(marker) + marker.size(), "  bypass\n");
+    REQUIRE(player.loadText(text).ok());
+    for (const auto& node : player.project()->graph.nodes()) {
+        if (node.typeId == "wh.output.canvas") {
+            CHECK_FALSE(std::get<bool>(node.parameters.at("active")));
+            CHECK_FALSE(node.bypassed);
+        }
+    }
+}
+
+TEST_CASE("Compiler: der Output rechnet mit active, ohne seine Eingänge wegzulassen", "[bypass][output][compiler]") {
+    auto registry = std::make_shared<graph::NodeRegistry>();
+    compiler::SnippetLibrary snippets;
+    values::CpuKernelLibrary kernels;
+    REQUIRE(nodes::registerBuiltinNodes(*registry, snippets, kernels).ok());
+    graph::Graph graph{registry};
+    const NodeId plasma = graph.addNode("wh.generator.plasma", Vec2{}).value();
+    const NodeId output = graph.addNode("wh.output.canvas", Vec2{}).value();
+    REQUIRE(graph.connect(graph::PortRef{plasma, "out"}, graph::PortRef{output, "source"}).ok());
+    const auto compiled = compiler::compileField(graph, snippets, graph::PortRef{output, "out"});
+    REQUIRE(compiled.ok());
+    CHECK(contains(compiled.value().wgsl, "active"));
+    // Modulierbar: der Parameter hat einen Eingang gleichen Namens.
+    CHECK(graph.registry().find("wh.output.canvas")->findPort("active") != nullptr);
 }

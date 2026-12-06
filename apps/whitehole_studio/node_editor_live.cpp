@@ -13,6 +13,7 @@
 #include <string>
 #include <unordered_map>
 #include <utility>
+#include <variant>
 
 #include "node_editor.hpp"
 
@@ -141,7 +142,29 @@ void NodeEditor::feedLiveInputs() {
     }
 }
 
+void NodeEditor::syncPowerSwitches() {
+    const project::Project* project = player_.project();
+    if (project == nullptr) {
+        return;
+    }
+    for (const auto& entry : nodes_) {
+        NodeItem* item = entry.second;
+        if (!item->isPowerSwitch()) {
+            continue;
+        }
+        const graph::NodeInstance* node = project->graph.findNode(item->nodeId());
+        if (node == nullptr) {
+            continue;
+        }
+        const auto active = node->parameters.find("active");
+        const bool off = active != node->parameters.end() &&
+                         std::holds_alternative<bool>(active->second) && !std::get<bool>(active->second);
+        item->setBypassed(off);
+    }
+}
+
 void NodeEditor::refreshLive() {
+    syncPowerSwitches();
     if (!liveEnabled_) {
         return;
     }

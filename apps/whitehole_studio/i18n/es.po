@@ -770,6 +770,10 @@ msgstr "LED apagados como puntos muy oscuros, solo para orientarse"
 msgid "Auslöser"
 msgstr "Disparador"
 
+#: node_editor_menu.cpp:81
+msgid "Ausschalten\tB"
+msgstr "Apagar\tB"
+
 #: test_panel.cpp:39
 msgid "Auswahl hervorheben"
 msgstr "Resaltar selección"
@@ -1394,7 +1398,7 @@ msgstr "Añadir un controlador guardado a este proyecto como controlador nuevo"
 msgid "Einfügen"
 msgstr "Insertar"
 
-#: node_editor_menu.cpp:104
+#: node_editor_menu.cpp:106
 msgid "Einfügen\tStrg+V"
 msgstr "Pegar\tCtrl+V"
 
@@ -1421,6 +1425,10 @@ msgstr "Incrustado (%1)"
 #: layout_panel_grid.cpp:38
 msgid "Einrasten"
 msgstr "Ajustar"
+
+#: node_editor_menu.cpp:81
+msgid "Einschalten\tB"
+msgstr "Encender\tB"
 
 #: live_panel.cpp:65 main_window_settings.cpp:66 output_form.cpp:89
 msgid "Einstellungen"
@@ -1846,7 +1854,7 @@ msgstr "Guardar grupo en la biblioteca"
 msgid "Gruppe löschen"
 msgstr "Eliminar grupo"
 
-#: node_editor_menu.cpp:86
+#: node_editor_menu.cpp:88
 msgid "Gruppe samt Nodes löschen"
 msgstr "Eliminar grupo con sus nodos"
 
@@ -2582,11 +2590,11 @@ msgstr "Nodo"
 msgid "Node hinzufügen"
 msgstr "Añadir nodo"
 
-#: node_editor_menu.cpp:86
+#: node_editor_menu.cpp:88
 msgid "Node löschen"
 msgstr "Eliminar nodo"
 
-#: node_editor_menu.cpp:100
+#: node_editor_menu.cpp:102
 msgid "Node suchen …\tStrg+Leertaste"
 msgstr "Buscar nodo …\tCtrl+Espacio"
 
@@ -3386,7 +3394,7 @@ msgstr "Comprobación de actualizaciones"
 msgid "Ursprung x y z"
 msgstr "Origen x y z"
 
-#: node_editor_menu.cpp:93
+#: node_editor_menu.cpp:95
 msgid "Verbindung trennen"
 msgstr "Desconectar"
 
@@ -3918,11 +3926,11 @@ msgstr "Tiempo de fundido (0–10 s)"
 msgid "Überblendzeit:"
 msgstr "Tiempo de fundido:"
 
-#: node_editor_menu.cpp:81
+#: node_editor_menu.cpp:82
 msgid "Überbrücken\tB"
 msgstr "Puentear\tB"
 
-#: node_editor_menu.cpp:81
+#: node_editor_menu.cpp:82
 msgid "Überbrückung aufheben\tB"
 msgstr "Quitar el puenteo\tB"
 

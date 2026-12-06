@@ -179,6 +179,9 @@ public:
     /// Holt die Werte des letzten Frames vom Player und zeigt sie an (nach jedem Frame aufrufen; billig, wenn
     /// nichts läuft oder die Anzeige aus ist).
     void refreshLive();
+    /// Gleicht den Ein/Aus-Zustand der Output-Kacheln mit dem Parameter "active" ab (er ändert sich auch im
+    /// Parameterfenster oder über ein Kabel-freies Umschalten, ohne dass der Editor neu aufgebaut wird).
+    void syncPowerSwitches();
     /// Rauchtest der Live-Anzeige ohne laufende Wiedergabe: Balken setzen, Kabel folgen, Aufräumen. Leer = in Ordnung.
     QString exerciseLive();
     QString exerciseMonitor();

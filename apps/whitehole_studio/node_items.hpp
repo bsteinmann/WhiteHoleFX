@@ -141,6 +141,9 @@ public:
     /// Überbrückung (Bypass): Field-Nodes haben im Kopf einen Schalter. Überbrückte Nodes erscheinen abgeblendet
     /// mit einer gestrichelten Durchleitung vom ersten Eingang zum Ausgang.
     [[nodiscard]] bool canBypass() const noexcept { return canBypass_; }
+    /// Der Output hat statt der Überbrückung einen echten Ein/Aus-Schalter (Parameter "active"): gleiche Stelle im
+    /// Kopf, aber das Ein/Aus-Symbol; "bypassed()" heißt dort "aus", und es gibt keine gestrichelte Durchleitung.
+    [[nodiscard]] bool isPowerSwitch() const noexcept { return powerSwitch_; }
     [[nodiscard]] bool bypassed() const noexcept { return bypassed_; }
     void setBypassed(bool on);
     /// Liegt der Punkt (Szenenkoordinaten) auf dem Schalter im Kopf des Nodes?
@@ -200,6 +203,7 @@ private:
     std::function<void(NodeItem&)> onMoved_;
     bool moved_{false};
     bool canBypass_{false};
+    bool powerSwitch_{false};
     bool bypassed_{false};
     bool groupTile_{false};
     bool dockHighlight_{false};

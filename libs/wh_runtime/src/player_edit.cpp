@@ -1,6 +1,7 @@
 // player_edit.cpp: Graph bearbeiten (Teil des Players, ausgelagert wegen der Dateigröße).
 #include "whitehole/runtime/player.hpp"
 
+#include <variant>
 #include <unordered_set>
 #include <vector>
 
@@ -287,6 +288,20 @@ Result<void> Player::renameNode(NodeId node, std::string label) {
     return r;
 }
 
+namespace {
+
+/// Ein Output hat keine Überbrückung, sondern den Parameter "active": "überbrückt" heißt dort "aus".
+bool isBypassed(const graph::NodeInstance& node) {
+    if (node.typeId == "wh.output.canvas") {
+        const auto it = node.parameters.find("active");
+        const auto* flag = it == node.parameters.end() ? nullptr : std::get_if<bool>(&it->second);
+        return flag != nullptr && !*flag;
+    }
+    return node.bypassed;
+}
+
+}  // namespace
+
 Result<void> Player::setNodeBypassed(NodeId node, bool bypassed) {
     return setNodesBypassed({node}, bypassed);
 }
@@ -301,7 +316,7 @@ Result<void> Player::setNodesBypassed(const std::vector<NodeId>& nodes, bool byp
         if (instance == nullptr) {
             return Error{ErrorCode::NotFound, "Node existiert nicht"};
         }
-        changes = changes || instance->bypassed != bypassed;
+        changes = changes || isBypassed(*instance) != bypassed;
     }
     if (!changes) {
         return {};
@@ -309,7 +324,11 @@ Result<void> Player::setNodesBypassed(const std::vector<NodeId>& nodes, bool byp
     const project::Project backup = *project_;
     auto before = beginEdit({});
     for (const NodeId id : nodes) {
-        if (const Result<void> r = project_->graph.setBypassed(id, bypassed); !r.ok()) {
+        const graph::NodeInstance* instance = project_->graph.findNode(id);
+        const Result<void> r = instance->typeId == "wh.output.canvas"
+                                   ? project_->graph.setParameter(id, "active", !bypassed)
+                                   : project_->graph.setBypassed(id, bypassed);
+        if (!r.ok()) {
             *project_ = backup;  // alles oder nichts
             return r;
         }

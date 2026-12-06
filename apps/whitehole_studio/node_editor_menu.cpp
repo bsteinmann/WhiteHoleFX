@@ -78,7 +78,9 @@ void NodeEditor::contextMenuEvent(QContextMenuEvent* event) {
                     [this]() { savePresetInteractive(); });
         }
         if (node->canBypass()) {
-            connect(menu.addAction(node->bypassed() ? tr("Überbrückung aufheben\tB") : tr("Überbrücken\tB")),
+            const QString text = node->isPowerSwitch() ? (node->bypassed() ? tr("Einschalten\tB") : tr("Ausschalten\tB"))
+                                                       : (node->bypassed() ? tr("Überbrückung aufheben\tB") : tr("Überbrücken\tB"));
+            connect(menu.addAction(text),
                     &QAction::triggered, this, [this]() { toggleBypassOfSelection(); });
         }
         addGroupMenu(menu, node, scenePos);

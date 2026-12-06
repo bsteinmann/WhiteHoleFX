@@ -770,6 +770,10 @@ msgstr ""
 msgid "Auslöser"
 msgstr ""
 
+#: node_editor_menu.cpp:81
+msgid "Ausschalten\tB"
+msgstr ""
+
 #: test_panel.cpp:39
 msgid "Auswahl hervorheben"
 msgstr ""
@@ -1394,7 +1398,7 @@ msgstr ""
 msgid "Einfügen"
 msgstr ""
 
-#: node_editor_menu.cpp:104
+#: node_editor_menu.cpp:106
 msgid "Einfügen\tStrg+V"
 msgstr ""
 
@@ -1420,6 +1424,10 @@ msgstr ""
 
 #: layout_panel_grid.cpp:38
 msgid "Einrasten"
+msgstr ""
+
+#: node_editor_menu.cpp:81
+msgid "Einschalten\tB"
 msgstr ""
 
 #: live_panel.cpp:65 main_window_settings.cpp:66 output_form.cpp:89
@@ -1846,7 +1854,7 @@ msgstr ""
 msgid "Gruppe löschen"
 msgstr ""
 
-#: node_editor_menu.cpp:86
+#: node_editor_menu.cpp:88
 msgid "Gruppe samt Nodes löschen"
 msgstr ""
 
@@ -2582,11 +2590,11 @@ msgstr ""
 msgid "Node hinzufügen"
 msgstr ""
 
-#: node_editor_menu.cpp:86
+#: node_editor_menu.cpp:88
 msgid "Node löschen"
 msgstr ""
 
-#: node_editor_menu.cpp:100
+#: node_editor_menu.cpp:102
 msgid "Node suchen …\tStrg+Leertaste"
 msgstr ""
 
@@ -3386,7 +3394,7 @@ msgstr ""
 msgid "Ursprung x y z"
 msgstr ""
 
-#: node_editor_menu.cpp:93
+#: node_editor_menu.cpp:95
 msgid "Verbindung trennen"
 msgstr ""
 
@@ -3918,11 +3926,11 @@ msgstr ""
 msgid "Überblendzeit:"
 msgstr ""
 
-#: node_editor_menu.cpp:81
+#: node_editor_menu.cpp:82
 msgid "Überbrücken\tB"
 msgstr ""
 
-#: node_editor_menu.cpp:81
+#: node_editor_menu.cpp:82
 msgid "Überbrückung aufheben\tB"
 msgstr ""
 
