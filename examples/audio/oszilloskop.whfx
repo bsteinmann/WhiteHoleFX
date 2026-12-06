@@ -9,7 +9,7 @@ whitehole-project 1
 #
 # Aufbau: Audio Waveform schneidet aus den letzten Samples ein Fenster (`span` in Millisekunden) und
 # beginnt es an einem steigenden Nulldurchgang (`trigger`), damit die Kurve ruhig steht. Daraus
-# entstehen 32 Punkte, die Oscilloscope als Linie zeichnet. `fill` färbt die Fläche zur Mittellinie.
+# entstehen 32 Punkte, die Audio Scope als Linie zeichnet. `fill` färbt die Fläche zur Mittellinie.
 # Darunter liegt ein schwach leuchtender Verlauf.
 
 settings fps 40

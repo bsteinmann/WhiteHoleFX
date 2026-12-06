@@ -1,4 +1,4 @@
-// Spectrum Bars auf einem echten Gerät: Der erzeugte WGSL-Code (Spektrum als array<vec4<f32>, 8> im
+// Audio Bars auf einem echten Gerät: Der erzeugte WGSL-Code (Spektrum als array<vec4<f32>, 8> im
 // Uniform-Puffer, dynamisch indiziert) läuft, und die Balkenhöhen stimmen mit der Erwartung überein.
 // Ohne Adapter übersprungen.
 #include <catch2/catch_test_macros.hpp>
@@ -10,7 +10,7 @@ using namespace whitehole::gputest::nodes;
 
 namespace {
 
-/// Spektrum-Node -> Spectrum Bars (4 Balken ohne Lücke, weiß), Spektrum im Speicher gesetzt.
+/// Spektrum-Node -> Audio Bars (4 Balken ohne Lücke, weiß), Spektrum im Speicher gesetzt.
 NodeId barsWith(Lab& lab, std::int64_t mode) {
     const NodeId spectrum = lab.add("wh.value.audiospectrum");
     lab.set(spectrum, "attack", 0.0);
@@ -34,7 +34,7 @@ NodeId barsWith(Lab& lab, std::int64_t mode) {
 
 }  // namespace
 
-TEST_CASE("Spectrum Bars: Balken wachsen von unten, Höhe folgt dem Band", "[gpu_device][nodes][audio]") {
+TEST_CASE("Audio Bars: Balken wachsen von unten, Höhe folgt dem Band", "[gpu_device][nodes][audio]") {
     REQUIRE_DEVICE();
     Lab lab;
     const NodeId bars = barsWith(lab, 0);
@@ -64,7 +64,7 @@ TEST_CASE("Spectrum Bars: Balken wachsen von unten, Höhe folgt dem Band", "[gpu
     }
 }
 
-TEST_CASE("Spectrum Bars: von der Mitte aus wachsen die Balken nach oben und unten", "[gpu_device][nodes][audio]") {
+TEST_CASE("Audio Bars: von der Mitte aus wachsen die Balken nach oben und unten", "[gpu_device][nodes][audio]") {
     REQUIRE_DEVICE();
     Lab lab;
     const NodeId bars = barsWith(lab, 1);
@@ -76,7 +76,7 @@ TEST_CASE("Spectrum Bars: von der Mitte aus wachsen die Balken nach oben und unt
     }
 }
 
-TEST_CASE("Spectrum Bars: ohne Signal bleibt alles durchsichtig", "[gpu_device][nodes][audio]") {
+TEST_CASE("Audio Bars: ohne Signal bleibt alles durchsichtig", "[gpu_device][nodes][audio]") {
     REQUIRE_DEVICE();
     Lab lab;
     const NodeId bars = lab.add("wh.generator.spectrum");
@@ -88,7 +88,7 @@ TEST_CASE("Spectrum Bars: ohne Signal bleibt alles durchsichtig", "[gpu_device][
 
 namespace {
 
-/// Audio Waveform -> Oscilloscope; die Wellenform ist überall `level` (Konstante), ohne Glühen.
+/// Audio Waveform -> Audio Scope; die Wellenform ist überall `level` (Konstante), ohne Glühen.
 NodeId scopeWith(Lab& lab, float level) {
     const NodeId wave = lab.add("wh.value.audiowave");
     lab.set(wave, "trigger", false);
@@ -107,7 +107,7 @@ NodeId scopeWith(Lab& lab, float level) {
 
 }  // namespace
 
-TEST_CASE("Oscilloscope: die Linie liegt bei 0,5 + Amplitude * Wellenform, sonst durchsichtig", "[gpu_device][nodes][audio]") {
+TEST_CASE("Audio Scope: die Linie liegt bei 0,5 + Amplitude * Wellenform, sonst durchsichtig", "[gpu_device][nodes][audio]") {
     REQUIRE_DEVICE();
     Lab lab;
     const NodeId scope = scopeWith(lab, 0.5F);  // Linie bei y = 0.5 + 0.4 * 0.5 = 0.7
@@ -126,7 +126,7 @@ TEST_CASE("Oscilloscope: die Linie liegt bei 0,5 + Amplitude * Wellenform, sonst
     }
 }
 
-TEST_CASE("Oscilloscope: fill färbt die Fläche zwischen Mittellinie und Kurve, ohne Signal flache Linie",
+TEST_CASE("Audio Scope: fill färbt die Fläche zwischen Mittellinie und Kurve, ohne Signal flache Linie",
           "[gpu_device][nodes][audio]") {
     REQUIRE_DEVICE();
     {

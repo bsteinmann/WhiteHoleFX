@@ -221,7 +221,7 @@ std::pair<std::size_t, std::size_t> audioBandRange(double from, double to);
 std::vector<values::CpuNodeDefinition> audioWaveNodes(std::shared_ptr<audio::AudioStore> store);  // Audio Waveform
 std::vector<compiler::NodeDefinition> pongFieldNodes();   // Pong Display
 std::vector<values::CpuNodeDefinition> pongNodes();       // Pong (Spiel)
-std::vector<compiler::NodeDefinition> audioFieldNodes();  // Spectrum Bars
+std::vector<compiler::NodeDefinition> audioFieldNodes();  // Audio Bars
 /// DMX-Eingang (Art-Net/sACN): die Kernel lesen aus `store`; null = ein leerer Speicher (nie ein Signal).
 std::vector<values::CpuNodeDefinition> dmxNodes(std::shared_ptr<input::DmxStore> store);
 /// MIDI-Eingang (wh.value.midicc, wh.value.midinote): die Kernel lesen aus `store`; null = ein leerer Speicher (nie ein Signal).

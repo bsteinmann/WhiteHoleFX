@@ -56,8 +56,8 @@ Mindestabstand zwischen zwei Treffern: Kick 0,18 s, Snare 0,15 s, Hi-Hat 0,06 s.
 | `wh.value.audiospectrum` | `spectrum` (AudioSpectrum), `present` | `gain`, `floor`, `attack`, `release` |
 | `wh.value.audiowave` | `wave` (AudioWave), `present` | `span` (Fenster in ms, 2–100), `gain`, `trigger` (steigender Nulldurchgang), `level` (Triggerschwelle), `smooth` |
 | `wh.value.onset` (Audio Trigger, früher „Kick / Snare / Hat“) | `beat` (Trigger), `pulse`, `strength`, `age` (Sekunden seit dem Treffer), `phase`, `bpm` (Scalar), `present` | `band` (Kick, Snare, Hi-Hat, Eigener Bereich, Beat), `from`/`to` (Hz, nur bei *Eigener Bereich*), `threshold` (Mindeststärke), `decay`, `manualBpm` (0 = erkennen, nur bei *Beat*), `globalTempo` (Beat, Phase und BPM aus der gemeinsamen [Tempo-Uhr](tempo.md) statt aus dem Audio) |
-| `wh.generator.hitflash` (Hit Flash) | Field | `level` (0..1), `shape` (Full, Disc, Frame, Bar), `size`, `softness`, `color` |
-| `wh.generator.shockwave` (Shockwave) | Field | `age`, `speed`, `life`, `thickness`, `shape`, `cx`/`cy`/`cz`, `color`, `space` |
+| `wh.generator.hitflash` (Audio Flash) | Field | `level` (0..1), `shape` (Full, Disc, Frame, Bar), `size`, `softness`, `color` |
+| `wh.generator.shockwave` (Audio Shockwave) | Field | `age`, `speed`, `life`, `thickness`, `shape`, `cx`/`cy`/`cz`, `color`, `space` |
 | `wh.generator.scope` | Field | Eingang `wave`; `amplitude` (halbe Höhe), `thickness`, `glow`, `fill` (Fläche zur Mittellinie), `color` |
 | `wh.generator.spectrum` | Field | Eingang `spectrum`; `bars` (4–32), `gap`, `mode` (von unten / von der Mitte), `softness`, `color`, `colorTop` |
 
@@ -80,11 +80,11 @@ Mindestabstand zwischen zwei Treffern: Kick 0,18 s, Snare 0,15 s, Hi-Hat 0,06 s.
 
 Jeder Parameter hat wie üblich einen Modulations-Eingang. Rezepte:
 
-- **Equalizer:** `Audio Spectrum` → `Spectrum Bars` → Ausgang. Über Plasma legen: `Blend` (Mode *Over*) mit dem
+- **Equalizer:** `Audio Spectrum` → `Audio Bars` → Ausgang. Über Plasma legen: `Blend` (Mode *Over*) mit dem
   Plasma als A und den Balken als B.
-- **Oszilloskop:** `Audio Waveform` → `Oscilloscope` → Ausgang. Beispiel: `examples/audio/oszilloskop.whfx`.
-- **Techno (dunkel, ein Hit pro Instrument):** `Audio Trigger` (Instrument *Kick*) → `pulse` an `Hit Flash.level`,
-  `age` an `Shockwave.age`, beide mit `Add` zusammenlegen. Eine zweite Instanz mit *Hi-Hat* und kurzem `decay`
+- **Oszilloskop:** `Audio Waveform` → `Audio Scope` → Ausgang. Beispiel: `examples/audio/oszilloskop.whfx`.
+- **Techno (dunkel, ein Hit pro Instrument):** `Audio Trigger` (Instrument *Kick*) → `pulse` an `Audio Flash.level`,
+  `age` an `Audio Shockwave.age`, beide mit `Add` zusammenlegen. Eine zweite Instanz mit *Hi-Hat* und kurzem `decay`
   lässt einen dünnen Rahmen blitzen. Beispiel: `examples/audio/techno.whfx`.
 - **Phrasen zählen:** `Kick.beat` → `Sequencer.advance` (Schritte 4 oder 8, Wert 1 nur auf Schritt 1): `hit` kommt
   dann nur auf der „Eins“ und kann einen Cue, Strobe oder einen Farbwechsel auslösen.
@@ -93,7 +93,7 @@ Jeder Parameter hat wie üblich einen Modulations-Eingang. Rezepte:
 - **Bass lässt es wachsen:** `Audio Band` (40–150 Hz) → `Scale.factor`.
 - **Farbwechsel im Takt:** `Beat.phase` → `Color Ramp.position` (mit `loop`).
 
-## Spectrum Bars
+## Audio Bars
 
 Das Spektrum ist kein Einzelwert und läuft deshalb auf einem eigenen Kanal: Der Ausgang `spectrum` hat den
 Porttyp *AudioSpectrum* und lässt sich nur mit Eingängen desselben Typs verbinden. Der Feldcompiler legt für
@@ -101,12 +101,12 @@ einen solchen Eingang 32 Zahlen (8 × `vec4<f32>`, 128 Bytes) in den Parameterpu
 Platzhalter `@spectrum(port, band)` ein Band (siehe [Field-Nodes](field-nodes.md)). Ist nichts
 verbunden, sieht der Node Stille und bleibt durchsichtig.
 
-`Spectrum Bars` teilt die Breite in `bars` Spalten und nimmt je Spalte den größten Wert der zugehörigen Bänder
+`Audio Bars` teilt die Breite in `bars` Spalten und nimmt je Spalte den größten Wert der zugehörigen Bänder
 (bei 16 Balken zwei Bänder je Balken). Gezeichnet wird von unten (`p.y = 0`) oder, im Modus *From center*,
 symmetrisch von der Mitte aus; die Farbe läuft von `color` unten nach `colorTop` oben. `softness` macht die
 Oberkante weich, `gap` lässt Lücken zwischen den Balken.
 
-## Oscilloscope
+## Audio Scope
 
 `Audio Waveform` zeigt die Kurve selbst statt einer Kennzahl. Der Analyse-Frame trägt dafür die letzten 8192
 Samples (bei 48 kHz 170 ms); der Node schneidet ein Fenster von `span` Millisekunden heraus (höchstens die
@@ -118,8 +118,8 @@ Der **Trigger** wirkt wie am echten Oszilloskop: Das Fenster beginnt am letzten 
 das Fenster frei. Mit `smooth` > 0 wird die Kurve zusätzlich zeitlich geglättet. Ohne Signal ist sie flach.
 
 Die 32 Punkte laufen auf demselben Kanal zur GPU wie das Spektrum, mit eigenem Porttyp *AudioWave* (Werte
-−1..1). Beide Typen lassen sich nicht vertauschen: Eine Wellenform an `Spectrum Bars` oder ein Spektrum an
-`Oscilloscope` anzuschließen wird abgelehnt. `Oscilloscope` verbindet die Punkte mit geraden Strecken; die Linie
+−1..1). Beide Typen lassen sich nicht vertauschen: Eine Wellenform an `Audio Bars` oder ein Spektrum an
+`Audio Scope` anzuschließen wird abgelehnt. `Audio Scope` verbindet die Punkte mit geraden Strecken; die Linie
 ist der Abstand zu den drei Strecken um die Spalte und hat deshalb auch bei steilen Flanken keine Lücken.
 `amplitude` ist die halbe Höhe der Kurve (0,5 = ganze Leinwand), `thickness` die Breite der Linie, `glow` ein
 weicher Hof, `fill` die Helligkeit der Fläche zwischen Mittellinie und Kurve (0 = nur Linie).

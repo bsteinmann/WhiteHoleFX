@@ -7,7 +7,7 @@ whitehole-project 1
 #   whitehole_cli examples/audio/audio.whfx --audio-in default
 # In whitehole_studio: Menü Eingang -> Audio.
 #
-# Aufbau: Audio Spectrum liefert 32 Frequenzbänder, Spectrum Bars zeichnet sie als Balken.
+# Aufbau: Audio Spectrum liefert 32 Frequenzbänder, Audio Bars zeichnet sie als Balken.
 # Darunter liegt ein dunkles Plasma, dessen Helligkeit mit jedem Schlag (Beat) aufblitzt.
 
 settings fps 40

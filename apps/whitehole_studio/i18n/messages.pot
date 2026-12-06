@@ -3111,7 +3111,7 @@ msgid "Speichert den gewählten Controller unter seinem Namen in der Bibliothek 
 msgstr ""
 
 #: node_info_texts.cpp:19
-msgid "Spektrum (32 Bänder) des Audio-Eingangs. Wird an „Spectrum Bars“ angeschlossen."
+msgid "Spektrum (32 Bänder) des Audio-Eingangs. Wird an „Audio Bars“ angeschlossen."
 msgstr ""
 
 #: node_info_texts.cpp:53
@@ -3511,7 +3511,7 @@ msgid "Welche Kanäle das Fixture belegt: Universe und erster bis letzter Kanal 
 msgstr ""
 
 #: node_info_texts.cpp:21
-msgid "Wellenform des Audio-Eingangs (ein kurzes Zeitfenster, auf Wunsch an der steigenden Flanke ausgerichtet). Wird an „Oscilloscope“ angeschlossen."
+msgid "Wellenform des Audio-Eingangs (ein kurzes Zeitfenster, auf Wunsch an der steigenden Flanke ausgerichtet). Wird an „Audio Scope“ angeschlossen."
 msgstr ""
 
 #: node_info_texts.cpp:116

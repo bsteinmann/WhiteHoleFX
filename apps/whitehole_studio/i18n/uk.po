@@ -3111,8 +3111,8 @@ msgid "Speichert den gewählten Controller unter seinem Namen in der Bibliothek 
 msgstr "Зберігає вибраний контролер під його назвою в бібліотеці (папка користувача), щоб ви могли знову взяти його в інших проєктах. Збережено в: %1"
 
 #: node_info_texts.cpp:19
-msgid "Spektrum (32 Bänder) des Audio-Eingangs. Wird an „Spectrum Bars“ angeschlossen."
-msgstr "Спектр (32 смуги) аудіовходу. Підключається до «Spectrum Bars»."
+msgid "Spektrum (32 Bänder) des Audio-Eingangs. Wird an „Audio Bars“ angeschlossen."
+msgstr "Спектр (32 смуги) аудіовходу. Підключається до «Audio Bars»."
 
 #: node_info_texts.cpp:53
 msgid "Spiegelt das Bild an einer Linie in x, y und/oder z. Mit „Use other half“ ist die andere Hälfte die Vorlage."
@@ -3511,8 +3511,8 @@ msgid "Welche Kanäle das Fixture belegt: Universe und erster bis letzter Kanal 
 msgstr "Які канали займає фікстура: всесвіт і перший-останній канал (один світлодіод займає три канали). Якщо вона переходить далі, вказано останній всесвіт."
 
 #: node_info_texts.cpp:21
-msgid "Wellenform des Audio-Eingangs (ein kurzes Zeitfenster, auf Wunsch an der steigenden Flanke ausgerichtet). Wird an „Oscilloscope“ angeschlossen."
-msgstr "Форма хвилі аудіовходу (короткий часовий проміжок, за бажанням вирівняний по висхідному фронту). Підключається до «Oscilloscope»."
+msgid "Wellenform des Audio-Eingangs (ein kurzes Zeitfenster, auf Wunsch an der steigenden Flanke ausgerichtet). Wird an „Audio Scope“ angeschlossen."
+msgstr "Форма хвилі аудіовходу (короткий часовий проміжок, за бажанням вирівняний по висхідному фронту). Підключається до «Audio Scope»."
 
 #: node_info_texts.cpp:116
 msgid "Wellenringe wie Wassertropfen: Ringe breiten sich von zufälligen Punkten aus (Tropfen pro Sekunde, Tempo, Ringbreite)."

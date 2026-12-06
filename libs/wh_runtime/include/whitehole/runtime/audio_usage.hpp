@@ -15,7 +15,7 @@ struct AudioUsage {
 };
 
 /// Zählt die Nodes wh.value.audiolevel, audioband, audiospectrum, audiowave und onset (Audio Trigger). (Der
-/// Tempo-Node braucht kein Audio, Spectrum Bars bekommt sein Spektrum über eine Verbindung.)
+/// Tempo-Node braucht kein Audio, Audio Bars bekommt sein Spektrum über eine Verbindung.)
 [[nodiscard]] AudioUsage findAudioUsage(const graph::Graph& graph);
 
 }  // namespace whitehole::runtime

@@ -220,7 +220,7 @@ TEST_CASE("Audio Spectrum: Ausgang liefert das Spektrum, geglättet und mit Vers
     CHECK(lab.store.spectrum(node, "spectrum")->bands[20] == Approx(1.0F));  // begrenzt
 }
 
-TEST_CASE("Spectrum Bars: Spektrum landet im Parameterpuffer, Shader indiziert es als vec4-Feld", "[audio][nodes]") {
+TEST_CASE("Audio Bars: Spektrum landet im Parameterpuffer, Shader indiziert es als vec4-Feld", "[audio][nodes]") {
     Lab lab;
     const NodeId spectrumNode = lab.add("wh.value.audiospectrum");
     const NodeId bars = lab.add("wh.generator.spectrum");
@@ -255,7 +255,7 @@ TEST_CASE("Spectrum Bars: Spektrum landet im Parameterpuffer, Shader indiziert e
     CHECK(test::floatAt(silent, slot->offsetBytes + 3 * 4) == 0.0F);
 }
 
-TEST_CASE("Spectrum Bars: ohne Verbindung kompiliert der Node und sieht Stille", "[audio][nodes]") {
+TEST_CASE("Audio Bars: ohne Verbindung kompiliert der Node und sieht Stille", "[audio][nodes]") {
     Lab lab;
     const NodeId bars = lab.add("wh.generator.spectrum");
     const auto compiled = compiler::compileField(lab.graph, lab.snippets, graph::PortRef{bars, "out"});

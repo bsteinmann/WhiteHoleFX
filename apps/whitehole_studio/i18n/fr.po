@@ -3111,8 +3111,8 @@ msgid "Speichert den gewählten Controller unter seinem Namen in der Bibliothek 
 msgstr "Enregistre le contrôleur choisi sous son nom dans la bibliothèque (dossier utilisateur) pour le retrouver dans d'autres projets. Enregistré dans : %1"
 
 #: node_info_texts.cpp:19
-msgid "Spektrum (32 Bänder) des Audio-Eingangs. Wird an „Spectrum Bars“ angeschlossen."
-msgstr "Spectrum (32 bands) of the audio input. Connect it to \"Spectrum Bars\"."
+msgid "Spektrum (32 Bänder) des Audio-Eingangs. Wird an „Audio Bars“ angeschlossen."
+msgstr "Spectrum (32 bands) of the audio input. Connect it to \"Audio Bars\"."
 
 #: node_info_texts.cpp:53
 msgid "Spiegelt das Bild an einer Linie in x, y und/oder z. Mit „Use other half“ ist die andere Hälfte die Vorlage."
@@ -3511,8 +3511,8 @@ msgid "Welche Kanäle das Fixture belegt: Universe und erster bis letzter Kanal 
 msgstr "Canaux utilisés par le fixture : univers et premier au dernier canal (une LED utilise trois canaux). S'il déborde, le dernier univers suit."
 
 #: node_info_texts.cpp:21
-msgid "Wellenform des Audio-Eingangs (ein kurzes Zeitfenster, auf Wunsch an der steigenden Flanke ausgerichtet). Wird an „Oscilloscope“ angeschlossen."
-msgstr "Waveform of the audio input (a short time window, optionally aligned to a rising edge). Connect it to \"Oscilloscope\"."
+msgid "Wellenform des Audio-Eingangs (ein kurzes Zeitfenster, auf Wunsch an der steigenden Flanke ausgerichtet). Wird an „Audio Scope“ angeschlossen."
+msgstr "Waveform of the audio input (a short time window, optionally aligned to a rising edge). Connect it to \"Audio Scope\"."
 
 #: node_info_texts.cpp:116
 msgid "Wellenringe wie Wassertropfen: Ringe breiten sich von zufälligen Punkten aus (Tropfen pro Sekunde, Tempo, Ringbreite)."
