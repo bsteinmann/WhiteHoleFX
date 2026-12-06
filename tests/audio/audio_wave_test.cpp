@@ -109,7 +109,7 @@ TEST_CASE("Audio Waveform: Verstärkung begrenzt auf -1..1, Glättung, kein Sign
     CHECK_FALSE(std::get<bool>(*lab.store.value(node, "present")));
 }
 
-TEST_CASE("Oscilloscope: Spektrum und Wellenform sind nicht vertauschbar, der Slot hat Platz für 32 Werte",
+TEST_CASE("Audio Scope: Spektrum und Wellenform sind nicht vertauschbar, der Slot hat Platz für 32 Werte",
           "[audio][wave]") {
     Lab lab;
     NodeId scope{};

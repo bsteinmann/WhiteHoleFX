@@ -169,3 +169,62 @@ TEST_CASE("Onset-Node: Anzeigebereich folgt dem eigenen Bereich", "[audio][nodes
     CHECK(monitor->second.rangeLast > 20);
     CHECK(monitor->second.rangeFirst <= monitor->second.rangeLast);
 }
+
+TEST_CASE("Onset-Node: Quelle Beat reagiert auf den Schlag, nicht auf Kick", "[audio][nodes][onset]") {
+    Lab lab;
+    const NodeId node = lab.add("wh.value.onset");
+    lab.feed(node, "bpm");
+    lab.set(node, "band", std::int64_t{4});  // Quelle "Beat"
+
+    audio::AudioFrame frame = quietFrame();
+    frame.beat.count = 1;
+    frame.beat.bpm = 120.0F;
+    frame.beat.strength = 2.0F;
+    lab.audio->write(frame);
+    lab.run(0.0, 0.016);
+    CHECK_FALSE(hitFlag(lab, node));  // alte Schläge zählen nicht
+
+    frame.kick.count = 5;  // ein Kick allein ist kein Beat
+    frame.kick.strength = 3.0F;
+    lab.audio->write(frame);
+    lab.run(0.5, 0.016);
+    CHECK_FALSE(hitFlag(lab, node));
+
+    frame.beat.count = 2;
+    lab.audio->write(frame);
+    lab.run(1.0, 0.016);
+    CHECK(hitFlag(lab, node));
+    CHECK(lab.number(node, "bpm") == Approx(120.0));
+}
+
+TEST_CASE("Onset-Node: Tempo und Phase kommen auch bei den Instrumenten", "[audio][nodes][onset]") {
+    Lab lab;
+    const NodeId node = lab.add("wh.value.onset");  // Quelle Kick
+    lab.feed(node, "bpm");
+    audio::AudioFrame frame = quietFrame();
+    frame.beat.bpm = 90.0F;
+    lab.audio->write(frame);
+    lab.run(0.0, 0.016);
+    CHECK(lab.number(node, "bpm") == Approx(90.0));
+}
+
+TEST_CASE("Onset-Node: Beat mit globalem Tempo braucht kein Audio", "[audio][nodes][onset][tempo]") {
+    Lab lab;
+    lab.tempo->setFixedBpm(120.0);
+    lab.tempo->setSource(values::TempoClock::Source::Fixed);
+    const NodeId node = lab.add("wh.value.onset");
+    lab.feed(node, "present");
+    lab.feed(node, "bpm");
+    lab.set(node, "band", std::int64_t{4});
+    lab.set(node, "globalTempo", true);
+    lab.tempo->update(0.0);
+    lab.run(0.0, 0.016);
+    lab.tempo->update(0.1);
+    lab.run(0.1, 0.1);
+    CHECK(std::get<bool>(*lab.store.value(node, "present")));
+    CHECK(lab.number(node, "bpm") == Approx(120.0));
+
+    lab.set(node, "band", std::int64_t{0});  // mit einem Instrument ohne Audio: kein Signal
+    lab.run(0.2, 0.1);
+    CHECK_FALSE(std::get<bool>(*lab.store.value(node, "present")));
+}

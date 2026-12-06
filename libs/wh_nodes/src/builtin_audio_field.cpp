@@ -1,4 +1,4 @@
-// Audio-Anzeigen als Field-Nodes: Spectrum Bars (Equalizer) und Oscilloscope (Wellenform).
+// Audio-Anzeigen als Field-Nodes: Audio Bars (Equalizer) und Audio Scope (Wellenform).
 //
 // Warum es diese Datei gibt: Das Spektrum kommt als 32 Zahlen aus dem Node "Audio Spectrum" (CPU)
 // und liegt im Uniform-Puffer des Feldshaders (Platzhalter @spectrum). Dieser Node zeichnet daraus
@@ -122,7 +122,7 @@ std::vector<compiler::NodeDefinition> audioFieldNodes() {
     using graph::PortType;
     std::vector<compiler::NodeDefinition> nodes;
     nodes.push_back(fieldNode(
-        "wh.generator.spectrum", "Spectrum Bars", "Audio",
+        "wh.generator.spectrum", "Audio Bars", "Audio",
         {fieldOutput(),
          graph::PortDescriptor{"spectrum", "Spectrum", PortType::AudioSpectrum, graph::PortDirection::Input, false}},
         {integer("bars", "Bars", 16, 4.0, 32.0), number("gap", "Gap", 0.25, 0.0, 0.9),
@@ -131,7 +131,7 @@ std::vector<compiler::NodeDefinition> audioFieldNodes() {
          color("colorTop", "Top color", ColorRgba{1.0F, 0.1F, 0.2F, 1.0F})},
         kSpectrumBody));
     nodes.push_back(fieldNode(
-        "wh.generator.scope", "Oscilloscope", "Audio",
+        "wh.generator.scope", "Audio Scope", "Audio",
         {fieldOutput(),
          graph::PortDescriptor{"wave", "Wave", PortType::AudioWave, graph::PortDirection::Input, false}},
         {number("amplitude", "Amplitude", 0.4, 0.0, 0.5), number("thickness", "Line thickness", 0.05, 0.002, 0.3),
@@ -139,13 +139,13 @@ std::vector<compiler::NodeDefinition> audioFieldNodes() {
          color("color", "Color", ColorRgba{0.2F, 1.0F, 0.4F, 1.0F})},
         kScopeBody, kScopePrelude));
     nodes.push_back(fieldNode(
-        "wh.generator.hitflash", "Hit Flash", "Audio", {fieldOutput()},
+        "wh.generator.hitflash", "Audio Flash", "Audio", {fieldOutput()},
         {number("level", "Level", 0.0, 0.0, 1.0), choice("shape", "Shape", {"Full", "Disc", "Frame", "Bar"}),
          number("size", "Size", 0.6, 0.0, 1.0), number("softness", "Edge softness", 0.1, 0.0, 0.5),
          color("color", "Color", ColorRgba{1.0F, 1.0F, 1.0F, 1.0F})},
         kHitFlashBody));
     nodes.push_back(fieldNode(
-        "wh.generator.shockwave", "Shockwave", "Audio", {fieldOutput()},
+        "wh.generator.shockwave", "Audio Shockwave", "Audio", {fieldOutput()},
         {number("age", "Age since hit (s)", 100.0, 0.0, 100.0), number("speed", "Speed", 1.2, 0.0, 10.0),
          number("life", "Lifetime (s)", 0.8, 0.05, 10.0), number("thickness", "Ring width", 0.08, 0.005, 0.5),
          choice("shape", "Shape", {"Circle", "Square", "Diamond"}), number("cx", "Center X", 0.5, 0.0, 1.0),
