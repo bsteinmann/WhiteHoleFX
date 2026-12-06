@@ -35,8 +35,8 @@ einmal pro Bild.
 | Tempo | Median der letzten Schlagabstände, in den Bereich 70–160 BPM gefaltet; erst ab fünf Schlägen |
 
 Die Beat-Erkennung ist eine Heuristik für Musik mit erkennbarem Bass. Bei dichtem Material ohne Kick, bei
-Tempowechseln oder sehr leiser Musik irrt sie sich. Dafür gibt es *Tap Tempo* und das feste Tempo im
-Beat-Node.
+Tempowechseln oder sehr leiser Musik irrt sie sich. Dafür gibt es den Tempo-Node mit *Eigenes Tempo* (Tap) und das feste Tempo im
+Audio Trigger.
 
 ## Kick, Snare, Hi-Hat
 
@@ -55,11 +55,9 @@ Mindestabstand zwischen zwei Treffern: Kick 0,18 s, Snare 0,15 s, Hi-Hat 0,06 s.
 | `wh.value.audioband` | `value` (Scalar), `present` | `from`, `to` (Hz), `gain`, `floor` (Rauschgrenze), `attack`, `release` |
 | `wh.value.audiospectrum` | `spectrum` (AudioSpectrum), `present` | `gain`, `floor`, `attack`, `release` |
 | `wh.value.audiowave` | `wave` (AudioWave), `present` | `span` (Fenster in ms, 2–100), `gain`, `trigger` (steigender Nulldurchgang), `level` (Triggerschwelle), `smooth` |
-| `wh.value.beat` | `beat` (Trigger), `pulse`, `phase`, `bpm` (Scalar), `present` | `threshold` (Mindeststärke), `decay`, `manualBpm` (0 = erkennen), `globalTempo` (Beat, Phase und BPM aus der gemeinsamen [Tempo-Uhr](tempo.md) statt aus dem Audio) |
-| `wh.value.onset` (Audio Trigger, früher „Kick / Snare / Hat“) | `beat` (Trigger), `pulse`, `strength`, `age` (Sekunden seit dem Treffer), `present` | `band` (Kick, Snare, Hi-Hat, Eigener Bereich), `from`/`to` (Hz, nur bei *Eigener Bereich*), `threshold` (Mindeststärke), `decay` |
-| `wh.generator.hitflash` (Hit Flash) | Field | `level` (0..1), `shape` (Full, Disc, Frame, Bar), `size`, `softness`, `color` |
-| `wh.generator.shockwave` (Shockwave) | Field | `age`, `speed`, `life`, `thickness`, `shape`, `cx`/`cy`/`cz`, `color`, `space` |
-| `wh.value.tap` | `beat` (Trigger), `pulse`, `phase`, `bpm` | `tap` (jedes Einschalten zählt), `manualBpm`, `decay` |
+| `wh.value.onset` (Audio Trigger, früher „Kick / Snare / Hat“) | `beat` (Trigger), `pulse`, `strength`, `age` (Sekunden seit dem Treffer), `phase`, `bpm` (Scalar), `present` | `band` (Kick, Snare, Hi-Hat, Eigener Bereich, Beat), `from`/`to` (Hz, nur bei *Eigener Bereich*), `threshold` (Mindeststärke), `decay`, `manualBpm` (0 = erkennen, nur bei *Beat*), `globalTempo` (Beat, Phase und BPM aus der gemeinsamen [Tempo-Uhr](tempo.md) statt aus dem Audio) |
+| `wh.generator.hitflash` (Audio Flash) | Field | `level` (0..1), `shape` (Full, Disc, Frame, Bar), `size`, `softness`, `color` |
+| `wh.generator.shockwave` (Audio Shockwave) | Field | `age`, `speed`, `life`, `thickness`, `shape`, `cx`/`cy`/`cz`, `color`, `space` |
 | `wh.generator.scope` | Field | Eingang `wave`; `amplitude` (halbe Höhe), `thickness`, `glow`, `fill` (Fläche zur Mittellinie), `color` |
 | `wh.generator.spectrum` | Field | Eingang `spectrum`; `bars` (4–32), `gap`, `mode` (von unten / von der Mitte), `softness`, `color`, `colorTop` |
 
@@ -72,22 +70,21 @@ Mindestabstand zwischen zwei Treffern: Kick 0,18 s, Snare 0,15 s, Hi-Hat 0,06 s.
 - **Auto-Gain** (`auto` im Pegel-Node) skaliert auf das Maximum der letzten Sekunden; es sinkt langsam (10 s).
 - **Band:** nimmt den größten Wert unter den Bändern, die `from`…`to` berühren. Richtwerte:
   Bass 40–250 Hz, Mitten 250–2000 Hz, Höhen 2000–16000 Hz.
-- **Beat:** `beat` ist nur im Bild des Schlags wahr (Trigger). `pulse` springt dann auf 1 und klingt mit
-  `decay` ab. `phase` läuft von 0 bis 1 pro Schlag mit dem erkannten (oder festen) Tempo; ein LFO-Ersatz,
-  der im Takt bleibt. Mit `threshold` > 1 zählen nur stärkere Schläge.
-- **Tap Tempo:** `tap` an einen Schalter hängen (zum Beispiel `on` eines DMX-Nodes) oder von Hand ein- und
-  ausschalten; jedes Einschalten ist ein Tipp. Aus den letzten vier Abständen wird das Tempo, danach läuft
-  der Takt weiter. Mit `manualBpm` > 0 bleibt das Tempo fest und ein Tipp richtet nur die Phase aus.
+- **Audio Trigger, Quelle Beat:** `beat` ist nur im Bild des Schlags wahr (Trigger). `pulse` springt dann auf 1 und klingt mit
+  `decay` ab. `phase` läuft von 0 bis 1 pro Schlag mit dem erkannten (oder festen, `manualBpm`) Tempo; ein LFO-Ersatz,
+  der im Takt bleibt. Mit `threshold` > 1 zählen nur stärkere Schläge. `phase` und `bpm` liefert der Node auch bei Kick,
+  Snare, Hi-Hat und eigenem Bereich (aus dem erkannten Tempo).
+- **Eigenes Tempo tippen:** dafür gibt es den Tempo-Node (Quelle *Eigenes Tempo*), siehe [Tempo](tempo.md).
 - **Kein Signal:** Ist der Eingang aus oder der letzte Frame älter als eine halbe Sekunde, wird `present`
   falsch, und alle Werte laufen über ihr Release gegen 0.
 
 Jeder Parameter hat wie üblich einen Modulations-Eingang. Rezepte:
 
-- **Equalizer:** `Audio Spectrum` → `Spectrum Bars` → Ausgang. Über Plasma legen: `Blend` (Mode *Over*) mit dem
+- **Equalizer:** `Audio Spectrum` → `Audio Bars` → Ausgang. Über Plasma legen: `Blend` (Mode *Over*) mit dem
   Plasma als A und den Balken als B.
-- **Oszilloskop:** `Audio Waveform` → `Oscilloscope` → Ausgang. Beispiel: `examples/audio/oszilloskop.whfx`.
-- **Techno (dunkel, ein Hit pro Instrument):** `Audio Trigger` (Instrument *Kick*) → `pulse` an `Hit Flash.level`,
-  `age` an `Shockwave.age`, beide mit `Add` zusammenlegen. Eine zweite Instanz mit *Hi-Hat* und kurzem `decay`
+- **Oszilloskop:** `Audio Waveform` → `Audio Scope` → Ausgang. Beispiel: `examples/audio/oszilloskop.whfx`.
+- **Techno (dunkel, ein Hit pro Instrument):** `Audio Trigger` (Instrument *Kick*) → `pulse` an `Audio Flash.level`,
+  `age` an `Audio Shockwave.age`, beide mit `Add` zusammenlegen. Eine zweite Instanz mit *Hi-Hat* und kurzem `decay`
   lässt einen dünnen Rahmen blitzen. Beispiel: `examples/audio/techno.whfx`.
 - **Phrasen zählen:** `Kick.beat` → `Sequencer.advance` (Schritte 4 oder 8, Wert 1 nur auf Schritt 1): `hit` kommt
   dann nur auf der „Eins“ und kann einen Cue, Strobe oder einen Farbwechsel auslösen.
@@ -96,7 +93,7 @@ Jeder Parameter hat wie üblich einen Modulations-Eingang. Rezepte:
 - **Bass lässt es wachsen:** `Audio Band` (40–150 Hz) → `Scale.factor`.
 - **Farbwechsel im Takt:** `Beat.phase` → `Color Ramp.position` (mit `loop`).
 
-## Spectrum Bars
+## Audio Bars
 
 Das Spektrum ist kein Einzelwert und läuft deshalb auf einem eigenen Kanal: Der Ausgang `spectrum` hat den
 Porttyp *AudioSpectrum* und lässt sich nur mit Eingängen desselben Typs verbinden. Der Feldcompiler legt für
@@ -104,12 +101,12 @@ einen solchen Eingang 32 Zahlen (8 × `vec4<f32>`, 128 Bytes) in den Parameterpu
 Platzhalter `@spectrum(port, band)` ein Band (siehe [Field-Nodes](field-nodes.md)). Ist nichts
 verbunden, sieht der Node Stille und bleibt durchsichtig.
 
-`Spectrum Bars` teilt die Breite in `bars` Spalten und nimmt je Spalte den größten Wert der zugehörigen Bänder
+`Audio Bars` teilt die Breite in `bars` Spalten und nimmt je Spalte den größten Wert der zugehörigen Bänder
 (bei 16 Balken zwei Bänder je Balken). Gezeichnet wird von unten (`p.y = 0`) oder, im Modus *From center*,
 symmetrisch von der Mitte aus; die Farbe läuft von `color` unten nach `colorTop` oben. `softness` macht die
 Oberkante weich, `gap` lässt Lücken zwischen den Balken.
 
-## Oscilloscope
+## Audio Scope
 
 `Audio Waveform` zeigt die Kurve selbst statt einer Kennzahl. Der Analyse-Frame trägt dafür die letzten 8192
 Samples (bei 48 kHz 170 ms); der Node schneidet ein Fenster von `span` Millisekunden heraus (höchstens die
@@ -121,8 +118,8 @@ Der **Trigger** wirkt wie am echten Oszilloskop: Das Fenster beginnt am letzten 
 das Fenster frei. Mit `smooth` > 0 wird die Kurve zusätzlich zeitlich geglättet. Ohne Signal ist sie flach.
 
 Die 32 Punkte laufen auf demselben Kanal zur GPU wie das Spektrum, mit eigenem Porttyp *AudioWave* (Werte
-−1..1). Beide Typen lassen sich nicht vertauschen: Eine Wellenform an `Spectrum Bars` oder ein Spektrum an
-`Oscilloscope` anzuschließen wird abgelehnt. `Oscilloscope` verbindet die Punkte mit geraden Strecken; die Linie
+−1..1). Beide Typen lassen sich nicht vertauschen: Eine Wellenform an `Audio Bars` oder ein Spektrum an
+`Audio Scope` anzuschließen wird abgelehnt. `Audio Scope` verbindet die Punkte mit geraden Strecken; die Linie
 ist der Abstand zu den drei Strecken um die Spalte und hat deshalb auch bei steilen Flanken keine Lücken.
 `amplitude` ist die halbe Höhe der Kurve (0,5 = ganze Leinwand), `thickness` die Breite der Linie, `glow` ein
 weicher Hof, `fill` die Helligkeit der Fläche zwischen Mittellinie und Kurve (0 = nur Linie).

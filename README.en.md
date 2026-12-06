@@ -78,7 +78,7 @@ With GPU and interface, Windows and all the pitfalls: **[BUILDING.md](BUILDING.m
 ## Audio input
 
 Audio nodes react to music: loudness, frequency bands, beat and tempo, plus an equaliser
-("Spectrum Bars") as an effect. The source is a microphone or line input, or a WAV file on loop. The
+("Audio Bars") as an effect. The source is a microphone or line input, or a WAV file on loop. The
 input is **off** by default; switch it on in the Studio via *Input → Audio*, or with
 `whitehole_cli project.whfx --audio-in default` (device) or `--audio-in music.wav`. The example
 `examples/audio/audio.whfx` shows an equaliser with a pulsing background. Everything else:
@@ -103,7 +103,7 @@ input is **off** by default; switch it on in the Studio via *Input → Audio*, o
 - [x] Mapping import from CSV and JSON (point cloud)
 - [ ] Mapping import from SVG, DXF and PNG
 - [x] Audio input: level, frequency band, beat, tap tempo and spectrum bars (menu Input → Audio, `--audio-in`), see [Audio](docs/audio.md)
-- [x] Effects: Lightning, Particles, Oscilloscope and Text/scrolling text (see [Field nodes](docs/field-nodes.md))
+- [x] Effects: Lightning, Particles, Audio Scope and Text/scrolling text (see [Field nodes](docs/field-nodes.md))
 - [ ] Video sources
 - [ ] Raster nodes (blur, feedback), Dawn backend
 

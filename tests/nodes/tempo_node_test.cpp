@@ -80,7 +80,8 @@ TEST_CASE("Globales Tempo: Beat liefert die gemeinsame Uhr, Shot nimmt ihre Schl
     Lab lab;
     lab.tempo->setFixedBpm(120.0);
     lab.tempo->setSource(values::TempoClock::Source::Fixed);
-    const NodeId beat = lab.add("wh.value.beat");
+    const NodeId beat = lab.add("wh.value.onset");
+    lab.set(beat, "band", std::int64_t{4});  // Quelle "Beat"
     lab.set(beat, "globalTempo", true);
     lab.feed(beat, "phase");
     const NodeId shot = lab.add("wh.value.shot");
@@ -146,14 +147,14 @@ TEST_CASE("Tempo-Node: Quelle \"Eigenes Tempo\" tippt unabhängig von der gemein
     CHECK(lab.number(node, "bpm") == Approx(60.0));
 }
 
-TEST_CASE("Tap Tempo ist in der Palette ausgeblendet, der Tempo-Node nicht", "[nodes][tempo]") {
+TEST_CASE("Die Nodes Tap Tempo und Beat gibt es nicht mehr, der Tempo-Node und der Audio Trigger schon", "[nodes][tempo]") {
     Lab lab;
-    const graph::NodeDescriptor* tap = lab.registry->find("wh.value.tap");
+    CHECK(lab.registry->find("wh.value.tap") == nullptr);
+    CHECK(lab.registry->find("wh.value.beat") == nullptr);
     const graph::NodeDescriptor* tempo = lab.registry->find("wh.value.tempo");
-    REQUIRE(tap != nullptr);
     REQUIRE(tempo != nullptr);
-    CHECK(tap->hiddenInPalette);
     CHECK_FALSE(tempo->hiddenInPalette);
+    CHECK(lab.registry->find("wh.value.onset") != nullptr);
 }
 
 TEST_CASE("Tempo-Node: Count until zählt die Beats 1 bis N und beginnt dann von vorn", "[nodes][tempo]") {

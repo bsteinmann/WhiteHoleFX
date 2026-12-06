@@ -14,8 +14,8 @@ struct AudioUsage {
     [[nodiscard]] bool any() const { return nodes > 0; }
 };
 
-/// Zählt die Nodes wh.value.audiolevel, audioband, audiospectrum, audiowave und beat. (Tap Tempo braucht kein
-/// Audio, Spectrum Bars bekommt sein Spektrum über eine Verbindung.)
+/// Zählt die Nodes wh.value.audiolevel, audioband, audiospectrum, audiowave und onset (Audio Trigger). (Der
+/// Tempo-Node braucht kein Audio, Audio Bars bekommt sein Spektrum über eine Verbindung.)
 [[nodiscard]] AudioUsage findAudioUsage(const graph::Graph& graph);
 
 }  // namespace whitehole::runtime

@@ -80,7 +80,7 @@ Mit GPU und Oberfläche, Windows und alle Fallstricke: **[BUILDING.md](BUILDING.
 ## Audio-Eingang
 
 Audio-Nodes reagieren auf Musik: Lautstärke, Frequenzbänder, Beat und Tempo, dazu ein Equalizer
-(„Spectrum Bars“) als Effekt. Quelle ist ein Mikrofon bzw. Eingang oder eine WAV-Datei in Schleife. Der
+(„Audio Bars“) als Effekt. Quelle ist ein Mikrofon bzw. Eingang oder eine WAV-Datei in Schleife. Der
 Eingang ist standardmäßig **aus**; einschalten im Studio über *Eingang → Audio* oder mit
 `whitehole_cli projekt.whfx --audio-in default` (Gerät) bzw. `--audio-in musik.wav`. Das Beispiel
 `examples/audio/audio.whfx` zeigt einen Equalizer mit pulsierendem Hintergrund. Alles Weitere:
@@ -105,7 +105,7 @@ Eingang ist standardmäßig **aus**; einschalten im Studio über *Eingang → Au
 - [x] Mapping-Import aus CSV und JSON (Punktwolke)
 - [ ] Mapping-Import aus SVG, DXF und PNG
 - [x] Audio-Eingang: Pegel, Frequenzband, Beat, Tap Tempo und Spektrum-Balken (Menü Eingang → Audio, `--audio-in`), siehe [Audio](docs/audio.md)
-- [x] Effekte: Lightning, Particles, Oscilloscope und Text/Laufschrift (siehe [Field-Nodes](docs/field-nodes.md))
+- [x] Effekte: Lightning, Particles, Audio Scope und Text/Laufschrift (siehe [Field-Nodes](docs/field-nodes.md))
 - [ ] Video-Quellen
 - [ ] Raster-Nodes (Blur, Feedback), Dawn-Backend
 
