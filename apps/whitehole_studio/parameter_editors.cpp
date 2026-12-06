@@ -147,7 +147,10 @@ Editor numberEditor(const runtime::ParameterInfo& info, const Commit& commit, QW
     const double lo = info.minValue.value_or(-1e9);
     const double hi = info.maxValue.value_or(1e9);
     const bool degrees = info.displayName.find("(deg)") != std::string::npos;
-    auto* spin = makeSpin(box, lo, hi, sliding ? niceStep((*range)[1] - (*range)[0]) : (degrees ? 5.0 : 1.0));
+    // "(turns)": Umläufe, 1 ist eine ganze Drehung (= gleiche Farbe), also ein Schritt von 1 sähe aus wie "ohne Wirkung".
+    const bool turns = info.displayName.find("(turns)") != std::string::npos;
+    auto* spin = makeSpin(box, lo, hi,
+                          sliding ? niceStep((*range)[1] - (*range)[0]) : (degrees ? 5.0 : (turns ? 0.05 : 1.0)));
     spin->setAccelerated(true);  // gedrückt halten wird schneller
     QSlider* slider = nullptr;
     if (sliding) {
