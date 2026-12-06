@@ -43,7 +43,21 @@ std::vector<NodeInfo> applyGroups(const graph::Graph& graph, std::vector<NodeInf
         entry.id = node.id;
         entry.title = group->name;
         entry.typeId = "group";
-        for (const graph::GroupParameter& wanted : group->parameters) {
+        std::vector<graph::GroupParameter> wantedList = group->parameters;
+        if (wantedList.empty()) {
+            // Beim Gruppieren war kein Regler angehakt: statt eines leeren Eintrags ("keine einstellbaren Parameter")
+            // alle Parameter der Mitglieder zeigen, beschriftet mit dem Namen ihres Nodes.
+            for (const NodeId memberId : group->members) {
+                const auto member = std::ranges::find(nodes, memberId, &NodeInfo::id);
+                if (member == nodes.end()) {
+                    continue;
+                }
+                for (const ParameterInfo& parameter : member->parameters) {
+                    wantedList.push_back(graph::GroupParameter{memberId, parameter.key, member->title + ": " + parameter.displayName});
+                }
+            }
+        }
+        for (const graph::GroupParameter& wanted : wantedList) {
             const auto member = std::ranges::find(nodes, wanted.node, &NodeInfo::id);
             if (member == nodes.end()) {
                 continue;
