@@ -554,7 +554,7 @@ msgstr "Restablecer todos los valores predeterminados"
 msgid "Alle Tastenkürzel in einer Liste"
 msgstr "Todos los atajos de teclado en una lista"
 
-#: parameter_editors.cpp:311
+#: parameter_editors.cpp:314
 msgid "Alpha 0: an dieser Stelle bleibt die LED aus (die Farbe bleibt gemerkt)."
 msgstr "Alfa 0: el LED permanece apagado aquí (el color se conserva)."
 
@@ -606,7 +606,7 @@ msgstr "Inicio x y z"
 msgid "Anheften"
 msgstr "Fijar"
 
-#: group_dialog.cpp:51
+#: group_dialog.cpp:52
 msgid "Anschluss / Parameter"
 msgstr "Puerto / parámetro"
 
@@ -758,7 +758,7 @@ msgstr "Salida (rellena, a la derecha del nodo)"
 msgid "Ausgang verbinden mit neuem Node"
 msgstr "Conectar la salida con un nodo nuevo"
 
-#: group_dialog.cpp:65
+#: group_dialog.cpp:67
 msgid "Ausgang: %1"
 msgstr "Salida: %1"
 
@@ -838,7 +838,7 @@ msgstr "No se puede guardar la biblioteca de usuario: %1"
 msgid "Bereit: %1 - GO drücken"
 msgstr "Listo: %1 - pulsa GO"
 
-#: group_dialog.cpp:51
+#: group_dialog.cpp:52
 msgid "Beschriftung auf der Kachel"
 msgstr "Etiqueta en la ficha"
 
@@ -1118,6 +1118,10 @@ msgstr "El valor del canal de 0 a 255 ajusta el master de 0 a 100 %. Mientras ll
 msgid "Der Master kommt gerade vom DMX-Kanal (Einstellungen → DMX-Eingang)"
 msgstr "El master viene ahora del canal DMX (Ajustes → Entrada DMX)"
 
+#: group_dialog.cpp:78
+msgid "Der Regler dieses Eingangs erscheint im Fenster \"Parameter\", wenn die Gruppe zugeklappt ist."
+msgstr "El control de esta entrada aparece en la ventana \"Parámetros\" mientras el grupo está plegado."
+
 #: live_panel_cells.cpp:278
 msgid "Der laufende Look bleibt an; durchsichtige Stellen des Flash-Looks zeigen ihn"
 msgstr "El look en curso sigue activo; las zonas transparentes del look flash lo dejan ver"
@@ -1166,11 +1170,11 @@ msgstr "Aplicar los ajustes de inmediato sin cerrar el diálogo"
 msgid "Die Form kommt vom Fixture und wird im Reiter Fixtures geändert."
 msgstr "La forma proviene del fixture y se cambia en la pestaña Fixtures."
 
-#: group_dialog.cpp:106
+#: group_dialog.cpp:115
 msgid "Die Gruppe braucht einen Namen."
 msgstr "El grupo necesita un nombre."
 
-#: group_dialog.cpp:82
+#: group_dialog.cpp:91
 msgid "Die Gruppe erscheint links in der Palette unter \"Gruppen\" und lässt sich in jedes Projekt einfügen."
 msgstr "El grupo aparece a la izquierda en la paleta, en \"Grupos\", y se puede insertar en cualquier proyecto."
 
@@ -1190,7 +1194,7 @@ msgstr "La fuente alimenta los nodos de audio (nivel, banda de frecuencia, beat,
 msgid "Die Sprache wechselt beim nächsten Start."
 msgstr "El idioma cambiará en el próximo inicio."
 
-#: parameter_editors.cpp:214
+#: parameter_editors.cpp:217
 msgid "Die Zahl vor dem Namen ist der gespeicherte Wert."
 msgstr "El número antes del nombre es el valor guardado."
 
@@ -1358,7 +1362,7 @@ msgstr "Una introducción al manejo, en el idioma elegido"
 msgid "Eine Farbe als Wert, mit Farbton-Verschiebung, Sättigung und Helligkeit. Speist Farb-Eingänge anderer Nodes."
 msgstr "A color as a value, with hue shift, saturation and brightness. Feeds color inputs of other nodes."
 
-#: group_dialog.cpp:109
+#: group_dialog.cpp:118
 msgid "Eine Gruppe heißt schon \"%1\"."
 msgstr "Ya hay un grupo llamado \"%1\"."
 
@@ -1410,7 +1414,7 @@ msgstr "Entrada (solo anillo, a la izquierda del nodo)"
 msgid "Eingang verbinden mit neuem Node"
 msgstr "Conectar la entrada con un nodo nuevo"
 
-#: group_dialog.cpp:65
+#: group_dialog.cpp:67
 msgid "Eingang: %1"
 msgstr "Entrada: %1"
 
@@ -1810,7 +1814,7 @@ msgstr "Smooths a value: it follows the input with a time constant instead of ju
 msgid "Gruppe \"%1\" in der Bibliothek gespeichert."
 msgstr "Grupo \"%1\" guardado en la biblioteca."
 
-#: node_editor_group_dialog.cpp:128
+#: node_editor_group_dialog.cpp:145
 msgid "Gruppe %1"
 msgstr "Grupo %1"
 
@@ -1826,7 +1830,7 @@ msgstr "Disolver grupo"
 msgid "Gruppe aus der Bibliothek löschen …"
 msgstr "Eliminar grupo de la biblioteca …"
 
-#: node_editor_group_dialog.cpp:133
+#: node_editor_group_dialog.cpp:150
 msgid "Gruppe bearbeiten"
 msgstr "Editar grupo"
 
@@ -1866,7 +1870,7 @@ msgstr "Grupos"
 msgid "Gruppen von Fixtures und Regionen der Bühne: Ziele für Output-Nodes"
 msgstr "Grupos de fixtures y regiones del escenario: destinos para nodos de salida"
 
-#: node_editor_group_dialog.cpp:133
+#: node_editor_group_dialog.cpp:150
 msgid "Gruppieren"
 msgstr "Agrupar"
 
@@ -1883,8 +1887,8 @@ msgid "Grün"
 msgstr "Verde"
 
 #: group_dialog.cpp:46
-msgid "Haken setzen, was auf der Kachel erscheinen soll. Verbundene Anschlüsse nach außen erscheinen immer."
-msgstr "Marque lo que debe aparecer en la ficha. Los puertos conectados al exterior siempre aparecen."
+msgid "Haken setzen, was auf der Kachel erscheinen soll. Verbundene Anschlüsse nach außen erscheinen immer. In der Spalte \"In der Parameterliste\" wählst du, welche Eingänge als Regler im Fenster \"Parameter\" stehen."
+msgstr "Marca lo que debe aparecer en el mosaico. Las conexiones hacia fuera siempre aparecen. En la columna \"En la lista de parámetros\" eliges qué entradas aparecen como controles en la ventana \"Parámetros\"."
 
 #: patch_table.cpp:51
 msgid "Helligkeit"
@@ -1938,9 +1942,13 @@ msgstr "Guardar en la biblioteca"
 msgid "In den Editor laden"
 msgstr "Cargar en el editor"
 
-#: group_dialog.cpp:80
+#: group_dialog.cpp:89
 msgid "In der Bibliothek speichern"
 msgstr "Guardar en la biblioteca"
+
+#: group_dialog.cpp:52
+msgid "In der Parameterliste"
+msgstr "En la lista de parámetros"
 
 #: main_window_update.cpp:95
 msgid "Ja, beim Start suchen"
@@ -2714,7 +2722,7 @@ msgstr "Parámetros"
 msgid "Parameter dieses Nodes auf- oder zuklappen"
 msgstr "Desplegar o plegar los parámetros de este nodo"
 
-#: group_dialog.cpp:63
+#: group_dialog.cpp:65
 msgid "Parameter: %1"
 msgstr "Parámetro: %1"
 

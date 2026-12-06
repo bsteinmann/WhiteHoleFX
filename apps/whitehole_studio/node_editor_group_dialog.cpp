@@ -97,9 +97,26 @@ bool NodeEditor::openGroupDialog(const graph::NodeGroup* existing, const std::ve
                 }
                 entry.checked = connectedOutside || (entry.output && !connectedAtAll);
             }
+            // Ein Eingang mit einem Parameter gleichen Namens: sein Regler lässt sich in die Parameterliste aufnehmen.
+            // Voreinstellung: bei einer neuen Gruppe die nach außen geführten Eingänge; bei einer bestehenden das, was
+            // sie schon zeigt (ohne ausdrückliche Reglerwahl, wie ältere Gruppen, zeigt sie die geführten Eingänge).
+            entry.hasParameter = !entry.output && std::ranges::any_of(descriptor->parameters, [&](const graph::ParameterDescriptor& p) {
+                return p.key == port.key;
+            });
+            if (entry.hasParameter) {
+                const bool explicitChoice = existing != nullptr && !existing->parameters.empty();
+                entry.inList = !explicitChoice ? entry.checked
+                                               : std::ranges::any_of(existing->parameters, [&](const graph::GroupParameter& chosen) {
+                                                     return chosen.node == id && chosen.key == port.key;
+                                                 });
+            }
             row.ports.push_back(std::move(entry));
         }
         for (const graph::ParameterDescriptor& parameter : descriptor->parameters) {
+            // Parameter mit gleichnamigem Eingang stehen schon in der Spalte "In der Parameterliste" bei diesem Eingang
+            if (std::ranges::any_of(row.ports, [&](const GroupDialogEntry& port) { return port.hasParameter && port.key == parameter.key; })) {
+                continue;
+            }
             GroupDialogEntry entry;
             entry.key = parameter.key;
             entry.name = fromStd(parameter.displayName);

@@ -165,6 +165,23 @@ QString NodeEditor::exerciseGroups() {
     if (dialog.problem().isEmpty()) {
         return giveUp(QStringLiteral("der Dialog nimmt einen leeren Namen an"));
     }
+
+    // Spalte "In der Parameterliste": ein Eingang mit Parameter landet als Regler in der Antwort, einer ohne Haken nicht
+    GroupDialogMember member;
+    member.id = *a;
+    member.title = QStringLiteral("M");
+    GroupDialogEntry listed{"speed", QStringLiteral("Speed"), QStringLiteral("Tempo"), false, true, true, true};
+    GroupDialogEntry unlisted{"scale", QStringLiteral("Scale"), QStringLiteral("Groesse"), false, true, true, false};
+    GroupDialogEntry output{"out", QStringLiteral("Out"), QStringLiteral("Bild"), true, true, false, false};
+    member.ports = {listed, unlisted, output};
+    GroupDialog columns{QStringLiteral("Test"), QStringLiteral("Neu"), QColor{64, 140, 255}, {member}, {}, this};
+    const auto regler = columns.chosenParameters();
+    if (regler.size() != 1 || regler.front().entry.key != "speed" || regler.front().entry.label != QStringLiteral("Tempo")) {
+        return giveUp(QStringLiteral("die Spalte \"In der Parameterliste\" liefert nicht genau den gewählten Regler"));
+    }
+    if (columns.chosenPorts().size() != 3) {
+        return giveUp(QStringLiteral("die Anschlüsse der Kachel stimmen nach dem Einführen der dritten Spalte nicht"));
+    }
     cleanup();
     return {};
 }
