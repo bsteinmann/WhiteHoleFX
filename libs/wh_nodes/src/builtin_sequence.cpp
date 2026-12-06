@@ -58,7 +58,7 @@ public:
         }
         outputs.set("tick", tick);
         outputs.set("phase", position_ - std::floor(position_));
-        outputs.set("count", static_cast<std::int64_t>(std::floor(position_)));
+        outputs.set("count", wrapCount(static_cast<std::int64_t>(std::floor(position_)), in.integer("countUntil", 0)));
     }
 
 private:
@@ -76,7 +76,7 @@ private:
         }
         outputs.set("tick", tick);
         outputs.set("phase", position_ - std::floor(position_));
-        outputs.set("count", static_cast<std::int64_t>(std::floor(position_)));
+        outputs.set("count", wrapCount(static_cast<std::int64_t>(std::floor(position_)), in.integer("countUntil", 0)));
     }
 
     std::shared_ptr<values::TempoClock> tempo_;
@@ -255,7 +255,7 @@ std::vector<values::CpuNodeDefinition> sequenceNodes(std::shared_ptr<values::Tem
          choice("ratio", "Rate", {"1/8 (every 8 beats)", "1/4 (every 4 beats)", "1/2 (every 2 beats)", "1x (every beat)",
                                   "2x", "4x", "8x"}, 3),
          toggle("running", "Running", true), toggle("reset", "Reset (each switch on restarts)", false),
-         toggle("globalTempo", "Global tempo (shared tempo clock)", false)},
+         toggle("globalTempo", "Global tempo (shared tempo clock)", false), countUntil()},
         [tempo] { return std::make_unique<ClockKernel>(tempo); }));
 
     nodes.push_back(cpuNode(

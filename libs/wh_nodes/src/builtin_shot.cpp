@@ -93,7 +93,7 @@ public:
         outputs.set("active", running_);
         outputs.set("done", done);
         outputs.set("run", count_ > 0 ? run + 1 : std::int64_t{0});
-        outputs.set("count", count_);
+        outputs.set("count", wrapTally(count_, in.integer("countUntil", 0)));
         outputs.set("flip", count_ % 2 == 1);
     }
 
@@ -155,7 +155,7 @@ std::vector<values::CpuNodeDefinition> shotNodes(std::shared_ptr<values::TempoCl
          choice("curve", "Curve", {"Linear", "Slow at the end", "Slow at the start", "Smooth"}),
          number("bpm", "Tempo (BPM, 0 = measure from triggers)", 0.0, 0.0, 400.0),
          number("beatLength", "Beat length until measured (s)", 0.5, 0.05, 5.0),
-         toggle("globalTempo", "Global tempo (shared tempo clock)", false)},
+         toggle("globalTempo", "Global tempo (shared tempo clock)", false), countUntil()},
         [tempo] { return std::make_unique<ShotKernel>(tempo); }));
     return nodes;
 }

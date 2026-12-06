@@ -12,7 +12,7 @@ im Programm: sie überlebt Look- und Projektwechsel, und alle Looks teilen dasse
 | `pulse` | 1 beim Beat, klingt mit `decay` (Sekunden) ab |
 | `phase` | Bruchteil des laufenden Beats, 0..1 |
 | `bpm` | das aktuelle Tempo |
-| `count` | Nummer des laufenden Beats |
+| `count` | Nummer des laufenden Beats; mit `countUntil` > 0 nur 1 … N, danach wieder von vorn (0 = unbegrenzt, dann ab 0) |
 
 Der Node hat in der Quelle **Gemeinsame Uhr** (Vorgabe) keinen eigenen Zustand: ein neu geladener Look sieht sofort dasselbe Tempo,
 dieselbe Phase und denselben Zähler.
