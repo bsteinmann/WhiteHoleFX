@@ -172,8 +172,8 @@ QString NodeEditor::exerciseGroups() {
     member.title = QStringLiteral("M");
     GroupDialogEntry listed{"speed", QStringLiteral("Speed"), QStringLiteral("Tempo"), false, true, true, true};
     GroupDialogEntry unlisted{"scale", QStringLiteral("Scale"), QStringLiteral("Groesse"), false, true, true, false};
-    GroupDialogEntry output{"out", QStringLiteral("Out"), QStringLiteral("Bild"), true, true, false, false};
-    member.ports = {listed, unlisted, output};
+    GroupDialogEntry image{"out", QStringLiteral("Out"), QStringLiteral("Bild"), true, true, false, false};
+    member.ports = {listed, unlisted, image};
     GroupDialog columns{QStringLiteral("Test"), QStringLiteral("Neu"), QColor{64, 140, 255}, {member}, {}, this};
     const auto regler = columns.chosenParameters();
     if (regler.size() != 1 || regler.front().entry.key != "speed" || regler.front().entry.label != QStringLiteral("Tempo")) {
