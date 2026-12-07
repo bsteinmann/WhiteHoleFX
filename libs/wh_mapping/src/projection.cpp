@@ -59,7 +59,7 @@ int faceAxisOf(const Vec3& p, const Box& box) noexcept {
 
 float normalizeAxis(float value, float low, float extent, float scale) noexcept {
     if (!(extent > 0.0F)) {
-        return 0.0F;  // keine Ausdehnung
+        return 0.5F;  // keine Ausdehnung (z. B. ein einzelner waagrechter Strip): in die Mitte, nicht an den Rand
     }
     // Zentriert: Die Mitte der Achse landet bei 0,5. Bei Stretch ist scale == extent,
     // dann ist das gleichbedeutend mit (value - low) / extent.
