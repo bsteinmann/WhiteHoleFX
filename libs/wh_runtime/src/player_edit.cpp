@@ -1,6 +1,8 @@
 // player_edit.cpp: Graph bearbeiten (Teil des Players, ausgelagert wegen der Dateigröße).
 #include "whitehole/runtime/player.hpp"
 
+#include "auto_count.hpp"
+
 #include <variant>
 #include <unordered_set>
 #include <vector>
@@ -226,6 +228,7 @@ Result<ConnectionId> Player::connect(const graph::PortRef& from, const graph::Po
         }
         return id;
     }
+    (void)syncAutoCount(g, to.node);
     finishEdit(std::move(before), {}, true);
     modified_ = true;
     editorChanged(EditorChange::Graph);
@@ -237,7 +240,12 @@ Result<void> Player::disconnect(ConnectionId connection) {
         return noProject();
     }
     auto before = beginEdit({});
+    const graph::Connection* old = project_->graph.findConnection(connection);
+    const NodeId target = old != nullptr ? old->to.node : NodeId{};
     const Result<void> r = project_->graph.disconnect(connection);
+    if (r.ok() && target.value() != 0) {
+        (void)syncAutoCount(project_->graph, target);
+    }
     finishEdit(std::move(before), {}, r.ok());
     if (r.ok()) {
         modified_ = true;
