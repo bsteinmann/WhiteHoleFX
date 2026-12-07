@@ -275,6 +275,11 @@ QString NodeEditor::exerciseWireFit() {
     if (fitOf("o") != WireFit::Exact || fitOf("b") != WireFit::No) {
         return QStringLiteral("Kabel ziehen: Eingangs-Start wird falsch beurteilt");
     }
+    // Würde das Kabel einen Zyklus schließen, passt an diesem Node nichts, auch kein sonst passender Port
+    to.setWireFit(PortType::Boolean, true, false, "flag", true);
+    if (fitOf("b") != WireFit::No || fitOf("s") != WireFit::No) {
+        return QStringLiteral("Kabel ziehen: Ports an einem Zyklus-Node werden hervorgehoben");
+    }
     to.clearWireFit();
     from.clearWireFit();
     if (fitOf("s") != WireFit::Off || render() != plain) {
