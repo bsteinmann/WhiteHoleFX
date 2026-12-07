@@ -115,6 +115,7 @@ add_executable(wh_tests
     project/project_projection_test.cpp
     project/project_test.cpp
     project/project_library_test.cpp
+    project/project_legacy_test.cpp
     project/project_destinations_test.cpp
     project/cue_test.cpp
     project/live_grid_test.cpp

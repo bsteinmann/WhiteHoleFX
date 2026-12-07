@@ -4,6 +4,7 @@
 // als Ganzes lädt oder schreibt. Die Bedienelemente selbst baut MainWindow::buildActions.
 #include <QFileDialog>
 #include <QFileInfo>
+#include <QMessageBox>
 #include <QStatusBar>
 
 #include "main_window.hpp"
@@ -85,6 +86,20 @@ bool MainWindow::openPath(const QString& path, bool interactive) {
     }
     rememberRecent(path);
     afterLoad(tr("Geladen: %1").arg(path));
+    if (!player_->loadNotes().empty()) {
+        // Alte Datei mit entfernten/zusammengelegten Nodes: zeigen, was beim Laden angepasst wurde.
+        QStringList lines;
+        for (const std::string& note : player_->loadNotes()) {
+            lines << QStringLiteral("• ") + QString::fromStdString(note);
+        }
+        statusBar()->showMessage(tr("Geladen: %1 (alte Datei angepasst)").arg(path), 15000);
+        if (interactive) {
+            QMessageBox::information(this, tr("Alte Datei angepasst"),
+                                     tr("Diese Datei stammt aus einer älteren Version. Beim Laden wurde angepasst:\n\n%1\n\n"
+                                        "Gespeichert wird die angepasste Fassung.")
+                                         .arg(lines.join(QLatin1Char('\n'))));
+        }
+    }
     return true;
 }
 

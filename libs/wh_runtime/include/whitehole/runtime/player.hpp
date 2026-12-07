@@ -112,6 +112,9 @@ public:
     /// und buildOutput. Ein Fehler lässt Zustand und Projekt unverändert.
     Result<void> load(const std::string& path);
     Result<void> loadText(std::string_view text);
+    /// Was beim letzten Laden einer alten Datei umgewandelt oder weggelassen wurde (entfernte Nodes), je ein Satz.
+    /// Leer, wenn die Datei aktuell war. Gilt nur bis zum nächsten Laden.
+    [[nodiscard]] const std::vector<std::string>& loadNotes() const { return loadNotes_; }
 
     /// Fehler: InvalidArgument (nichts geladen, kein Gerät), sonst die von Session::create.
     Result<void> start();
@@ -671,6 +674,7 @@ private:
 
     std::optional<project::Project> project_;
     std::string path_;
+    std::vector<std::string> loadNotes_;  // siehe loadNotes()
     mapping::LedMap map_;  // des geladenen Projekts, für die Layout-Vorschau
     std::unique_ptr<engine::SteadyFrameClock> clock_;
     std::unique_ptr<Session> session_;

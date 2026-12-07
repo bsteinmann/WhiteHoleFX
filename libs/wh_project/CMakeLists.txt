@@ -4,6 +4,7 @@ wh_add_library(wh_project
     SOURCES
         src/live_grid.cpp
         src/project_cue.cpp
+        src/project_legacy.cpp
         src/project_livegrid.cpp
         src/project_nodegroup.cpp
         src/project_stage.cpp

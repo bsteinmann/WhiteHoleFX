@@ -9,6 +9,7 @@
 #include <variant>
 
 #include "project_cue.hpp"
+#include "project_legacy.hpp"
 #include "project_livegrid.hpp"
 #include "project_destinations.hpp"
 #include "project_stage.hpp"
@@ -636,13 +637,19 @@ Result<Project> parseProject(std::string_view text, std::shared_ptr<const graph:
     if (!lines.ok()) {
         return lines.error();
     }
+    // Alte Dateien (entfernte oder zusammengelegte Nodes) zuerst auf den heutigen Node-Satz bringen.
+    std::vector<std::string> notes = detail::upgradeLegacyNodes(lines.value(), *registry);
     Parser parser{std::move(registry)};
     for (const Line& line : lines.value()) {
         if (const auto error = parser.handle(line)) {
             return *error;
         }
     }
-    return parser.finish();
+    auto project = parser.finish();
+    if (project.ok()) {
+        project.value().loadNotes = std::move(notes);
+    }
+    return project;
 }
 
 }  // namespace whitehole::project

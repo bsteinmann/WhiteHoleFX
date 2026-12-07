@@ -311,3 +311,7 @@ Lesen–Schreiben–Lesen ergibt denselben Text (auch mit Looks); das prüft ein
 Lage und Beschriftung der Nodes im Editor (kommt mit der GUI), Drehung von Fixtures, mehrere
 Szenen, Hostnamen als Ziel. Eine neue Formatversion wird die Zahl in der ersten Zeile erhöhen;
 ältere Programme melden dann „Formatversion N wird nicht unterstützt“.
+
+## Alte Dateien
+
+Wird ein Node-Typ entfernt oder zusammengelegt, bleibt die alte Datei trotzdem lesbar: Beim Laden schreibt der Parser bekannte Vorgänger in ihren Nachfolger um (Typ, Parameternamen, Ausgangsnamen; `wh.value.audioband`, `audiowave`, `onset`, `beat` gehen im Audio Analyzer bzw. Audio Signal auf). Nodes ohne Nachfolger werden samt ihren Kabeln (`connect`, `output`, Gruppenmitglieder) weggelassen. Alles, was dabei geschieht, steht als Liste in `Project::loadNotes`, das Studio zeigt sie nach dem Laden. Die Datei selbst bleibt unverändert, bis man speichert. Umwandlungen stehen in `libs/wh_project/src/project_legacy.cpp` (Tabelle `upgrades()`); ein künftig entfernter Node bekommt dort einen Eintrag.
