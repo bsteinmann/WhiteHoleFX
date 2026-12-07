@@ -107,8 +107,11 @@ return own + rest * (1.0 - own.a);)wgsl";
 // oder LFO an `shift` rotiert die Palette); mit `wrap` ist der Verlauf ein Ring (von der letzten zurück zur
 // ersten Farbe), sonst wird begrenzt. Die Durchsichtigkeit bleibt die des Eingangs.
 constexpr const char* kColorMapBody = R"wgsl(let src = @in(source, p);
-let n = clamp(floor(@param(count)), 2.0, 4.0);
+let n = clamp(floor(@param(count)), 1.0, 4.0);
 var cols = array<vec4<f32>, 4>(@param(color1), @param(color2), @param(color3), @param(color4));
+if (n < 2.0) {
+    return vec4<f32>(cols[0].rgb, cols[0].a * src.a);
+}
 let t = dot(src.rgb, vec3<f32>(0.299, 0.587, 0.114)) + @param(shift);
 var i = 0.0;
 var f = 0.0;
@@ -142,7 +145,7 @@ std::vector<compiler::NodeDefinition> modifierNodes() {
 
     nodes.push_back(fieldNode("wh.modifier.colormap", "Color Map", "Effects",
                               {fieldInput("source", "Source"), fieldOutput()},
-                              {integer("count", "Colors", 4, 2, 4), number("shift", "Shift", 0.0, -4.0, 4.0), toggle("wrap", "Wrap (ring)", false),
+                              {integer("count", "Colors", 4, 1, 4), number("shift", "Shift", 0.0, -4.0, 4.0), toggle("wrap", "Wrap (ring)", false),
                                color("color1", "Color 1 (dark)", ColorRgba{0.0F, 0.0F, 0.0F, 1.0F}),
                                color("color2", "Color 2", ColorRgba{0.8F, 0.0F, 0.1F, 1.0F}),
                                color("color3", "Color 3", ColorRgba{1.0F, 0.8F, 0.0F, 1.0F}),
