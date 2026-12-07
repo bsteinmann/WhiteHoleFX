@@ -45,15 +45,12 @@ std::vector<NodeInfo> applyGroups(const graph::Graph& graph, std::vector<NodeInf
         entry.typeId = "group";
         std::vector<graph::GroupParameter> wantedList = group->parameters;
         if (wantedList.empty()) {
-            // Beim Gruppieren war kein Regler angehakt: statt eines leeren Eintrags ("keine einstellbaren Parameter")
-            // alle Parameter der Mitglieder zeigen, beschriftet mit dem Namen ihres Nodes.
-            for (const NodeId memberId : group->members) {
-                const auto member = std::ranges::find(nodes, memberId, &NodeInfo::id);
-                if (member == nodes.end()) {
-                    continue;
-                }
-                for (const ParameterInfo& parameter : member->parameters) {
-                    wantedList.push_back(graph::GroupParameter{memberId, parameter.key, member->title + ": " + parameter.displayName});
+            // Keine Regler ausdrücklich gewählt (ältere Gruppen): die nach außen geführten Eingänge erscheinen mit ihrem
+            // Wert in der Parameterliste; ein Eingang gehört zu dem Parameter, der denselben Schlüssel trägt.
+            for (const graph::GroupPort& port : group->ports) {
+                const auto member = std::ranges::find(nodes, port.node, &NodeInfo::id);
+                if (member != nodes.end() && std::ranges::find(member->parameters, port.portKey, &ParameterInfo::key) != member->parameters.end()) {
+                    wantedList.push_back(graph::GroupParameter{port.node, port.portKey, port.label});
                 }
             }
         }

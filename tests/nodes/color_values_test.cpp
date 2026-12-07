@@ -111,6 +111,23 @@ TEST_CASE("Color Ramp: zwischen zwei Farben überblenden") {
     CHECK(colorOf(lab, ramp) == ColorRgba{1.0F, 0.5F, 0.0F, 1.0F});
 }
 
+TEST_CASE("Color Ramp: eine Farbe ist ein reiner Farbgeber, in jedem Modus und bei jeder Position") {
+    Lab lab;
+    const NodeId ramp = lab.add("wh.value.colorramp");
+    consume(lab, ramp);
+    lab.set(ramp, "count", std::int64_t{1});
+    lab.set(ramp, "color1", ColorRgba{0.2F, 0.4F, 0.6F, 1.0F});
+    for (const std::int64_t mode : {std::int64_t{0}, std::int64_t{1}}) {  // Pendulum und Loop
+        lab.set(ramp, "mode", mode);
+        for (const double position : {0.0, 0.5, 1.0, 7.3}) {
+            lab.set(ramp, "position", position);
+            CHECK(colorOf(lab, ramp) == ColorRgba{0.2F, 0.4F, 0.6F, 1.0F});
+        }
+    }
+    lab.set(ramp, "hard", true);
+    CHECK(colorOf(lab, ramp) == ColorRgba{0.2F, 0.4F, 0.6F, 1.0F});
+}
+
 TEST_CASE("Color Ramp: harte Schritte springen statt zu überblenden") {
     Lab lab;
     const NodeId ramp = lab.add("wh.value.colorramp");

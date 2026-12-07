@@ -195,10 +195,15 @@ public:
         bool moved = false;
         if (resetEdge_.rose()) {
             counter_ = 0;
+            hits_ = 0;
             moved = true;
         } else if (advanceEdge_.rose()) {
-            ++counter_;
-            moved = true;
+            // Nur jeder `every`-te Treffer schaltet weiter; ">=" statt "==", damit eine im Betrieb verkleinerte Zahl nicht hängt.
+            if (++hits_ >= std::max<std::int64_t>(in.integer("every", 1), 1)) {
+                hits_ = 0;
+                ++counter_;
+                moved = true;
+            }
         }
         const std::int64_t index = position(counter_, steps, direction, in.integer("seed", 0));
         const double value = in.number(kStepKeys[static_cast<std::size_t>(index)], 0.0);
@@ -237,6 +242,7 @@ private:
     }
 
     std::int64_t counter_{0};
+    std::int64_t hits_{0};  // Treffer an `advance` seit dem letzten Weiterschalten (siehe `every`)
     EdgeDetector advanceEdge_;
     EdgeDetector resetEdge_;
 };
@@ -269,6 +275,7 @@ std::vector<values::CpuNodeDefinition> sequenceNodes(std::shared_ptr<values::Tem
     std::vector<graph::ParameterDescriptor> parameters{
         toggle("advance", "Advance (each switch on steps)", false),
         toggle("reset", "Reset (each switch on goes to step 1)", false),
+        integer("every", "Advance every N hits (1 = every hit)", 1, 1.0, 1000.0),
         integer("steps", "Steps", 8, 1.0, static_cast<double>(kMaxSteps)),
         choice("direction", "Direction", {"Forward", "Backward", "Ping-pong", "Random"}),
         integer("seed", "Random seed", 0)};

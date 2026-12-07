@@ -194,25 +194,36 @@ TEST_CASE("Parameteranzeige: zugeklappte Gruppe zeigt nur die nach außen gefüh
     CHECK_FALSE(runtime::parseGroupParameterKey("@12/").has_value());
 }
 
-TEST_CASE("Parameteranzeige: zugeklappte Gruppe ohne angehakte Regler zeigt alle Parameter ihrer Nodes", "[player][groups][parameters]") {
+TEST_CASE("Parameteranzeige: Gruppe ohne gewählte Regler zeigt die nach außen geführten Eingänge", "[player][groups][parameters]") {
     Rig rig;
     const NodeId plasma = rig.graph().nodes().front().id;
-    graph::NodeGroup group = rig.group("Look");  // keine Regler angehakt
+    graph::NodeGroup group = rig.group("Look");
+    group.ports.push_back(graph::GroupPort{plasma, "speed", "Tempo"});  // Eingang mit Parameter "speed"
+    group.ports.push_back(graph::GroupPort{plasma, "out", "Bild"});     // Ausgang: kein Parameter
     REQUIRE(group.parameters.empty());
     REQUIRE(rig.player.addNodeGroup(group).ok());
 
-    const auto all = rig.player.nodes();
-    const auto shown = runtime::applyGroups(rig.graph(), all);
+    const auto shown = runtime::applyGroups(rig.graph(), rig.player.nodes());
     REQUIRE(shown.size() == 1);
-    std::size_t expected = 0;
-    for (const auto& node : all) {
-        expected += node.parameters.size();
-    }
-    REQUIRE(expected > 0);
-    CHECK(shown.front().parameters.size() == expected);
+    REQUIRE(shown.front().parameters.size() == 1);  // nur der Eingang, nicht alle Parameter der Nodes
     const auto decoded = runtime::parseGroupParameterKey(shown.front().parameters.front().key);
     REQUIRE(decoded.has_value());
     CHECK(decoded->first == plasma);
-    CHECK(shown.front().parameters.front().displayName.find(": ") != std::string::npos);  // "<Node>: <Parameter>"
+    CHECK(decoded->second == "speed");
+    CHECK(shown.front().parameters.front().displayName == "Tempo");
     CHECK(rig.player.setParameter(decoded->first, decoded->second, shown.front().parameters.front().value).ok());
+}
+
+TEST_CASE("Parameteranzeige: ausdrücklich gewählte Regler gehen vor den Eingängen", "[player][groups][parameters]") {
+    Rig rig;
+    const NodeId plasma = rig.graph().nodes().front().id;
+    graph::NodeGroup group = rig.group("Look");
+    group.ports.push_back(graph::GroupPort{plasma, "speed", "Tempo"});
+    group.parameters.push_back(graph::GroupParameter{plasma, "scale", "Größe"});
+    REQUIRE(rig.player.addNodeGroup(group).ok());
+
+    const auto shown = runtime::applyGroups(rig.graph(), rig.player.nodes());
+    REQUIRE(shown.size() == 1);
+    REQUIRE(shown.front().parameters.size() == 1);
+    CHECK(shown.front().parameters.front().displayName == "Größe");
 }

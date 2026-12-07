@@ -106,8 +106,13 @@ public:
                                               in.color("color2", ColorRgba{1.0F, 0.3F, 0.0F, 1.0F}),
                                               in.color("color3", ColorRgba{0.0F, 1.0F, 0.3F, 1.0F}),
                                               in.color("color4", ColorRgba{1.0F, 1.0F, 1.0F, 1.0F})};
-        const auto count = static_cast<std::size_t>(std::clamp<std::int64_t>(in.integer("count", 2), 2, 4));
+        const auto count = static_cast<std::size_t>(std::clamp<std::int64_t>(in.integer("count", 2), 1, 4));
         const bool loop = in.integer("mode", 1) == 1;  // 0 Pendulum, 1 Loop
+        if (count == 1) {
+            // Eine Farbe: der Node ist dann ein reiner Farbgeber (Position, Tempo und Schritte spielen keine Rolle).
+            outputs.set("out", colors[0]);
+            return;
+        }
 
         advanceEdge_.update(in.boolean("advance", false));
         if (advanceEdge_.rose()) {
@@ -177,6 +182,9 @@ private:
 }  // namespace
 
 values::CpuNodeDefinition colorRampNode() {
+    auto color2 = color("color2", "Color 2", ColorRgba{1.0F, 0.3F, 0.0F, 1.0F});
+    color2.visibleWhenAtLeastKey = "count";
+    color2.visibleWhenAtLeast = 2.0;
     auto color3 = color("color3", "Color 3", ColorRgba{0.0F, 1.0F, 0.3F, 1.0F});
     color3.visibleWhenAtLeastKey = "count";
     color3.visibleWhenAtLeast = 3.0;
@@ -185,13 +193,13 @@ values::CpuNodeDefinition colorRampNode() {
     color4.visibleWhenAtLeast = 4.0;
     return cpuNode("wh.value.colorramp", "Color Ramp", "Value",
                    {valueOutput("out", "Out", graph::PortType::Color)},
-                   {integer("count", "Colors", 2, 2.0, 4.0), number("position", "Position", 0.0),
+                   {integer("count", "Colors", 2, 1.0, 4.0), number("position", "Position", 0.0),
                     number("speed", "Speed (cycles/s)", 0.0, -10.0, 10.0),
                     choice("mode", "Mode", {"Pendulum", "Loop"}, 1),
                     toggle("hard", "Hard steps (no fade, like a sequencer)", false),
                     toggle("advance", "Advance (each switch on steps, like a button)", false),
                     color("color1", "Color 1", ColorRgba{0.0F, 0.2F, 1.0F, 1.0F}),
-                    color("color2", "Color 2", ColorRgba{1.0F, 0.3F, 0.0F, 1.0F}), std::move(color3),
+                    std::move(color2), std::move(color3),
                     std::move(color4)},
                    kernelFactory<ColorRampKernel>());
 }
