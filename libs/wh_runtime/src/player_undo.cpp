@@ -19,6 +19,26 @@ public:
     Result<void> send(const output::Endpoint&, std::span<const std::uint8_t>) override { return {}; }
 };
 
+
+/// Fixture-Namen vor dem Zurückspringen merken (Id -> Name), damit Looks (gehören nicht zum Verlauf) mitziehen.
+std::vector<std::pair<mapping::FixtureId, std::string>> fixtureNames(const project::Project& project) {
+    std::vector<std::pair<mapping::FixtureId, std::string>> names;
+    for (const mapping::Fixture& fixture : project.layout.fixtures()) {
+        names.emplace_back(fixture.id, fixture.name);
+    }
+    return names;
+}
+
+/// Wurde ein Fixture zwischen `before` und dem wiederhergestellten Stand umbenannt, folgen die Ziele der Looks dem Namen.
+void followFixtureRenames(project::Project& project, const std::vector<std::pair<mapping::FixtureId, std::string>>& before) {
+    for (const auto& [id, oldName] : before) {
+        const mapping::Fixture* now = project.layout.find(id);
+        if (now != nullptr && now->name != oldName) {
+            project::renameFixtureRefs(project, oldName, now->name);
+        }
+    }
+}
+
 }  // namespace
 
 std::optional<project::Project> Player::beginEdit(const std::string& key) {
@@ -81,12 +101,14 @@ Result<void> Player::undo() {
     // verschieben, und die Cues verweisen per Name auf die Looks (die alten Cues zeigten sonst auf umbenannte/gelöschte Looks).
     auto looks = std::move(project_->looks);
     auto liveGrid = std::move(project_->liveGrid);
+    const auto namesBefore = fixtureNames(*project_);
     auto cues = std::move(project_->cues);
     redo_.push_back(Snapshot{std::move(*project_), top.rebuild});
     project_.emplace(std::move(top.project));
     project_->looks = std::move(looks);
     project_->liveGrid = std::move(liveGrid);
     project_->cues = std::move(cues);
+    followFixtureRenames(*project_, namesBefore);
     return restored(previousTarget, top.rebuild);
 }
 
@@ -104,12 +126,14 @@ Result<void> Player::redo() {
     // verschieben, und die Cues verweisen per Name auf die Looks (die alten Cues zeigten sonst auf umbenannte/gelöschte Looks).
     auto looks = std::move(project_->looks);
     auto liveGrid = std::move(project_->liveGrid);
+    const auto namesBefore = fixtureNames(*project_);
     auto cues = std::move(project_->cues);
     undo_.push_back(Snapshot{std::move(*project_), top.rebuild});
     project_.emplace(std::move(top.project));
     project_->looks = std::move(looks);
     project_->liveGrid = std::move(liveGrid);
     project_->cues = std::move(cues);
+    followFixtureRenames(*project_, namesBefore);
     return restored(previousTarget, top.rebuild);
 }
 

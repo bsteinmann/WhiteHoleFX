@@ -202,3 +202,43 @@ TEST_CASE("Beispiel zwei-ausgaenge.whfx: beide Outputs werden unsichtbar addiert
     // Original: 2 Output-Nodes; zusammengeführt kommt ein Adder dazu
     CHECK(merged->graph.nodes().size() == p.graph.nodes().size() + 1);
 }
+
+TEST_CASE("Fixture umbenennen und Rückgängig: die Ziele der Looks ziehen mit zurück", "[runtime][target][undo]") {
+    Rig rig;
+    REQUIRE(rig.player.loadText(R"(whitehole-project 1
+destination 0 10.0.0.5
+fixture "Matrix 1" at 0 0 0
+  matrix 4 4 pitch 1 1
+  patch artnet destination 0 universe 1
+end
+node g wh.generator.gradient
+end
+node a wh.output.canvas
+end
+connect g.out -> a.source
+output a.out
+)").ok());
+    runtime::Player& player = rig.player;
+    const NodeId node = player.project()->graph.nodes()[1].id;
+    REQUIRE(player.setOutputTargets(node, {"fixture:Matrix 1"}).ok());
+    REQUIRE(player.saveLook("Eins").ok());
+    mapping::FixtureId id;
+    for (const mapping::Fixture& f : player.project()->layout.fixtures()) {
+        id = f.id;
+    }
+    const auto lookTargets = [&] {
+        std::vector<std::string> all;
+        for (const graph::NodeInstance& n : player.project()->looks.at(0).graph.nodes()) {
+            all.insert(all.end(), n.targets.begin(), n.targets.end());
+        }
+        return all;
+    };
+    REQUIRE(lookTargets() == std::vector<std::string>{"fixture:Matrix 1"});
+    REQUIRE(player.renameFixture(id, "Wand").ok());
+    CHECK(lookTargets() == std::vector<std::string>{"fixture:Wand"});
+    REQUIRE(player.undo().ok());
+    CHECK(player.project()->graph.findNode(node)->targets == std::vector<std::string>{"fixture:Matrix 1"});
+    CHECK(lookTargets() == std::vector<std::string>{"fixture:Matrix 1"});
+    REQUIRE(player.redo().ok());
+    CHECK(lookTargets() == std::vector<std::string>{"fixture:Wand"});
+}
