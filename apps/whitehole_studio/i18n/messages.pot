@@ -606,7 +606,7 @@ msgstr ""
 msgid "Anheften"
 msgstr ""
 
-#: group_dialog.cpp:51
+#: group_dialog.cpp:52
 msgid "Anschluss / Parameter"
 msgstr ""
 
@@ -758,7 +758,7 @@ msgstr ""
 msgid "Ausgang verbinden mit neuem Node"
 msgstr ""
 
-#: group_dialog.cpp:65
+#: group_dialog.cpp:67
 msgid "Ausgang: %1"
 msgstr ""
 
@@ -838,7 +838,7 @@ msgstr ""
 msgid "Bereit: %1 - GO drücken"
 msgstr ""
 
-#: group_dialog.cpp:51
+#: group_dialog.cpp:52
 msgid "Beschriftung auf der Kachel"
 msgstr ""
 
@@ -1018,7 +1018,7 @@ msgstr ""
 msgid "Das Kabel läuft ohne Rücksprung von Ring zu Ring: unten vorwärts, den nächsten Ring rückwärts ..."
 msgstr ""
 
-#: node_info_texts.cpp:177
+#: node_info_texts.cpp:179
 msgid "Das Pong-Spiel als Rechen-Node: Ball, Schläger, Punkte und Treffer als Werte. Computer oder Eingang spielen, auch im Takt der Musik. Gezeichnet wird es von „Pong Display“."
 msgstr ""
 
@@ -1118,6 +1118,10 @@ msgstr ""
 msgid "Der Master kommt gerade vom DMX-Kanal (Einstellungen → DMX-Eingang)"
 msgstr ""
 
+#: group_dialog.cpp:78
+msgid "Der Regler dieses Eingangs erscheint im Fenster \"Parameter\", wenn die Gruppe zugeklappt ist."
+msgstr ""
+
 #: live_panel_cells.cpp:278
 msgid "Der laufende Look bleibt an; durchsichtige Stellen des Flash-Looks zeigen ihn"
 msgstr ""
@@ -1166,11 +1170,11 @@ msgstr ""
 msgid "Die Form kommt vom Fixture und wird im Reiter Fixtures geändert."
 msgstr ""
 
-#: group_dialog.cpp:106
+#: group_dialog.cpp:115
 msgid "Die Gruppe braucht einen Namen."
 msgstr ""
 
-#: group_dialog.cpp:82
+#: group_dialog.cpp:91
 msgid "Die Gruppe erscheint links in der Palette unter \"Gruppen\" und lässt sich in jedes Projekt einfügen."
 msgstr ""
 
@@ -1202,7 +1206,7 @@ msgstr ""
 msgid "Die unten gewählten Fixtures; alle anderen bleiben dunkel."
 msgstr ""
 
-#: node_info_texts.cpp:185
+#: node_info_texts.cpp:187
 msgid "Die vergangene Zeit in Sekunden, mit Tempo-Faktor und Versatz. Zum Antreiben von Bewegungen."
 msgstr ""
 
@@ -1318,7 +1322,7 @@ msgstr ""
 msgid "Ein Look ist ein fertiger Effekt (vom Generator bis zum Ausgang). Speichere deine Effekte hier und rufe sie im Live-Modus mit einem Klick ab."
 msgstr ""
 
-#: node_info_texts.cpp:179
+#: node_info_texts.cpp:181
 msgid "Ein Trigger startet einen Durchlauf von 0 nach 1, im Tempo der Musik (Schläge oder gemessener Abstand der Trigger, mit „Global tempo“ das der gemeinsamen Tempo-Uhr). Mehrfach wiederholbar. Mit Map auf Radius, Position oder Helligkeit legen."
 msgstr ""
 
@@ -1358,7 +1362,7 @@ msgstr ""
 msgid "Eine Farbe als Wert, mit Farbton-Verschiebung, Sättigung und Helligkeit. Speist Farb-Eingänge anderer Nodes."
 msgstr ""
 
-#: group_dialog.cpp:109
+#: group_dialog.cpp:118
 msgid "Eine Gruppe heißt schon \"%1\"."
 msgstr ""
 
@@ -1382,7 +1386,7 @@ msgstr ""
 msgid "Eine einfarbige Fläche. Der einfachste Generator, gut als Hintergrund oder Test."
 msgstr ""
 
-#: node_info_texts.cpp:173
+#: node_info_texts.cpp:175
 msgid "Eine feste Zahl. Praktisch, um mehrere Parameter mit demselben Wert zu speisen."
 msgstr ""
 
@@ -1410,7 +1414,7 @@ msgstr ""
 msgid "Eingang verbinden mit neuem Node"
 msgstr ""
 
-#: group_dialog.cpp:65
+#: group_dialog.cpp:67
 msgid "Eingang: %1"
 msgstr ""
 
@@ -1563,7 +1567,7 @@ msgid "Farbreihenfolge"
 msgstr ""
 
 #: node_info_texts.cpp:161
-msgid "Farbverlauf aus bis zu vier Farben. „Position“ wählt die Stelle, oder er läuft von selbst im eingestellten Tempo. „Mode“ legt fest, was am Ende passiert: Pendulum kehrt um, Loop springt zurück zum Anfang. Mit „Hard steps“ springt er wie ein Sequencer statt zu überblenden. „Advance“ schaltet per Taster einen Schritt weiter, unabhängig von Position/Tempo, immer hart."
+msgid "Farbverlauf aus einer bis zu vier Farben (bei einer Farbe gibt er sie nur aus). „Position“ wählt die Stelle, oder er läuft von selbst im eingestellten Tempo. „Mode“ legt fest, was am Ende passiert: Pendulum kehrt um, Loop springt zurück zum Anfang. Mit „Hard steps“ springt er wie ein Sequencer statt zu überblenden. „Advance“ schaltet per Taster einen Schritt weiter, unabhängig von Position/Tempo, immer hart."
 msgstr ""
 
 #: node_palette.cpp:226
@@ -1798,7 +1802,11 @@ msgstr ""
 msgid "Gewählter Node: nur der Node, den du im Editor gewählt hast, und angeheftete Nodes. Alle Nodes: jede Gruppe, aufgeklappt nur die des gewählten und der angehefteten Nodes."
 msgstr ""
 
-#: node_info_texts.cpp:183
+#: node_info_texts.cpp:165
+msgid "Gibt von einer Folge von Triggern nur jeden N-ten weiter, z. B. bei jedem vierten Schlag. „Offset“ verschiebt, welcher Treffer im Zyklus auslöst, „Position“ zeigt den wievielten Treffer es gerade ist, „Reset“ beginnt das Zählen von vorn."
+msgstr ""
+
+#: node_info_texts.cpp:185
 msgid "Glättet einen Wert: Er folgt dem Eingang mit einer Zeitkonstante, statt zu springen."
 msgstr ""
 
@@ -1806,7 +1814,7 @@ msgstr ""
 msgid "Gruppe \"%1\" in der Bibliothek gespeichert."
 msgstr ""
 
-#: node_editor_group_dialog.cpp:128
+#: node_editor_group_dialog.cpp:145
 msgid "Gruppe %1"
 msgstr ""
 
@@ -1822,7 +1830,7 @@ msgstr ""
 msgid "Gruppe aus der Bibliothek löschen …"
 msgstr ""
 
-#: node_editor_group_dialog.cpp:133
+#: node_editor_group_dialog.cpp:150
 msgid "Gruppe bearbeiten"
 msgstr ""
 
@@ -1862,7 +1870,7 @@ msgstr ""
 msgid "Gruppen von Fixtures und Regionen der Bühne: Ziele für Output-Nodes"
 msgstr ""
 
-#: node_editor_group_dialog.cpp:133
+#: node_editor_group_dialog.cpp:150
 msgid "Gruppieren"
 msgstr ""
 
@@ -1879,7 +1887,7 @@ msgid "Grün"
 msgstr ""
 
 #: group_dialog.cpp:46
-msgid "Haken setzen, was auf der Kachel erscheinen soll. Verbundene Anschlüsse nach außen erscheinen immer."
+msgid "Haken setzen, was auf der Kachel erscheinen soll. Verbundene Anschlüsse nach außen erscheinen immer. In der Spalte \"In der Parameterliste\" wählst du, welche Eingänge als Regler im Fenster \"Parameter\" stehen."
 msgstr ""
 
 #: patch_table.cpp:51
@@ -1898,7 +1906,7 @@ msgstr ""
 msgid "Höhe"
 msgstr ""
 
-#: node_info_texts.cpp:165
+#: node_info_texts.cpp:167
 msgid "Hüllkurve (ADSR): Aus einem Schalter wird ein weicher Verlauf mit Attack, Decay, Sustain und Release. Auch als Einzelimpuls."
 msgstr ""
 
@@ -1934,8 +1942,12 @@ msgstr ""
 msgid "In den Editor laden"
 msgstr ""
 
-#: group_dialog.cpp:80
+#: group_dialog.cpp:89
 msgid "In der Bibliothek speichern"
+msgstr ""
+
+#: group_dialog.cpp:52
+msgid "In der Parameterliste"
 msgstr ""
 
 #: main_window_update.cpp:95
@@ -2714,7 +2726,7 @@ msgstr ""
 msgid "Parameter dieses Nodes auf- oder zuklappen"
 msgstr ""
 
-#: group_dialog.cpp:63
+#: group_dialog.cpp:65
 msgid "Parameter: %1"
 msgstr ""
 
@@ -2902,11 +2914,11 @@ msgstr ""
 msgid "Rasterweite in Layout-Einheiten"
 msgstr ""
 
-#: node_info_texts.cpp:169
+#: node_info_texts.cpp:171
 msgid "Rechnet einen Wert von einem Bereich in einen anderen um (In min/max auf Out min/max), auf Wunsch begrenzt."
 msgstr ""
 
-#: node_info_texts.cpp:171
+#: node_info_texts.cpp:173
 msgid "Rechnet mit zwei Zahlen: Addieren, Subtrahieren, Multiplizieren, Dividieren, Minimum, Maximum und weitere."
 msgstr ""
 
@@ -2998,15 +3010,15 @@ msgstr ""
 msgid "Schreibt eine Farbe in den internen Kanal-Pool: RGB oder RGBW, davor auf Wunsch ein Dimmer-Kanal. Wohin der Pool wirklich geht, legt „dmxpatch“ in der Projektdatei fest. Hat keinen Ausgang und wird darum immer ausgewertet; der Streifen im Node zeigt die gerade gesendeten Bytes je Kanal."
 msgstr ""
 
-#: node_info_texts.cpp:181
-msgid "Schrittfolge mit bis zu acht Werten. Jedes Einschalten von „Advance“ geht einen Schritt weiter (vorwärts, rückwärts, hin und her oder zufällig)."
+#: node_info_texts.cpp:183
+msgid "Schrittfolge mit bis zu acht Werten. Jedes Einschalten von „Advance“ geht einen Schritt weiter (vorwärts, rückwärts, hin und her oder zufällig); mit „Advance every N hits“ erst bei jedem N-ten."
 msgstr ""
 
 #: main_window_split_preview.cpp:73
 msgid "Schwarz"
 msgstr ""
 
-#: node_info_texts.cpp:167
+#: node_info_texts.cpp:169
 msgid "Schwingung (LFO): Sinus, Dreieck, Sägezahn oder Rechteck mit Frequenz, Phase und Wertebereich. Der Klassiker zum Bewegen von Parametern."
 msgstr ""
 
@@ -3714,7 +3726,7 @@ msgstr ""
 msgid "Zuerst entlang"
 msgstr ""
 
-#: node_info_texts.cpp:175
+#: node_info_texts.cpp:177
 msgid "Zufallswert, der sich im eingestellten Takt ändert, auf Wunsch weich überblendet. Mit Seed wiederholbar."
 msgstr ""
 

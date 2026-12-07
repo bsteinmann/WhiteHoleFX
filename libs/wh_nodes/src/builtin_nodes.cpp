@@ -46,7 +46,7 @@ std::vector<values::CpuNodeDefinition> builtinCpuDefinitions(std::shared_ptr<inp
     for (std::vector<values::CpuNodeDefinition> extra : {detail::sequenceNodes(tempo), detail::shotNodes(tempo)}) {
         all.insert(all.end(), std::make_move_iterator(extra.begin()), std::make_move_iterator(extra.end()));
     }
-    for (auto* group : {&detail::mathNodes, &detail::pongNodes, &detail::dmxOutNodes}) {
+    for (auto* group : {&detail::mathNodes, &detail::divideNodes, &detail::pongNodes, &detail::dmxOutNodes}) {
         std::vector<values::CpuNodeDefinition> extra = group();
         all.insert(all.end(), std::make_move_iterator(extra.begin()), std::make_move_iterator(extra.end()));
     }

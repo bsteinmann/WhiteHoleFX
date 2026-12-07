@@ -44,13 +44,15 @@ GroupDialog::GroupDialog(const QString& title, const QString& name, const QColor
     updateColorButton();
 
     column->addWidget(new QLabel{tr("Haken setzen, was auf der Kachel erscheinen soll. Verbundene Anschlüsse nach außen "
-                                    "erscheinen immer.")});
+                                    "erscheinen immer. In der Spalte \"In der Parameterliste\" wählst du, welche Eingänge als "
+                                    "Regler im Fenster \"Parameter\" stehen.")});
 
     tree_ = new QTreeWidget;
-    tree_->setColumnCount(2);
-    tree_->setHeaderLabels({tr("Anschluss / Parameter"), tr("Beschriftung auf der Kachel")});
+    tree_->setColumnCount(3);
+    tree_->setHeaderLabels({tr("Anschluss / Parameter"), tr("Beschriftung auf der Kachel"), tr("In der Parameterliste")});
     tree_->setRootIsDecorated(true);
-    tree_->setColumnWidth(0, 260);
+    tree_->setColumnWidth(0, 230);
+    tree_->setColumnWidth(1, 180);
     column->addWidget(tree_, 1);
 
     for (const GroupDialogMember& member : members) {
@@ -69,7 +71,14 @@ GroupDialog::GroupDialog(const QString& title, const QString& name, const QColor
                 child->setCheckState(0, entry.checked ? Qt::Checked : Qt::Unchecked);
                 auto* edit = new QLineEdit{entry.label};
                 tree_->setItemWidget(child, 1, edit);
-                rows_.push_back(Row{member.id, entry, parameter, child, edit});
+                QCheckBox* inList = nullptr;
+                if (!parameter && !entry.output && entry.hasParameter) {
+                    inList = new QCheckBox;
+                    inList->setChecked(entry.inList);
+                    inList->setToolTip(tr("Der Regler dieses Eingangs erscheint im Fenster \"Parameter\", wenn die Gruppe zugeklappt ist."));
+                    tree_->setItemWidget(child, 2, inList);
+                }
+                rows_.push_back(Row{member.id, entry, parameter, child, edit, inList});
             }
         };
         addRows(member.ports, false);
@@ -123,7 +132,12 @@ void GroupDialog::accept() {
 std::vector<GroupDialogChoice> GroupDialog::chosen(bool parameters) const {
     std::vector<GroupDialogChoice> result;
     for (const Row& row : rows_) {
-        if (row.parameter != parameters || row.item->checkState(0) != Qt::Checked) {
+        // Regler: ein angehakter Parameter oder ein Eingang mit Haken in der Spalte "In der Parameterliste"
+        // (Eingang und Parameter tragen denselben Schlüssel). Anschlüsse: die angehakten Zeilen, die keine Parameter sind.
+        const bool wanted = parameters ? (row.parameter ? row.item->checkState(0) == Qt::Checked
+                                                       : (row.inList != nullptr && row.inList->isChecked()))
+                                       : (!row.parameter && row.item->checkState(0) == Qt::Checked);
+        if (!wanted) {
             continue;
         }
         GroupDialogEntry entry = row.entry;

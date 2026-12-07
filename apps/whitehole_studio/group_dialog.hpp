@@ -2,6 +2,8 @@
 //
 // Warum es das gibt: Eine Gruppe zeigt als Kachel nur, was man von außen braucht. Welche Ein- und Ausgänge und
 // welche Parameter das sind, wählt man hier: pro Node eine Zeile mit Haken, daneben die Beschriftung auf der Kachel.
+// Ein Eingang, der zugleich ein Parameter ist (fast alle Zahlen-Eingänge), hat dazu eine dritte Spalte: ob sein Regler in der
+// Parameterliste des Fensters "Parameter" erscheint, wenn die Gruppe zugeklappt ist.
 // Der Dialog kennt weder Player noch Graph; der Editor füllt ihn mit `GroupDialogMember` und baut aus der Antwort die
 // Gruppe (node_editor_group.cpp).
 #pragma once
@@ -30,6 +32,8 @@ struct GroupDialogEntry {
     QString label;  // Beschriftung auf der Kachel (änderbar)
     bool output{false};
     bool checked{false};
+    bool hasParameter{false};  // Eingang mit einem Parameter gleichen Namens (Regler in der Parameterliste möglich)
+    bool inList{false};        // dieser Regler erscheint in der Parameterliste
 };
 
 struct GroupDialogMember {
@@ -72,6 +76,7 @@ private:
         bool parameter{false};
         QTreeWidgetItem* item{nullptr};
         QLineEdit* label{nullptr};
+        QCheckBox* inList{nullptr};  // nur bei Eingängen mit Parameter
     };
     [[nodiscard]] std::vector<GroupDialogChoice> chosen(bool parameters) const;
     void updateColorButton();

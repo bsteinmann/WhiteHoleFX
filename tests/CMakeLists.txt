@@ -68,6 +68,7 @@ add_executable(wh_tests
     nodes/svg_shape_node_test.cpp
     nodes/mesh_node_test.cpp
     nodes/sequence_nodes_test.cpp
+    nodes/divide_node_test.cpp
     nodes/tempo_node_test.cpp
     nodes/dmx_out_nodes_test.cpp
     nodes/builtin_values_test.cpp
