@@ -11,9 +11,11 @@
 
 namespace whitehole::studio {
 
-void NodeItem::setWireFit(graph::PortType type, bool fromOutput, bool ownNode, const std::string& startKey) {
+void NodeItem::setWireFit(graph::PortType type, bool fromOutput, bool ownNode, const std::string& startKey, bool cyclic) {
     for (PortSlot& port : ports_) {
-        if (ownNode) {
+        if (cyclic && !ownNode) {
+            port.fit = WireFit::No;  // würde einen Zyklus schließen
+        } else if (ownNode) {
             // Ein Kabel an denselben Node wird abgelehnt; der Startport selbst bleibt normal sichtbar.
             port.fit = port.key == startKey && port.output == fromOutput ? WireFit::Exact : WireFit::No;
         } else if (port.output == fromOutput) {

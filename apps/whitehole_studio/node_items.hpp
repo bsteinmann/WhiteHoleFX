@@ -128,8 +128,9 @@ public:
     [[nodiscard]] const std::vector<PortSlot>& ports() const noexcept { return ports_; }
 
     /// Kabel ziehen: markiert, welche Ports passen. `type`/`fromOutput`: der Startport; `ownNode`: dies ist sein Node
-    /// (dort passt nichts außer dem Startport selbst, `startKey`).
-    void setWireFit(graph::PortType type, bool fromOutput, bool ownNode, const std::string& startKey);
+    /// (dort passt nichts außer dem Startport selbst, `startKey`). `cyclic`: ein Kabel zu diesem Node würde einen
+    /// Zyklus schließen (der Graph lehnt es ab), also passt hier nichts und nichts wird hervorgehoben.
+    void setWireFit(graph::PortType type, bool fromOutput, bool ownNode, const std::string& startKey, bool cyclic = false);
     void clearWireFit();
     /// Ring um den Port unter der Maus, wenn er das Kabel annehmen würde (leer = keiner).
     void setWireHover(const std::string& portKey);

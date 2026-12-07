@@ -12,8 +12,10 @@
 
 #include <algorithm>
 #include <cmath>
+#include <vector>
 
 #include "whitehole/graph/graph_model.hpp"
+#include "whitehole/graph/graph_topology.hpp"
 
 namespace whitehole::studio {
 
@@ -194,9 +196,17 @@ bool NodeEditor::beginWire(const QPointF& scenePos) {
     tempWire_ = scene_.addPath(QPainterPath{}, QPen{portColor(wireSlot_.type), 2.5, Qt::DashLine});
     tempWire_->setZValue(10.0);
     moveWire(scenePos);
+    // Nodes, zu denen ein Kabel einen Zyklus schließen würde, bleiben unmarkiert (Gruppenkacheln lassen wir aus,
+    // der Graph lehnt ein solches Kabel beim Loslassen ohnehin ab).
+    const std::vector<graph::Connection> noWires;
+    const std::vector<graph::Connection>& wires = player_.project() != nullptr ? player_.project()->graph.connections() : noWires;
+    const bool startable = !wireNode_->isGroupTile();
     for (QGraphicsItem* item : scene_.items()) {
         if (auto* node = dynamic_cast<NodeItem*>(item)) {
-            node->setWireFit(wireSlot_.type, wireSlot_.output, node == wireNode_, wireSlot_.key);
+            const bool cyclic = startable && node != wireNode_ && !node->isGroupTile() &&
+                                (wireSlot_.output ? graph::isReachable(wires, node->nodeId(), wireNode_->nodeId())
+                                                  : graph::isReachable(wires, wireNode_->nodeId(), node->nodeId()));
+            node->setWireFit(wireSlot_.type, wireSlot_.output, node == wireNode_, wireSlot_.key, cyclic);
         }
     }
     Q_EMIT wireDragBegan(static_cast<int>(wireSlot_.type), wireSlot_.output);
