@@ -135,6 +135,10 @@ Result<void> Player::editProject(const std::string& key,
     finishEdit(std::move(before), key, true, true);
     modified_ = true;
     editorChanged(EditorChange::Rebuild);
+    // Eine neue LED-Karte (Fixture hinzugefügt, verschoben, umgepatcht) braucht auch im Live-Betrieb eine neue Session:
+    // editorChanged merkt sich dort nur die Änderung, und die Farben der alten Session passten dann dauerhaft nicht
+    // mehr zur LED-Karte ("Die Zahl der Farben passt nicht zur LED-Karte" in der Vorschau).
+    rebuildDirty_ = true;
     return {};
 }
 

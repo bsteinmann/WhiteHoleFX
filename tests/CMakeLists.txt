@@ -144,6 +144,7 @@ add_executable(wh_tests
     runtime/player_cues_test.cpp
     runtime/node_bypass_test.cpp
     runtime/auto_count_test.cpp
+    runtime/preview_after_fixture_test.cpp
     runtime/node_docking_player_test.cpp
     runtime/strict_inputs_test.cpp
     runtime/node_clipboard_test.cpp
