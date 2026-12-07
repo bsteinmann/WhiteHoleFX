@@ -628,6 +628,10 @@ void applyStrictInputs(Project& project, bool strict) {
 }
 
 Result<Project> parseProject(std::string_view text, std::shared_ptr<const graph::INodeRegistry> registry) {
+    // Windows-Editoren (Notepad) speichern UTF-8 gern mit Byte-Order-Mark; "whitehole-project" muss aber ganz vorn stehen.
+    if (text.substr(0, 3) == "\xEF\xBB\xBF") {
+        text.remove_prefix(3);
+    }
     auto lines = detail::splitLines(text);
     if (!lines.ok()) {
         return lines.error();
