@@ -1,4 +1,4 @@
-// onset_node_test.cpp: der Node "Audio Trigger" (wh.value.onset; früher "Kick / Snare / Hat") mit von Hand gefülltem AudioStore.
+// onset_node_test.cpp: der Node "Audio Trigger" (wh.value.audiolevel mit Quelle Trigger; früher "Kick / Snare / Hat") mit von Hand gefülltem AudioStore.
 #include <catch2/catch_approx.hpp>
 #include <catch2/catch_test_macros.hpp>
 
@@ -31,7 +31,7 @@ bool hitFlag(Lab& lab, NodeId node) {
 
 TEST_CASE("Onset-Node: Kick löst aus, Puls klingt ab, Snare wird ignoriert", "[audio][nodes][onset]") {
     Lab lab;
-    const NodeId node = lab.add("wh.value.onset");
+    const NodeId node = lab.add("wh.value.audiolevel");
     lab.feed(node, "pulse");
     lab.set(node, "decay", 0.5);
 
@@ -63,7 +63,7 @@ TEST_CASE("Onset-Node: Kick löst aus, Puls klingt ab, Snare wird ignoriert", "[
 
 TEST_CASE("Onset-Node: Instrument wählbar, Mindeststärke filtert schwache Einsätze", "[audio][nodes][onset]") {
     Lab lab;
-    const NodeId node = lab.add("wh.value.onset");
+    const NodeId node = lab.add("wh.value.audiolevel");
     lab.feed(node, "pulse");
     lab.set(node, "band", std::int64_t{2});  // Hi-Hat
 
@@ -86,7 +86,7 @@ TEST_CASE("Onset-Node: Instrument wählbar, Mindeststärke filtert schwache Eins
 
 TEST_CASE("Onset-Node: ohne Signal kein Treffer und present falsch", "[audio][nodes][onset]") {
     Lab lab;
-    const NodeId node = lab.add("wh.value.onset");
+    const NodeId node = lab.add("wh.value.audiolevel");
     lab.feed(node, "pulse");
     lab.run(0.0, 0.016);
     CHECK_FALSE(hitFlag(lab, node));
@@ -97,7 +97,7 @@ TEST_CASE("Onset-Node: ohne Signal kein Treffer und present falsch", "[audio][no
 
 TEST_CASE("Onset-Node: eigener Bereich (From/To Hz) löst nur im gewählten Bereich aus", "[audio][nodes][onset]") {
     Lab lab;
-    const NodeId node = lab.add("wh.value.onset");
+    const NodeId node = lab.add("wh.value.audiolevel");
     lab.feed(node, "pulse");
     lab.set(node, "band", std::int64_t{3});
     lab.set(node, "from", 800.0);
@@ -157,7 +157,7 @@ TEST_CASE("Onset-Node: eigener Bereich (From/To Hz) löst nur im gewählten Bere
 
 TEST_CASE("Onset-Node: Anzeigebereich folgt dem eigenen Bereich", "[audio][nodes][onset][monitor]") {
     Lab lab;
-    const NodeId node = lab.add("wh.value.onset");
+    const NodeId node = lab.add("wh.value.audiolevel");
     lab.feed(node, "pulse");
     lab.set(node, "band", std::int64_t{3});
     lab.set(node, "from", 3000.0);
@@ -172,7 +172,7 @@ TEST_CASE("Onset-Node: Anzeigebereich folgt dem eigenen Bereich", "[audio][nodes
 
 TEST_CASE("Onset-Node: Quelle Beat reagiert auf den Schlag, nicht auf Kick", "[audio][nodes][onset]") {
     Lab lab;
-    const NodeId node = lab.add("wh.value.onset");
+    const NodeId node = lab.add("wh.value.audiolevel");
     lab.feed(node, "bpm");
     lab.set(node, "band", std::int64_t{4});  // Quelle "Beat"
 
@@ -199,7 +199,7 @@ TEST_CASE("Onset-Node: Quelle Beat reagiert auf den Schlag, nicht auf Kick", "[a
 
 TEST_CASE("Onset-Node: Tempo und Phase kommen auch bei den Instrumenten", "[audio][nodes][onset]") {
     Lab lab;
-    const NodeId node = lab.add("wh.value.onset");  // Quelle Kick
+    const NodeId node = lab.add("wh.value.audiolevel");  // Quelle Kick
     lab.feed(node, "bpm");
     audio::AudioFrame frame = quietFrame();
     frame.beat.bpm = 90.0F;
@@ -212,7 +212,7 @@ TEST_CASE("Onset-Node: Beat mit globalem Tempo braucht kein Audio", "[audio][nod
     Lab lab;
     lab.tempo->setFixedBpm(120.0);
     lab.tempo->setSource(values::TempoClock::Source::Fixed);
-    const NodeId node = lab.add("wh.value.onset");
+    const NodeId node = lab.add("wh.value.audiolevel");
     lab.feed(node, "present");
     lab.feed(node, "bpm");
     lab.set(node, "band", std::int64_t{4});

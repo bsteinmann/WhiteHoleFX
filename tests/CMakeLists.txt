@@ -39,6 +39,7 @@ add_executable(wh_tests
     audio/audio_nodes_test.cpp
     audio/monitor_test.cpp
     audio/audio_wave_test.cpp
+    audio/audio_merged_nodes_test.cpp
     audio/audio_store_test.cpp
     audio/wav_test.cpp
     compiler/field_inputs_test.cpp

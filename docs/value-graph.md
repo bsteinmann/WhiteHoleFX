@@ -165,7 +165,7 @@ laufen immer. Ein vergessener, unverbundener Node kostet nichts.
 | `wh.value.midicc` | `value` (Scalar), `on`, `present` (Boolean) | `channel` (1..16), `cc` (0..127), `min`, `max`, `threshold`, `timeout` (0 = nie), `hold` | Ein MIDI-Regler (Control Change) als Zahl; „Lernen“ im Parameterfenster trägt Kanal und Nummer ein |
 | `wh.value.midinote` | `on`, `present` (Boolean), `velocity` (Scalar) | `channel` (1..16), `note` (0..127), `timeout` (0 = nie), `hold` | Eine MIDI-Taste: „On“ solange gedrückt, „Velocity“ = Anschlagstärke des letzten Drucks |
 
-| `wh.value.audiolevel`, `audioband`, `audiospectrum`, `audiowave`, `onset` (Audio Trigger) | siehe [Audio](audio.md) | | Audio-Eingang (Kategorie „Audio“): Pegel, Frequenzband, Spektrum, Wellenform, Audio Trigger (Beat, Kick, Snare, Hi-Hat, eigener Bereich) |
+| `wh.value.audiolevel` (Audio Analyzer), `wh.value.audiospectrum` (Audio Signal) | siehe [Audio](audio.md) | | Audio-Eingang (Kategorie „Input“): Pegel, Frequenzbereich, Trigger (Beat, Kick, Snare, Hi-Hat, eigener Bereich), Spektrum und Wellenform |
 
 ### Rechnen, Takt und Abläufe
 

@@ -20,11 +20,11 @@ fixture Wand
   patch artnet destination 0 universe 0
 end
 
-node kick wh.value.onset
+node kick wh.value.audiolevel
   set band 0
   set decay 0.18
 end
-node hat wh.value.onset
+node hat wh.value.audiolevel
   set band 2
   set decay 0.08
 end

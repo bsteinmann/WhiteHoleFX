@@ -27,7 +27,7 @@ namespace whitehole::nodes {
 ///   wh.value.random, wh.value.map, wh.value.smooth
 /// DMX-Eingang: wh.value.dmx, wh.value.dmxcolor; sie lesen aus `dmx` (null = leerer Speicher, kein Signal).
 /// MIDI-Eingang: wh.value.midicc, wh.value.midinote; sie lesen aus `midi` (null = leerer Speicher, kein Signal).
-/// Audio-Eingang: wh.value.audiolevel, audioband, audiospectrum, beat, tap (Kategorie "Audio"); sie lesen
+/// Audio-Eingang: wh.value.audiolevel (Audio Analyzer), audiospectrum (Audio Signal) (Kategorie "Input"); sie lesen
 /// aus `audio` (null = leerer Speicher, kein Signal). Dazu der Field-Node wh.generator.spectrum.
 /// Tempo: wh.value.tempo liest die gemeinsame Tempo-Uhr `tempo` (null = eine eigene, die nie weiterläuft).
 [[nodiscard]] std::vector<values::CpuNodeDefinition> builtinCpuDefinitions(std::shared_ptr<input::DmxStore> dmx = nullptr,

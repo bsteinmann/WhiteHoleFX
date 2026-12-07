@@ -1,4 +1,4 @@
-// Wellenform des Audio-Eingangs als Node: die Grundlage des Oszilloskops.
+// Wellenform des Audio-Eingangs (Kernel): die Grundlage des Oszilloskops. Der Node dazu ist Audio Signal (builtin_audio_nodes.cpp).
 //
 // Warum es diese Datei gibt: Pegel, Bänder und Spektrum (builtin_audio.cpp) sind Kennzahlen; ein
 // Oszilloskop zeigt dagegen die Kurve selbst. Der Kernel holt aus dem AudioStore die letzten Samples
@@ -15,6 +15,7 @@
 #include <cmath>
 #include <memory>
 
+#include "builtin_audio_kernels.hpp"
 #include "builtin_internal.hpp"
 #include "whitehole/audio/audio_store.hpp"
 
@@ -54,7 +55,7 @@ public:
                     }
                 }
             }
-            const double gain = in.number("gain", 1.0);
+            const double gain = in.number("waveGain", 1.0);
             for (std::size_t i = 0; i < kSpectrumBands; ++i) {
                 const std::size_t from = start + i * window / kSpectrumBands;
                 const std::size_t to = std::max(start + (i + 1) * window / kSpectrumBands, from + 1);
@@ -88,20 +89,8 @@ private:
 
 }  // namespace
 
-std::vector<values::CpuNodeDefinition> audioWaveNodes(std::shared_ptr<audio::AudioStore> store) {
-    using graph::PortType;
-    if (!store) {
-        store = std::make_shared<AudioStore>();  // ohne Quelle: dauerhaft "kein Signal"
-    }
-    std::vector<values::CpuNodeDefinition> nodes;
-    nodes.push_back(cpuNode("wh.value.audiowave", "Audio Waveform", "Audio",
-                            {valueOutput("wave", "Wave", PortType::AudioWave), valueOutput("present", "Signal", PortType::Boolean)},
-                            {number("gain", "Gain", 1.0, 0.0, 50.0), number("span", "Window (ms)", 30.0, 2.0, 100.0),
-                             toggle("trigger", "Trigger on rising edge", true), number("level", "Trigger level", 0.0, -1.0, 1.0),
-                             number("smooth", "Smoothing", 0.0, 0.0, 0.95)},
-                            [store] { return std::make_unique<AudioWaveKernel>(store); }));
-    nodes.back().descriptor.liveView = graph::LiveView::Wave;
-    return nodes;
+std::unique_ptr<values::ICpuKernel> makeAudioWaveKernel(std::shared_ptr<audio::AudioStore> store) {
+    return std::make_unique<AudioWaveKernel>(std::move(store));
 }
 
 }  // namespace whitehole::nodes::detail

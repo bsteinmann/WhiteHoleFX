@@ -200,7 +200,7 @@ TEST_CASE("Bericht: Audio-Nodes werden erwähnt", "[cli][audio]") {
     CHECK_FALSE(contains(runtime::summarize(without.value()).value(), "Audio-Eingang"));
 
     const auto with = project::parseProject(
-        base + "node a wh.value.audiolevel\nend\nnode b wh.value.onset\nend\nnode t wh.value.tempo\nend\n", library->registry);
+        base + "node a wh.value.audiolevel\nend\nnode b wh.value.audiospectrum\nend\nnode t wh.value.tempo\nend\n", library->registry);
     REQUIRE(with.ok());
     const auto report = runtime::summarize(with.value());
     REQUIRE(report.ok());

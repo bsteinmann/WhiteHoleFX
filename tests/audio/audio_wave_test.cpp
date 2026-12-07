@@ -32,7 +32,7 @@ audio::AudioFrame sineFrame(double phase) {
 
 /// Audio Waveform mit Verbraucher (Oszilloskop), damit der Evaluator ihn auswertet.
 NodeId waveWithScope(Lab& lab, NodeId* scope = nullptr) {
-    const NodeId node = lab.add("wh.value.audiowave");
+    const NodeId node = lab.add("wh.value.audiospectrum");
     const NodeId bar = lab.add("wh.generator.scope");
     lab.connect(node, "wave", bar, "wave");
     if (scope != nullptr) {
@@ -93,11 +93,11 @@ TEST_CASE("Audio Waveform: Verstärkung begrenzt auf -1..1, Glättung, kein Sign
 
     lab.run(0.0, 0.016);
     CHECK(waveOf(lab, node).bands[5] == Approx(0.4F));
-    lab.set(node, "gain", 10.0);
+    lab.set(node, "waveGain", 10.0);
     lab.run(0.1, 0.016);
     CHECK(waveOf(lab, node).bands[5] == 1.0F);
 
-    lab.set(node, "gain", 1.0);
+    lab.set(node, "waveGain", 1.0);
     lab.set(node, "smooth", 0.5);
     lab.run(0.2, 0.016);
     CHECK(waveOf(lab, node).bands[5] == Approx(0.7F));  // halb zwischen 1,0 (vorher) und 0,4 (neu)

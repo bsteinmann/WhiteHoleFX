@@ -6,9 +6,7 @@ namespace whitehole::runtime {
 AudioUsage findAudioUsage(const graph::Graph& graph) {
     AudioUsage usage;
     for (const graph::NodeInstance& node : graph.nodes()) {
-        if (node.typeId == "wh.value.audiolevel" || node.typeId == "wh.value.audioband" ||
-            node.typeId == "wh.value.audiospectrum" || node.typeId == "wh.value.onset" ||
-            node.typeId == "wh.value.audiowave") {
+        if (node.typeId == "wh.value.audiolevel" || node.typeId == "wh.value.audiospectrum") {  // Audio Analyzer, Audio Signal
             ++usage.nodes;
         }
     }

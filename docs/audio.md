@@ -36,7 +36,7 @@ einmal pro Bild.
 
 Die Beat-Erkennung ist eine Heuristik für Musik mit erkennbarem Bass. Bei dichtem Material ohne Kick, bei
 Tempowechseln oder sehr leiser Musik irrt sie sich. Dafür gibt es den Tempo-Node mit *Eigenes Tempo* (Tap) und das feste Tempo im
-Audio Trigger.
+Audio Analyzer (Quelle *Beat*).
 
 ## Kick, Snare, Hi-Hat
 
@@ -47,30 +47,27 @@ der Mittelwert der letzten Sekunde plus 1,5 Streuungen, ein leiser Kick wird als
 Mindestabstand zwischen zwei Treffern: Kick 0,18 s, Snare 0,15 s, Hi-Hat 0,06 s. Die Rechnung steht in
 `wh_audio/onset_detector.hpp` und ist mit künstlichen Signalen getestet.
 
-## Nodes (Kategorie „Audio“)
+## Nodes (Kategorie „Input“, die Anzeige-Nodes in „Audio“)
 
 | Typ | Ausgänge | Wichtige Parameter |
 |---|---|---|
-| `wh.value.audiolevel` | `level`, `peak` (Scalar), `present` (Boolean) | `scale` (0 Linear, 1 dB), `gain`, `attack`, `release`, `auto` (Auto-Gain) |
-| `wh.value.audioband` | `value` (Scalar), `present` | `from`, `to` (Hz), `gain`, `floor` (Rauschgrenze), `attack`, `release` |
-| `wh.value.audiospectrum` | `spectrum` (AudioSpectrum), `present` | `gain`, `floor`, `attack`, `release` |
-| `wh.value.audiowave` | `wave` (AudioWave), `present` | `span` (Fenster in ms, 2–100), `gain`, `trigger` (steigender Nulldurchgang), `level` (Triggerschwelle), `smooth` |
-| `wh.value.onset` (Audio Trigger, früher „Kick / Snare / Hat“) | `beat` (Trigger), `pulse`, `strength`, `age` (Sekunden seit dem Treffer), `phase`, `bpm` (Scalar), `present` | `band` (Kick, Snare, Hi-Hat, Eigener Bereich, Beat), `from`/`to` (Hz, nur bei *Eigener Bereich*), `threshold` (Mindeststärke), `decay`, `manualBpm` (0 = erkennen, nur bei *Beat*), `globalTempo` (Beat, Phase und BPM aus der gemeinsamen [Tempo-Uhr](tempo.md) statt aus dem Audio) |
+| `wh.value.audiolevel` (**Audio Analyzer**, früher Audio Level, Audio Band und Audio Trigger) | `level`, `peak` (Scalar), `beat` (Trigger), `pulse`, `strength`, `age` (Sekunden seit dem Treffer), `phase`, `bpm` (Scalar), `present` (Boolean) | `measure` (0 ganzes Signal als RMS, 1 Frequenzbereich), `scale` (0 Linear, 1 dB, nur ganzes Signal), `gain`, `attack`, `release`, `auto` (Auto-Gain, nur ganzes Signal), `from`/`to` (Hz, Frequenzbereich und eigener Trigger-Bereich), `floor` (Rauschgrenze, Frequenzbereich), `band` (Trigger auf: Kick, Snare, Hi-Hat, Eigener Bereich, Beat), `threshold` (Mindeststärke), `decay`, `manualBpm` (0 = erkennen, nur bei *Beat*), `globalTempo` (Beat, Phase und BPM aus der gemeinsamen Tempo-Uhr) |
+| `wh.value.audiospectrum` (**Audio Signal**, früher Audio Spectrum und Audio Waveform) | `spectrum` (AudioSpectrum), `wave` (AudioWave), `present` | Spektrum: `gain`, `floor`, `attack`, `release`; Wellenform: `waveGain`, `span` (Fenster in ms, 2–100), `trigger` (steigender Nulldurchgang), `level` (Triggerschwelle), `smooth` |
 | `wh.generator.hitflash` (Audio Flash) | Field | `level` (0..1), `shape` (Full, Disc, Frame, Bar), `size`, `softness`, `color` |
 | `wh.generator.shockwave` (Audio Shockwave) | Field | `age`, `speed`, `life`, `thickness`, `shape`, `cx`/`cy`/`cz`, `color`, `space` |
 | `wh.generator.scope` | Field | Eingang `wave`; `amplitude` (halbe Höhe), `thickness`, `glow`, `fill` (Fläche zur Mittellinie), `color` |
 | `wh.generator.spectrum` | Field | Eingang `spectrum`; `bars` (4–32), `gap`, `mode` (von unten / von der Mitte), `softness`, `color`, `colorTop` |
 
-**Audio Trigger mit eigenem Bereich:** Bei *Eigener Bereich* wertet der Node die Bänder aus, die zwischen `from` und `to` (Hz) liegen, zum Beispiel 800 bis 1500 Hz für ein Clap oder einen Synth-Stab. Er erkennt wie bei den festen Instrumenten einen plötzlichen Anstieg der Energie im Bereich im Vergleich zur letzten Sekunde, nicht einen festen Pegel; `threshold` regelt die Empfindlichkeit. Der Mindestabstand zweier Treffer ist 0,1 s. Im Anzeigestreifen des Nodes ist der gewählte Bereich farbig hinterlegt. Der Erkenner im Node sieht so viele Spektren, wie der Node ausgewertet wird (etwa 40 bis 60 je Sekunde), die festen Instrumente rechnet der Analysator mit jedem Schritt (etwa 94 je Sekunde) und erkennen sehr schnelle Folgen etwas genauer.
+**Audio Analyzer mit eigenem Trigger-Bereich:** Bei `band` = *Eigener Bereich* wertet der Node die Bänder aus, die zwischen `from` und `to` (Hz) liegen, zum Beispiel 800 bis 1500 Hz für ein Clap oder einen Synth-Stab. Er erkennt wie bei den festen Instrumenten einen plötzlichen Anstieg der Energie im Bereich im Vergleich zur letzten Sekunde, nicht einen festen Pegel; `threshold` regelt die Empfindlichkeit. Der Mindestabstand zweier Treffer ist 0,1 s. Im Anzeigestreifen des Nodes ist der gewählte Bereich farbig hinterlegt. Der Erkenner im Node sieht so viele Spektren, wie der Node ausgewertet wird (etwa 40 bis 60 je Sekunde), die festen Instrumente rechnet der Analysator mit jedem Schritt (etwa 94 je Sekunde) und erkennen sehr schnelle Folgen etwas genauer.
 
 - **Attack/Release** glätten den Wert: Anstieg und Abfall mit eigener Zeit in Sekunden (0 = sofort). Kurzes
   Attack und längeres Release lassen Lichter schnell aufblitzen und weich ausklingen.
 - **`gain` und `floor`:** erst wird alles unterhalb von `floor` abgezogen, dann mit `gain` multipliziert und auf
   0..1 begrenzt. Gegen Rauschen helfen `floor` 0,2–0,4; für leise Quellen mehr `gain`.
-- **Auto-Gain** (`auto` im Pegel-Node) skaliert auf das Maximum der letzten Sekunden; es sinkt langsam (10 s).
-- **Band:** nimmt den größten Wert unter den Bändern, die `from`…`to` berühren. Richtwerte:
+- **Auto-Gain** (`auto` beim Analyzer, ganzes Signal) skaliert auf das Maximum der letzten Sekunden; es sinkt langsam (10 s).
+- **Frequenzbereich:** nimmt den größten Wert unter den Bändern, die `from`…`to` berühren. Richtwerte:
   Bass 40–250 Hz, Mitten 250–2000 Hz, Höhen 2000–16000 Hz.
-- **Audio Trigger, Quelle Beat:** `beat` ist nur im Bild des Schlags wahr (Trigger). `pulse` springt dann auf 1 und klingt mit
+- **Audio Analyzer, Quelle Beat:** `beat` ist nur im Bild des Schlags wahr (Trigger). `pulse` springt dann auf 1 und klingt mit
   `decay` ab. `phase` läuft von 0 bis 1 pro Schlag mit dem erkannten (oder festen, `manualBpm`) Tempo; ein LFO-Ersatz,
   der im Takt bleibt. Mit `threshold` > 1 zählen nur stärkere Schläge. `phase` und `bpm` liefert der Node auch bei Kick,
   Snare, Hi-Hat und eigenem Bereich (aus dem erkannten Tempo).
@@ -80,17 +77,17 @@ Mindestabstand zwischen zwei Treffern: Kick 0,18 s, Snare 0,15 s, Hi-Hat 0,06 s.
 
 Jeder Parameter hat wie üblich einen Modulations-Eingang. Rezepte:
 
-- **Equalizer:** `Audio Spectrum` → `Audio Bars` → Ausgang. Über Plasma legen: `Blend` (Mode *Over*) mit dem
+- **Equalizer:** `Audio Signal` (Ausgang `spectrum`) → `Audio Bars` → Ausgang. Über Plasma legen: `Blend` (Mode *Over*) mit dem
   Plasma als A und den Balken als B.
-- **Oszilloskop:** `Audio Waveform` → `Audio Scope` → Ausgang. Beispiel: `examples/audio/oszilloskop.whfx`.
-- **Techno (dunkel, ein Hit pro Instrument):** `Audio Trigger` (Instrument *Kick*) → `pulse` an `Audio Flash.level`,
+- **Oszilloskop:** `Audio Signal` (Ausgang `wave`) → `Audio Scope` → Ausgang. Beispiel: `examples/audio/oszilloskop.whfx`.
+- **Techno (dunkel, ein Hit pro Instrument):** `Audio Analyzer` (Trigger auf *Kick*) → `pulse` an `Audio Flash.level`,
   `age` an `Audio Shockwave.age`, beide mit `Add` zusammenlegen. Eine zweite Instanz mit *Hi-Hat* und kurzem `decay`
   lässt einen dünnen Rahmen blitzen. Beispiel: `examples/audio/techno.whfx`.
 - **Phrasen zählen:** `Kick.beat` → `Sequencer.advance` (Schritte 4 oder 8, Wert 1 nur auf Schritt 1): `hit` kommt
   dann nur auf der „Eins“ und kann einen Cue, Strobe oder einen Farbwechsel auslösen.
-- **Strobe nur auf Ansage (Strobe Gate):** `Audio Trigger` (Instrument *Hi-Hat*) → `pulse` an `Strobe Gate.gate`, davor der Effekt als `source`: Es blitzt nur bei Hi-Hat-Treffern bzw. solange der Wert über `threshold` liegt. Dasselbe mit einem Fader oder einer DMX-Taste als Gate.
+- **Strobe nur auf Ansage (Strobe Gate):** `Audio Analyzer` (Trigger auf *Hi-Hat*) → `pulse` an `Strobe Gate.gate`, davor der Effekt als `source`: Es blitzt nur bei Hi-Hat-Treffern bzw. solange der Wert über `threshold` liegt. Dasselbe mit einem Fader oder einer DMX-Taste als Gate.
 - **Blitz im Takt:** `Beat.pulse` → `Color Adjust.brightness` eines Effekts.
-- **Bass lässt es wachsen:** `Audio Band` (40–150 Hz) → `Scale.factor`.
+- **Bass lässt es wachsen:** `Audio Analyzer` (`measure` = Frequenzbereich, 40–150 Hz) → `level` an `Scale.factor`.
 - **Farbwechsel im Takt:** `Beat.phase` → `Color Ramp.position` (mit `loop`).
 
 ## Audio Bars
@@ -108,7 +105,7 @@ Oberkante weich, `gap` lässt Lücken zwischen den Balken.
 
 ## Audio Scope
 
-`Audio Waveform` zeigt die Kurve selbst statt einer Kennzahl. Der Analyse-Frame trägt dafür die letzten 8192
+`Audio Signal` zeigt die Wellenform selbst statt einer Kennzahl. Der Analyse-Frame trägt dafür die letzten 8192
 Samples (bei 48 kHz 170 ms); der Node schneidet ein Fenster von `span` Millisekunden heraus (höchstens die
 Hälfte davon) und teilt es in 32 Stücke. Von jedem Stück bleibt der Sample mit dem größten Betrag samt
 Vorzeichen, damit auch schnelle Töne ihre Höhe behalten (ein Mittelwert würde sie wegglätten).

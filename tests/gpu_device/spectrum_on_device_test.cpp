@@ -90,7 +90,7 @@ namespace {
 
 /// Audio Waveform -> Audio Scope; die Wellenform ist überall `level` (Konstante), ohne Glühen.
 NodeId scopeWith(Lab& lab, float level) {
-    const NodeId wave = lab.add("wh.value.audiowave");
+    const NodeId wave = lab.add("wh.value.audiospectrum");
     lab.set(wave, "trigger", false);
     const NodeId scope = lab.add("wh.generator.scope");
     lab.set(scope, "glow", 0.0);
@@ -142,7 +142,7 @@ TEST_CASE("Audio Scope: fill färbt die Fläche zwischen Mittellinie und Kurve, 
     }
     {  // Kein Frame im Speicher: Wellenform 0, die Linie liegt in der Mitte
         Lab lab;
-        const NodeId wave = lab.add("wh.value.audiowave");
+        const NodeId wave = lab.add("wh.value.audiospectrum");
         const NodeId scope = lab.add("wh.generator.scope");
         lab.set(scope, "glow", 0.0);
         lab.set(scope, "thickness", 0.1);

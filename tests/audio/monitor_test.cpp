@@ -18,6 +18,13 @@ NodeId watched(Lab& lab, const char* type, const char* port) {
     return node;
 }
 
+/// Der Audio Analyzer als Frequenzbereichs-Messer (früher der Node "Audio Band"): Ausgang "level".
+NodeId watchedBand(Lab& lab) {
+    const NodeId node = watched(lab, "wh.value.audiolevel", "level");
+    lab.set(node, "measure", std::int64_t{1});
+    return node;
+}
+
 audio::AudioFrame loudFrame() {
     audio::AudioFrame frame;
     frame.rms = 0.1F;
@@ -38,7 +45,7 @@ const MonitorView& monitorOf(const Lab& lab, NodeId node) {
 
 TEST_CASE("Monitor: Audio Band zeigt das ganze Spektrum und markiert den Bereich", "[audio][nodes][monitor]") {
     Lab lab;
-    const NodeId node = watched(lab, "wh.value.audioband", "value");
+    const NodeId node = watchedBand(lab);
     lab.audio->write(loudFrame());
     const auto& edges = audio::bandEdgesHz();
     lab.set(node, "from", (edges[10] + edges[11]) / 2.0);
@@ -65,7 +72,7 @@ TEST_CASE("Monitor: Audio Band zeigt das ganze Spektrum und markiert den Bereich
 
 TEST_CASE("Monitor: Audio Band ohne Signal zeigt den Bereich trotzdem, die Balken sind leer", "[audio][nodes][monitor]") {
     Lab lab;
-    const NodeId node = watched(lab, "wh.value.audioband", "value");
+    const NodeId node = watchedBand(lab);
     lab.set(node, "from", 60.0);
     lab.set(node, "to", 250.0);
     lab.run(0.0, 0.0);
@@ -79,7 +86,7 @@ TEST_CASE("Monitor: Audio Band ohne Signal zeigt den Bereich trotzdem, die Balke
 
 TEST_CASE("Monitor: Kick, Snare und Hi-Hat markieren ihre Bänder", "[audio][nodes][monitor]") {
     Lab lab;
-    const NodeId node = watched(lab, "wh.value.onset", "pulse");
+    const NodeId node = watched(lab, "wh.value.audiolevel", "pulse");
     lab.audio->write(loudFrame());
     const auto check = [&](std::int64_t instrument, int first, int last) {
         lab.set(node, "band", instrument);
@@ -93,10 +100,9 @@ TEST_CASE("Monitor: Kick, Snare und Hi-Hat markieren ihre Bänder", "[audio][nod
     CHECK(monitorOf(lab, node).bands.bands[2] == Approx(0.9F));
 }
 
-TEST_CASE("Monitor: Spectrum und Waveform liefern ihre Kurve ohne Bereich", "[audio][nodes][monitor]") {
+TEST_CASE("Monitor: Audio Signal liefert das Spektrum als Kurve ohne Bereich", "[audio][nodes][monitor]") {
     Lab lab;
     const NodeId spectrum = watched(lab, "wh.value.audiospectrum", "present");
-    const NodeId wave = watched(lab, "wh.value.audiowave", "present");
     lab.set(spectrum, "attack", 0.0);
     lab.audio->write(loudFrame());
     lab.run(0.0, 0.0);
@@ -104,9 +110,6 @@ TEST_CASE("Monitor: Spectrum und Waveform liefern ihre Kurve ohne Bereich", "[au
     CHECK(s.rangeFirst == -1);
     CHECK_FALSE(s.bipolar);
     CHECK(s.bands.bands[2] == Approx(0.9F));
-    const MonitorView& w = monitorOf(lab, wave);
-    CHECK(w.bipolar);
-    CHECK(w.rangeFirst == -1);
 }
 
 TEST_CASE("Monitor: alle Audio-Nodes (außer Hilfsnodes) haben einen Anzeigestreifen im Descriptor", "[audio][nodes][monitor]") {
@@ -115,10 +118,7 @@ TEST_CASE("Monitor: alle Audio-Nodes (außer Hilfsnodes) haben einen Anzeigestre
         const NodeId node = lab.add(type);
         return lab.graph.findNode(node) != nullptr ? lab.registry->find(type)->liveView : graph::LiveView::None;
     };
-    CHECK(liveView("wh.value.audioband") == graph::LiveView::Spectrum);
-    CHECK(liveView("wh.value.audiospectrum") == graph::LiveView::Spectrum);
-    CHECK(liveView("wh.value.onset") == graph::LiveView::Spectrum);
-    CHECK(liveView("wh.value.audiowave") == graph::LiveView::Wave);
+    CHECK(liveView("wh.value.audiospectrum") == graph::LiveView::Spectrum);  // Audio Signal: Spektrum (und Wellenform)
     CHECK(liveView("wh.value.audiolevel") == graph::LiveView::Spectrum);
 }
 
