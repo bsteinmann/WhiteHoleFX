@@ -606,7 +606,7 @@ msgstr "Початок x y z"
 msgid "Anheften"
 msgstr "Закріпити"
 
-#: group_dialog.cpp:51
+#: group_dialog.cpp:52
 msgid "Anschluss / Parameter"
 msgstr "Порт / параметр"
 
@@ -758,7 +758,7 @@ msgstr "Вихід (заповнений, праворуч на ноді)"
 msgid "Ausgang verbinden mit neuem Node"
 msgstr "З’єднати вихід із новим нодом"
 
-#: group_dialog.cpp:65
+#: group_dialog.cpp:67
 msgid "Ausgang: %1"
 msgstr "Вихід: %1"
 
@@ -838,7 +838,7 @@ msgstr "Не вдається зберегти бібліотеку корист
 msgid "Bereit: %1 - GO drücken"
 msgstr "Готово: %1 - натисніть GO"
 
-#: group_dialog.cpp:51
+#: group_dialog.cpp:52
 msgid "Beschriftung auf der Kachel"
 msgstr "Підпис на плитці"
 
@@ -1118,6 +1118,10 @@ msgstr "Значення каналу від 0 до 255 задає Master від
 msgid "Der Master kommt gerade vom DMX-Kanal (Einstellungen → DMX-Eingang)"
 msgstr "Master зараз надходить з каналу DMX (Налаштування → Вхід DMX)"
 
+#: group_dialog.cpp:78
+msgid "Der Regler dieses Eingangs erscheint im Fenster \"Parameter\", wenn die Gruppe zugeklappt ist."
+msgstr "Регулятор цього входу з'являється у вікні \"Параметри\", поки група згорнута."
+
 #: live_panel_cells.cpp:278
 msgid "Der laufende Look bleibt an; durchsichtige Stellen des Flash-Looks zeigen ihn"
 msgstr "Поточний лук лишається ввімкненим; прозорі ділянки спалаху показують його"
@@ -1166,11 +1170,11 @@ msgstr "Застосувати налаштування одразу, не за�
 msgid "Die Form kommt vom Fixture und wird im Reiter Fixtures geändert."
 msgstr "Форма походить від фікстури і змінюється на вкладці «Фікстури»."
 
-#: group_dialog.cpp:106
+#: group_dialog.cpp:115
 msgid "Die Gruppe braucht einen Namen."
 msgstr "Групі потрібна назва."
 
-#: group_dialog.cpp:82
+#: group_dialog.cpp:91
 msgid "Die Gruppe erscheint links in der Palette unter \"Gruppen\" und lässt sich in jedes Projekt einfügen."
 msgstr "Група з'явиться ліворуч у палітрі в розділі \"Групи\" і її можна вставити в будь-який проєкт."
 
@@ -1358,7 +1362,7 @@ msgstr "Вступ до роботи з програмою обраною мов
 msgid "Eine Farbe als Wert, mit Farbton-Verschiebung, Sättigung und Helligkeit. Speist Farb-Eingänge anderer Nodes."
 msgstr "Колір як значення, зі зсувом відтінку, насиченістю та яскравістю. Живить колірні входи інших нод."
 
-#: group_dialog.cpp:109
+#: group_dialog.cpp:118
 msgid "Eine Gruppe heißt schon \"%1\"."
 msgstr "Група з назвою \"%1\" уже існує."
 
@@ -1410,7 +1414,7 @@ msgstr "Вхід (лише кільце, ліворуч на ноді)"
 msgid "Eingang verbinden mit neuem Node"
 msgstr "З’єднати вхід із новим нодом"
 
-#: group_dialog.cpp:65
+#: group_dialog.cpp:67
 msgid "Eingang: %1"
 msgstr "Вхід: %1"
 
@@ -1814,7 +1818,7 @@ msgstr "Згладжує значення: воно слідує за входо
 msgid "Gruppe \"%1\" in der Bibliothek gespeichert."
 msgstr "Групу \"%1\" збережено в бібліотеці."
 
-#: node_editor_group_dialog.cpp:128
+#: node_editor_group_dialog.cpp:145
 msgid "Gruppe %1"
 msgstr "Група %1"
 
@@ -1830,7 +1834,7 @@ msgstr "Розгрупувати"
 msgid "Gruppe aus der Bibliothek löschen …"
 msgstr "Видалити групу з бібліотеки …"
 
-#: node_editor_group_dialog.cpp:133
+#: node_editor_group_dialog.cpp:150
 msgid "Gruppe bearbeiten"
 msgstr "Редагувати групу"
 
@@ -1870,7 +1874,7 @@ msgstr "Групи"
 msgid "Gruppen von Fixtures und Regionen der Bühne: Ziele für Output-Nodes"
 msgstr "Групи фікстур і регіони сцени: цілі для Output-нод"
 
-#: node_editor_group_dialog.cpp:133
+#: node_editor_group_dialog.cpp:150
 msgid "Gruppieren"
 msgstr "Групувати"
 
@@ -1887,8 +1891,8 @@ msgid "Grün"
 msgstr "Зелений"
 
 #: group_dialog.cpp:46
-msgid "Haken setzen, was auf der Kachel erscheinen soll. Verbundene Anschlüsse nach außen erscheinen immer."
-msgstr "Позначте, що має бути на плитці. Порти, з'єднані із зовнішнім світом, показуються завжди."
+msgid "Haken setzen, was auf der Kachel erscheinen soll. Verbundene Anschlüsse nach außen erscheinen immer. In der Spalte \"In der Parameterliste\" wählst du, welche Eingänge als Regler im Fenster \"Parameter\" stehen."
+msgstr "Позначте, що має з'явитися на плитці. З'єднання назовні показуються завжди. У стовпці \"У списку параметрів\" оберіть, які входи з'являться як регулятори у вікні \"Параметри\"."
 
 #: patch_table.cpp:51
 msgid "Helligkeit"
@@ -1942,9 +1946,13 @@ msgstr "Зберегти в бібліотеці"
 msgid "In den Editor laden"
 msgstr "Завантажити в редактор"
 
-#: group_dialog.cpp:80
+#: group_dialog.cpp:89
 msgid "In der Bibliothek speichern"
 msgstr "Зберегти в бібліотеці"
+
+#: group_dialog.cpp:52
+msgid "In der Parameterliste"
+msgstr "У списку параметрів"
 
 #: main_window_update.cpp:95
 msgid "Ja, beim Start suchen"
@@ -2718,7 +2726,7 @@ msgstr "Параметри"
 msgid "Parameter dieses Nodes auf- oder zuklappen"
 msgstr "Розгорнути або згорнути параметри цього нода"
 
-#: group_dialog.cpp:63
+#: group_dialog.cpp:65
 msgid "Parameter: %1"
 msgstr "Параметр: %1"
 

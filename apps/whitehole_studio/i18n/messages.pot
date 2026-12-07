@@ -606,7 +606,7 @@ msgstr ""
 msgid "Anheften"
 msgstr ""
 
-#: group_dialog.cpp:51
+#: group_dialog.cpp:52
 msgid "Anschluss / Parameter"
 msgstr ""
 
@@ -758,7 +758,7 @@ msgstr ""
 msgid "Ausgang verbinden mit neuem Node"
 msgstr ""
 
-#: group_dialog.cpp:65
+#: group_dialog.cpp:67
 msgid "Ausgang: %1"
 msgstr ""
 
@@ -838,7 +838,7 @@ msgstr ""
 msgid "Bereit: %1 - GO drücken"
 msgstr ""
 
-#: group_dialog.cpp:51
+#: group_dialog.cpp:52
 msgid "Beschriftung auf der Kachel"
 msgstr ""
 
@@ -1118,6 +1118,10 @@ msgstr ""
 msgid "Der Master kommt gerade vom DMX-Kanal (Einstellungen → DMX-Eingang)"
 msgstr ""
 
+#: group_dialog.cpp:78
+msgid "Der Regler dieses Eingangs erscheint im Fenster \"Parameter\", wenn die Gruppe zugeklappt ist."
+msgstr ""
+
 #: live_panel_cells.cpp:278
 msgid "Der laufende Look bleibt an; durchsichtige Stellen des Flash-Looks zeigen ihn"
 msgstr ""
@@ -1166,11 +1170,11 @@ msgstr ""
 msgid "Die Form kommt vom Fixture und wird im Reiter Fixtures geändert."
 msgstr ""
 
-#: group_dialog.cpp:106
+#: group_dialog.cpp:115
 msgid "Die Gruppe braucht einen Namen."
 msgstr ""
 
-#: group_dialog.cpp:82
+#: group_dialog.cpp:91
 msgid "Die Gruppe erscheint links in der Palette unter \"Gruppen\" und lässt sich in jedes Projekt einfügen."
 msgstr ""
 
@@ -1358,7 +1362,7 @@ msgstr ""
 msgid "Eine Farbe als Wert, mit Farbton-Verschiebung, Sättigung und Helligkeit. Speist Farb-Eingänge anderer Nodes."
 msgstr ""
 
-#: group_dialog.cpp:109
+#: group_dialog.cpp:118
 msgid "Eine Gruppe heißt schon \"%1\"."
 msgstr ""
 
@@ -1410,7 +1414,7 @@ msgstr ""
 msgid "Eingang verbinden mit neuem Node"
 msgstr ""
 
-#: group_dialog.cpp:65
+#: group_dialog.cpp:67
 msgid "Eingang: %1"
 msgstr ""
 
@@ -1814,7 +1818,7 @@ msgstr ""
 msgid "Gruppe \"%1\" in der Bibliothek gespeichert."
 msgstr ""
 
-#: node_editor_group_dialog.cpp:128
+#: node_editor_group_dialog.cpp:145
 msgid "Gruppe %1"
 msgstr ""
 
@@ -1830,7 +1834,7 @@ msgstr ""
 msgid "Gruppe aus der Bibliothek löschen …"
 msgstr ""
 
-#: node_editor_group_dialog.cpp:133
+#: node_editor_group_dialog.cpp:150
 msgid "Gruppe bearbeiten"
 msgstr ""
 
@@ -1870,7 +1874,7 @@ msgstr ""
 msgid "Gruppen von Fixtures und Regionen der Bühne: Ziele für Output-Nodes"
 msgstr ""
 
-#: node_editor_group_dialog.cpp:133
+#: node_editor_group_dialog.cpp:150
 msgid "Gruppieren"
 msgstr ""
 
@@ -1887,7 +1891,7 @@ msgid "Grün"
 msgstr ""
 
 #: group_dialog.cpp:46
-msgid "Haken setzen, was auf der Kachel erscheinen soll. Verbundene Anschlüsse nach außen erscheinen immer."
+msgid "Haken setzen, was auf der Kachel erscheinen soll. Verbundene Anschlüsse nach außen erscheinen immer. In der Spalte \"In der Parameterliste\" wählst du, welche Eingänge als Regler im Fenster \"Parameter\" stehen."
 msgstr ""
 
 #: patch_table.cpp:51
@@ -1942,8 +1946,12 @@ msgstr ""
 msgid "In den Editor laden"
 msgstr ""
 
-#: group_dialog.cpp:80
+#: group_dialog.cpp:89
 msgid "In der Bibliothek speichern"
+msgstr ""
+
+#: group_dialog.cpp:52
+msgid "In der Parameterliste"
 msgstr ""
 
 #: main_window_update.cpp:95
@@ -2718,7 +2726,7 @@ msgstr ""
 msgid "Parameter dieses Nodes auf- oder zuklappen"
 msgstr ""
 
-#: group_dialog.cpp:63
+#: group_dialog.cpp:65
 msgid "Parameter: %1"
 msgstr ""
 
