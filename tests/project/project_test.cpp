@@ -232,7 +232,7 @@ TEST_CASE("Projekt: Fehlermeldungen nennen die Zeile und den Grund", "[project]"
         {"whitehole-project 1\nfixture A\n  matrix 2 2\n  patch artnet universe 1\nend\n", "braucht \"destination"},
         {"whitehole-project 1\nfixture A\n  matrix 2 2\n  patch lora destination 0\nend\n", "erlaubt: artnet, sacn, ddp"},
         {"whitehole-project 1\nfixture A\n  matrix 2 2\nend\nfixture A\n  matrix 2 2\nend\n", "Name ist schon vergeben"},
-        {"whitehole-project 1\nnode a wh.gibt.es.nicht\n", "Zeile 2"},
+        {"whitehole-project 1\nnode a wh.generator.gradient\n  set nix 1\nend\n", "Zeile 3"},  // unbekannte Node-Typen werden seit der Alt-Datei-Umwandlung weggelassen
         {"whitehole-project 1\nnode a.b wh.generator.gradient\n", "keinen Punkt"},
         {"whitehole-project 1\nnode a wh.generator.gradient\nend\nnode a wh.generator.gradient\n", "schon vergeben"},
         {"whitehole-project 1\nnode a wh.generator.gradient\n  set tempo 3\nend\n", "keinen Parameter \"tempo\""},
@@ -271,7 +271,7 @@ TEST_CASE("Projekt: Zyklen im Graphen werden beim Lesen gemeldet", "[project]") 
 TEST_CASE("Projekt: Fehlercodes unterscheiden Syntax, Unbekanntes und Version", "[project]") {
     const Library lib;
     CHECK(parseProject("whitehole-project 9\n", lib.registry).error().code == ErrorCode::Unsupported);
-    CHECK(parseProject(withHeader("node a wh.nix\n"), lib.registry).error().code == ErrorCode::NotFound);
+    CHECK(parseProject(withHeader("node a wh.generator.gradient\n  set nix 1\nend\n"), lib.registry).error().code == ErrorCode::NotFound);
     CHECK(parseProject(withHeader("blubb\n"), lib.registry).error().code == ErrorCode::InvalidArgument);
     CHECK(parseProject(withHeader("fixture A\n matrix 2 2\nend\nfixture A\n matrix 2 2\nend\n"), lib.registry)
               .error()
