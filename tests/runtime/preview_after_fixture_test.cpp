@@ -176,3 +176,21 @@ TEST_CASE("Look umbenennen, dann Rückgängig: Cue und Datei bleiben stimmig", "
     CHECK(reloaded.ok());
 }
 
+
+TEST_CASE("Projekt mit UTF-8-BOM und CRLF lässt sich laden", "[player][project]") {
+    std::unique_ptr<nodes::BuiltinLibrary> library = nodes::BuiltinLibrary::create().value();
+    RecordingSink recording;
+    runtime::GatedPacketSink gate{recording};
+    runtime::Player player{nullptr, *library, gate};
+    std::string text = "\xEF\xBB\xBF";
+    for (const char c : std::string{kProject}) {
+        if (c == '\n') {
+            text += "\r\n";
+        } else {
+            text += c;
+        }
+    }
+    const auto r = player.loadText(text);
+    INFO(std::string(r.ok() ? "" : r.error().message));
+    CHECK(r.ok());
+}
