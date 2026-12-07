@@ -77,13 +77,16 @@ Result<void> Player::undo() {
     const auto previousTarget = project_->target;
     Snapshot top = std::move(undo_.back());
     undo_.pop_back();
-    // Look-Liste und Live-Raster gehören nicht zum Verlauf: Ein Rückgängig im Editor darf auf der Bühne nichts verschieben
+    // Look-Liste, Live-Raster und Cues gehören nicht zum Verlauf: Ein Rückgängig im Editor darf auf der Bühne nichts
+    // verschieben, und die Cues verweisen per Name auf die Looks (die alten Cues zeigten sonst auf umbenannte/gelöschte Looks).
     auto looks = std::move(project_->looks);
     auto liveGrid = std::move(project_->liveGrid);
+    auto cues = std::move(project_->cues);
     redo_.push_back(Snapshot{std::move(*project_), top.rebuild});
     project_.emplace(std::move(top.project));
     project_->looks = std::move(looks);
     project_->liveGrid = std::move(liveGrid);
+    project_->cues = std::move(cues);
     return restored(previousTarget, top.rebuild);
 }
 
@@ -97,13 +100,16 @@ Result<void> Player::redo() {
     const auto previousTarget = project_->target;
     Snapshot top = std::move(redo_.back());
     redo_.pop_back();
-    // Look-Liste und Live-Raster gehören nicht zum Verlauf: Ein Rückgängig im Editor darf auf der Bühne nichts verschieben
+    // Look-Liste, Live-Raster und Cues gehören nicht zum Verlauf: Ein Rückgängig im Editor darf auf der Bühne nichts
+    // verschieben, und die Cues verweisen per Name auf die Looks (die alten Cues zeigten sonst auf umbenannte/gelöschte Looks).
     auto looks = std::move(project_->looks);
     auto liveGrid = std::move(project_->liveGrid);
+    auto cues = std::move(project_->cues);
     undo_.push_back(Snapshot{std::move(*project_), top.rebuild});
     project_.emplace(std::move(top.project));
     project_->looks = std::move(looks);
     project_->liveGrid = std::move(liveGrid);
+    project_->cues = std::move(cues);
     return restored(previousTarget, top.rebuild);
 }
 
