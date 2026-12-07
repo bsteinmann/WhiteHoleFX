@@ -187,11 +187,21 @@ Result<void> Player::removeNode(NodeId node) {
     }
     // Aus A -> X -> B wird beim Löschen von X ein A -> B (siehe bridgesAround). Fehlschläge (Typ, Zyklus) sind kein Fehler.
     const std::vector<Bridge> bridges = bridgesAround(project_->graph, node);
+    // Nodes, die der gelöschte Node gespeist hat: ihr Auto-Count (Color Ramp ...) folgt wie beim Trennen eines Kabels.
+    std::vector<NodeId> consumers;
+    for (const graph::Connection& c : project_->graph.connections()) {
+        if (c.from.node == node) {
+            consumers.push_back(c.to.node);
+        }
+    }
     auto before = beginEdit({});
     const Result<void> r = project_->graph.removeNode(node);
     if (r.ok()) {
         for (const Bridge& bridge : bridges) {
             (void)project_->graph.connect(bridge.from, bridge.to);
+        }
+        for (const NodeId consumer : consumers) {
+            (void)syncAutoCount(project_->graph, consumer);
         }
     }
     if (r.ok() && wasTarget) {

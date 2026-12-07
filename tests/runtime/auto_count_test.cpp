@@ -88,3 +88,42 @@ output plasma.out
     REQUIRE(player.disconnect(linked.value()).ok());
     CHECK(count(ramp) == 4);  // ohne Kabel bleibt der Wert stehen
 }
+
+TEST_CASE("Auto-Count: Löschen des speisenden Nodes führt count wie das Trennen nach", "[autocount][player]") {
+    auto library = nodes::BuiltinLibrary::create().value();
+    whitehole::test::FakeGpuDevice device;
+    whitehole::testing::RecordingSink recording;
+    runtime::GatedPacketSink gate{recording};
+    runtime::Player player{&device, *library, gate};
+    REQUIRE(player.loadText(R"(whitehole-project 1
+destination 0 10.0.0.5
+fixture Panel
+  matrix 4 2
+  patch artnet destination 0 universe 1
+end
+node plasma wh.generator.plasma
+end
+node rampe wh.value.colorramp
+end
+node a wh.value.colorramp
+end
+node b wh.value.colorramp
+end
+output plasma.out
+)").ok());
+    std::vector<NodeId> ramps;
+    for (const auto& node : player.project()->graph.nodes()) {
+        if (node.typeId == "wh.value.colorramp") {
+            ramps.push_back(node.id);
+        }
+    }
+    REQUIRE(ramps.size() == 3);
+    const auto count = [&](NodeId n) { return std::get<std::int64_t>(player.project()->graph.findNode(n)->parameters.at("count")); };
+    REQUIRE(player.connect(graph::PortRef{ramps[1], "out"}, graph::PortRef{ramps[0], "color2"}).ok());
+    REQUIRE(player.connect(graph::PortRef{ramps[2], "out"}, graph::PortRef{ramps[0], "color4"}).ok());
+    REQUIRE(count(ramps[0]) == 4);
+    REQUIRE(player.removeNode(ramps[2]).ok());
+    CHECK(count(ramps[0]) == 2);
+    REQUIRE(player.undo().ok());
+    CHECK(count(ramps[0]) == 4);
+}
