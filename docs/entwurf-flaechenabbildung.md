@@ -17,7 +17,7 @@ noch nichts davon ist gebaut (Stand 21.11.2026).
 - `Layout::bake` (`libs/wh_mapping/src/layout.cpp`) berechnet für jede LED die Weltposition `world` und daraus die
   Koordinate `unit` im Einheitswürfel [0,1]³ (`NormalizeMode`: `stretch` oder `keep-aspect`). Genau diese `unit`-Werte
   sieht der Effekt als `p`.
-- Eine Achse ohne Ausdehnung ergibt 0. Räumlich gilt die Karte, sobald irgendeine LED `p.z > 0` hat
+- Eine Achse ohne Ausdehnung ergibt 0,5 (x/y; z bleibt 0, damit `@volume` falsch bleibt). Räumlich gilt die Karte, sobald irgendeine LED `p.z > 0` hat
   (`sampling_render_stage.cpp`, `setVolume`); daraus wird `@volume`.
 - Nodes mit Parameter `space` (*Flat / Volume / Auto*) wählen damit 2D oder 3D. *Flat* rechnet mit `p.xy`.
 - Beim hohlen Würfel ist `p.z` ungleich 0, also 3D. Wählt man *Flat*, sieht jede Fläche nur die Projektion von vorn:

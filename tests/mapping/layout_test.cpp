@@ -165,7 +165,7 @@ TEST_CASE("Ein Würfel füllt den Einheitswürfel in beiden Modi gleich") {
     }
 }
 
-TEST_CASE("Achsen ohne Ausdehnung bleiben bei 0") {
+TEST_CASE("Achsen ohne Ausdehnung: x/y liegen in der Mitte (0,5), z bleibt bei 0") {
     Layout layout;
     StripShape s;
     s.count = 10;
@@ -175,7 +175,7 @@ TEST_CASE("Achsen ohne Ausdehnung bleiben bei 0") {
     for (const NormalizeMode mode : {NormalizeMode::Stretch, NormalizeMode::KeepAspect}) {
         const LedMap map = layout.bake(mode).value();
         for (const Vec3& p : map.unit) {
-            CHECK(p.y == 0.0F);
+            CHECK(p.y == Approx(0.5F).margin(1e-5));  // ein waagrechter Strip allein liegt mittig, nicht am unteren Rand
             CHECK(p.z == 0.0F);
         }
         CHECK(map.unit.front().x == Approx(0.05F).margin(1e-5));

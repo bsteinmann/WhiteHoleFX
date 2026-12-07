@@ -221,7 +221,7 @@ Result<LedMap> Layout::bake(NormalizeMode mode) const {
                 const float sz = mode == NormalizeMode::Stretch ? extent.z : longest;
                 map.unit.push_back(Vec3{normalizeAxis(p.x, volumeBox.min.x, extent.x, sx),
                                         normalizeAxis(p.y, volumeBox.min.y, extent.y, sy),
-                                        normalizeAxis(p.z, volumeBox.min.z, extent.z, sz)});
+                                        extent.z > 0.0F ? normalizeAxis(p.z, volumeBox.min.z, extent.z, sz) : 0.0F});  // flach in z: bleibt bei 0
             }
         } else {
             const std::vector<Vec3> projected =
