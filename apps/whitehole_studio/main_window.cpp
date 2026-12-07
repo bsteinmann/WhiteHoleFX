@@ -401,6 +401,7 @@ void MainWindow::refreshImage() {
     const preview::Image& img = image.value();
     const QImage view{img.rgba.data(), static_cast<int>(img.width), static_cast<int>(img.height),
                       static_cast<qsizetype>(img.width) * 4, QImage::Format_RGBA8888};
+    preview_->setMessage({});  // eine frühere Fehlermeldung nicht stehen lassen, sobald wieder ein Bild da ist
     preview_->setImage(view.copy());  // eigener Speicher: das Bild überlebt den Rückgabewert
     if (previewController_ != nullptr && !preview_->view3d()) {
         previewController_->imageRendered(img.frame);

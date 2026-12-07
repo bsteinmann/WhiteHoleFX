@@ -304,7 +304,9 @@ void Player::previewInputs(preview::PreviewOptions& options, std::vector<ColorRg
     previewGamma(options);
     if (session_) {
         colors = session_->latestColors();
-        if (colors.empty()) {
+        // Die LED-Karte wird sofort neu gebaut, die Session erst im nächsten step(): bis dahin passen die Längen nicht
+        // zusammen und die Vorschau zeigte eine Fehlermeldung statt Schwarz.
+        if (colors.empty() || colors.size() != map_.world.size()) {
             colors.assign(map_.world.size(), ColorRgba{0.0F, 0.0F, 0.0F, 1.0F});
         }
     } else {
