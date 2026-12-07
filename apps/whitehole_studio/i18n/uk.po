@@ -1018,7 +1018,7 @@ msgstr "Кабель починається з цього боку, а не з �
 msgid "Das Kabel läuft ohne Rücksprung von Ring zu Ring: unten vorwärts, den nächsten Ring rückwärts ..."
 msgstr "Кабель переходить від кільця до кільця без повернення: нижнє вперед, наступне назад ..."
 
-#: node_info_texts.cpp:183
+#: node_info_texts.cpp:185
 msgid "Das Pong-Spiel als Rechen-Node: Ball, Schläger, Punkte und Treffer als Werte. Computer oder Eingang spielen, auch im Takt der Musik. Gezeichnet wird es von „Pong Display“."
 msgstr "Гра Pong як обчислювальний вузол: м'яч, ракетки, рахунок і удари як значення. Грає комп'ютер або вхід, також у такт музики. Малює її «Pong Display»."
 
@@ -1202,7 +1202,7 @@ msgstr "Нова мова діятиме після перезапуску White
 msgid "Die unten gewählten Fixtures; alle anderen bleiben dunkel."
 msgstr "Прилади, вибрані нижче; решта залишаються темними."
 
-#: node_info_texts.cpp:191
+#: node_info_texts.cpp:193
 msgid "Die vergangene Zeit in Sekunden, mit Tempo-Faktor und Versatz. Zum Antreiben von Bewegungen."
 msgstr "Минулий час у секундах, з коефіцієнтом темпу та зсувом. Для керування рухом."
 
@@ -1318,7 +1318,7 @@ msgstr "Голова біжить уздовж вибраної осі, за н�
 msgid "Ein Look ist ein fertiger Effekt (vom Generator bis zum Ausgang). Speichere deine Effekte hier und rufe sie im Live-Modus mit einem Klick ab."
 msgstr "Look — це готовий ефект (від генератора до виходу). Зберігайте тут свої ефекти й викликайте їх у режимі Live одним кліком."
 
-#: node_info_texts.cpp:185
+#: node_info_texts.cpp:187
 msgid "Ein Trigger startet einen Durchlauf von 0 nach 1, im Tempo der Musik (Schläge oder gemessener Abstand der Trigger, mit „Global tempo“ das der gemeinsamen Tempo-Uhr). Mehrfach wiederholbar. Mit Map auf Radius, Position oder Helligkeit legen."
 msgstr "Тригер запускає прохід від 0 до 1 у темпі музики (долі або виміряний інтервал між тригерами, із «Global tempo» — темп спільного годинника). Можна повторювати кілька разів. Через Map подайте його на радіус, позицію або яскравість."
 
@@ -1382,7 +1382,7 @@ msgstr "Спіраль (геліс) з однієї чи кількох нито
 msgid "Eine einfarbige Fläche. Der einfachste Generator, gut als Hintergrund oder Test."
 msgstr "Однокольорова поверхня. Найпростіший генератор, добре підходить як тло або для тесту."
 
-#: node_info_texts.cpp:179
+#: node_info_texts.cpp:181
 msgid "Eine feste Zahl. Praktisch, um mehrere Parameter mit demselben Wert zu speisen."
 msgstr "Фіксоване число. Зручно, щоб живити кілька параметрів одним значенням."
 
@@ -1802,7 +1802,11 @@ msgstr "Вибраний нод"
 msgid "Gewählter Node: nur der Node, den du im Editor gewählt hast, und angeheftete Nodes. Alle Nodes: jede Gruppe, aufgeklappt nur die des gewählten und der angehefteten Nodes."
 msgstr "Вибраний нод: лише нод, вибраний у редакторі, та закріплені ноди. Усі ноди: кожна група, розгорнута лише для вибраного та закріплених нод."
 
-#: node_info_texts.cpp:189
+#: node_info_texts.cpp:171
+msgid "Gibt von einer Folge von Triggern nur jeden N-ten weiter, z. B. bei jedem vierten Schlag. „Offset“ verschiebt, welcher Treffer im Zyklus auslöst, „Position“ zeigt den wievielten Treffer es gerade ist, „Reset“ beginnt das Zählen von vorn."
+msgstr "Пропускає лише кожен N-й тригер із послідовності, наприклад кожен четвертий удар. «Offset» зсуває, який удар у циклі спрацьовує, «Position» показує, котрий це удар, «Reset» починає рахунок спочатку."
+
+#: node_info_texts.cpp:191
 msgid "Glättet einen Wert: Er folgt dem Eingang mit einer Zeitkonstante, statt zu springen."
 msgstr "Згладжує значення: воно слідує за входом із постійною часу, замість того щоб стрибати."
 
@@ -1902,7 +1906,7 @@ msgstr "Залишає цей нод у вікні, навіть якщо в р�
 msgid "Höhe"
 msgstr "Висота"
 
-#: node_info_texts.cpp:171
+#: node_info_texts.cpp:173
 msgid "Hüllkurve (ADSR): Aus einem Schalter wird ein weicher Verlauf mit Attack, Decay, Sustain und Release. Auch als Einzelimpuls."
 msgstr "Огинаюча (ADSR): із перемикача робить м'який перебіг з Attack, Decay, Sustain і Release. Також як одиночний імпульс."
 
@@ -2906,11 +2910,11 @@ msgstr "Ширина сітки (стовпці):"
 msgid "Rasterweite in Layout-Einheiten"
 msgstr "Крок сітки в одиницях Layout"
 
-#: node_info_texts.cpp:175
+#: node_info_texts.cpp:177
 msgid "Rechnet einen Wert von einem Bereich in einen anderen um (In min/max auf Out min/max), auf Wunsch begrenzt."
 msgstr "Перераховує значення з одного діапазону в інший (з In min/max в Out min/max), за бажанням з обмеженням."
 
-#: node_info_texts.cpp:177
+#: node_info_texts.cpp:179
 msgid "Rechnet mit zwei Zahlen: Addieren, Subtrahieren, Multiplizieren, Dividieren, Minimum, Maximum und weitere."
 msgstr "Рахує з двома числами: додавання, віднімання, множення, ділення, мінімум, максимум та інше."
 
@@ -3002,15 +3006,15 @@ msgstr "Записує до восьми значень у послідовні 
 msgid "Schreibt eine Farbe in den internen Kanal-Pool: RGB oder RGBW, davor auf Wunsch ein Dimmer-Kanal. Wohin der Pool wirklich geht, legt „dmxpatch“ in der Projektdatei fest. Hat keinen Ausgang und wird darum immer ausgewertet; der Streifen im Node zeigt die gerade gesendeten Bytes je Kanal."
 msgstr "Записує колір у внутрішній пул каналів: RGB або RGBW, за бажанням попередньо канал димера. Куди саме йде пул, визначає «dmxpatch» у файлі проєкту. Не має виходу, тому обчислюється завжди; смуга на вузлі показує байти, які надсилаються зараз, по каналах."
 
-#: node_info_texts.cpp:187
-msgid "Schrittfolge mit bis zu acht Werten. Jedes Einschalten von „Advance“ geht einen Schritt weiter (vorwärts, rückwärts, hin und her oder zufällig)."
-msgstr "Послідовність до восьми значень. Кожне вмикання «Advance» робить крок далі (вперед, назад, туди й назад або випадково)."
+#: node_info_texts.cpp:189
+msgid "Schrittfolge mit bis zu acht Werten. Jedes Einschalten von „Advance“ geht einen Schritt weiter (vorwärts, rückwärts, hin und her oder zufällig); mit „Advance every N hits“ erst bei jedem N-ten."
+msgstr "Послідовність до восьми значень. Кожне вмикання «Advance» робить крок далі (вперед, назад, туди й назад або випадково); з «Advance every N hits» — лише на кожному N-му."
 
 #: main_window_split_preview.cpp:73
 msgid "Schwarz"
 msgstr "Чорний"
 
-#: node_info_texts.cpp:173
+#: node_info_texts.cpp:175
 msgid "Schwingung (LFO): Sinus, Dreieck, Sägezahn oder Rechteck mit Frequenz, Phase und Wertebereich. Der Klassiker zum Bewegen von Parametern."
 msgstr "Коливання (LFO): синус, трикутник, пилка або прямокутник із частотою, фазою та діапазоном значень. Класика для руху параметрів."
 
@@ -3726,7 +3730,7 @@ msgstr "Спершу створіть проєкт (Ctrl+N) або відкри�
 msgid "Zuerst entlang"
 msgstr "Спочатку вздовж"
 
-#: node_info_texts.cpp:181
+#: node_info_texts.cpp:183
 msgid "Zufallswert, der sich im eingestellten Takt ändert, auf Wunsch weich überblendet. Mit Seed wiederholbar."
 msgstr "Випадкове значення, що змінюється в заданому такті, за бажанням плавно. Відтворюється через Seed."
 

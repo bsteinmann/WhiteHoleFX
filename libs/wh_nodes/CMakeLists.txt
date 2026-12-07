@@ -12,6 +12,7 @@ wh_add_library(wh_nodes
         src/builtin_generators_1d.cpp
         src/builtin_library.cpp
         src/builtin_math.cpp
+        src/builtin_divide.cpp
         src/builtin_sequence.cpp
         src/builtin_shot.cpp
         src/builtin_tempo.cpp

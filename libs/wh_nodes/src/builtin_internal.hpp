@@ -211,6 +211,8 @@ std::vector<values::CpuNodeDefinition> mathNodes();      // Math, Compare
 std::vector<values::CpuNodeDefinition> sequenceNodes(std::shared_ptr<values::TempoClock> tempo);
 /// Shot: Durchlauf 0..1 pro Trigger; mit "Globales Tempo" kommt die Schlaglänge aus `tempo`.
 std::vector<values::CpuNodeDefinition> shotNodes(std::shared_ptr<values::TempoClock> tempo);
+/// Divide: jeden N-ten Trigger weitergeben.
+std::vector<values::CpuNodeDefinition> divideNodes();
 std::vector<values::CpuNodeDefinition> dmxOutNodes();    // DMX Out, DMX Color Out (Senken)
 /// Pegel, Band, Spektrum.
 std::vector<values::CpuNodeDefinition> audioNodes(std::shared_ptr<audio::AudioStore> store);
