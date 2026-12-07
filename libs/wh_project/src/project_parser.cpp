@@ -366,7 +366,10 @@ std::optional<Error> Parser::handleNode(const Line& line) {
         if (!r.ok()) {
             return r.error();
         }
-        const auto result = graph_->setBypassed(node_, true);
+        // Ältere Dateien: ein überbrückter Output ist jetzt ein ausgeschalteter (Parameter "active").
+        const graph::NodeInstance* current = graph_->findNode(node_);
+        const bool isOutput = current != nullptr && current->typeId == "wh.output.canvas";
+        const auto result = isOutput ? graph_->setParameter(node_, "active", false) : graph_->setBypassed(node_, true);
         if (!result.ok()) {
             return withLine(r.line(), result.error());
         }

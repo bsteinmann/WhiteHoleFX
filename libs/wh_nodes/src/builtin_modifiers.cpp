@@ -83,7 +83,8 @@ return vec4<f32>(mix(c.rgb, line.rgb, k), max(c.a, k));)wgsl";
 // und zeigt es nur im Rechteck. Außerhalb zeigt es den optionalen Eingang `behind` (ohne Verbindung
 // durchsichtig, diese LEDs bleiben aus). Mit `behind` lassen sich mehrere Ausgänge mit getrennten
 // Rechtecken hintereinanderschalten: Jeder legt sich über den davor, statt ihn zu löschen. `brightness`
-// ist die Helligkeit des eigenen Bildes.
+// ist die Helligkeit des eigenen Bildes. `active` schaltet den Output ab (modulierbar, der Schalter im Node-Kopf
+// setzt ihn): Ein abgeschalteter Output steuert nichts bei, `behind` läuft unverändert durch.
 constexpr const char* kOutputBody = R"wgsl(let w = max(@param(width), 0.0001);
 let h = max(@param(height), 0.0001);
 let u = (p.x - @param(left)) / w;
@@ -97,8 +98,8 @@ if (@param(mode) < 0.5) {
     q = vec3<f32>(u, v, p.z);
 }
 let c = @in(source, q);
-let level = clamp(@param(brightness), 0.0, 1.0);
-let own = vec4<f32>(c.rgb * level, c.a);
+let level = clamp(@param(brightness), 0.0, 1.0) * select(0.0, 1.0, @param(active) > 0.5);
+let own = vec4<f32>(c.rgb * level, c.a * select(0.0, 1.0, @param(active) > 0.5));
 return own + rest * (1.0 - own.a);)wgsl";
 
 // Color Map: Die Helligkeit des Eingangs (Luma) wird durch einen Farbverlauf aus `count` Farben ersetzt, wie
@@ -176,7 +177,8 @@ std::vector<compiler::NodeDefinition> modifierNodes() {
                               {choice("mode", "Mode", {"Scale into area", "Window (cut out)"}),
                                number("left", "Left", 0.0, 0.0, 1.0), number("top", "Top", 0.0, 0.0, 1.0),
                                number("width", "Width", 1.0, 0.0, 1.0), number("height", "Height", 1.0, 0.0, 1.0),
-                               number("brightness", "Brightness", 1.0, 0.0, 1.0)},
+                               number("brightness", "Brightness", 1.0, 0.0, 1.0),
+                               toggle("active", "Active", true)},
                               kOutputBody));
 
     return nodes;

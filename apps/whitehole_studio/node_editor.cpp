@@ -1,6 +1,7 @@
 // node_editor.cpp: Szene aufbauen, Maus und Tastatur.
 #include "node_editor.hpp"
 
+#include <variant>
 #include <QCursor>
 #include <QKeyEvent>
 #include <QKeySequence>
@@ -142,7 +143,10 @@ void NodeEditor::buildScene() {
         const auto nameIt = names.find(node.id.value());
         const QString title = fromStd(nameIt != names.end() ? nameIt->second : descriptor->displayName);
         auto* item = new NodeItem{node.id, *descriptor, title};
-        item->setBypassed(node.bypassed);
+        const auto active = node.parameters.find("active");
+        const bool isOff = item->isPowerSwitch() && active != node.parameters.end() &&
+                           std::holds_alternative<bool>(active->second) && !std::get<bool>(active->second);
+        item->setBypassed(node.bypassed || isOff);
         item->setInfo(nodeInfoText(node.typeId));
         item->setPos(static_cast<qreal>(node.position.x), static_cast<qreal>(node.position.y));
         scene_.addItem(item);

@@ -770,6 +770,10 @@ msgstr "LED éteintes en points très sombres, pour l'orientation seulement"
 msgid "Auslöser"
 msgstr "Déclencheur"
 
+#: node_editor_menu.cpp:81
+msgid "Ausschalten\tB"
+msgstr "Éteindre\tB"
+
 #: test_panel.cpp:39
 msgid "Auswahl hervorheben"
 msgstr "Mettre la sélection en évidence"
@@ -1398,7 +1402,7 @@ msgstr "Ajouter un contrôleur enregistré à ce projet comme nouveau contrôleu
 msgid "Einfügen"
 msgstr "Insérer"
 
-#: node_editor_menu.cpp:104
+#: node_editor_menu.cpp:106
 msgid "Einfügen\tStrg+V"
 msgstr "Coller\tCtrl+V"
 
@@ -1425,6 +1429,10 @@ msgstr "Intégré (%1)"
 #: layout_panel_grid.cpp:38
 msgid "Einrasten"
 msgstr "Aimanter"
+
+#: node_editor_menu.cpp:81
+msgid "Einschalten\tB"
+msgstr "Allumer\tB"
 
 #: live_panel.cpp:65 main_window_settings.cpp:66 output_form.cpp:89
 msgid "Einstellungen"
@@ -1854,7 +1862,7 @@ msgstr "Enregistrer le groupe dans la bibliothèque"
 msgid "Gruppe löschen"
 msgstr "Supprimer le groupe"
 
-#: node_editor_menu.cpp:86
+#: node_editor_menu.cpp:88
 msgid "Gruppe samt Nodes löschen"
 msgstr "Supprimer le groupe et ses nodes"
 
@@ -2594,11 +2602,11 @@ msgstr "Nœud"
 msgid "Node hinzufügen"
 msgstr "Ajouter un nœud"
 
-#: node_editor_menu.cpp:86
+#: node_editor_menu.cpp:88
 msgid "Node löschen"
 msgstr "Supprimer le nœud"
 
-#: node_editor_menu.cpp:100
+#: node_editor_menu.cpp:102
 msgid "Node suchen …\tStrg+Leertaste"
 msgstr "Chercher un nœud …\tCtrl+Espace"
 
@@ -3398,7 +3406,7 @@ msgstr "Vérification des mises à jour"
 msgid "Ursprung x y z"
 msgstr "Origine x y z"
 
-#: node_editor_menu.cpp:93
+#: node_editor_menu.cpp:95
 msgid "Verbindung trennen"
 msgstr "Déconnecter"
 
@@ -3930,11 +3938,11 @@ msgstr "Durée de fondu (0–10 s)"
 msgid "Überblendzeit:"
 msgstr "Durée de fondu :"
 
-#: node_editor_menu.cpp:81
+#: node_editor_menu.cpp:82
 msgid "Überbrücken\tB"
 msgstr "Contourner\tB"
 
-#: node_editor_menu.cpp:81
+#: node_editor_menu.cpp:82
 msgid "Überbrückung aufheben\tB"
 msgstr "Réactiver\tB"
 

@@ -127,6 +127,7 @@ NodeItem::NodeItem(NodeId id, const graph::NodeDescriptor& descriptor, const QSt
     setFlag(ItemIsSelectable);
     setAcceptHoverEvents(true);  // für den Tooltip am Info-Zeichen
     canBypass_ = descriptor.domain == graph::NodeDomain::Field;
+    powerSwitch_ = descriptor.typeId == "wh.output.canvas";
 
     int inputs = 0;
     int outputs = 0;
@@ -322,11 +323,24 @@ void NodeItem::paint(QPainter* painter, const QStyleOptionGraphicsItem*, QWidget
         painter->setOpacity(1.0);
         painter->setPen(QPen{mark, 1.8, Qt::SolidLine, Qt::RoundCap});
         painter->setBrush(Qt::NoBrush);
-        painter->drawArc(QRectF{center.x() - 5.5, center.y() - 5.5, 11.0, 11.0}, 120 * 16, 300 * 16);  // Lücke oben
-        painter->drawLine(QPointF{center.x(), center.y() - 6.5}, QPointF{center.x(), center.y() - 0.5});
+        if (powerSwitch_) {
+            // Ein/Aus-Symbol (nur beim Output, der wirklich ein- und ausgeschaltet wird)
+            painter->drawArc(QRectF{center.x() - 5.5, center.y() - 5.5, 11.0, 11.0}, 120 * 16, 300 * 16);  // Lücke oben
+            painter->drawLine(QPointF{center.x(), center.y() - 6.5}, QPointF{center.x(), center.y() - 0.5});
+        } else {
+            // Bypass-Symbol: Leitung links und rechts, der Node (kleines Kästchen) liegt darunter, darüber führt
+            // der Umweg vorbei. Aus (überbrückt) ist das Kästchen leer, an ist es gefüllt.
+            painter->setBrush(bypassed_ ? Qt::NoBrush : QBrush{mark});
+            painter->drawRect(QRectF{center.x() - 2.5, center.y() + 0.5, 5.0, 4.5});
+            painter->setBrush(Qt::NoBrush);
+            const QPointF bridge[] = {QPointF{center.x() - 7.0, center.y() + 2.7}, QPointF{center.x() - 4.5, center.y() + 2.7},
+                                      QPointF{center.x() - 4.5, center.y() - 4.0}, QPointF{center.x() + 4.5, center.y() - 4.0},
+                                      QPointF{center.x() + 4.5, center.y() + 2.7}, QPointF{center.x() + 7.0, center.y() + 2.7}};
+            painter->drawPolyline(bridge, 6);
+        }
         painter->restore();
     }
-    if (bypassed_) {
+    if (bypassed_ && !powerSwitch_) {
         // Durchleitung: vom ersten Field-Eingang zum ersten Ausgang, gestrichelt quer durch den Node.
         const PortSlot* in = nullptr;
         const PortSlot* out = nullptr;
