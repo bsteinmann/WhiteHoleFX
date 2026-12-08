@@ -59,6 +59,21 @@ public:
     /// Außerhalb 0..n-1 oder angehalten: false.
     bool fire(int index, double now);
 
+    /// Tauscht die Liste im Lauf aus (Cuelist bearbeiten, während sie läuft). `origin[i]` ist der alte Index des neuen
+    /// Cues i, -1 für einen neuen. Aktueller, wartender und vorgemerkter Cue folgen ihrem Cue, nicht der Position; ist der
+    /// aktuelle Cue entfernt, gilt der davor erhaltene als aktueller (der nächste bleibt der Nachfolger der Lücke). Ein
+    /// laufendes Delay/Fade und die Zeiten laufen unverändert weiter: Änderungen gelten ab dem nächsten Auslösen.
+    /// Passt `origin` nicht zur Länge, gilt die Reihenfolge als unverändert (Index i bleibt Index i).
+    void replace(std::vector<project::Cue> cues, const std::vector<int>& origin);
+
+    /// Merkt einen Cue als nächsten vor: GO löst ihn aus, die Vorschau zeigt ihn, der aktuelle läuft ungestört weiter.
+    /// Bis zum nächsten Auslösen gültig. Außerhalb 0..n-1 oder angehalten: false.
+    bool setNext(int index);
+
+    /// Ein Cue zurück: löst den Cue vor dem aktuellen aus, mit dessen eigenem Delay und eigener Fadezeit.
+    /// Beim ersten Cue oder angehalten: false.
+    bool goBack(double now);
+
     /// Zeit und Ereignisse einarbeiten. Liefert den Cue, dessen Überblendung jetzt beginnen soll.
     [[nodiscard]] std::optional<int> update(double now, const CueEvents& events);
 
@@ -72,6 +87,7 @@ private:
     bool running_{false};
     int current_{-1};
     int pending_{-1};
+    int nextOverride_{-1};  // per setNext vorgemerkter Cue; -1 = der Nachfolger des aktuellen
     double pendingDue_{0.0};
     double fadeStart_{0.0};
     double fadeEnd_{0.0};  // Ende der Überblendung des aktuellen Cues (Bezug für Time-Auslöser)

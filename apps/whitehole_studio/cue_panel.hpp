@@ -5,6 +5,10 @@
 // bearbeitet sie und zeigt im Betrieb, welcher Cue läuft (grün), welcher als Nächstes dran ist (orange) und welcher
 // noch im Delay wartet (gelb). Der Ablauf selbst steckt im Player (cuesStart, cueGo, ...).
 //
+// Die Liste lässt sich auch bei laufender Cuelist bearbeiten (Klick in ein Feld, Ziehen an der Nummer, Cue +/−, Pfeile):
+// Aktueller und nächster Cue folgen ihrem Cue, Änderungen gelten ab dem nächsten Auslösen. Springen geht nur in zwei
+// Schritten: "Als Nächsten setzen" (Knopf oder Rechtsklick), dann GO; "GO −" geht einen Cue zurück.
+//
 // Start und Stopp erledigt das Hauptfenster (es muss dafür in den Live-Modus wechseln); das Panel meldet nur den
 // Wunsch. Tasten-Cues bekommen beim Start je ein Tastenkürzel, das beim Stopp wieder verschwindet.
 #pragma once
@@ -13,11 +17,12 @@
 
 #include <vector>
 
+#include "cue_table.hpp"
 #include "whitehole/runtime/player.hpp"
 
 class QPushButton;
 class QShortcut;
-class QTableWidget;
+class QVariant;
 
 namespace whitehole::studio {
 
@@ -37,6 +42,14 @@ public:
     bool addCue();
     bool removeSelected();
     bool moveSelected(int delta);
+    /// Setzt den Cue in Zeile `from` an die Stelle `to` (Ziehen in der Liste); die anderen rücken nach.
+    bool moveRow(int from, int to);
+    /// Ändert ein Feld (Spalte 1 Name, 2 Look, 4 Delay, 5 Fade, 6 Notiz); das Ziel der Zell-Editoren, auch für den Rauchtest.
+    bool editCell(int row, int column, const QVariant& value);
+    /// Merkt die gewählte Zeile als nächsten Cue vor (GO löst ihn aus); nur bei laufender Cuelist.
+    bool setNextSelected();
+    /// Ein Cue zurück (GO −).
+    bool goBack();
     /// Ersetzt den Cue in einer Zeile (der Dialog ruft das auf, der Rauchtest auch).
     bool applyCue(int row, const project::Cue& cue);
     bool editRow(int row);
@@ -49,14 +62,16 @@ Q_SIGNALS:
     void stopRequested();
 
 private:
-    bool commit(std::vector<project::Cue> cues, int selectRow);
+    bool commit(std::vector<project::Cue> cues, std::vector<int> origin, int selectRow);
     void syncShortcuts();
     void updateButtons();
 
     runtime::Player& player_;
-    QTableWidget* table_{nullptr};
+    CueTable* table_{nullptr};
     QPushButton* startButton_{nullptr};
     QPushButton* goButton_{nullptr};
+    QPushButton* backButton_{nullptr};
+    QPushButton* nextButton_{nullptr};
     QPushButton* addButton_{nullptr};
     QPushButton* removeButton_{nullptr};
     QPushButton* editButton_{nullptr};

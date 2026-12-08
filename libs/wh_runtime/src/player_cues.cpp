@@ -45,16 +45,40 @@ const std::vector<project::Cue>& Player::cues() const {
     return project_ ? project_->cues : kNone;
 }
 
-Result<void> Player::setCues(std::vector<project::Cue> cues) {
+Result<void> Player::setCues(std::vector<project::Cue> cues, const std::vector<int>& origin) {
     if (!project_) {
         return invalid("Es ist kein Projekt geladen");
     }
     if (const Result<void> ok = validate(cues, project_->looks); !ok.ok()) {
         return ok;
     }
-    cueRunner_.stop();
+    if (cueRunner_.running()) {
+        cueRunner_.replace(cues, origin);  // läuft weiter; aktueller/nächster Cue folgen ihrem Cue
+    } else {
+        cueRunner_.stop();
+    }
     project_->cues = std::move(cues);
     modified_ = true;
+    return {};
+}
+
+Result<void> Player::cueSetNext(int index) {
+    if (!cueRunner_.running()) {
+        return invalid("Die Cuelist läuft nicht");
+    }
+    if (!cueRunner_.setNext(index)) {
+        return Error{ErrorCode::NotFound, "Es gibt keinen Cue Nummer " + std::to_string(index + 1)};
+    }
+    return {};
+}
+
+Result<void> Player::cueBack() {
+    if (!cueRunner_.running()) {
+        return invalid("Die Cuelist läuft nicht");
+    }
+    if (!cueRunner_.goBack(liveNow())) {
+        return invalid("Es gibt keinen Cue davor");
+    }
     return {};
 }
 

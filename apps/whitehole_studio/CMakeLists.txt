@@ -76,6 +76,9 @@ add_executable(whitehole_studio
     group_dialog.cpp
     group_dialog.hpp
     cue_panel.cpp
+    cue_panel_edit.cpp
+    cue_table.cpp
+    cue_table.hpp
     cue_panel.hpp
     live_controls_page.cpp
     live_controls_page.hpp

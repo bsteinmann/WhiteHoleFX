@@ -37,6 +37,7 @@ void CueRunner::stop() {
     running_ = false;
     current_ = -1;
     pending_ = -1;
+    nextOverride_ = -1;
     dmxFor_ = -1;
     dmxHigh_ = false;
     fadeStart_ = 0.0;
@@ -44,6 +45,9 @@ void CueRunner::stop() {
 }
 
 int CueRunner::nextIndex() const noexcept {
+    if (nextOverride_ >= 0 && nextOverride_ < static_cast<int>(cues_.size())) {
+        return nextOverride_;
+    }
     const int next = current_ + 1;
     return next < static_cast<int>(cues_.size()) ? next : -1;
 }
@@ -51,6 +55,7 @@ int CueRunner::nextIndex() const noexcept {
 void CueRunner::trigger(int index, double now) {
     const project::Cue& cue = cues_[static_cast<std::size_t>(index)];
     current_ = index;
+    nextOverride_ = -1;  // ein Auslösen verbraucht die Vormerkung
     pending_ = index;
     pendingDue_ = now + cue.delay;
     fadeStart_ = pendingDue_;
@@ -63,6 +68,59 @@ bool CueRunner::fire(int index, double now) {
         return false;
     }
     trigger(index, now);
+    return true;
+}
+
+void CueRunner::replace(std::vector<project::Cue> cues, const std::vector<int>& origin) {
+    std::vector<int> from = origin;
+    if (from.size() != cues.size()) {
+        from.resize(cues.size());
+        for (std::size_t i = 0; i < from.size(); ++i) {
+            from[i] = static_cast<int>(i);
+        }
+    }
+    const auto newIndexOf = [&from](int old) {
+        if (old >= 0) {
+            for (std::size_t i = 0; i < from.size(); ++i) {
+                if (from[i] == old) {
+                    return static_cast<int>(i);
+                }
+            }
+        }
+        return -1;
+    };
+    if (running_) {
+        int current = newIndexOf(current_);
+        if (current < 0) {  // entfernt: der davor erhaltene Cue gilt als aktuell
+            for (int i = static_cast<int>(from.size()) - 1; i >= 0; --i) {
+                if (from[static_cast<std::size_t>(i)] >= 0 && from[static_cast<std::size_t>(i)] < current_) {
+                    current = i;
+                    break;
+                }
+            }
+        }
+        current_ = current;
+        pending_ = newIndexOf(pending_);  // ein entfernter wartender Cue fällt weg
+        nextOverride_ = newIndexOf(nextOverride_);
+        dmxFor_ = -1;
+    }
+    cues_ = std::move(cues);
+}
+
+bool CueRunner::setNext(int index) {
+    if (!running_ || index < 0 || index >= static_cast<int>(cues_.size())) {
+        return false;
+    }
+    nextOverride_ = index;
+    dmxFor_ = -1;  // der neue nächste Cue merkt sich den Zustand seines Kanals neu
+    return true;
+}
+
+bool CueRunner::goBack(double now) {
+    if (!running_ || current_ < 1) {
+        return false;
+    }
+    trigger(current_ - 1, now);
     return true;
 }
 

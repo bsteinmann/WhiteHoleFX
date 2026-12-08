@@ -1,0 +1,49 @@
+# Entwurf: Cuelist-Fenster und Bedienung (8.12.)
+
+Warum es dieses Dokument gibt: Der Nutzer will die Cuelist wie am Pult bedienen und bearbeiten können, auch während sie
+läuft. Hier stehen seine Entscheidungen vom 8.12. und die Aufteilung in Schritte, damit der Plan nicht im Chat-Verlauf
+liegt (Muster wie `entwurf-midi.md` und `entwurf-live-fenster.md`).
+
+## 1. Wünsche des Nutzers
+
+1. Ein Fenster ähnlich dem Live-Fenster: oben die Ausgabe, daneben die Vorschau des nächsten Cues.
+2. Bedienelemente (lernbar auf MIDI, DMX, Tasten): GO+, GO−, Regler zum manuellen Überblenden.
+3. In der Liste je Cue eine kleine Vorschau, wie die Raster-Zellen im Live-Modus.
+4. Klick auf einen Eintrag bearbeitet das entsprechende Feld.
+5. Bei laufender Cuelist in einen anderen Cue springen, falls sich die Reihenfolge akut geändert hat.
+6. Bearbeiten auch bei laufender Cuelist.
+7. Reihenfolge per Drag-and-drop ändern.
+
+## 2. Entscheidungen (8.12.)
+
+- **Fenster:** eigenes Fenster (wie „Live im eigenen Fenster“), nicht als Dock.
+- **Bearbeiten im Lauf:** Änderungen gelten **ab dem nächsten Auslösen**; der laufende Cue ändert sich nicht mitten in der Show.
+- **Springen:** nur in zwei Schritten: Cue **als Nächsten setzen**, dann GO. Der laufende Cue bleibt ungestört. Kein
+  Sofort-Sprung per Doppelklick.
+- **Regler:** Pult-Fader von 0 auf 100 %: blendet von Hand vom aktuellen zum nächsten Cue; bei 100 % wird der nächste Cue
+  aktuell, für den folgenden Cue muss der Regler zurück auf 0.
+- **GO −:** löst den Cue davor aus, mit der **Fadezeit des Ziel-Cues**.
+- Annahmen (nicht abgefragt): die Vorschau je Zeile ist ein Standbild des Looks (animiert wäre bei vielen Cues zu teuer);
+  beim Verschieben folgen „aktuell“ und „nächster“ dem Cue selbst.
+
+## 3. Schritte
+
+1. **Bearbeiten im Lauf, Ziehen, Zell-Editoren** (Punkte 4, 6, 7). `Player::setCues(cues, origin)`, `CueRunner::replace`:
+   `origin[i]` ist der alte Index des neuen Cues i (`-1` = neu). **Erledigt.**
+2. **Als Nächsten setzen und GO −** (Punkt 5). `CueRunner::setNext`, `goBack`, `Player::cueSetNext`, `cueBack`; Knöpfe und
+   Rechtsklick im Panel. **Erledigt.**
+3. **Manueller Fade-Regler:** Zustand „von Hand“ im `CueRunner` (Position 0..1), Player blendet das Deck-Mischverhältnis
+   entsprechend; Tests auf Runner-Ebene.
+4. **Lernbare Bedienelemente** (Punkt 2): GO+, GO−, Regler als Live-Funktionen mit MIDI/DMX/Taste, nach dem Muster der
+   bestehenden Belegung (`docs/midi.md`).
+5. **Cuelist-Fenster** (Punkt 1): `CueWindow` mit Ausgabe, Vorschau des nächsten Cues und der Liste.
+6. **Mini-Vorschau je Zeile** (Punkt 3): Standbild des Looks.
+
+## 4. Verhalten beim Bearbeiten im Lauf (Schritt 1)
+
+- Aktueller (grün), wartender (gelb) und vorgemerkter/nächster Cue (orange) folgen ihrem Cue, nicht der Position.
+- Wird der aktuelle Cue gelöscht, gilt der davor erhaltene Cue als aktuell, der Nachfolger der Lücke ist der nächste.
+- Ein wartender Cue (Delay läuft), der gelöscht wird, entfällt. Delay und Fade laufen mit den beim Auslösen gültigen Zeiten
+  weiter; den Look und die Fadezeit liest der Player erst beim Beginn der Überblendung aus der Liste.
+- Die Tastenkürzel der Key-Cues werden nach jeder Änderung neu angelegt.
+- Rückgängig im Editor lässt die Cues unberührt (sie gehören nicht zum Verlauf).

@@ -334,7 +334,7 @@ msgstr "&Про WhiteHoleFX"
 msgid "(Bibliothek ist leer)"
 msgstr "(бібліотека порожня)"
 
-#: cue_dialog.cpp:44 cue_panel.cpp:119
+#: cue_dialog.cpp:44 cue_panel.cpp:176 cue_panel_edit.cpp:112
 msgid "(Schwarz)"
 msgstr "(Чорний)"
 
@@ -574,6 +574,10 @@ msgstr "Використовувати як канал часу переходу
 msgid "Als Masterdimmer-Kanal verwenden"
 msgstr "Використовувати як канал майстер-диммера"
 
+#: cue_panel.cpp:80
+msgid "Als Nächsten"
+msgstr "Зробити наступним"
+
 #: node_editor_presets.cpp:52
 msgid "Als Preset speichern"
 msgstr "Зберегти як пресет"
@@ -581,6 +585,10 @@ msgstr "Зберегти як пресет"
 #: node_editor_menu.cpp:77
 msgid "Als Preset speichern …"
 msgstr "Зберегти як пресет …"
+
+#: cue_panel.cpp:151
+msgid "Als nächsten Cue setzen"
+msgstr "Зробити наступним кью"
 
 #: main_window_file.cpp:97
 msgid "Alte Datei angepasst"
@@ -634,7 +642,7 @@ msgstr "Кількість екземплярів, які «Патчити» с�
 msgid "Anzahl x y z"
 msgstr "Кількість x y z"
 
-#: cue_dialog.cpp:71 cue_panel.cpp:39 dmx_monitor_panel.cpp:37
+#: cue_dialog.cpp:71 cue_panel.cpp:44 dmx_monitor_panel.cpp:37
 msgid "Art-Net"
 msgstr "Art-Net"
 
@@ -662,7 +670,7 @@ msgstr "Порт Art-Net (UDP):"
 msgid "Audio"
 msgstr "Аудіо"
 
-#: cue_dialog.cpp:56 cue_panel.cpp:43
+#: cue_dialog.cpp:56 cue_panel.cpp:48
 msgid "Audio-Beat"
 msgstr "Аудіо-біт"
 
@@ -770,9 +778,13 @@ msgstr "Вихід: %1"
 msgid "Ausgeschaltete LEDs als sehr dunkle Punkte, nur als Orientierung"
 msgstr "Вимкнені LED як дуже темні точки, лише для орієнтації"
 
-#: cue_dialog.cpp:58 cue_panel.cpp:53
+#: cue_dialog.cpp:58 cue_panel.cpp:58
 msgid "Auslöser"
 msgstr "Тригер"
+
+#: cue_panel.cpp:154
+msgid "Auslöser bearbeiten …"
+msgstr "Змінити тригер …"
 
 #: node_editor_menu.cpp:81
 msgid "Ausschalten\tB"
@@ -810,7 +822,7 @@ msgstr "Смуга вздовж z"
 msgid "Balken in den Nodes und leuchtende Kabel, solange die Wiedergabe läuft"
 msgstr "Смуги у вузлах і світні кабелі під час відтворення"
 
-#: cue_panel.cpp:64
+#: cue_panel.cpp:84
 msgid "Bearbeiten …"
 msgstr "Редагувати …"
 
@@ -930,7 +942,7 @@ msgstr "Контролер «%1» збережено в бібліотеці."
 msgid "Cube"
 msgstr "Куб"
 
-#: cue_panel.cpp:62
+#: cue_panel.cpp:78
 msgid "Cue +"
 msgstr "Cue +"
 
@@ -938,7 +950,7 @@ msgstr "Cue +"
 msgid "Cue bearbeiten"
 msgstr "Редагувати Cue"
 
-#: cue_panel.cpp:63
+#: cue_panel.cpp:79
 msgid "Cue −"
 msgstr "Cue −"
 
@@ -946,7 +958,7 @@ msgstr "Cue −"
 msgid "Cuelist"
 msgstr "Cuelist"
 
-#: cue_panel.cpp:69
+#: cue_panel.cpp:89
 msgid "Cuelist starten: wechselt in den Live-Modus und zeigt Cue 1"
 msgstr "Запустити Cuelist: перемикає в режим Live і показує Cue 1"
 
@@ -966,7 +978,7 @@ msgstr "Зміщення DDP (байт)"
 msgid "DMX"
 msgstr "DMX"
 
-#: cue_panel.cpp:38
+#: cue_panel.cpp:43
 msgid "DMX %1 U%2 K%3 ab %4"
 msgstr "DMX %1 U%2 К%3 від %4"
 
@@ -1074,7 +1086,7 @@ msgstr "Файл не вдається зберегти: %1"
 msgid "Dauer der Überblendung; der vorige Look blendet im selben Zug aus"
 msgstr "Тривалість переходу; попередній Look одночасно згасає"
 
-#: cue_dialog.cpp:87 cue_panel.cpp:53
+#: cue_dialog.cpp:87 cue_panel.cpp:58
 msgid "Delay"
 msgstr "Delay"
 
@@ -1402,6 +1414,10 @@ msgstr "Однокольорова поверхня. Найпростіший г
 msgid "Eine feste Zahl. Praktisch, um mehrere Parameter mit demselben Wert zu speisen."
 msgstr "Фіксоване число. Зручно, щоб живити кілька параметрів одним значенням."
 
+#: cue_panel.cpp:83
+msgid "Einen Cue zurück"
+msgstr "Один кью назад"
+
 #: output_form.cpp:58
 msgid "Einen gespeicherten Controller als neuen Controller in dieses Projekt holen"
 msgstr "Додати збережений контролер до цього проєкту як новий контролер"
@@ -1530,7 +1546,7 @@ msgstr "На цей юніверс ще нічого не надсилалося
 msgid "Export …"
 msgstr "Експортувати …"
 
-#: cue_dialog.cpp:88 cue_panel.cpp:53
+#: cue_dialog.cpp:88 cue_panel.cpp:58
 msgid "Fade"
 msgstr "Fade"
 
@@ -1746,7 +1762,7 @@ msgstr "Перефарбовує зображення за його яскрав
 msgid "Für den Live-Modus erst Looks speichern (Dock „Looks“)."
 msgstr "Для режиму Live спершу збережіть Look (док «Looks»)."
 
-#: cue_panel.cpp:34 cue_panel.cpp:70 live_learn.cpp:16
+#: cue_panel.cpp:39 cue_panel.cpp:90 live_learn.cpp:16
 msgid "GO"
 msgstr "GO"
 
@@ -1757,6 +1773,10 @@ msgstr "GO  (пробіл)"
 #: cue_dialog.cpp:56
 msgid "GO (von Hand)"
 msgstr "GO (вручну)"
+
+#: cue_panel.cpp:82
+msgid "GO −"
+msgstr "GO −"
 
 #: main.cpp:112
 msgid "GPU wird vorbereitet …"
@@ -1809,6 +1829,10 @@ msgstr "Розмістити вибрані фікстури в ряд по го
 #: output_form.cpp:47
 msgid "Gewählten Controller −"
 msgstr "Видалити вибраний контролер −"
+
+#: cue_panel.cpp:81
+msgid "Gewählten Cue als nächsten vormerken: GO löst ihn aus, der laufende Cue bleibt (Rechtsklick geht auch)"
+msgstr "Позначити вибраний кью наступним: GO запускає його, поточний кью лишається (працює й правий клік)"
 
 #: dmx_patch_table.cpp:63
 msgid "Gewählten Patch −"
@@ -2298,7 +2322,7 @@ msgstr "Запустити режим Live  ▶"
 msgid "Localhost"
 msgstr "Localhost"
 
-#: cue_dialog.cpp:53 cue_panel.cpp:53
+#: cue_dialog.cpp:53 cue_panel.cpp:58
 msgid "Look"
 msgstr "Look"
 
@@ -2498,7 +2522,7 @@ msgstr "Винести назовні (показати на плитці)"
 msgid "Nach je so vielen LEDs werden Pixel übersprungen (0 = nie), etwa ein Verstärker am Ende jeder Reihe: hier die Spaltenzahl eintragen."
 msgstr "Після кожної такої кількості світлодіодів пропускаються пікселі (0 = ніколи), напр. підсилювач у кінці кожного ряду: вкажіть тут кількість стовпців."
 
-#: add_fixture_dialog.cpp:55 cue_dialog.cpp:35 cue_panel.cpp:53
+#: add_fixture_dialog.cpp:55 cue_dialog.cpp:35 cue_panel.cpp:58
 msgid "Name"
 msgstr "Назва"
 
@@ -2662,7 +2686,7 @@ msgstr "нота %1 вимкнена"
 msgid "Note %1, Kanal %2"
 msgstr "Нота %1, канал %2"
 
-#: cue_dialog.cpp:41 cue_panel.cpp:53
+#: cue_dialog.cpp:41 cue_panel.cpp:58
 msgid "Notiz"
 msgstr "Нотатка"
 
@@ -2670,7 +2694,7 @@ msgstr "Нотатка"
 msgid "Notiz zum Cue (zum Beispiel Regieanweisung)"
 msgstr "Нотатка до cue (наприклад, вказівка режисера)"
 
-#: cue_panel.cpp:53
+#: cue_panel.cpp:58
 msgid "Nr."
 msgstr "№"
 
@@ -2682,7 +2706,7 @@ msgstr "Лише на вибраних фікстурах"
 msgid "Nur leuchtende LEDs zeichnen: man sieht durch den Cube hindurch"
 msgstr "Малювати лише світні LED: крізь куб видно наскрізь"
 
-#: cue_panel.cpp:71
+#: cue_panel.cpp:91
 msgid "Nächsten Cue auslösen (Leertaste)"
 msgstr "Запустити наступний Cue (пробіл)"
 
@@ -3174,7 +3198,7 @@ msgstr "Стандартний"
 msgid "Standardgerät des Systems"
 msgstr "Пристрій системи за замовчуванням"
 
-#: cue_panel.cpp:67 cue_panel.cpp:145 main_window.cpp:318
+#: cue_panel.cpp:87 cue_panel.cpp:214 main_window.cpp:318
 msgid "Start"
 msgstr "Старт"
 
@@ -3198,7 +3222,7 @@ msgstr "Керування"
 msgid "Steuerung belegen:"
 msgstr "Прив’язати керування:"
 
-#: cue_panel.cpp:145
+#: cue_panel.cpp:214
 msgid "Stopp"
 msgstr "Стоп"
 
@@ -3262,7 +3286,7 @@ msgstr "Tap (кнопка TAP або функція «Тап темпу»)"
 msgid "Taste"
 msgstr "Клавіша"
 
-#: cue_panel.cpp:36
+#: cue_panel.cpp:41
 msgid "Taste %1"
 msgstr "Клавіша %1"
 
@@ -3706,7 +3730,7 @@ msgstr "Час повернення після відпускання (с):"
 msgid "Zeit-Auslöser: Wartezeit"
 msgstr "Тригер за часом: очікування"
 
-#: cue_panel.cpp:35
+#: cue_panel.cpp:40
 msgid "Zeit: %1 nach dem vorigen"
 msgstr "Час: %1 після попереднього"
 
@@ -3854,7 +3878,7 @@ msgstr "вгорі праворуч"
 msgid "rechts (x max)"
 msgstr "праворуч (x макс)"
 
-#: cue_dialog.cpp:71 cue_panel.cpp:39 dmx_monitor_panel.cpp:38
+#: cue_dialog.cpp:71 cue_panel.cpp:44 dmx_monitor_panel.cpp:38
 msgid "sACN"
 msgstr "sACN"
 

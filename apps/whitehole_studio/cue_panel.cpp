@@ -2,15 +2,19 @@
 #include "cue_panel.hpp"
 
 #include <QAbstractItemView>
+#include <QAction>
 #include <QBrush>
 #include <QColor>
 #include <QHBoxLayout>
 #include <QHeaderView>
+#include <QMenu>
 #include <QPushButton>
 #include <QSignalBlocker>
 #include <QShortcut>
 #include <QtAlgorithms>
 #include <QTableWidget>
+#include <QTimer>
+#include <QVariant>
 #include <QVBoxLayout>
 
 #include <algorithm>
@@ -24,6 +28,7 @@ namespace whitehole::studio {
 namespace {
 
 constexpr int kColumns = 7;
+constexpr int kTriggerColumn = 3;
 
 QString fromStd(const std::string& text) { return QString::fromUtf8(text.data(), static_cast<qsizetype>(text.size())); }
 
@@ -49,11 +54,22 @@ QString triggerText(const project::Cue& cue) {
 
 CuePanel::CuePanel(runtime::Player& player, QWidget* parent) : QWidget{parent}, player_{player} {
     auto* column = new QVBoxLayout{this};
-    table_ = new QTableWidget{0, kColumns, this};
+    table_ = new CueTable{0, kColumns, this};
     table_->setHorizontalHeaderLabels({tr("Nr."), tr("Name"), tr("Look"), tr("Auslöser"), tr("Delay"), tr("Fade"), tr("Notiz")});
     table_->setSelectionBehavior(QAbstractItemView::SelectRows);
     table_->setSelectionMode(QAbstractItemView::SingleSelection);
-    table_->setEditTriggers(QAbstractItemView::NoEditTriggers);
+    // Ein Klick öffnet den Editor des Feldes (Name, Look, Delay, Fade, Notiz); die Nummernspalte ist der Griff zum Ziehen.
+    table_->setEditTriggers(QAbstractItemView::DoubleClicked | QAbstractItemView::EditKeyPressed);
+    table_->setItemDelegate(new CueCellDelegate{
+        [this]() {
+            QStringList names;
+            for (const project::Look& look : player_.looks()) {
+                names << fromStd(look.name);
+            }
+            return names;
+        },
+        table_});
+    table_->setContextMenuPolicy(Qt::CustomContextMenu);
     table_->verticalHeader()->hide();
     table_->horizontalHeader()->setStretchLastSection(true);
     column->addWidget(table_, 1);
@@ -61,6 +77,10 @@ CuePanel::CuePanel(runtime::Player& player, QWidget* parent) : QWidget{parent}, 
     auto* row = new QHBoxLayout;
     addButton_ = new QPushButton{tr("Cue +"), this};
     removeButton_ = new QPushButton{tr("Cue −"), this};
+    nextButton_ = new QPushButton{tr("Als Nächsten"), this};
+    nextButton_->setToolTip(tr("Gewählten Cue als nächsten vormerken: GO löst ihn aus, der laufende Cue bleibt (Rechtsklick geht auch)"));
+    backButton_ = new QPushButton{tr("GO −"), this};
+    backButton_->setToolTip(tr("Einen Cue zurück"));
     editButton_ = new QPushButton{tr("Bearbeiten …"), this};
     upButton_ = new QPushButton{QStringLiteral("↑"), this};
     downButton_ = new QPushButton{QStringLiteral("↓"), this};
@@ -73,7 +93,9 @@ CuePanel::CuePanel(runtime::Player& player, QWidget* parent) : QWidget{parent}, 
         row->addWidget(b);
     }
     row->addStretch(1);
+    row->addWidget(nextButton_);
     row->addWidget(startButton_);
+    row->addWidget(backButton_);
     row->addWidget(goButton_);
     column->addLayout(row);
 
@@ -90,14 +112,48 @@ CuePanel::CuePanel(runtime::Player& player, QWidget* parent) : QWidget{parent}, 
             Q_EMIT stopRequested();
         }
     });
-    connect(table_, &QTableWidget::cellDoubleClicked, this, [this](int clicked, int) {
-        if (player_.cuesRunning()) {
-            if (const Result<void> r = player_.cueFire(clicked); !r.ok()) {
-                Q_EMIT failed(fromStd(r.error().message));
-            }
-        } else {
+    connect(nextButton_, &QPushButton::clicked, this, [this]() { setNextSelected(); });
+    connect(backButton_, &QPushButton::clicked, this, [this]() { goBack(); });
+    connect(table_, &CueTable::rowMoveRequested, this, [this](int from, int to) { moveRow(from, to); });
+    // Der Auslöser hat mehrere Felder und bekommt deshalb seinen Dialog.
+    connect(table_, &QTableWidget::cellClicked, this, [this](int clicked, int clickedColumn) {
+        if (clickedColumn == kTriggerColumn) {
             editRow(clicked);
+        } else if (clickedColumn != 0) {
+            if (QTableWidgetItem* cell = table_->item(clicked, clickedColumn)) {
+                table_->editItem(cell);  // ein Klick genügt; die Nummernspalte bleibt zum Ziehen frei
+            }
         }
+    });
+    connect(table_, &QTableWidget::itemChanged, this, [this](QTableWidgetItem* item) {
+        if (item == nullptr) {
+            return;
+        }
+        const int cellRow = item->row();
+        const int cellColumn = item->column();
+        const QVariant value = (cellColumn == CueCellDelegate::kDelayColumn || cellColumn == CueCellDelegate::kFadeColumn)
+                                   ? item->data(Qt::UserRole)
+                                   : QVariant{item->text()};
+        // Erst nach dem Editor umbauen: Die Tabelle würde sonst unter ihm neu aufgebaut.
+        QTimer::singleShot(0, this, [this, cellRow, cellColumn, value]() {
+            if (!editCell(cellRow, cellColumn, value)) {
+                rebuild();
+            }
+        });
+    });
+    connect(table_, &QTableWidget::customContextMenuRequested, this, [this](const QPoint& at) {
+        const int clicked = table_->rowAt(at.y());
+        if (clicked < 0) {
+            return;
+        }
+        table_->selectRow(clicked);
+        QMenu menu{this};
+        QAction* next = menu.addAction(tr("Als nächsten Cue setzen"));
+        next->setEnabled(player_.cuesRunning());
+        connect(next, &QAction::triggered, this, [this]() { setNextSelected(); });
+        QAction* edit = menu.addAction(tr("Auslöser bearbeiten …"));
+        connect(edit, &QAction::triggered, this, [this]() { editRow(selectedRow()); });
+        menu.exec(table_->viewport()->mapToGlobal(at));
     });
     connect(table_, &QTableWidget::itemSelectionChanged, this, [this]() { updateButtons(); });
     rebuild();
@@ -112,6 +168,7 @@ int CuePanel::selectedRow() const {
 
 void CuePanel::rebuild() {
     const std::vector<project::Cue>& cues = player_.cues();
+    const QSignalBlocker block{table_};  // das Füllen ist keine Bearbeitung durch den Nutzer
     table_->setRowCount(static_cast<int>(cues.size()));
     for (std::size_t i = 0; i < cues.size(); ++i) {
         const project::Cue& cue = cues[i];
@@ -120,11 +177,21 @@ void CuePanel::rebuild() {
                                 secondsText(cue.delay), secondsText(cue.fade),
                                 fromStd(cue.note).simplified()};
         for (int c = 0; c < kColumns; ++c) {
-            table_->setItem(static_cast<int>(i), c, new QTableWidgetItem{cells[c]});
+            auto* item = new QTableWidgetItem{cells[c]};
+            if (c == 0 || c == kTriggerColumn) {
+                item->setFlags(item->flags() & ~Qt::ItemIsEditable);  // Nummer = Ziehgriff, Auslöser = Dialog
+            }
+            if (c == CueCellDelegate::kDelayColumn) {
+                item->setData(Qt::UserRole, cue.delay);
+            } else if (c == CueCellDelegate::kFadeColumn) {
+                item->setData(Qt::UserRole, cue.fade);
+            }
+            table_->setItem(static_cast<int>(i), c, item);
         }
     }
     table_->resizeColumnsToContents();
     lastCurrent_ = lastNext_ = lastPending_ = -2;  // Farben beim nächsten refresh() neu setzen
+    shortcutsActive_ = !player_.cuesRunning();     // Tasten-Cues können sich geändert haben: Kürzel neu anlegen
     updateButtons();
     refresh();
 }
@@ -132,12 +199,14 @@ void CuePanel::rebuild() {
 void CuePanel::updateButtons() {
     const bool running = player_.cuesRunning();
     const bool hasRow = selectedRow() >= 0;
-    // Während des Ablaufs wird die Liste nicht umgebaut: Auf der Bühne soll nichts versehentlich verschwinden.
-    addButton_->setEnabled(!running);
-    removeButton_->setEnabled(!running && hasRow);
-    editButton_->setEnabled(!running && hasRow);
-    upButton_->setEnabled(!running && hasRow);
-    downButton_->setEnabled(!running && hasRow);
+    // Die Liste lässt sich auch im Ablauf bearbeiten; geändert wird immer der Cue selbst, nicht "was gerade läuft".
+    addButton_->setEnabled(true);
+    removeButton_->setEnabled(hasRow);
+    editButton_->setEnabled(hasRow);
+    upButton_->setEnabled(hasRow);
+    downButton_->setEnabled(hasRow);
+    nextButton_->setEnabled(running && hasRow);
+    backButton_->setEnabled(running);
     goButton_->setEnabled(running);
     startButton_->setEnabled(running || !player_.cues().empty());
     const QSignalBlocker block{startButton_};
@@ -192,75 +261,6 @@ void CuePanel::syncShortcuts() {
         connect(shortcut, &QShortcut::activated, this, [this, key = cue.key]() { player_.cueKey(key); });
         shortcuts_.push_back(shortcut);
     }
-}
-
-bool CuePanel::commit(std::vector<project::Cue> cues, int selectRow) {
-    if (const Result<void> r = player_.setCues(std::move(cues)); !r.ok()) {
-        Q_EMIT failed(fromStd(r.error().message));
-        return false;
-    }
-    rebuild();
-    if (selectRow >= 0 && selectRow < table_->rowCount()) {
-        table_->selectRow(selectRow);
-    }
-    Q_EMIT changed();
-    return true;
-}
-
-bool CuePanel::addCue() {
-    std::vector<project::Cue> cues = player_.cues();
-    project::Cue cue;
-    const std::vector<project::Look>& looks = player_.looks();
-    if (!looks.empty()) {
-        cue.look = looks.front().name;
-        cue.fade = looks.front().fadeSeconds;
-    }
-    cues.push_back(cue);
-    const int last = static_cast<int>(cues.size()) - 1;
-    return commit(std::move(cues), last);
-}
-
-bool CuePanel::removeSelected() {
-    const int row = selectedRow();
-    std::vector<project::Cue> cues = player_.cues();
-    if (row < 0 || row >= static_cast<int>(cues.size())) {
-        return false;
-    }
-    cues.erase(cues.begin() + row);
-    const int select = std::min(row, static_cast<int>(cues.size()) - 1);
-    return commit(std::move(cues), select);
-}
-
-bool CuePanel::moveSelected(int delta) {
-    const int row = selectedRow();
-    std::vector<project::Cue> cues = player_.cues();
-    const int to = row + delta;
-    if (row < 0 || to < 0 || to >= static_cast<int>(cues.size())) {
-        return false;
-    }
-    std::swap(cues[static_cast<std::size_t>(row)], cues[static_cast<std::size_t>(to)]);
-    return commit(std::move(cues), to);
-}
-
-bool CuePanel::applyCue(int row, const project::Cue& cue) {
-    std::vector<project::Cue> cues = player_.cues();
-    if (row < 0 || row >= static_cast<int>(cues.size())) {
-        return false;
-    }
-    cues[static_cast<std::size_t>(row)] = cue;
-    return commit(std::move(cues), row);
-}
-
-bool CuePanel::editRow(int row) {
-    const std::vector<project::Cue>& cues = player_.cues();
-    if (row < 0 || row >= static_cast<int>(cues.size())) {
-        return false;
-    }
-    CueDialog dialog{cues[static_cast<std::size_t>(row)], player_.looks(), this};
-    if (dialog.exec() != QDialog::Accepted) {
-        return false;
-    }
-    return applyCue(row, dialog.cue());
 }
 
 }  // namespace whitehole::studio
