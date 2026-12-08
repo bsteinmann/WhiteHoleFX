@@ -50,11 +50,11 @@ msgstr "   |   Master %1 %"
 msgid "   |   TESTMODUS"
 msgstr "   |   MODO DE PRUEBA"
 
-#: live_panel_cells.cpp:47
+#: live_panel_cells.cpp:48
 msgid "  · Flash"
 msgstr "  · Flash"
 
-#: live_panel_cells.cpp:47
+#: live_panel_cells.cpp:48
 msgid "  · Overlay"
 msgstr "  · Superposición"
 
@@ -218,6 +218,10 @@ msgstr "E&jemplos"
 msgid "&Blackout"
 msgstr "&Blackout"
 
+#: main_window_cue_window.cpp:57
+msgid "&Cuelist-Fenster"
+msgstr "Ventana de la &lista de cues"
+
 #: main_window_dmx_monitor.cpp:70
 msgid "&DMX-Monitor …"
 msgstr "&Monitor DMX …"
@@ -242,7 +246,7 @@ msgstr "&Informar de un error o sugerir una idea …"
 msgid "&Fixtures …"
 msgstr "&Fixtures …"
 
-#: main_window_actions.cpp:123
+#: main_window_actions.cpp:124
 msgid "&Hilfe"
 msgstr "A&yuda"
 
@@ -258,15 +262,15 @@ msgstr "&Leyenda de los puertos …"
 msgid "&Leuchten (additiv)"
 msgstr "&Brillo (aditivo)"
 
-#: main_window_actions.cpp:118
+#: main_window_actions.cpp:119
 msgid "&Live"
 msgstr "&Live"
 
-#: main_window_live.cpp:110
+#: main_window_live.cpp:114
 msgid "&Live-Modus"
 msgstr "Modo &live"
 
-#: main_window_live.cpp:104
+#: main_window_live.cpp:107
 msgid "&Look speichern …"
 msgstr "&Guardar look …"
 
@@ -310,7 +314,7 @@ msgstr "Modo de &prueba …"
 msgid "&Tutorial …"
 msgstr "&Tutorial …"
 
-#: main_window_actions.cpp:114
+#: main_window_actions.cpp:115
 msgid "&Wiedergabe"
 msgstr "&Reproducción"
 
@@ -334,7 +338,7 @@ msgstr "&Acerca de WhiteHoleFX"
 msgid "(Bibliothek ist leer)"
 msgstr "(la biblioteca está vacía)"
 
-#: cue_dialog.cpp:44 cue_panel.cpp:198 cue_panel_edit.cpp:112
+#: cue_dialog.cpp:44 cue_panel.cpp:205 cue_panel_edit.cpp:112
 msgid "(Schwarz)"
 msgstr "(Negro)"
 
@@ -386,7 +390,7 @@ msgstr "Matriz 2D"
 msgid "2D-Matrix 8x8"
 msgstr "Matriz 2D 8x8"
 
-#: main_window_actions.cpp:170
+#: main_window_actions.cpp:171
 msgid "3D"
 msgstr "3D"
 
@@ -578,7 +582,7 @@ msgstr "Usar como canal de tiempo de transición en vivo"
 msgid "Als Masterdimmer-Kanal verwenden"
 msgstr "Usar como canal de atenuador maestro"
 
-#: cue_panel.cpp:85
+#: cue_panel.cpp:92
 msgid "Als Nächsten"
 msgstr "Fijar como siguiente"
 
@@ -590,7 +594,7 @@ msgstr "Guardar como preajuste"
 msgid "Als Preset speichern …"
 msgstr "Guardar como preajuste …"
 
-#: cue_panel.cpp:173
+#: cue_panel.cpp:180
 msgid "Als nächsten Cue setzen"
 msgstr "Fijar como siguiente cue"
 
@@ -646,7 +650,7 @@ msgstr "Número de instancias que «Patchear» crea a la vez"
 msgid "Anzahl x y z"
 msgstr "Cantidad x y z"
 
-#: cue_dialog.cpp:71 cue_panel.cpp:49 dmx_monitor_panel.cpp:37
+#: cue_dialog.cpp:71 cue_panel.cpp:54 dmx_monitor_panel.cpp:37
 msgid "Art-Net"
 msgstr "Art-Net"
 
@@ -670,11 +674,11 @@ msgstr "Art-Net, sACN y DDP salen por esta tarjeta. Con «Automático» decide l
 msgid "Art-Net-Port (UDP):"
 msgstr "Puerto Art-Net (UDP):"
 
-#: main_window_actions.cpp:167 settings_dialog.cpp:69
+#: main_window_actions.cpp:168 settings_dialog.cpp:69
 msgid "Audio"
 msgstr "Audio"
 
-#: cue_dialog.cpp:56 cue_panel.cpp:53
+#: cue_dialog.cpp:56 cue_panel.cpp:58
 msgid "Audio-Beat"
 msgstr "Beat de audio"
 
@@ -758,7 +762,7 @@ msgstr "LED apagados &tenues"
 msgid "Aus-LEDs &unsichtbar"
 msgstr "LED apagados &ocultos"
 
-#: main_window_split_preview.cpp:82 stage_setup_window.cpp:39
+#: cue_window.cpp:48 main_window_split_preview.cpp:82 stage_setup_window.cpp:39
 msgid "Ausgabe"
 msgstr "Salida"
 
@@ -782,11 +786,11 @@ msgstr "Salida: %1"
 msgid "Ausgeschaltete LEDs als sehr dunkle Punkte, nur als Orientierung"
 msgstr "LED apagados como puntos muy oscuros, solo para orientarse"
 
-#: cue_dialog.cpp:58 cue_panel.cpp:63
+#: cue_dialog.cpp:58 cue_panel.cpp:68
 msgid "Auslöser"
 msgstr "Disparador"
 
-#: cue_panel.cpp:176
+#: cue_panel.cpp:183
 msgid "Auslöser bearbeiten …"
 msgstr "Editar disparador …"
 
@@ -822,11 +826,11 @@ msgstr "Barra a lo largo de y"
 msgid "Balken entlang z"
 msgstr "Barra a lo largo de z"
 
-#: main_window_actions.cpp:109
+#: main_window_actions.cpp:110
 msgid "Balken in den Nodes und leuchtende Kabel, solange die Wiedergabe läuft"
 msgstr "Barras en los nodos y cables luminosos mientras se reproduce"
 
-#: cue_panel.cpp:89
+#: cue_panel.cpp:96
 msgid "Bearbeiten …"
 msgstr "Editar …"
 
@@ -866,7 +870,7 @@ msgstr "Listo: %1 - pulsa GO"
 msgid "Beschriftung auf der Kachel"
 msgstr "Etiqueta en la ficha"
 
-#: main_window_actions.cpp:130
+#: main_window_actions.cpp:131
 msgid "Betrieb"
 msgstr "Funcionamiento"
 
@@ -886,7 +890,7 @@ msgstr "Velocidad de fotogramas (fps)"
 msgid "Bis zu acht Kometen gleichzeitig, jeder mit eigener Geschwindigkeit und eigenem Startpunkt. „Count“ ist die Zahl, „Tail length“ die Länge des Schweifs. Für Strips."
 msgstr "Hasta ocho cometas a la vez, cada una con su velocidad y punto de partida. «Count» es la cantidad, «Tail length» la longitud de la cola. Para tiras."
 
-#: live_panel_cells.cpp:255 test_panel.cpp:31
+#: live_panel_cells.cpp:252 test_panel.cpp:31
 msgid "Blau"
 msgstr "Azul"
 
@@ -901,6 +905,10 @@ msgstr "Oculta la edición y muestra botones grandes para todos los looks (F9)"
 #: main_window_split_preview.cpp:74
 msgid "Blendet ein: %1"
 msgstr "Entrando: %1"
+
+#: main_window_cue_window.cpp:134 main_window_cue_window.cpp:140
+msgid "Blendet ein: Cue %1"
+msgstr "Fundiendo: cue %1"
 
 #: node_info_texts.cpp:19
 msgid "Blitz für Treffer: füllt das Bild, eine Scheibe, einen Rahmen oder einen Balken mit „Level“. „Level“ kommt zum Beispiel vom Pulse des „Audio Analyzer“ (Trigger auf Kick)."
@@ -946,7 +954,7 @@ msgstr "Controlador «%1» guardado en la biblioteca."
 msgid "Cube"
 msgstr "Cubo"
 
-#: cue_panel.cpp:83
+#: cue_panel.cpp:90
 msgid "Cue +"
 msgstr "Cue +"
 
@@ -954,19 +962,23 @@ msgstr "Cue +"
 msgid "Cue bearbeiten"
 msgstr "Editar cue"
 
-#: cue_panel.cpp:84
+#: cue_panel.cpp:91
 msgid "Cue −"
 msgstr "Cue −"
 
-#: main_window_live.cpp:87
+#: main_window_live.cpp:90
 msgid "Cuelist"
 msgstr "Lista de cues"
 
-#: cue_panel.cpp:94
+#: main_window_cue_window.cpp:59
+msgid "Cuelist in einem eigenen Fenster: Ausgabe, nächster Cue und die Liste (Strg+F10)"
+msgstr "La lista de cues en su propia ventana: salida, siguiente cue y la lista (Ctrl+F10)"
+
+#: cue_panel.cpp:101
 msgid "Cuelist starten: wechselt in den Live-Modus und zeigt Cue 1"
 msgstr "Iniciar la lista de cues: pasa al modo en vivo y muestra el cue 1"
 
-#: live_panel_cells.cpp:255 test_panel.cpp:32
+#: live_panel_cells.cpp:252 test_panel.cpp:32
 msgid "Cyan"
 msgstr "Cian"
 
@@ -978,11 +990,11 @@ msgstr "Desplazamiento DDP"
 msgid "DDP-Offset (Byte)"
 msgstr "Desplazamiento DDP (bytes)"
 
-#: main_window_actions.cpp:173
+#: main_window_actions.cpp:174
 msgid "DMX"
 msgstr "DMX"
 
-#: cue_panel.cpp:48
+#: cue_panel.cpp:53
 msgid "DMX %1 U%2 K%3 ab %4"
 msgstr "DMX %1 U%2 C%3 desde %4"
 
@@ -1026,11 +1038,11 @@ msgstr "Monitor DMX"
 msgid "Dabei wird nur die öffentliche Seite des neuesten Releases abgefragt. Gesendet werden Programmname und Versionsnummer (und, wie bei jedem Netzwerkzugriff, deine IP-Adresse), nichts über dich oder deine Projekte. Es wird nichts installiert. Du kannst das jederzeit im Menü Hilfe ändern."
 msgstr "Solo se solicita la página pública de la última versión. Se envía el nombre del programa y el número de versión (y, como en cualquier acceso a la red, tu dirección IP), nada sobre ti ni tus proyectos. No se instala nada. Puedes cambiarlo en cualquier momento en el menú Ayuda."
 
-#: live_panel_cells.cpp:372
+#: live_panel_cells.cpp:369
 msgid "Das Feld läuft nur, solange der Knopf (oder das Pad) gehalten wird"
 msgstr "La celda solo funciona mientras se mantiene el botón (o el pad)"
 
-#: live_panel_cells.cpp:378
+#: live_panel_cells.cpp:375
 msgid "Das Flash legt sich über den laufenden Look, statt ihn zu ersetzen (nur bei Looks mit durchsichtigen Stellen sichtbar)"
 msgstr "El flash se superpone al look en curso en lugar de sustituirlo (solo visible con looks que tienen zonas transparentes)"
 
@@ -1090,7 +1102,7 @@ msgstr "No se puede guardar el archivo: %1"
 msgid "Dauer der Überblendung; der vorige Look blendet im selben Zug aus"
 msgstr "Duración del fundido; el look anterior se desvanece a la vez"
 
-#: cue_dialog.cpp:87 cue_panel.cpp:63
+#: cue_dialog.cpp:87 cue_panel.cpp:68
 msgid "Delay"
 msgstr "Retardo"
 
@@ -1102,7 +1114,7 @@ msgstr "¿Sustituir el look «%1» por el efecto actual?"
 msgid "Den Look „%1“ löschen?"
 msgstr "¿Eliminar el look «%1»?"
 
-#: main_window_live.cpp:106
+#: main_window_live.cpp:109
 msgid "Den aktuellen Effekt als Look in die Liste legen (Strg+L)"
 msgstr "Añadir el efecto actual a la lista como look (Ctrl+L)"
 
@@ -1146,7 +1158,7 @@ msgstr "El master viene ahora del canal DMX (Ajustes → Entrada DMX)"
 msgid "Der Regler dieses Eingangs erscheint im Fenster \"Parameter\", wenn die Gruppe zugeklappt ist."
 msgstr "El control de esta entrada aparece en la ventana \"Parámetros\" mientras el grupo está plegado."
 
-#: live_panel_cells.cpp:278
+#: live_panel_cells.cpp:275
 msgid "Der laufende Look bleibt an; durchsichtige Stellen des Flash-Looks zeigen ihn"
 msgstr "El look en curso sigue activo; las zonas transparentes del look flash lo dejan ver"
 
@@ -1162,7 +1174,11 @@ msgstr "No se pudo leer la respuesta de GitHub."
 msgid "Die Bibliothek enthält schon eine Gruppe \"%1\". Ersetzen?"
 msgstr "La biblioteca ya contiene un grupo \"%1\". ¿Reemplazarlo?"
 
-#: main_window_cues.cpp:29
+#: main_window_cue_window.cpp:145
+msgid "Die Cuelist ist leer"
+msgstr "La lista de cues está vacía"
+
+#: main_window_cues.cpp:30
 msgid "Die Cuelist ist leer. Erst Cues anlegen (Dock „Cuelist“)."
 msgstr "La lista de cues está vacía. Cree primero cues (panel Lista de cues)."
 
@@ -1318,7 +1334,7 @@ msgstr "Duplicar\tCtrl+D"
 msgid "Ebene Welle: Streifen, die in eine Richtung wandern (Frequenz, Tempo, zwei Farben)."
 msgstr "Plane wave: stripes moving in one direction (frequency, speed, two colors)."
 
-#: main_window_actions.cpp:161
+#: main_window_actions.cpp:162
 msgid "Effekte (2D)"
 msgstr "Efectos (2D)"
 
@@ -1362,19 +1378,19 @@ msgstr "Entrada y salida"
 msgid "Ein- und Ausgang eines MIDI-Controllers, zum Beispiel eines Akai APC mini. Die Wahl gilt für diesen Rechner und Auftritt, nicht für das Projekt."
 msgstr "Entrada y salida de un controlador MIDI, por ejemplo un Akai APC mini. La elección vale para este ordenador y esta actuación, no para el proyecto."
 
-#: live_panel_cells.cpp:204
+#: live_panel_cells.cpp:201
 msgid "Einblenden"
 msgstr "Entrada"
 
-#: live_panel_cells.cpp:301
+#: live_panel_cells.cpp:298
 msgid "Einblenden mit der Zeit des Looks (%1 s)"
 msgstr "Entrada con el tiempo del look (%1 s)"
 
-#: live_panel_cells.cpp:302
+#: live_panel_cells.cpp:299
 msgid "Einblenden mit eigener Zeit (%1 s) …"
 msgstr "Entrada con tiempo propio (%1 s) …"
 
-#: live_panel_cells.cpp:303
+#: live_panel_cells.cpp:300
 msgid "Einblenden mit eigener Zeit …"
 msgstr "Entrada con tiempo propio …"
 
@@ -1418,11 +1434,11 @@ msgstr "A single solid color. The simplest generator, good as a background or fo
 msgid "Eine feste Zahl. Praktisch, um mehrere Parameter mit demselben Wert zu speisen."
 msgstr "A fixed number. Handy for feeding the same value to several parameters."
 
-#: cue_panel.cpp:88 cue_panel.cpp:249
+#: cue_panel.cpp:95 cue_panel.cpp:279
 msgid "Einen Cue zurück"
 msgstr "Un cue atrás"
 
-#: cue_panel.cpp:249
+#: cue_panel.cpp:279
 msgid "Einen Cue zurück (%1)"
 msgstr "Un cue atrás (%1)"
 
@@ -1474,13 +1490,17 @@ msgstr "Ajustes"
 msgid "Einstellungen übernommen"
 msgstr "Ajustes aplicados"
 
-#: main_window_actions.cpp:158
+#: main_window_actions.cpp:159
 msgid "Einstieg"
 msgstr "Primeros pasos"
 
 #: main_window_dmx_monitor.cpp:72
 msgid "Empfangene und gesendete DMX-Kanäle einsehen und direkt patchen (eigenes Fenster)"
 msgstr "Ver los canales DMX recibidos y enviados y asignarles una dirección directamente (ventana propia)"
+
+#: main_window_cue_window.cpp:145
+msgid "Ende der Cuelist"
+msgstr "Fin de la lista de cues"
 
 #: add_fixture_dialog.cpp:124 shape_form.cpp:112
 msgid "Ende x y z"
@@ -1554,11 +1574,11 @@ msgstr "Todavía no se ha enviado nada a este universo."
 msgid "Export …"
 msgstr "Exportar …"
 
-#: cue_dialog.cpp:88 cue_panel.cpp:63
+#: cue_dialog.cpp:88 cue_panel.cpp:68
 msgid "Fade"
 msgstr "Fundido"
 
-#: cue_panel.cpp:109 cue_panel.cpp:262
+#: cue_panel.cpp:116 cue_panel.cpp:292
 msgid "Fader"
 msgstr "Fader"
 
@@ -1574,11 +1594,11 @@ msgstr "Fader de fundido manual (CC)"
 msgid "Fader Überblendzeit 0–10 s (CC)"
 msgstr "Fader de tiempo de fundido 0–10 s (CC)"
 
-#: cue_panel.cpp:262
+#: cue_panel.cpp:292
 msgid "Fader ↓ 0"
 msgstr "Fader ↓ 0"
 
-#: group_dialog.cpp:43 live_panel_cells.cpp:243 parameter_editors.cpp:92
+#: group_dialog.cpp:43 live_panel_cells.cpp:240 parameter_editors.cpp:92
 msgid "Farbe"
 msgstr "Color"
 
@@ -1606,7 +1626,7 @@ msgstr "Colores y formas de las entradas y salidas de los nodos en una ventana f
 msgid "Farbfolge R G B W"
 msgstr "Secuencia de colores R G B W"
 
-#: main_window_actions.cpp:104
+#: main_window_actions.cpp:105
 msgid "Farbige Punkte vor den Nodes in der Palette: was der Node liefert"
 msgstr "Puntos de color delante de los nodos de la paleta: lo que entrega el nodo"
 
@@ -1622,11 +1642,11 @@ msgstr "Degradado de una a cuatro colores (con una sola, la devuelve tal cual). 
 msgid "Favoriten"
 msgstr "Favoritos"
 
-#: live_panel_cells.cpp:237
+#: live_panel_cells.cpp:234
 msgid "Feld leeren"
 msgstr "Vaciar celda"
 
-#: main_window_actions.cpp:111
+#: main_window_actions.cpp:112
 msgid "Fensteranordnung &zurücksetzen"
 msgstr "Restablecer la disposición de la &ventana"
 
@@ -1726,11 +1746,11 @@ msgstr "Distribuir y girar fixtures en el escenario (ventana propia)"
 msgid "Flammen: Aufsteigendes, flackerndes Feuer mit einstellbarer Skalierung, Tempo und Flammenhöhe."
 msgstr "Flames: rising, flickering fire with adjustable scale, speed and flame height."
 
-#: live_panel_cells.cpp:371
+#: live_panel_cells.cpp:368
 msgid "Flash"
 msgstr "Flash"
 
-#: live_panel_cells.cpp:264
+#: live_panel_cells.cpp:261
 msgid "Flashen (nur solange gedrückt)"
 msgstr "Flash (solo mientras se mantiene)"
 
@@ -1774,11 +1794,11 @@ msgstr "Destellos: celdas sueltas se encienden y se apagan, cada una a su ritmo.
 msgid "Färbt ein Bild nach seiner Helligkeit mit bis zu vier Farben um (von dunkel nach hell). „Shift“ lässt die Farben wandern."
 msgstr "Recolors an image by its brightness with up to four colors (dark to bright). \"Shift\" makes the colors travel."
 
-#: main_window_live.cpp:133
+#: main_window_live.cpp:137
 msgid "Für den Live-Modus erst Looks speichern (Dock „Looks“)."
 msgstr "Para el modo live, guarda primero looks (panel «Looks»)."
 
-#: cue_panel.cpp:44 cue_panel.cpp:95 live_learn.cpp:16
+#: cue_panel.cpp:49 cue_panel.cpp:102 live_learn.cpp:16
 msgid "GO"
 msgstr "GO"
 
@@ -1790,7 +1810,7 @@ msgstr "GO  (%1)"
 msgid "GO (von Hand)"
 msgstr "GO (manual)"
 
-#: cue_panel.cpp:87
+#: cue_panel.cpp:94
 msgid "GO −"
 msgstr "GO −"
 
@@ -1818,7 +1838,7 @@ msgstr "Cargado: %1"
 msgid "Geladen: %1 (alte Datei angepasst)"
 msgstr "Cargado: %1 (archivo antiguo adaptado)"
 
-#: live_panel_cells.cpp:255 test_panel.cpp:32
+#: live_panel_cells.cpp:252 test_panel.cpp:32
 msgid "Gelb"
 msgstr "Amarillo"
 
@@ -1850,7 +1870,7 @@ msgstr "Colocar los fixtures seleccionados uno junto a otro (el de la izquierda 
 msgid "Gewählten Controller −"
 msgstr "Quitar controlador elegido −"
 
-#: cue_panel.cpp:86
+#: cue_panel.cpp:93
 msgid "Gewählten Cue als nächsten vormerken: GO löst ihn aus, der laufende Cue bleibt (Rechtsklick geht auch)"
 msgstr "Marcar el cue seleccionado como siguiente: GO lo dispara, el cue en curso continúa (también con clic derecho)"
 
@@ -1946,7 +1966,7 @@ msgstr "Agrupar …\tCtrl+G"
 msgid "Größe"
 msgstr "Tamaño"
 
-#: live_panel_cells.cpp:255 test_panel.cpp:31
+#: live_panel_cells.cpp:252 test_panel.cpp:31
 msgid "Grün"
 msgstr "Verde"
 
@@ -2086,6 +2106,10 @@ msgstr "Ningún proyecto cargado."
 msgid "Kein Signal auf diesem Universe."
 msgstr "Sin señal en este universo."
 
+#: main_window_cue_window.cpp:168
+msgid "Kein Vorschaubild"
+msgstr "Sin imagen de vista previa"
+
 #: node_editor_targets.cpp:68
 msgid "Kein Ziel (freies Rechteck)"
 msgstr "Sin destino (rectángulo libre)"
@@ -2198,7 +2222,7 @@ msgstr "Disposición"
 msgid "Layout auf Würfel abbilden"
 msgstr "Proyectar la disposición sobre el cubo"
 
-#: live_panel_cells.cpp:347
+#: live_panel_cells.cpp:344
 msgid "Leeres Feld. Klick oder Rechtsklick: Look hierher legen"
 msgstr "Celda vacía. Clic o clic derecho: poner un look aquí"
 
@@ -2262,7 +2286,7 @@ msgstr "Reads a DMX channel (Art-Net or sACN) as a number. With scaling to a ran
 msgid "Liest einen Regler (Control Change) eines MIDI-Controllers als Zahl, mit Umrechnung auf einen Bereich. „Lernen“ trägt Kanal und Reglernummer ein: Knopf drücken, dann den Regler bewegen. Ohne Zeitlimit bleibt der letzte Wert stehen."
 msgstr "Lee un potenciómetro o fader (Control Change) de un controlador MIDI como número, convertido a un rango. «Aprender» rellena canal y número: pulsa el botón y mueve el control. Sin tiempo límite se mantiene el último valor."
 
-#: live_panel_cells.cpp:255
+#: live_panel_cells.cpp:252
 msgid "Lila"
 msgstr "Morado"
 
@@ -2294,7 +2318,7 @@ msgstr "A la izquierda la salida, a la derecha el look precargado (durante el fu
 msgid "Liste leeren"
 msgstr "Vaciar lista"
 
-#: main_window_live.cpp:97
+#: main_window_live.cpp:100
 msgid "Live"
 msgstr "Live"
 
@@ -2350,7 +2374,7 @@ msgstr "Iniciar modo live  ▶"
 msgid "Localhost"
 msgstr "Localhost"
 
-#: cue_dialog.cpp:53 cue_panel.cpp:63
+#: cue_dialog.cpp:53 cue_panel.cpp:68
 msgid "Look"
 msgstr "Look"
 
@@ -2362,7 +2386,7 @@ msgstr "Look %1"
 msgid "Look ersetzen"
 msgstr "Sustituir look"
 
-#: live_panel_cells.cpp:225
+#: live_panel_cells.cpp:222
 msgid "Look hierher legen"
 msgstr "Poner un look aquí"
 
@@ -2378,7 +2402,7 @@ msgstr "Guardar look"
 msgid "Look umbenennen"
 msgstr "Renombrar look"
 
-#: live_panel_cells.cpp:225
+#: live_panel_cells.cpp:222
 msgid "Look wechseln"
 msgstr "Cambiar de look"
 
@@ -2390,7 +2414,7 @@ msgstr "Sobrescribir look"
 msgid "Look-Auswahl im Live-Betrieb über einen DMX-Kanal steuern"
 msgstr "Controlar la selección del look en modo en vivo mediante un canal DMX"
 
-#: main_window_live.cpp:92
+#: main_window_live.cpp:95
 msgid "Looks"
 msgstr "Looks"
 
@@ -2550,7 +2574,7 @@ msgstr "Exponer (mostrar en la ficha)"
 msgid "Nach je so vielen LEDs werden Pixel übersprungen (0 = nie), etwa ein Verstärker am Ende jeder Reihe: hier die Spaltenzahl eintragen."
 msgstr "Tras cada tantos LED se saltan píxeles (0 = nunca), p. ej. un amplificador al final de cada fila: indica aquí el número de columnas."
 
-#: add_fixture_dialog.cpp:55 cue_dialog.cpp:35 cue_panel.cpp:63
+#: add_fixture_dialog.cpp:55 cue_dialog.cpp:35 cue_panel.cpp:68
 msgid "Name"
 msgstr "Nombre"
 
@@ -2714,7 +2738,7 @@ msgstr "nota %1 desactivada"
 msgid "Note %1, Kanal %2"
 msgstr "Nota %1, canal %2"
 
-#: cue_dialog.cpp:41 cue_panel.cpp:63
+#: cue_dialog.cpp:41 cue_panel.cpp:68
 msgid "Notiz"
 msgstr "Nota"
 
@@ -2722,7 +2746,7 @@ msgstr "Nota"
 msgid "Notiz zum Cue (zum Beispiel Regieanweisung)"
 msgstr "Nota para el cue (por ejemplo una indicación de dirección)"
 
-#: cue_panel.cpp:63
+#: cue_panel.cpp:68
 msgid "Nr."
 msgstr "N.º"
 
@@ -2734,13 +2758,21 @@ msgstr "Solo en los fixtures seleccionados"
 msgid "Nur leuchtende LEDs zeichnen: man sieht durch den Cube hindurch"
 msgstr "Dibujar solo los LED encendidos: se ve a través del cubo"
 
-#: cue_panel.cpp:96 cue_panel.cpp:248
+#: cue_panel.cpp:103 cue_panel.cpp:278
 msgid "Nächsten Cue auslösen"
 msgstr "Lanzar el siguiente cue"
 
-#: cue_panel.cpp:248
+#: cue_panel.cpp:278
 msgid "Nächsten Cue auslösen (%1)"
 msgstr "Lanzar el siguiente cue (%1)"
+
+#: main_window_cue_window.cpp:145
+msgid "Nächster Cue"
+msgstr "Siguiente cue"
+
+#: main_window_cue_window.cpp:128
+msgid "Nächster Cue %1"
+msgstr "Siguiente cue %1"
 
 #: layout_panel_groups.cpp:204 stage_view.cpp:95
 msgid "Oben"
@@ -2762,7 +2794,7 @@ msgstr "Construyendo la interfaz …"
 msgid "Ohne Häkchen beginnt das Kabel links, unten, hinten. x nach rechts, y nach oben, z zum Betrachter."
 msgstr "Sin marcar, el cable empieza a la izquierda, abajo, atrás. x hacia la derecha, y hacia arriba, z hacia el observador."
 
-#: live_panel_cells.cpp:255
+#: live_panel_cells.cpp:252
 msgid "Orange"
 msgstr "Naranja"
 
@@ -2778,7 +2810,7 @@ msgstr "No se puede crear la carpeta de la biblioteca de usuario: %1"
 msgid "Ordner öffnen"
 msgstr "Abrir carpeta"
 
-#: live_panel_cells.cpp:377
+#: live_panel_cells.cpp:374
 msgid "Overlay"
 msgstr "Superposición"
 
@@ -2790,7 +2822,7 @@ msgstr "Enviar realmente los paquetes (Art-Net, sACN, DDP) a la red"
 msgid "Palette"
 msgstr "Paleta"
 
-#: main_window_actions.cpp:101
+#: main_window_actions.cpp:102
 msgid "Palette &farbig"
 msgstr "&Paleta en color"
 
@@ -2834,7 +2866,7 @@ msgstr "Patchear"
 msgid "Pause zwischen Auslöser und Beginn der Überblendung"
 msgstr "Pausa entre el disparador y el inicio del fundido"
 
-#: main_window_actions.cpp:106
+#: main_window_actions.cpp:107
 msgid "Pegel im &Editor"
 msgstr "Niveles en el &editor"
 
@@ -3042,11 +3074,11 @@ msgstr "Controlador %1, canal %2"
 msgid "Reihenfolge (schnellste zuerst)"
 msgstr "Orden (el más rápido primero)"
 
-#: live_panel_cells.cpp:66
+#: live_panel_cells.cpp:63
 msgid "Rein: %1 s"
 msgstr "Entrada: %1 s"
 
-#: live_panel_cells.cpp:66
+#: live_panel_cells.cpp:63
 msgid "Rein: Look-Zeit"
 msgstr "Entrada: tiempo del look"
 
@@ -3062,11 +3094,11 @@ msgstr "Anillo que sale del centro hacia fuera con cada golpe y se desvanece. «
 msgid "Ringe"
 msgstr "Anillos"
 
-#: live_panel_cells.cpp:255
+#: live_panel_cells.cpp:252
 msgid "Rosa"
 msgstr "Rosa"
 
-#: live_panel_cells.cpp:255 test_panel.cpp:30
+#: live_panel_cells.cpp:252 test_panel.cpp:30
 msgid "Rot"
 msgstr "Rojo"
 
@@ -3090,7 +3122,7 @@ msgstr "Escribe un color en el pool de canales interno: RGB o RGBW, opcionalment
 msgid "Schrittfolge mit bis zu acht Werten. Jedes Einschalten von „Advance“ geht einen Schritt weiter (vorwärts, rückwärts, hin und her oder zufällig); mit „Advance every N hits“ erst bei jedem N-ten."
 msgstr "Secuencia de pasos con hasta ocho valores. Cada activación de «Advance» avanza un paso (adelante, atrás, ida y vuelta o aleatorio); con «Advance every N hits», solo cada N-ésima."
 
-#: main_window_split_preview.cpp:73
+#: main_window_cue_window.cpp:149 main_window_cue_window.cpp:168 main_window_split_preview.cpp:73
 msgid "Schwarz"
 msgstr "Negro"
 
@@ -3198,7 +3230,7 @@ msgstr "Guarda el controlador elegido con su nombre en la biblioteca (carpeta de
 msgid "Spiegelt das Bild an einer Linie in x, y und/oder z. Mit „Use other half“ ist die andere Hälfte die Vorlage."
 msgstr "Mirrors the image along a line in x, y and/or z. With \"Use other half\" the other half is the template."
 
-#: main_window_actions.cpp:164
+#: main_window_actions.cpp:165
 msgid "Spiele"
 msgstr "Juegos"
 
@@ -3222,7 +3254,7 @@ msgstr "Idioma"
 msgid "Stage Config"
 msgstr "Stage Config"
 
-#: live_controls_page.cpp:130 live_panel_cells.cpp:254 parameter_file_editor.cpp:68
+#: live_controls_page.cpp:130 live_panel_cells.cpp:251 parameter_file_editor.cpp:68
 msgid "Standard"
 msgstr "Predeterminado"
 
@@ -3230,9 +3262,13 @@ msgstr "Predeterminado"
 msgid "Standardgerät des Systems"
 msgstr "Dispositivo predeterminado del sistema"
 
-#: cue_panel.cpp:92 cue_panel.cpp:236 main_window.cpp:318
+#: cue_panel.cpp:99 cue_panel.cpp:266 main_window.cpp:318
 msgid "Start"
 msgstr "Inicio"
+
+#: main_window_cue_window.cpp:131
+msgid "Start mit Cue %1"
+msgstr "Empezar con el cue %1"
 
 #: main.cpp:106
 msgid "Starte …"
@@ -3254,7 +3290,7 @@ msgstr "Controles"
 msgid "Steuerung belegen:"
 msgstr "Asignar controles:"
 
-#: cue_panel.cpp:236
+#: cue_panel.cpp:266
 msgid "Stopp"
 msgstr "Parar"
 
@@ -3318,7 +3354,7 @@ msgstr "Tap (botón TAP o función «Tap de tempo»)"
 msgid "Taste"
 msgstr "Tecla"
 
-#: cue_panel.cpp:46
+#: cue_panel.cpp:51
 msgid "Taste %1"
 msgstr "Tecla %1"
 
@@ -3418,7 +3454,7 @@ msgstr "U%1: %2–%3"
 msgid "Umbenennen …"
 msgstr "Renombrar …"
 
-#: live_panel_cells.cpp:263
+#: live_panel_cells.cpp:260
 msgid "Umschalten (bleibt an)"
 msgstr "Alternar (permanece)"
 
@@ -3510,7 +3546,7 @@ msgstr "La versión %1 está disponible (instalada: %2)."
 msgid "Volumen (3D, Standard)"
 msgstr "Volumen (3D, estándar)"
 
-#: cue_panel.cpp:112
+#: cue_panel.cpp:119
 msgid "Von Hand zum nächsten Cue überblenden: bei 100 % ist er aktuell, für den folgenden Cue zurück auf 0. GO während der Überblendung blendet mit der Fadezeit des Cues zu Ende."
 msgstr "Fundir a mano hacia el siguiente cue: al 100 % pasa a ser el actual; para el siguiente cue, volver a 0. GO durante el fundido lo termina con el tiempo de fundido del cue."
 
@@ -3577,6 +3613,10 @@ msgstr "Espera la siguiente tecla o pad del controlador MIDI y rellena el canal 
 #: key_learn_button.cpp:13
 msgid "Wartet auf die nächste Taste der Tastatur (Esc bricht ab)."
 msgstr "Espera la siguiente tecla del teclado (Esc cancela)."
+
+#: main_window_cue_window.cpp:137
+msgid "Wartet: Cue %1"
+msgstr "Esperando: cue %1"
 
 #: cue_dialog.cpp:62
 msgid "Wartezeit nach dem Ende der vorigen Überblendung"
@@ -3754,19 +3794,19 @@ msgstr "Filas:"
 msgid "Zeit"
 msgstr "Tiempo"
 
-#: live_panel_cells.cpp:374
+#: live_panel_cells.cpp:371
 msgid "Zeit zum Einblenden beim Drücken"
 msgstr "Tiempo de entrada con fundido al pulsar"
 
-#: live_panel_cells.cpp:205
+#: live_panel_cells.cpp:202
 msgid "Zeit zum Einblenden beim Drücken (s):"
 msgstr "Tiempo de entrada con fundido al pulsar (s):"
 
-#: live_panel_cells.cpp:376
+#: live_panel_cells.cpp:373
 msgid "Zeit zum Zurückblenden beim Loslassen"
 msgstr "Tiempo de vuelta con fundido al soltar"
 
-#: live_panel_cells.cpp:205
+#: live_panel_cells.cpp:202
 msgid "Zeit zum Zurückblenden beim Loslassen (s):"
 msgstr "Tiempo de retorno al soltar (s):"
 
@@ -3774,7 +3814,7 @@ msgstr "Tiempo de retorno al soltar (s):"
 msgid "Zeit-Auslöser: Wartezeit"
 msgstr "Disparador de tiempo: espera"
 
-#: cue_panel.cpp:45
+#: cue_panel.cpp:50
 msgid "Zeit: %1 nach dem vorigen"
 msgstr "Tiempo: %1 tras el anterior"
 
@@ -3834,31 +3874,31 @@ msgstr "Selecciona al menos dos fixtures para alinear"
 msgid "Zurück zum Editor (Esc)"
 msgstr "Volver al editor (Esc)"
 
-#: live_panel_cells.cpp:71
+#: live_panel_cells.cpp:68
 msgid "Zurück: %1 s"
 msgstr "Volver: %1 s"
 
-#: live_panel_cells.cpp:71
+#: live_panel_cells.cpp:68
 msgid "Zurück: Look-Zeit"
 msgstr "Volver: tiempo del look"
 
-#: live_panel_cells.cpp:204
+#: live_panel_cells.cpp:201
 msgid "Zurückblenden"
 msgstr "Retorno"
 
-#: live_panel_cells.cpp:305
+#: live_panel_cells.cpp:302
 msgid "Zurückblenden mit der Zeit des Looks (%1 s)"
 msgstr "Retorno con el tiempo del look (%1 s)"
 
-#: live_panel_cells.cpp:306
+#: live_panel_cells.cpp:303
 msgid "Zurückblenden mit eigener Zeit (%1 s) …"
 msgstr "Retorno con tiempo propio (%1 s) …"
 
-#: live_panel_cells.cpp:307
+#: live_panel_cells.cpp:304
 msgid "Zurückblenden mit eigener Zeit …"
 msgstr "Retorno con tiempo propio …"
 
-#: main_window_live.cpp:114
+#: main_window_live.cpp:118
 msgid "Zwischen Bearbeiten und Live-Betrieb wechseln (F9)"
 msgstr "Cambiar entre edición y funcionamiento live (F9)"
 
@@ -3926,7 +3966,7 @@ msgstr "arriba a la derecha"
 msgid "rechts (x max)"
 msgstr "derecha (x máx)"
 
-#: cue_dialog.cpp:71 cue_panel.cpp:49 dmx_monitor_panel.cpp:38
+#: cue_dialog.cpp:71 cue_panel.cpp:54 dmx_monitor_panel.cpp:38
 msgid "sACN"
 msgstr "sACN"
 
@@ -3986,7 +4026,7 @@ msgstr "Abre GitHub: crear una nueva incidencia"
 msgid "Über WhiteHoleFX"
 msgstr "Acerca de WhiteHoleFX"
 
-#: live_panel_cells.cpp:274
+#: live_panel_cells.cpp:271
 msgid "Über den laufenden Look legen (Overlay)"
 msgstr "Superponer al look en curso (superposición)"
 
@@ -3998,7 +4038,7 @@ msgstr "La recepción de sACN se une a los grupos multicast a través de esta ta
 msgid "Überblendet von Bild A zu Bild B (Position 0 bis 1). „Progressive“ lässt beide in der Mitte voll leuchten."
 msgstr "Fades from image A to image B (position 0 to 1). \"Progressive\" lets both shine fully in the middle."
 
-#: live_panel_cells.cpp:345
+#: live_panel_cells.cpp:342
 msgid "Überblendzeit %1 s. Rechtsklick: Look, Modus und Zeiten ändern"
 msgstr "Tiempo de fundido %1 s. Clic derecho: cambiar look, modo y tiempos"
 

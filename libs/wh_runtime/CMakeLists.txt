@@ -28,6 +28,7 @@ wh_add_library(wh_runtime
         src/cue_runner.cpp
         src/player_cues.cpp
         src/player_cue_fader.cpp
+        src/player_cue_preview.cpp
         src/auto_count.cpp
         src/player_edit.cpp
         src/player_edit_live.cpp

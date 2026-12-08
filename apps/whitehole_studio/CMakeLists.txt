@@ -76,10 +76,15 @@ add_executable(whitehole_studio
     group_dialog.cpp
     group_dialog.hpp
     cue_panel.cpp
+    cue_window.cpp
+    look_thumbnail.cpp
+    main_window_cue_window.cpp
     cue_panel_edit.cpp
     cue_table.cpp
     cue_table.hpp
     cue_panel.hpp
+    cue_window.hpp
+    look_thumbnail.hpp
     live_controls_page.cpp
     live_controls_page.hpp
     key_learn_button.cpp

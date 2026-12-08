@@ -12,6 +12,7 @@
 #include <string>
 
 #include "cue_panel.hpp"
+#include "cue_window.hpp"
 #include "live_panel.hpp"
 #include "look_panel.hpp"
 #include "main_window.hpp"
@@ -47,7 +48,11 @@ void MainWindow::startCues() {
     if (const Result<void> started = player_->cuesStart(); !started.ok()) {
         statusBar()->showMessage(fromStd(started.error().message), 8000);
     }
-    cueDock_->show();
+    if (cueWindowShown()) {
+        cueWindow_->raise();  // die Tabelle steckt im Fenster, das Dock bleibt zu
+    } else {
+        cueDock_->show();
+    }
     cuePanel_->rebuild();
 }
 
@@ -57,6 +62,9 @@ void MainWindow::applyCueKeys() {
     }
     if (cuePanel_ != nullptr) {
         cuePanel_->setKeyHints(appSettings_.cueGoKey, appSettings_.cueBackKey);
+    }
+    if (cueWindow_ != nullptr) {
+        cueWindow_->setKeys(appSettings_.cueGoKey, appSettings_.cueBackKey);
     }
 }
 

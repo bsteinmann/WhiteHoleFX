@@ -175,6 +175,7 @@ add_executable(wh_tests
     runtime/live_manual_fade_test.cpp
     runtime/midi_live_test.cpp
     runtime/cue_controls_test.cpp
+    runtime/cue_preview_test.cpp
     runtime/player_live_test.cpp
     runtime/player_edit_test.cpp
     runtime/player_groups_test.cpp

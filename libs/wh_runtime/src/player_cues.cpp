@@ -64,6 +64,7 @@ Result<void> Player::setCues(std::vector<project::Cue> cues, const std::vector<i
         cueRunner_.stop();
     }
     project_->cues = std::move(cues);
+    cuePreviewFor_ = -1;  // Reihenfolge oder Look des nächsten Cues können sich geändert haben: neu vorladen
     modified_ = true;
     return {};
 }
@@ -118,13 +119,17 @@ Result<void> Player::cuesStart() {
             cueBeats_ = snapshot->frame.beat.count;
         }
     }
+    cuePreviewFor_ = -1;
     cueRunner_.load(project_->cues);
     cueRunner_.start(liveNow());
     cueFaderLatched_ = cueFaderPosition_ > 0.0;  // ein schon hochgeschobener Fader springt nicht sofort in Cue 2
     return {};
 }
 
-void Player::cuesStop() { cueRunner_.stop(); }
+void Player::cuesStop() {
+    cueRunner_.stop();
+    cuePreviewFor_ = -1;
+}
 
 Result<void> Player::cueFire(int index) {
     if (!cueRunner_.running()) {
@@ -158,8 +163,15 @@ Result<void> Player::executeCue(int index) {
     if (cueFaderPosition_ > 0.0) {
         cueFaderLatched_ = true;  // ein hochgeschobener Fader blendet erst nach dem Weg zurück auf 0 wieder
     }
-    if (const Result<void> armed = armCue(index); !armed.ok()) {
-        return armed;
+    // Hat die Vorschau den Look schon ins verdeckte Deck geladen, löst GO ohne neues Laden aus.
+    const int look = cue.look.empty() ? -1 : findLook(project_->looks, cue.look);
+    const LiveStatus status = live_->status();
+    const bool preloaded = cuePreview_ && cuePreviewFor_ == index && look >= 0 && !status.fading && status.armed == look;
+    cuePreviewFor_ = -1;
+    if (!preloaded) {
+        if (const Result<void> armed = armCue(index); !armed.ok()) {
+            return armed;
+        }
     }
     const Result<void> go = live_->go(cue.fade);
     if (go.ok()) {
@@ -209,6 +221,7 @@ void Player::advanceCues() {
             cueError_ = executed.error();
         }
     }
+    previewNextCue();
 }
 
 }  // namespace whitehole::runtime

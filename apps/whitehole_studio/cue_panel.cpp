@@ -8,6 +8,7 @@
 #include <QHBoxLayout>
 #include <QKeySequence>
 #include <QHeaderView>
+#include <QIcon>
 #include <QLabel>
 #include <QMenu>
 #include <QPushButton>
@@ -26,6 +27,7 @@
 #include <utility>
 
 #include "cue_dialog.hpp"
+#include "look_thumbnail.hpp"
 
 namespace whitehole::studio {
 
@@ -34,6 +36,9 @@ namespace {
 constexpr int kColumns = 7;
 constexpr int kTriggerColumn = 3;
 constexpr int kFaderSteps = 1000;
+// Mini-Vorschau des Looks in der Look-Spalte (Schritt 6): dasselbe Standbild wie auf dem Look-Knopf im Live-Fenster
+constexpr QSize kThumbnailSize{64, 36};
+constexpr int kRowHeight = 42;
 
 QString fromStd(const std::string& text) { return QString::fromUtf8(text.data(), static_cast<qsizetype>(text.size())); }
 
@@ -76,6 +81,8 @@ CuePanel::CuePanel(runtime::Player& player, QWidget* parent) : QWidget{parent}, 
         table_});
     table_->setContextMenuPolicy(Qt::CustomContextMenu);
     table_->verticalHeader()->hide();
+    table_->verticalHeader()->setDefaultSectionSize(kRowHeight);  // Platz für das Mini-Bild
+    table_->setIconSize(kThumbnailSize);
     table_->horizontalHeader()->setStretchLastSection(true);
     column->addWidget(table_, 1);
 
@@ -203,6 +210,9 @@ void CuePanel::rebuild() {
             if (c == 0 || c == kTriggerColumn) {
                 item->setFlags(item->flags() & ~Qt::ItemIsEditable);  // Nummer = Ziehgriff, Auslöser = Dialog
             }
+            if (c == CueCellDelegate::kLookColumn) {
+                item->setIcon(thumbnailOf(static_cast<int>(i)));
+            }
             if (c == CueCellDelegate::kDelayColumn) {
                 item->setData(Qt::UserRole, cue.delay);
             } else if (c == CueCellDelegate::kFadeColumn) {
@@ -216,6 +226,26 @@ void CuePanel::rebuild() {
     shortcutsActive_ = !player_.cuesRunning();     // Tasten-Cues können sich geändert haben: Kürzel neu anlegen
     updateButtons();
     refresh();
+}
+
+QIcon CuePanel::thumbnailOf(int row) const {
+    const project::LookThumbnail* thumbnail = player_.cueThumbnail(row);  // Schwarz und unbekannte Looks haben keins
+    return thumbnail != nullptr ? lookThumbnailIcon(*thumbnail) : QIcon{};
+}
+
+void CuePanel::refreshThumbnails() {
+    // Ein Look wurde gespeichert, überschrieben oder gelöscht: die Bilder in der Liste nachziehen, ohne sie neu aufzubauen
+    const QSignalBlocker block{table_};  // ein neues Bild ist keine Bearbeitung der Zelle (itemChanged würde sie zurückschreiben)
+    for (int r = 0; r < table_->rowCount(); ++r) {
+        if (QTableWidgetItem* item = table_->item(r, CueCellDelegate::kLookColumn)) {
+            item->setIcon(thumbnailOf(r));
+        }
+    }
+}
+
+bool CuePanel::hasThumbnail(int row) const {
+    const QTableWidgetItem* item = table_->item(row, CueCellDelegate::kLookColumn);
+    return item != nullptr && !item->icon().isNull();
 }
 
 void CuePanel::updateButtons() {
