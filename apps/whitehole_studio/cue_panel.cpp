@@ -7,10 +7,12 @@
 #include <QColor>
 #include <QHBoxLayout>
 #include <QHeaderView>
+#include <QLabel>
 #include <QMenu>
 #include <QPushButton>
 #include <QSignalBlocker>
 #include <QShortcut>
+#include <QSlider>
 #include <QtAlgorithms>
 #include <QTableWidget>
 #include <QTimer>
@@ -18,6 +20,7 @@
 #include <QVBoxLayout>
 
 #include <algorithm>
+#include <cmath>
 #include <string>
 #include <utility>
 
@@ -29,6 +32,7 @@ namespace {
 
 constexpr int kColumns = 7;
 constexpr int kTriggerColumn = 3;
+constexpr int kFaderSteps = 1000;
 
 QString fromStd(const std::string& text) { return QString::fromUtf8(text.data(), static_cast<qsizetype>(text.size())); }
 
@@ -98,6 +102,23 @@ CuePanel::CuePanel(runtime::Player& player, QWidget* parent) : QWidget{parent}, 
     row->addWidget(backButton_);
     row->addWidget(goButton_);
     column->addLayout(row);
+
+    // Pult-Fader: von 0 auf 100 % blendet er von Hand zum nächsten Cue; danach erst zurück auf 0 (Player::cueFader).
+    auto* faderRow = new QHBoxLayout;
+    faderLabel_ = new QLabel{tr("Fader"), this};
+    fader_ = new QSlider{Qt::Horizontal, this};
+    fader_->setRange(0, kFaderSteps);
+    fader_->setToolTip(tr("Von Hand zum nächsten Cue überblenden: bei 100 % ist er aktuell, für den folgenden Cue zurück auf 0. "
+                          "GO während der Überblendung blendet mit der Fadezeit des Cues zu Ende."));
+    faderRow->addWidget(faderLabel_);
+    faderRow->addWidget(fader_, 1);
+    column->addLayout(faderRow);
+    connect(fader_, &QSlider::valueChanged, this, [this](int value) {
+        if (const Result<void> r = player_.cueFader(static_cast<double>(value) / kFaderSteps); !r.ok()) {
+            Q_EMIT failed(fromStd(r.error().message));
+        }
+        refresh();
+    });
 
     connect(addButton_, &QPushButton::clicked, this, [this]() { addCue(); });
     connect(removeButton_, &QPushButton::clicked, this, [this]() { removeSelected(); });
@@ -190,7 +211,7 @@ void CuePanel::rebuild() {
         }
     }
     table_->resizeColumnsToContents();
-    lastCurrent_ = lastNext_ = lastPending_ = -2;  // Farben beim nächsten refresh() neu setzen
+    lastCurrent_ = lastNext_ = lastPending_ = lastManual_ = -2;  // Farben beim nächsten refresh() neu setzen
     shortcutsActive_ = !player_.cuesRunning();     // Tasten-Cues können sich geändert haben: Kürzel neu anlegen
     updateButtons();
     refresh();
@@ -214,22 +235,36 @@ void CuePanel::updateButtons() {
     startButton_->setText(running ? tr("Stopp") : tr("Start"));
 }
 
+void CuePanel::setFaderPosition(double position) {
+    fader_->setValue(static_cast<int>(std::lround(std::clamp(position, 0.0, 1.0) * kFaderSteps)));
+}
+
 void CuePanel::refresh() {
     syncShortcuts();
+    if (const bool latched = player_.cueFaderLatched(); latched != faderLatchedShown_) {
+        faderLatchedShown_ = latched;
+        faderLabel_->setText(latched ? tr("Fader ↓ 0") : tr("Fader"));  // erst zurück auf 0, dann blendet er wieder
+    }
     const runtime::CueRunnerStatus s = player_.cueStatus();
-    if (s.current == lastCurrent_ && s.next == lastNext_ && s.pending == lastPending_ &&
+    if (s.current == lastCurrent_ && s.next == lastNext_ && s.pending == lastPending_ && s.manual == lastManual_ &&
         s.running == (startButton_->isChecked())) {
         return;
     }
     lastCurrent_ = s.current;
     lastNext_ = s.next;
     lastPending_ = s.pending;
+    lastManual_ = s.manual;
     const QBrush none{Qt::NoBrush};
     const QBrush running{QColor{46, 160, 67, 110}};
     const QBrush next{QColor{230, 140, 30, 110}};
     const QBrush waiting{QColor{220, 200, 40, 130}};
     for (int r = 0; r < table_->rowCount(); ++r) {
-        const QBrush& brush = !s.running ? none : r == s.pending ? waiting : r == s.current ? running : r == s.next ? next : none;
+        // Wird von Hand geblendet, ist das Ziel des Faders "wartend" (gelb) wie ein Cue im Delay.
+        const QBrush& brush = !s.running                       ? none
+                              : r == s.pending || r == s.manual ? waiting
+                              : r == s.current                  ? running
+                              : r == s.next                     ? next
+                                                                : none;
         for (int c = 0; c < kColumns; ++c) {
             if (QTableWidgetItem* item = table_->item(r, c)) {
                 item->setBackground(brush);

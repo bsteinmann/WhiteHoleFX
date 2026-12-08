@@ -38,6 +38,7 @@ void CueRunner::stop() {
     current_ = -1;
     pending_ = -1;
     nextOverride_ = -1;
+    manual_ = -1;
     dmxFor_ = -1;
     dmxHigh_ = false;
     fadeStart_ = 0.0;
@@ -56,6 +57,7 @@ void CueRunner::trigger(int index, double now) {
     const project::Cue& cue = cues_[static_cast<std::size_t>(index)];
     current_ = index;
     nextOverride_ = -1;  // ein Auslösen verbraucht die Vormerkung
+    manual_ = -1;        // ein anderer Auslöser beendet die Überblendung von Hand
     pending_ = index;
     pendingDue_ = now + cue.delay;
     fadeStart_ = pendingDue_;
@@ -102,6 +104,7 @@ void CueRunner::replace(std::vector<project::Cue> cues, const std::vector<int>& 
         current_ = current;
         pending_ = newIndexOf(pending_);  // ein entfernter wartender Cue fällt weg
         nextOverride_ = newIndexOf(nextOverride_);
+        manual_ = newIndexOf(manual_);  // ein gelöschtes Ziel beendet die Überblendung von Hand
         dmxFor_ = -1;
     }
     cues_ = std::move(cues);
@@ -114,6 +117,49 @@ bool CueRunner::setNext(int index) {
     nextOverride_ = index;
     dmxFor_ = -1;  // der neue nächste Cue merkt sich den Zustand seines Kanals neu
     return true;
+}
+
+std::optional<int> CueRunner::beginManual() {
+    if (!running_ || pending_ >= 0) {
+        return std::nullopt;
+    }
+    if (manual_ >= 0) {
+        return manual_;
+    }
+    const int next = nextIndex();
+    if (next < 0) {
+        return std::nullopt;
+    }
+    manual_ = next;
+    return next;
+}
+
+void CueRunner::cancelManual() { manual_ = -1; }
+
+void CueRunner::becomeCurrent(int index, double fadeStart, double fadeEnd) {
+    current_ = index;
+    manual_ = -1;
+    pending_ = -1;
+    if (nextOverride_ == index) {
+        nextOverride_ = -1;  // die Vormerkung galt dem gerade eingeblendeten Cue
+    }
+    fadeStart_ = fadeStart;
+    fadeEnd_ = fadeEnd;
+    dmxFor_ = -1;
+}
+
+void CueRunner::completeManual(double now) {
+    if (running_ && manual_ >= 0) {
+        becomeCurrent(manual_, now, now);
+    }
+}
+
+void CueRunner::takeOverManual(double now, double fadeSeconds, double progress) {
+    if (running_ && manual_ >= 0) {
+        const double fade = std::max(0.0, fadeSeconds);
+        const double done = std::clamp(progress, 0.0, 1.0);
+        becomeCurrent(manual_, now - done * fade, now + (1.0 - done) * fade);  // status() zeigt den Fortschritt weiter
+    }
 }
 
 bool CueRunner::goBack(double now) {
@@ -137,8 +183,9 @@ std::optional<int> CueRunner::update(double now, const CueEvents& events) {
             }
         }
     }
-    // 2. Der nächste Cue wartet auf seinen Auslöser (GO löst immer aus).
-    if (const int next = nextIndex(); next >= 0) {
+    // 2. Der nächste Cue wartet auf seinen Auslöser (GO löst immer aus). Während von Hand geblendet wird, entscheidet
+    //    der Fader (GO übergibt dann im Player an die Uhr, siehe takeOverManual).
+    if (const int next = nextIndex(); next >= 0 && manual_ < 0) {
         const project::Cue& cue = cues_[static_cast<std::size_t>(next)];
         bool fires = events.go;
         switch (cue.trigger) {
@@ -181,6 +228,7 @@ CueRunnerStatus CueRunner::status(double now) const {
     s.current = current_;
     s.next = nextIndex();
     s.pending = pending_;
+    s.manual = manual_;
     s.pendingSeconds = pending_ >= 0 ? std::max(0.0, pendingDue_ - now) : 0.0;
     if (pending_ < 0 && now < fadeEnd_ && fadeEnd_ > fadeStart_) {
         s.fading = true;

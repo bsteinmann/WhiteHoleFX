@@ -41,6 +41,7 @@ struct CueRunnerStatus {
     double pendingSeconds{0.0};  // Rest des Delays
     bool fading{false};          // die Überblendung des aktuellen Cues läuft
     double fadeProgress{1.0};    // 0..1
+    int manual{-1};              // Cue, zu dem der Fader gerade von Hand blendet; -1 = keiner
 };
 
 class CueRunner {
@@ -74,6 +75,22 @@ public:
     /// Beim ersten Cue oder angehalten: false.
     bool goBack(double now);
 
+    /// Manuelles Überblenden (Pult-Fader, Cuelist-Schritt 3). Der Runner merkt sich nur, zu welchem Cue von Hand geblendet
+    /// wird; das Mischen selbst machen die Live-Decks. Solange von Hand geblendet wird, lösen Zeit, Beat und DMX den
+    /// nächsten Cue nicht aus (GO übergibt an die Uhr, siehe takeOverManual).
+    ///
+    /// Beginnt eine manuelle Überblendung zum nächsten Cue und liefert ihn (der Player lädt seinen Look vor). Läuft schon
+    /// eine, kommt derselbe Cue zurück. Nichts, wenn angehalten, am Ende der Liste oder während ein Cue im Delay wartet.
+    [[nodiscard]] std::optional<int> beginManual();
+    /// Fader zurück auf 0: Die manuelle Überblendung entfällt, der aktuelle Cue bleibt.
+    void cancelManual();
+    /// Fader auf 100 %: Der von Hand eingeblendete Cue wird aktuell (ohne Delay, die Zeit-Auslöser zählen ab `now`).
+    void completeManual(double now);
+    /// GO während der manuellen Überblendung: Die Uhr blendet von `progress` (0..1) mit der Fadezeit `fadeSeconds` des Cues
+    /// zu Ende (Rest: (1 - progress) · fadeSeconds); der Cue gilt als ausgelöst.
+    void takeOverManual(double now, double fadeSeconds, double progress);
+    [[nodiscard]] int manualIndex() const noexcept { return manual_; }
+
     /// Zeit und Ereignisse einarbeiten. Liefert den Cue, dessen Überblendung jetzt beginnen soll.
     [[nodiscard]] std::optional<int> update(double now, const CueEvents& events);
 
@@ -82,12 +99,14 @@ public:
 private:
     [[nodiscard]] int nextIndex() const noexcept;
     void trigger(int index, double now);
+    void becomeCurrent(int index, double fadeStart, double fadeEnd);
 
     std::vector<project::Cue> cues_;
     bool running_{false};
     int current_{-1};
     int pending_{-1};
-    int nextOverride_{-1};  // per setNext vorgemerkter Cue; -1 = der Nachfolger des aktuellen
+    int nextOverride_{-1};
+    int manual_{-1};  // Ziel der manuellen Überblendung; -1 = keine  // per setNext vorgemerkter Cue; -1 = der Nachfolger des aktuellen
     double pendingDue_{0.0};
     double fadeStart_{0.0};
     double fadeEnd_{0.0};  // Ende der Überblendung des aktuellen Cues (Bezug für Time-Auslöser)

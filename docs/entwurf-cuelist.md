@@ -32,8 +32,9 @@ liegt (Muster wie `entwurf-midi.md` und `entwurf-live-fenster.md`).
    `origin[i]` ist der alte Index des neuen Cues i (`-1` = neu). **Erledigt.**
 2. **Als Nächsten setzen und GO −** (Punkt 5). `CueRunner::setNext`, `goBack`, `Player::cueSetNext`, `cueBack`; Knöpfe und
    Rechtsklick im Panel. **Erledigt.**
-3. **Manueller Fade-Regler:** Zustand „von Hand“ im `CueRunner` (Position 0..1), Player blendet das Deck-Mischverhältnis
-   entsprechend; Tests auf Runner-Ebene.
+3. **Manueller Fade-Regler:** `CueRunner::beginManual/cancelManual/completeManual/takeOverManual` merken das Ziel,
+   `Player::cueFader` (eigene Datei `player_cue_fader.cpp`) setzt das Mischverhältnis über `LiveDecks::setManualProgress`.
+   Regler „Fader“ im Cue-Panel. **Erledigt.**
 4. **Lernbare Bedienelemente** (Punkt 2): GO+, GO−, Regler als Live-Funktionen mit MIDI/DMX/Taste, nach dem Muster der
    bestehenden Belegung (`docs/midi.md`).
 5. **Cuelist-Fenster** (Punkt 1): `CueWindow` mit Ausgabe, Vorschau des nächsten Cues und der Liste.
@@ -47,3 +48,17 @@ liegt (Muster wie `entwurf-midi.md` und `entwurf-live-fenster.md`).
   weiter; den Look und die Fadezeit liest der Player erst beim Beginn der Überblendung aus der Liste.
 - Die Tastenkürzel der Key-Cues werden nach jeder Änderung neu angelegt.
 - Rückgängig im Editor lässt die Cues unberührt (sie gehören nicht zum Verlauf).
+
+## 5. Verhalten des Faders (Schritt 3)
+
+- Über 0 lädt der Fader den **nächsten** Cue vor (auch einen vorgemerkten) und blendet von Hand zu ihm, **ohne Delay**. Der
+  Runner zeigt ihn als `manual` (in der Liste gelb wie ein wartender Cue).
+- Bei 100 % wird er aktuell; die Zeit-Auslöser zählen ab da. Danach blendet der Fader erst wieder, wenn er zurück auf 0 war
+  (Anzeige „Fader ↓ 0“).
+- Zurück auf 0 vor dem Ende: der aktuelle Cue bleibt, das Ziel ist nur noch vorgeladen.
+- **GO** während der Überblendung von Hand übergibt an die Uhr: Rest = (1 − Stellung) · Fadezeit des Cues, kein Delay.
+- Zeit-, Beat- und DMX-Auslöser des nächsten Cues warten, solange von Hand geblendet wird. Ein anderer Auslöser (Taste,
+  GO −, DMX-Sprung) beendet die Überblendung von Hand, ohne erst zum Ziel zu springen.
+- Läuft ein Zeit-Fade oder ein Delay, wirkt der Fader nicht (und muss danach erst zurück auf 0), damit nichts springt.
+  Steht er beim Start der Cuelist oder nach einem anderen Auslöser hoch, gilt dasselbe.
+- Wird das Ziel gelöscht, endet die Überblendung von Hand; ein verschobenes Ziel bleibt Ziel.

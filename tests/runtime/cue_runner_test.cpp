@@ -278,3 +278,63 @@ TEST_CASE("Cuelist: Go- löst den Cue davor mit dessen eigener Fadezeit aus", "[
     CHECK(s.current == 0);
     CHECK(s.next == 1);  // ein weiteres GO geht wieder vorwärts
 }
+
+TEST_CASE("Cuelist: Fader von Hand bis zum Ende macht den nächsten Cue aktuell", "[cue_runner][fader]") {
+    CueRunner runner = started({named("A"), named("B", CueTrigger::Time), named("C")});
+    REQUIRE(runner.beginManual() == 1);
+    CHECK(runner.beginManual() == 1);         // derselbe Cue, solange die Überblendung läuft
+    CHECK(runner.status(0.0).manual == 1);
+    CHECK_FALSE(runner.update(50.0, none()).has_value());  // der Zeit-Auslöser von B wartet, solange von Hand geblendet wird
+    runner.completeManual(60.0);
+    const auto s = runner.status(60.0);
+    CHECK(s.current == 1);
+    CHECK(s.next == 2);
+    CHECK(s.manual == -1);
+    CHECK(s.pending == -1);
+}
+
+TEST_CASE("Cuelist: Fader zurück auf 0 lässt den aktuellen Cue stehen", "[cue_runner][fader]") {
+    CueRunner runner = started({named("A"), named("B")});
+    REQUIRE(runner.beginManual() == 1);
+    runner.cancelManual();
+    CHECK(runner.status(1.0).current == 0);
+    CHECK(runner.status(1.0).next == 1);
+    CHECK(runner.status(1.0).manual == -1);
+}
+
+TEST_CASE("Cuelist: Fader nicht am Ende der Liste und nicht während eines Delays", "[cue_runner][fader]") {
+    CueRunner runner = started({named("A"), named("B", CueTrigger::Go, 2.0)});
+    CHECK_FALSE(runner.update(0.5, go()).has_value());  // B wartet im Delay
+    CHECK_FALSE(runner.beginManual().has_value());
+    REQUIRE(runner.update(3.0, none()) == 1);
+    CHECK_FALSE(runner.beginManual().has_value());  // B ist der letzte
+    CueRunner stopped;
+    stopped.load({named("A"), named("B")});
+    CHECK_FALSE(stopped.beginManual().has_value());
+}
+
+TEST_CASE("Cuelist: GO übergibt die Überblendung von Hand an die Uhr", "[cue_runner][fader]") {
+    CueRunner runner = started({named("A"), named("B", CueTrigger::Go, 5.0, 4.0), named("C")});
+    REQUIRE(runner.beginManual() == 1);
+    runner.takeOverManual(10.0, 4.0, 0.25);  // ein Viertel war von Hand geschafft: Rest 3 s, kein Delay
+    auto s = runner.status(11.0);
+    CHECK(s.current == 1);
+    CHECK(s.pending == -1);
+    CHECK(s.fading);
+    CHECK(s.fadeProgress == 0.5);
+    CHECK(s.manual == -1);
+    CHECK_FALSE(runner.status(13.0).fading);
+}
+
+TEST_CASE("Cuelist: andere Auslöser und Löschen beenden die Überblendung von Hand", "[cue_runner][fader]") {
+    CueRunner runner = started({named("A"), named("B"), named("C")});
+    REQUIRE(runner.beginManual() == 1);
+    REQUIRE(runner.fire(2, 1.0));
+    CHECK(runner.status(1.0).manual == -1);
+    CueRunner edited = started({named("A"), named("B"), named("C")});
+    REQUIRE(edited.beginManual() == 1);
+    edited.replace({named("B0"), named("A"), named("B"), named("C")}, {-1, 0, 1, 2});
+    CHECK(edited.status(0.0).manual == 2);  // folgt seinem Cue
+    edited.replace({named("A"), named("C")}, {1, 3});
+    CHECK(edited.status(0.0).manual == -1);  // Ziel gelöscht
+}

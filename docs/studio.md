@@ -567,6 +567,11 @@ Nachfolger als nächster nach. Eine Änderung gilt **ab dem nächsten Auslösen*
 setzen“), dann GO. Der laufende Cue bleibt dabei ungestört, die Vormerkung gilt bis zum nächsten Auslösen. *GO −* löst den Cue
 vor dem aktuellen aus, mit dessen eigenem Delay und eigener Fadezeit. Ein Doppelklick löst nichts mehr aus.
 
+**Fader:** Der Regler unter der Liste blendet wie am Pult **von Hand** zum nächsten Cue (ohne dessen Delay). Bei 100 % ist der
+Cue aktuell; für den folgenden Cue muss der Fader erst zurück auf 0 („Fader ↓ 0“). Zurück auf 0 vor dem Ende lässt den
+aktuellen Cue stehen. *GO* während der Überblendung blendet mit dem Rest der Fadezeit des Cues zu Ende. Während eine
+Überblendung mit der Uhr oder ein Delay läuft, wirkt der Fader nicht.
+
 Das Beispiel `examples/einstieg/cuelist.whfx` zeigt GO, Zeit, Taste F5, Delay/Fade und Schwarz am Ende.
 
 ## Master, Blackout, LED-Info, Zuletzt geöffnet
