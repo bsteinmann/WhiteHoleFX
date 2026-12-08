@@ -6,6 +6,7 @@
 #include <QBrush>
 #include <QColor>
 #include <QHBoxLayout>
+#include <QKeySequence>
 #include <QHeaderView>
 #include <QLabel>
 #include <QMenu>
@@ -92,7 +93,7 @@ CuePanel::CuePanel(runtime::Player& player, QWidget* parent) : QWidget{parent}, 
     startButton_->setCheckable(true);
     startButton_->setToolTip(tr("Cuelist starten: wechselt in den Live-Modus und zeigt Cue 1"));
     goButton_ = new QPushButton{tr("GO"), this};
-    goButton_->setToolTip(tr("Nächsten Cue auslösen (Leertaste)"));
+    goButton_->setToolTip(tr("Nächsten Cue auslösen"));
     for (QPushButton* b : {addButton_, removeButton_, editButton_, upButton_, downButton_}) {
         row->addWidget(b);
     }
@@ -239,8 +240,23 @@ void CuePanel::setFaderPosition(double position) {
     fader_->setValue(static_cast<int>(std::lround(std::clamp(position, 0.0, 1.0) * kFaderSteps)));
 }
 
+double CuePanel::faderValue() const { return static_cast<double>(fader_->value()) / kFaderSteps; }
+
+void CuePanel::setKeyHints(const QString& goKey, const QString& backKey) {
+    const QString go = QKeySequence{goKey, QKeySequence::PortableText}.toString(QKeySequence::NativeText);
+    const QString back = QKeySequence{backKey, QKeySequence::PortableText}.toString(QKeySequence::NativeText);
+    goButton_->setToolTip(go.isEmpty() ? tr("Nächsten Cue auslösen") : tr("Nächsten Cue auslösen (%1)").arg(go));
+    backButton_->setToolTip(back.isEmpty() ? tr("Einen Cue zurück") : tr("Einen Cue zurück (%1)").arg(back));
+}
+
 void CuePanel::refresh() {
     syncShortcuts();
+    // Ein Regler am MIDI-Controller oder DMX-Kanal stellt den Fader im Player; der Schieber folgt ihm (ohne ihn zurückzumelden).
+    if (const int wanted = static_cast<int>(std::lround(player_.cueFaderPosition() * kFaderSteps));
+        wanted != fader_->value() && !fader_->isSliderDown()) {
+        const QSignalBlocker block{fader_};
+        fader_->setValue(wanted);
+    }
     if (const bool latched = player_.cueFaderLatched(); latched != faderLatchedShown_) {
         faderLatchedShown_ = latched;
         faderLabel_->setText(latched ? tr("Fader ↓ 0") : tr("Fader"));  // erst zurück auf 0, dann blendet er wieder

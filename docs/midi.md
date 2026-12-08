@@ -80,12 +80,21 @@ Live-Steuerung (siehe `docs/studio.md`). Code: `MidiLiveController::handle`/`upd
 
 ## Steuerung frei belegen (MIDI und DMX)
 
-GO, Live beenden, Master, Überblendzeit, manuelle Überblendung und Tempo-Tap ([Tempo-Uhr](tempo.md)) lassen sich per **Lernen** auf beliebige Tasten, Regler oder
+GO, GO − (ein Cue zurück), Live beenden, Master, Überblendzeit, manuelle Überblendung und Tempo-Tap ([Tempo-Uhr](tempo.md)) lassen sich per **Lernen** auf beliebige Tasten, Regler oder
 DMX-Kanäle legen - im Reiter Einstellungen → **Steuerung** und in der Zeile „Steuerung belegen“ des Live-Fensters (erscheint mit der
 Schaltfläche **Einstellungen** oben rechts); beide schreiben dieselbe Belegung (`runtime::LiveBindings`, Programmeinstellung `midi/liveBindings`). Ohne eigene MIDI-Belegung gilt das Profil;
 „Profil“ setzt zurück. DMX: Tasten lösen bei steigender Flanke über 127 aus, Fader wirken bei jeder Änderung; der erste gelesene
 Wert löst nichts aus. Master über DMX ist die vorhandene Einstellung der Seite DMX-Eingang. Solange ein Lernen-Knopf wartet, wirkt
 der Controller im Live-Modus nicht (die zu lernende Taste löst nicht ihre alte Funktion aus).
+
+**Cuelist bedienen.** Dieselben Belegungen steuern die laufende Cuelist (siehe `docs/studio.md`, Abschnitt Cuelist):
+- **GO** löst den nächsten Cue aus, **GO −** (`LiveFunction::Back`, Taste ohne Profil-Belegung, nur eigene) geht einen Cue zurück, mit
+  der Fadezeit des Ziel-Cues; ohne laufende Cuelist tut GO − nichts. Die GO−-Taste leuchtet, solange es einen Cue davor gibt.
+- **Manuelle Überblendung** ist bei laufender Cuelist der **Cue-Fader** (`Player::cueFader`: Pult-Fader von 0 auf 100 % zum nächsten
+  Cue, danach erst zurück auf 0); ohne Cuelist blendet derselbe Regler wie bisher die Looks von Hand. Die Stellung wird auch vor dem
+  Start der Cuelist gemerkt: Steht der Regler beim Start schon oben, muss er erst zurück auf 0. Werte bis 3 gelten als „unten“.
+- Auf der **Computertastatur** gibt es für GO (Standard Leertaste) und GO − (Standard keine) je eine einstellbare Taste
+  (Einstellungen → Steuerung → Tastatur, `cues/goKey`, `cues/backKey`).
 
 ## Bauen
 

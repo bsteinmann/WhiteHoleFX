@@ -3,6 +3,8 @@
 // Warum es das gibt: Die Logik (Pads -> Looks, LEDs, Fader) steckt testbar in runtime::MidiLiveController. Hier wird
 // sie mit dem Studio verbunden: Profil aus den Einstellungen, "Mit GO" und eigene Überblendzeit aus dem Live-Fenster,
 // Master-Regler nachziehen, "Live beenden" wie der Knopf im Live-Fenster. Aktiv nur, solange das Live-Fenster offen ist.
+#include <QApplication>
+#include <QKeyEvent>
 #include <QLabel>
 #include <QSignalBlocker>
 #include <QSlider>
@@ -12,6 +14,7 @@
 #include <string>
 #include <vector>
 
+#include "key_learn_button.hpp"
 #include "live_panel.hpp"
 #include "main_window.hpp"
 #include "live_controls_page.hpp"
@@ -123,6 +126,8 @@ QString MainWindow::exerciseMidiLive() {
         SettingsDialog dialog{appSettings_, *library_->registry, this};
         LiveControlsPage* page = dialog.liveControlsPage();
         page->learnMidi(runtime::LiveFunction::Go, runtime::MidiBinding{2, 40});
+        page->learnMidi(runtime::LiveFunction::Back, runtime::MidiBinding{0, 85});
+        page->learnDmx(runtime::LiveFunction::Back, input::DmxAddress{input::DmxProtocol::ArtNet, 1, 6});
         page->learnDmx(runtime::LiveFunction::Crossfade, input::DmxAddress{input::DmxProtocol::ArtNet, 3, 9});
         page->learnDmx(runtime::LiveFunction::Master, input::DmxAddress{input::DmxProtocol::Sacn, 4, 7});
         const AppSettings learned = dialog.settings();
@@ -131,11 +136,47 @@ QString MainWindow::exerciseMidiLive() {
             learned.masterDmxProtocol != 1 || learned.masterDmxUniverse != 4 || learned.masterDmxChannel != 7) {
             return QStringLiteral("Steuerung: gelernte Belegung kommt nicht in den Einstellungen an");
         }
+        if (!learned.liveBindings.contains(QStringLiteral("back midi 0 85")) ||
+            !learned.liveBindings.contains(QStringLiteral("back dmx artnet 1 6"))) {
+            return QStringLiteral("Steuerung: GO − lässt sich nicht lernen");
+        }
         page->resetMidi(runtime::LiveFunction::Go);
         page->clearDmx(runtime::LiveFunction::Master);
         if (dialog.settings().liveBindings.contains(QStringLiteral("go midi 2 40")) || dialog.settings().masterDmx ||
             !page->midiText(runtime::LiveFunction::Go).contains(QStringLiteral("82"))) {
             return QStringLiteral("Steuerung: Zurücksetzen auf Profil bzw. Aus wirkt nicht");
+        }
+    }
+    // 3b. Tasten des Rechners für GO und GO −: Der Knopf wartet auf die nächste Taste; Umschalter allein zählen nicht, Esc bricht ab.
+    {
+        SettingsDialog dialog{appSettings_, *library_->registry, this};
+        LiveControlsPage* page = dialog.liveControlsPage();
+        KeyLearnButton* learn = page->keyLearnButton(runtime::LiveFunction::Back);
+        if (learn == nullptr || page->keyLearnButton(runtime::LiveFunction::Stop) != nullptr) {
+            return QStringLiteral("Steuerung: der Lernen-Knopf für die Taste GO − fehlt oder gehört der falschen Funktion");
+        }
+        const auto press = [learn](Qt::Key key, Qt::KeyboardModifiers modifiers) {
+            QKeyEvent event{QEvent::KeyPress, key, modifiers};
+            QApplication::sendEvent(learn, &event);
+        };
+        learn->setWaiting(true);
+        press(Qt::Key_Shift, Qt::ShiftModifier);
+        if (!learn->waiting()) {
+            return QStringLiteral("Steuerung: ein Umschalter allein beendet das Lernen einer Taste");
+        }
+        press(Qt::Key_F7, Qt::NoModifier);
+        if (learn->waiting() || page->cueKey(runtime::LiveFunction::Back) != QStringLiteral("F7") ||
+            dialog.settings().cueBackKey != QStringLiteral("F7")) {
+            return QStringLiteral("Steuerung: die gelernte Taste kommt nicht in den Einstellungen an");
+        }
+        learn->setWaiting(true);
+        press(Qt::Key_Escape, Qt::NoModifier);
+        if (learn->waiting() || page->cueKey(runtime::LiveFunction::Back) != QStringLiteral("F7")) {
+            return QStringLiteral("Steuerung: Esc bricht das Lernen einer Taste nicht ab");
+        }
+        page->setCueKey(runtime::LiveFunction::Go, QString{});
+        if (!dialog.settings().cueGoKey.isEmpty() || !page->cueKey(runtime::LiveFunction::Go).isEmpty()) {
+            return QStringLiteral("Steuerung: die Taste für GO lässt sich nicht ausschalten");
         }
     }
     // 4. Lernen im Live-Fenster schreibt dieselbe Belegung und erreicht den Controller.

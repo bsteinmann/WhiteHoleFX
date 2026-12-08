@@ -7,7 +7,7 @@
 //
 // Schlüssel in QSettings (Organisation und Anwendung "WhiteHoleFX"): dmx/artnet, dmx/sacn, audio/source
 // wie bisher, neu dmx/artnetPort, dmx/sacnPort, dmx/masterEnabled, dmx/masterProtocol, dmx/masterUniverse, dmx/masterChannel,
-// dmx/liveEnabled, dmx/liveProtocol, dmx/liveUniverse, dmx/liveSelectChannel, dmx/liveFadeChannel, network/outInterface, network/inInterface, midi/input, midi/output, midi/profile, midi/profiles, midi/liveBindings, tempo/source, tempo/fixedBpm, tempo/dmxProtocol, tempo/dmxUniverse, tempo/dmxChannel,
+// dmx/liveEnabled, dmx/liveProtocol, dmx/liveUniverse, dmx/liveSelectChannel, dmx/liveFadeChannel, network/outInterface, network/inInterface, midi/input, midi/output, midi/profile, midi/profiles, midi/liveBindings, cues/goKey, cues/backKey, tempo/source, tempo/fixedBpm, tempo/dmxProtocol, tempo/dmxUniverse, tempo/dmxChannel,
 // nodeDefaults/<Typ-ID>/<Parameter> (Wert als Text, siehe encodeParameterValue).
 #pragma once
 
@@ -53,6 +53,10 @@ struct AppSettings {
     bool liveSplitPreview{true};  // Live-Fenster: Vorschau teilen (links Ausgabe, rechts vorgeladener Look)
     /// Belegung der Live-Steuerung (runtime::serializeBindings), Reiter "Steuerung" und Live-Fenster.
     QStringList liveBindings;
+    /// Tasten des Rechners für GO (Live-Fenster und Cuelist) und GO − (nur bei laufender Cuelist), als Tastenkürzel im
+    /// QKeySequence::PortableText ("Space", "F5", "Ctrl+Left"); leer = keine Taste. Gelernt im Reiter "Steuerung".
+    QString cueGoKey{QStringLiteral("Space")};
+    QString cueBackKey;
     /// Gemeinsame Tempo-Uhr (values::TempoClock): Quelle 0 = Tap, 1 = fester Wert, 2 = Audio-Beat, 3 = DMX-Kanal (Wert = BPM),
     /// 4 = MIDI-Clock;
     /// der feste Wert in BPM; der DMX-Kanal (Protokoll 0 = Art-Net, 1 = sACN).

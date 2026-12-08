@@ -1,5 +1,6 @@
 // midi_live.hpp: der Live-Modus auf einem MIDI-Controller (Akai APC mini mk1) - Pads rufen Looks ab, die Pad-LEDs
-// zeigen den Zustand, Tasten und Fader bedienen GO, Ende, Master, Überblendzeit und manuelle Überblendung.
+// zeigen den Zustand, Tasten und Fader bedienen GO, GO − (bei laufender Cuelist), Ende, Master, Überblendzeit und manuelle
+// Überblendung (bei laufender Cuelist der Cue-Fader).
 //
 // Warum es das gibt: Auf der Bühne will man Looks mit echten Tasten abrufen und sehen, was läuft, ohne auf den
 // Bildschirm zu schauen. Die Belegung kommt aus einem Profil (midi/live_profile.hpp); die Logik hier ist vom Studio

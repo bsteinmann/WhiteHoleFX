@@ -249,6 +249,7 @@ private:
     /// Live-Look über DMX (main_window_dmx.cpp, DMX-Fernsteuerung für Live-Modus): gibt die Wahl aus appSettings_
     /// an den Player; der Kanal wählt den Look, solange der Live-Betrieb läuft.
     void applyLiveDmx();
+    void applyCueKeys();  // Tasten für GO und GO − (AppSettings) an Live-Fenster und Cuelist-Dock (main_window_cues.cpp)
     [[nodiscard]] QString dmxStatusText() const;
     /// Rechtsklick im DMX-Monitor (Eingang), Schritt 3 des DMX-Patch/Monitor-Gitters (siehe CLAUDE.md):
     /// macht den angeklickten Kanal zum Master-Helligkeit- bzw. Live-DMX-Kanal und speichert das wie die

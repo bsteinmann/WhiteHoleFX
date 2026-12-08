@@ -17,6 +17,7 @@
 // Die Logik steckt im Player (liveTrigger/liveArm/liveGo); das Panel ruft nur auf und zeigt liveStatus().
 #pragma once
 
+#include <QKeySequence>
 #include <QWidget>
 
 #include <functional>
@@ -78,8 +79,14 @@ public:
 
     /// Das Feld `index` (zeilenweise) wird abgerufen: Look direkt überblenden oder (Modus "Mit GO") vorladen. Leeres Feld: false.
     bool trigger(int index);
-    /// Startet die Überblendung zum vorgeladenen Look.
+    /// Startet die Überblendung zum vorgeladenen Look (bei laufender Cuelist: löst deren nächsten Cue aus).
     bool go();
+    /// Ein Cue zurück (GO −); nur bei laufender Cuelist, sonst false ohne Meldung.
+    bool goBack();
+    /// Tasten des Rechners für GO und GO − (Tastenkürzel im PortableText, leer = keine Taste; AppSettings::cueGoKey/cueBackKey).
+    void setCueKeys(const QString& goKey, const QString& backKey);
+    [[nodiscard]] QKeySequence goKey() const;
+    [[nodiscard]] QKeySequence backKey() const;
     /// Zahl der Felder des Rasters (belegte und leere).
     [[nodiscard]] int buttonCount() const { return static_cast<int>(buttons_.size()); }
     /// Stilvorlage des Feldknopfes (für den Rauchtest: Flash-Felder haben einen eigenen Rahmen).
@@ -165,6 +172,8 @@ private:
     std::vector<QCheckBox*> overlayChecks_;
     std::vector<QPushButton*> inButtons_;
     std::vector<QPushButton*> returnButtons_;
+    QShortcut* goShortcut_{nullptr};
+    QShortcut* backShortcut_{nullptr};
     std::vector<QShortcut*> digitKeys_;  // Tasten 1 bis 9 (aus, solange die Cuelist läuft)
     QLabel* nowLabel_{nullptr};
     QLabel* nextLabel_{nullptr};

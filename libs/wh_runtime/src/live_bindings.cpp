@@ -7,7 +7,7 @@ namespace whitehole::runtime {
 
 namespace {
 
-constexpr std::array<const char*, kLiveFunctionCount> kNames{"go", "stop", "master", "fade", "crossfade", "tap"};
+constexpr std::array<const char*, kLiveFunctionCount> kNames{"go", "back", "stop", "master", "fade", "crossfade", "tap"};
 
 std::optional<LiveFunction> functionNamed(const std::string& name) {
     for (std::size_t i = 0; i < kNames.size(); ++i) {
@@ -24,6 +24,7 @@ MidiBinding profileBinding(const midi::LiveProfile& profile, LiveFunction functi
     const midi::LiveControls& k = profile.controls;
     switch (function) {
         case LiveFunction::Go: return MidiBinding{0, k.goNote};
+        case LiveFunction::Back: return MidiBinding{0, -1};  // kein Profil hat eine GO−-Taste
         case LiveFunction::Stop: return MidiBinding{0, k.stopNote};
         case LiveFunction::Master: return MidiBinding{0, k.masterCc};
         case LiveFunction::FadeTime: return MidiBinding{0, k.fadeCc};
