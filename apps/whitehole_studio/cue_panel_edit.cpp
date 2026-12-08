@@ -1,10 +1,15 @@
-// cue_panel_edit.cpp: Bearbeiten der Cuelist im Panel (hinzufügen, löschen, umsortieren, Felder ändern, vormerken, zurück).
+// cue_panel_edit.cpp: Bearbeiten der Cuelist im Panel (hinzufügen, löschen, umsortieren, Felder ändern, Auslöser wählen,
+// Kontextmenü, vormerken, zurück).
 //
 // Warum eine eigene Datei: cue_panel.cpp (Aufbau, Anzeige, Tastenkürzel) wuchs mit dem Bearbeiten im laufenden Betrieb
 // über die Dateigröße hinaus. Alle Änderungen laufen über commit(): Sie geben dem Player die neue Liste mit der Herkunft
 // jedes Cues (alter Index oder -1), damit aktueller und nächster Cue ihrem Cue folgen.
 #include "cue_panel.hpp"
 
+#include <QAction>
+#include <QActionGroup>
+#include <QMenu>
+#include <QPoint>
 #include <QTableWidget>
 #include <QVariant>
 
@@ -165,6 +170,81 @@ bool CuePanel::editRow(int row) {
         return false;
     }
     return applyCue(row, dialog.cue());
+}
+
+bool CuePanel::setTrigger(int row, project::CueTrigger trigger) {
+    const std::vector<project::Cue>& cues = player_.cues();
+    if (row < 0 || row >= static_cast<int>(cues.size())) {
+        return false;
+    }
+    project::Cue cue = cues[static_cast<std::size_t>(row)];
+    if (cue.trigger == trigger) {
+        return true;
+    }
+    cue.trigger = trigger;
+    if (trigger == project::CueTrigger::Key && cue.key.empty()) {
+        // Ohne Taste wäre der Auslöser ungültig (Player::setCues lehnt ihn ab): der Dialog fragt sie ab, der Auslöser steht schon.
+        CueDialog dialog{cue, player_.looks(), this};
+        if (dialog.exec() != QDialog::Accepted) {
+            return false;
+        }
+        cue = dialog.cue();
+    }
+    return applyCue(row, cue);
+}
+
+void CuePanel::clickCell(int row, int column) {
+    if (column == 0 || column == CueCellDelegate::kTriggerColumn) {
+        return;  // Nummer = Ziehgriff, Auslöser = Rechtsklick (buildContextMenu); der Dialog steht unter "Bearbeiten …"
+    }
+    if (QTableWidgetItem* cell = table_->item(row, column)) {
+        table_->editItem(cell);  // ein Klick genügt
+    }
+}
+
+QMenu* CuePanel::buildContextMenu(int row, int column) {
+    const std::vector<project::Cue>& cues = player_.cues();
+    if (row < 0 || row >= static_cast<int>(cues.size())) {
+        return nullptr;
+    }
+    table_->selectRow(row);
+    auto* menu = new QMenu{this};
+    if (column == CueCellDelegate::kTriggerColumn) {
+        // Die Auslöser stehen direkt zur Auswahl; der aktuelle ist angehakt, und ein Klick darauf ändert nichts.
+        struct Choice {
+            project::CueTrigger trigger;
+            QString text;
+        };
+        const Choice choices[] = {{project::CueTrigger::Go, tr("GO (von Hand)")},
+                                  {project::CueTrigger::Time, tr("Zeit")},
+                                  {project::CueTrigger::Key, tr("Taste")},
+                                  {project::CueTrigger::Dmx, tr("DMX-Kanal")},
+                                  {project::CueTrigger::Audio, tr("Audio-Beat")}};
+        auto* group = new QActionGroup{menu};
+        for (const Choice& choice : choices) {
+            QAction* action = menu->addAction(choice.text);
+            action->setCheckable(true);
+            action->setChecked(cues[static_cast<std::size_t>(row)].trigger == choice.trigger);
+            group->addAction(action);
+            connect(action, &QAction::triggered, this, [this, row, trigger = choice.trigger]() { setTrigger(row, trigger); });
+        }
+        menu->addSeparator();
+    }
+    QAction* next = menu->addAction(tr("Als nächsten Cue setzen"));
+    next->setEnabled(player_.cuesRunning());
+    connect(next, &QAction::triggered, this, [this]() { setNextSelected(); });
+    QAction* edit = menu->addAction(tr("Auslöser bearbeiten …"));
+    connect(edit, &QAction::triggered, this, [this]() { editRow(selectedRow()); });
+    return menu;
+}
+
+void CuePanel::showContextMenu(const QPoint& at) {
+    QMenu* menu = buildContextMenu(table_->rowAt(at.y()), table_->columnAt(at.x()));
+    if (menu == nullptr) {
+        return;
+    }
+    menu->exec(table_->viewport()->mapToGlobal(at));
+    menu->deleteLater();
 }
 
 }  // namespace whitehole::studio

@@ -558,7 +558,11 @@ der Looks gesperrt, damit sich nichts dazwischen mischt. Looks, die umbenannt we
 Look macht den Cue zu Schwarz.
 
 **Bearbeiten, auch bei laufender Cuelist:** Ein Klick in ein Feld der Liste öffnet seinen Editor (Name, Look als Auswahl,
-Delay und Fade als Zahlenfeld, Notiz); der Auslöser hat seinen Dialog. Cues lassen sich an der Nummer per Ziehen umsortieren,
+Delay und Fade als Zahlenfeld, Notiz). Ein Klick auf den **Auslöser** tut nichts; ein **Rechtsklick** darauf zeigt die Auslöser
+(GO, Zeit, Taste, DMX-Kanal, Audio-Beat) direkt zur Auswahl, der aktuelle ist angehakt. Die Wahl ändert nur den Auslöser; Wartezeit,
+Taste und DMX-Werte bleiben, wie sie waren, und stehen im Dialog (*Bearbeiten …* oder im selben Menü *Auslöser bearbeiten …*).
+Wählt man *Taste*, ohne dass der Cue schon eine Taste hat, fragt der Dialog sie gleich ab (Abbrechen lässt den alten Auslöser).
+Cues lassen sich an der Nummer per Ziehen umsortieren,
 mit *Cue +* / *Cue −* anlegen und löschen. Läuft die Cuelist, bleiben der aktuelle (grün), der wartende (gelb) und der
 nächste Cue (orange) bei ihrem Cue, auch wenn die Reihenfolge sich ändert; wird der aktuelle Cue gelöscht, rückt der
 Nachfolger als nächster nach. Eine Änderung gilt **ab dem nächsten Auslösen**, ein laufendes Delay oder Fade bleibt unberührt.

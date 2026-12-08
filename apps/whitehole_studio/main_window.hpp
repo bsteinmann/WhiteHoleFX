@@ -129,6 +129,8 @@ public:
     QString exerciseCues();
     /// Rauchtest: Cuelist im eigenen Fenster (Bilder, Vorladen, Mini-Bilder, Schließen; main_window_cue_window.cpp).
     QString exerciseCueWindow();
+    /// Rauchtest: Auslöser-Spalte der Cuelist (Klick öffnet nichts, Rechtsklick wählt; main_window_cue_triggers.cpp).
+    QString exerciseCueTriggers();
     /// Rauchtest: Fenster "DMX-Monitor" (main_window_dmx_monitor.cpp) öffnet sich mit den Reitern Eingang/
     /// Ausgang; der Eingangs-Reiter zeigt geschriebene Werte an der richtigen Zelle.
     QString exerciseDmxMonitor();

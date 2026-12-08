@@ -25,6 +25,7 @@
 
 class QIcon;
 class QLabel;
+class QMenu;
 class QPushButton;
 class QSlider;
 class QShortcut;
@@ -70,6 +71,15 @@ public:
     /// Ersetzt den Cue in einer Zeile (der Dialog ruft das auf, der Rauchtest auch).
     bool applyCue(int row, const project::Cue& cue);
     bool editRow(int row);
+    /// Setzt den Auslöser eines Cues (Kontextmenü der Auslöser-Spalte). Die anderen Werte (Zeit, DMX-Kanal, ...) bleiben, wie sie
+    /// sind. Ein Tasten-Auslöser ohne Taste ist ungültig: dann fragt der Dialog die Taste ab (Abbrechen lässt alles, wie es war).
+    bool setTrigger(int row, project::CueTrigger trigger);
+    /// Das Kontextmenü für einen Rechtsklick auf Zeile `row`, Spalte `column`. In der Auslöser-Spalte stehen die Auslöser direkt zur
+    /// Auswahl (der aktuelle ist angehakt). Gehört dem Aufrufer (deleteLater); getrennt von showContextMenu, damit der Rauchtest
+    /// es prüfen kann, ohne es auszuführen.
+    [[nodiscard]] QMenu* buildContextMenu(int row, int column);
+    /// Ein Klick auf eine Zelle, wie ihn die Maus auslöst (Editor des Feldes; Nummer und Auslöser tun nichts). Auch für den Rauchtest.
+    void clickCell(int row, int column);
     [[nodiscard]] int selectedRow() const;
 
 Q_SIGNALS:
@@ -82,6 +92,7 @@ private:
     bool commit(std::vector<project::Cue> cues, std::vector<int> origin, int selectRow);
     void syncShortcuts();
     void updateButtons();
+    void showContextMenu(const QPoint& at);
     [[nodiscard]] QIcon thumbnailOf(int row) const;
 
     runtime::Player& player_;
