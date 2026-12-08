@@ -26,6 +26,7 @@
 
 #include "live_panel.hpp"
 #include "look_button.hpp"
+#include "look_thumbnail.hpp"
 
 namespace whitehole::studio {
 
@@ -54,11 +55,7 @@ QIcon LivePanel::thumbnailIcon(int index) const {
     if (look < 0 || !player_.looks()[static_cast<std::size_t>(look)].thumbnail) {
         return {};
     }
-    const project::LookThumbnail& thumb = *player_.looks()[static_cast<std::size_t>(look)].thumbnail;
-    const QImage image{thumb.rgb.data(), static_cast<int>(thumb.width), static_cast<int>(thumb.height),
-                       static_cast<int>(thumb.width) * 3, QImage::Format_RGB888};
-    // Das Bild liegt nur im Speicher des Looks; die Pixmap kopiert es (copy), bevor der Look sich ändern kann.
-    return QIcon{QPixmap::fromImage(image.copy())};
+    return lookThumbnailIcon(*player_.looks()[static_cast<std::size_t>(look)].thumbnail);
 }
 
 QString LivePanel::flashInText(int index) const {

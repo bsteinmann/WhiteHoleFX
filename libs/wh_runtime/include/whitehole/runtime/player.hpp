@@ -564,6 +564,14 @@ public:
     [[nodiscard]] double cueFaderPosition() const noexcept { return cueFaderPosition_; }
     /// Der Fader wartet darauf, zurück auf 0 gezogen zu werden, bevor er wieder blendet.
     [[nodiscard]] bool cueFaderLatched() const noexcept { return cueFaderLatched_; }
+    /// Vorschau des nächsten Cues (Cuelist-Fenster, player_cue_preview.cpp): Solange sie an ist, lädt der Player bei laufender
+    /// Cuelist den Look des nächsten Cues ins verdeckte Deck, sobald nichts überblendet und kein Delay läuft; die geteilte
+    /// Vorschau (setSplitPreview) zeigt ihn dann neben der Ausgabe, und GO löst ohne neues Laden aus. Standard: aus (der Look
+    /// wird dann erst beim Auslösen geladen, `liveStatus().armed` bleibt bei laufender Cuelist leer).
+    void setCuePreview(bool on);
+    [[nodiscard]] bool cuePreview() const noexcept { return cuePreview_; }
+    /// Standbild (Look-Knopf-Bild) des Looks von Cue `index`; nullptr bei Schwarz, unbekanntem Look oder ohne Standbild.
+    [[nodiscard]] const project::LookThumbnail* cueThumbnail(int index) const;
     /// Eine Taste wurde gedrückt (Name wie im Cue, z. B. "F5"); wirkt beim nächsten step().
     void cueKey(std::string key) { cueKeys_.push_back(std::move(key)); }
     /// Springt zu einem Cue (Doppelklick in der Liste). Fehler: InvalidArgument (läuft nicht), NotFound (Nummer).
@@ -666,6 +674,7 @@ private:
     Result<void> armCue(int index);  // lädt den Look des Cues (oder Schwarz) ins verdeckte Deck
     void takeOverCueFader();        // GO während der Überblendung von Hand: an die Uhr übergeben
     Result<void> executeCue(int index);
+    void previewNextCue();          // lädt bei cuePreview_ den nächsten Cue vor (player_cue_preview.cpp)
     /// Zusatzausgänge des Shaders für die geteilte Vorschau (die beiden Decks), sonst leer.
     [[nodiscard]] std::vector<graph::PortRef> previewTargets() const;
     /// Gibt der Session das Deck weiter, das mitgerechnet werden soll (nur bei einem Wechsel oder nach `reloaded`).
@@ -766,6 +775,8 @@ private:
     std::optional<Error> cueError_;
     double cueFaderPosition_{0.0};  // letzte Stellung des Cue-Faders (0..1)
     bool cueFaderLatched_{false};   // wartet auf 0, siehe cueFaderLatched()
+    bool cuePreview_{false};        // siehe setCuePreview()
+    int cuePreviewFor_{-1};         // Cue, dessen Look das verdeckte Deck für die Vorschau trägt; -1 = keiner
     bool blackout_{false};
     bool incomplete_{false};  // der Weg zum Ausgang hat eine Lücke: LEDs aus (siehe outputIncomplete)
     bool splitPreview_{false};

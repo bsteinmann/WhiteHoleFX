@@ -37,8 +37,9 @@ liegt (Muster wie `entwurf-midi.md` und `entwurf-live-fenster.md`).
    Regler „Fader“ im Cue-Panel. **Erledigt.**
 4. **Lernbare Bedienelemente** (Punkt 2): GO+, GO−, Regler als Live-Funktionen mit MIDI/DMX/Taste, nach dem Muster der
    bestehenden Belegung (`docs/midi.md`). **Erledigt**, siehe Abschnitt 6.
-5. **Cuelist-Fenster** (Punkt 1): `CueWindow` mit Ausgabe, Vorschau des nächsten Cues und der Liste.
-6. **Mini-Vorschau je Zeile** (Punkt 3): Standbild des Looks.
+5. **Cuelist-Fenster** (Punkt 1): `CueWindow` mit Ausgabe, Vorschau des nächsten Cues und der Liste. **Erledigt**, siehe
+   Abschnitt 7.
+6. **Mini-Vorschau je Zeile** (Punkt 3): Standbild des Looks. **Erledigt**, siehe Abschnitt 7.
 
 ## 4. Verhalten beim Bearbeiten im Lauf (Schritt 1)
 
@@ -77,3 +78,32 @@ liegt (Muster wie `entwurf-midi.md` und `entwurf-live-fenster.md`).
   wirksam im Live-Fenster (`LivePanel::setCueKeys`). Einen Tasten-Auslöser für den Fader gibt es nicht (ein Regler lässt sich nicht
   sinnvoll auf eine Taste legen).
 - Tests: `tests/runtime/cue_controls_test.cpp`; Rauchtests `exerciseMidiLive`, `exerciseCues`, `exerciseSettings`.
+
+## 7. Cuelist-Fenster und Mini-Vorschau (Schritt 5 und 6)
+
+- **Fenster:** Ansicht → *Cuelist-Fenster* (Strg+F10) öffnet `CueWindow`, ein eigenes Fenster ohne Elternfenster (kann auf einen
+  zweiten Bildschirm wandern). Oben links die **Ausgabe**, rechts daneben der **nächste Cue**, darunter die Tabelle der Cues. Die
+  Tabelle zieht aus dem Dock ins Fenster (das Dock ist dann gesperrt) und beim Schließen (Kreuz, Strg+F10, Beenden des Studios)
+  zurück; war das Dock vorher offen, ist es danach wieder offen. Das Fenster ist unabhängig vom Live-Modus: *Start* im Fenster
+  wechselt wie sonst in den Live-Modus (Vollbild; läuft der Live-Betrieb schon, etwa im Live-Fenster, bleibt er dort), das Cuelist-Fenster bleibt stehen.
+- **GO und GO −** gelten auch, wenn das Cuelist-Fenster den Fokus hat (eigene Kürzel mit denselben Tasten wie im Live-Panel,
+  `CueWindow::setKeys`); die Kürzel des Live-Panels gelten nur im Hauptfenster.
+- **Nächster Cue, lebendig:** Solange das Fenster offen ist, **lädt der Player den nächsten Cue vor** (`Player::setCuePreview`,
+  `previewNextCue` in `player_cue_preview.cpp`): sein Look liegt im verdeckten Deck und läuft in der geteilten Vorschau
+  (`previewImage`). GO löst ihn ohne neues Laden aus (`executeCue` erkennt das vorgeladene Deck). Vorgeladen wird nur im Leerlauf
+  (nicht während eines Fades, eines Delays oder des Faders von Hand) und nur einmal je nächstem Cue; ändert sich der nächste Cue
+  (Als Nächsten setzen, Umsortieren, Löschen, Cue-Look geändert), wird neu geladen. Nach einem Fader, der zurück auf 0 geht, behält
+  das Deck das Ziel, ohne neu zu laden. Das Fenster braucht dafür die geteilte Vorschau des Players, schaltet sie also ein, auch
+  wenn der Haken im Live-Panel aus ist (das Hauptfenster teilt seine Vorschau trotzdem nur nach dem Haken, `updateSplitPreview`).
+- **Nächster Cue, als Standbild:** Wo kein lebendes Bild möglich ist (Cuelist läuft nicht, das Live-Fenster belegt das zweite Bild
+  mit dem Editor, der Cue hat keinen vorgeladenen Look), zeigt das Fenster das Vorschaubild des Looks (`Player::cueThumbnail`,
+  hochskaliert) oder einen Hinweis („Schwarz“, „Kein Vorschaubild“). Die Überschrift nennt, welcher Cue gemeint ist: vor dem Start der
+  gewählte (sonst erste) Cue, im Ablauf der nächste, bei Delay „Wartet“, bei Überblendung oder Fader „Blendet ein“.
+- **Mini-Vorschau je Zeile (Schritt 6):** Die Look-Spalte der Tabelle zeigt vor dem Namen das Standbild des Looks (64 × 36 Pixel,
+  dasselbe Vorschaubild wie auf dem Look-Knopf im Live-Fenster, beim Speichern des Looks aufgenommen). Schwarz-Cues und Looks ohne
+  Bild zeigen keins. Speichert oder überschreibt man einen Look, ziehen die Bilder nach (`CuePanel::refreshThumbnails`). Annahme
+  wie oben: ein Standbild, nicht animiert.
+- **Kosten:** Das Fenster rechnet zwei zusätzliche Bilder je Frame (Ausgabe in Fenstergröße und das vorgeladene Deck); es fällt nur
+  an, solange das Fenster offen ist. Öffnen und Schließen bauen die Live-Ausgabe einmal neu auf (Platz für das zweite Bild).
+- Tests: `tests/runtime/cue_preview_test.cpp` (Vorladen, GO ohne Neuladen, Umsortieren, Fader, Vorschaubild je Cue); Rauchtest
+  `exerciseCueWindow` (nur in der CI prüfbar) für Fenster, Tasten, Mini-Bilder und Schließen.

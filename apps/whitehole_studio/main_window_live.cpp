@@ -49,6 +49,9 @@ void MainWindow::buildLive() {
     connect(livePanel_, &LivePanel::failed, this, toStatus);
     connect(lookPanel_, &LookPanel::changed, this, [this]() {
         livePanel_->rebuild();
+        if (cuePanel_ != nullptr) {
+            cuePanel_->refreshThumbnails();  // ein gespeicherter oder überschriebener Look hat ein neues Vorschaubild
+        }
         updateTitle();
         updateActions();
     });
@@ -63,7 +66,7 @@ void MainWindow::buildLive() {
     connect(livePanel_, &LivePanel::splitPreviewChanged, this, [this](bool on) {
         appSettings_.liveSplitPreview = on;
         saveAppSettings(appSettings_);
-        player_->setSplitPreview(on);  // im laufenden Live-Betrieb: einmal neu aufbauen
+        updateSplitPreview();  // im laufenden Live-Betrieb: einmal neu aufbauen (das Cuelist-Fenster braucht es auch ohne Haken)
     });
     connect(livePanel_, &LivePanel::leaveRequested, this, [this]() { leaveLive(); });
     // Die Schaltfläche "Einstellungen" im Live-Fenster blendet mit den Einstellungen auch die Menüleiste ein und aus
@@ -107,6 +110,7 @@ void MainWindow::buildLive() {
     connect(saveLookAction_, &QAction::triggered, this, [this]() { lookPanel_->promptSave(); });
 
     buildLiveWindow();
+    buildCueWindow();
     liveAction_ = new QAction{tr("&Live-Modus"), this};
     liveAction_->setCheckable(true);
     liveAction_->setShortcut(QKeySequence{Qt::Key_F9});
@@ -134,7 +138,7 @@ bool MainWindow::enterLive(int first, bool inWindow) {
         setChecked(false);
         return false;
     }
-    player_->setSplitPreview(appSettings_.liveSplitPreview);  // vor dem Start: kein zusätzlicher Neuaufbau
+    updateSplitPreview();  // vor dem Start: kein zusätzlicher Neuaufbau
     livePanel_->setSplitPreview(appSettings_.liveSplitPreview);
     player_->setLiveWorkbench(inWindow);  // vor dem Start: die Werkbank kommt gleich mit in den Live-Graphen
     const Result<void> r = player_->startLive(first);

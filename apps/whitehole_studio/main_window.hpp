@@ -48,6 +48,7 @@ class PortLegend;
 
 class LayoutPanel;
 class CuePanel;
+class CueWindow;
 class DmxMonitorPanel;
 class DmxMonitorWindow;
 class DmxOutputMonitorPanel;
@@ -126,6 +127,8 @@ public:
     /// Rauchtest: Live-Panel im eigenen Fenster öffnen, Fenster schließen, zurück ins Dock (main_window_live_window.cpp).
     QString exerciseLiveWindow();
     QString exerciseCues();
+    /// Rauchtest: Cuelist im eigenen Fenster (Bilder, Vorladen, Mini-Bilder, Schließen; main_window_cue_window.cpp).
+    QString exerciseCueWindow();
     /// Rauchtest: Fenster "DMX-Monitor" (main_window_dmx_monitor.cpp) öffnet sich mit den Reitern Eingang/
     /// Ausgang; der Eingangs-Reiter zeigt geschriebene Werte an der richtigen Zelle.
     QString exerciseDmxMonitor();
@@ -170,6 +173,13 @@ private:
     void showLiveSurface(bool inWindow);  // Dock oder eigenes Fenster zeigen
     void restoreLivePanel();              // Panel zurück ins Dock, Fenster zu
     void refreshLiveWindowImage();        // Bild der Ausgabe im Live-Fenster
+    void buildCueWindow();                // Fenster und Aktion "Cuelist-Fenster" (main_window_cue_window.cpp)
+    void openCueWindow();                 // Tabelle ins Fenster, Vorladen im Player an
+    void closeCueWindow();                // Tabelle zurück ins Dock, Vorladen aus
+    [[nodiscard]] bool cueWindowShown() const;
+    void refreshCueWindowImages();        // Ausgabe und nächster Cue im Cuelist-Fenster
+    void refreshCueNext(const preview::PreviewOptions& options);
+    void updateSplitPreview();            // geteilte Vorschau und Vorladen im Player: Haken im Live-Panel oder offenes Fenster
     /// Fenster "Stage Config" (main_window_stage.cpp): Menü Stage Config, Layout und Patch = F4.
     void buildStageConfig(QMenu* menu);
     void refreshStageViews();  // beide Bühnenansichten (groß und klein) neu zeichnen, mit der aktuellen Auswahl  // Menü "Stage Config": Fixture hinzufügen, Layout und Patch (F4), Testmodus
@@ -345,6 +355,9 @@ private:
     LivePanel* livePanel_{nullptr};
     CuePanel* cuePanel_{nullptr};
     QDockWidget* cueDock_{nullptr};
+    CueWindow* cueWindow_{nullptr};
+    QAction* cueWindowAction_{nullptr};  // "Cuelist-Fenster" (Strg+F10)
+    bool cueDockWasVisible_{false};      // stand das Dock offen, bevor die Tabelle ins Fenster zog?
     DmxMonitorPanel* dmxMonitorPanel_{nullptr};
     DmxOutputMonitorPanel* dmxOutputMonitorPanel_{nullptr};
     DmxMonitorWindow* dmxMonitorWindow_{nullptr};  // eigenes Fenster mit beiden Monitoren als Reiter

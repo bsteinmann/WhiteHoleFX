@@ -40,10 +40,12 @@ Result<void> Player::cueFader(double position) {
             return {};  // Ende der Liste
         }
         clearFlash();
+        cuePreviewFor_ = -1;
         if (const Result<void> armed = armCue(*target); !armed.ok()) {
             cueRunner_.cancelManual();
             return armed;
         }
+        cuePreviewFor_ = *target;  // das verdeckte Deck trägt jetzt den Look des Ziels (zurück auf 0: bleibt als Vorschau)
     }
     if (live_->setManualProgress(position)) {
         valuesDirty_ = true;

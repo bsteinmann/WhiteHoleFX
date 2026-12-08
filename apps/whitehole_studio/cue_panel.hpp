@@ -9,6 +9,9 @@
 // Aktueller und nächster Cue folgen ihrem Cue, Änderungen gelten ab dem nächsten Auslösen. Springen geht nur in zwei
 // Schritten: "Als Nächsten setzen" (Knopf oder Rechtsklick), dann GO; "GO −" geht einen Cue zurück.
 //
+// Jede Zeile zeigt in der Look-Spalte ein Mini-Bild des Looks (das Standbild vom Speichern, wie auf dem Look-Knopf im
+// Live-Fenster); Schwarz-Cues haben keins.
+//
 // Start und Stopp erledigt das Hauptfenster (es muss dafür in den Live-Modus wechseln); das Panel meldet nur den
 // Wunsch. Tasten-Cues bekommen beim Start je ein Tastenkürzel, das beim Stopp wieder verschwindet.
 #pragma once
@@ -20,6 +23,7 @@
 #include "cue_table.hpp"
 #include "whitehole/runtime/player.hpp"
 
+class QIcon;
 class QLabel;
 class QPushButton;
 class QSlider;
@@ -36,6 +40,10 @@ public:
 
     /// Baut die Tabelle aus der Liste im Player neu auf (nach Laden oder Ändern).
     void rebuild();
+    /// Setzt die Mini-Bilder der Looks in der Liste neu (nach Speichern, Überschreiben oder Löschen eines Looks).
+    void refreshThumbnails();
+    /// Zeigt die Zeile ein Mini-Bild? (für den Rauchtest)
+    [[nodiscard]] bool hasThumbnail(int row) const;
     /// Färbt die Zeilen nach dem Zustand des Ablaufs und gleicht die Tastenkürzel ab (jeden Frame; billig).
     void refresh();
 
@@ -74,6 +82,7 @@ private:
     bool commit(std::vector<project::Cue> cues, std::vector<int> origin, int selectRow);
     void syncShortcuts();
     void updateButtons();
+    [[nodiscard]] QIcon thumbnailOf(int row) const;
 
     runtime::Player& player_;
     CueTable* table_{nullptr};

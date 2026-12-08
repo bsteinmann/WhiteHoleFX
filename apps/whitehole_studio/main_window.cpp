@@ -382,7 +382,9 @@ void MainWindow::refreshImage() {
     preview::PreviewOptions options;
     options.width = static_cast<std::uint32_t>(std::clamp(preview_->width(), 64, 4096));
     options.height = static_cast<std::uint32_t>(std::clamp(preview_->height(), 64, 4096));
-    if (liveMode_ && !liveInWindow_ && player_->splitPreview()) {
+    refreshCueWindowImages();  // im Cuelist-Fenster (falls offen): Ausgabe und nächster Cue
+    // Das Hauptfenster teilt seine Vorschau nach dem Haken im Live-Panel; das Cuelist-Fenster kann sie im Player trotzdem brauchen
+    if (liveMode_ && !liveInWindow_ && appSettings_.liveSplitPreview && player_->splitPreview()) {
         refreshSplitImage(options);
         return;
     }
@@ -445,6 +447,7 @@ void MainWindow::closeEvent(QCloseEvent* event) {
         event->ignore();
         return;
     }
+    closeCueWindow();  // die Tabelle zurück ins Dock, bevor dessen Zustand gespeichert wird
     saveWindowLayout();
     stopPlayback();
     event->accept();

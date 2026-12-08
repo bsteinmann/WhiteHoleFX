@@ -579,6 +579,12 @@ unter der Liste folgt ihm. Dazu stellt der Abschnitt **Tastatur** auf der Seite 
 (Standard Leertaste) und GO − ein: *Lernen*, dann die Taste drücken (Esc bricht ab), *Standard* oder *Aus*. GO − wirkt nur bei
 laufender Cuelist. Details: [MIDI](midi.md).
 
+**Cuelist-Fenster:** Ansicht → **Cuelist-Fenster** (Strg+F10) zeigt die Cuelist in einem eigenen Fenster, das sich auf einen
+zweiten Bildschirm ziehen lässt: oben links die **Ausgabe**, rechts daneben der **nächste Cue** (er läuft lebendig, weil der Player ihn
+im verdeckten Deck vorlädt; GO löst ihn dann ohne Ladepause aus), darunter die Liste. Vor dem Start der Cuelist zeigt die rechte Seite
+das Vorschaubild des gewählten Cues. GO und GO − gelten auch mit Fokus im Fenster. Beim Schließen zieht die Liste zurück ins Dock.
+Jede Zeile der Liste hat in der Look-Spalte ein **Mini-Bild** des Looks, wie die Look-Knöpfe im Live-Fenster.
+
 Das Beispiel `examples/einstieg/cuelist.whfx` zeigt GO, Zeit, Taste F5, Delay/Fade und Schwarz am Ende.
 
 ## Master, Blackout, LED-Info, Zuletzt geöffnet
