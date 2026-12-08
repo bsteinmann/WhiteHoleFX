@@ -126,9 +126,27 @@ QString MainWindow::exerciseCues() {
     if (!cuePanel_->setNextSelected() || player_->cueStatus().next != 1) {
         return tr("Cuelist: Cue lässt sich nicht als nächster vormerken");
     }
+    if (!cuePanel_->editCell(0, 5, 0.0) || player_->cueStatus().next != 1) {  // CueA ohne Fade: GO − steht sofort
+        return tr("Cuelist: Vormerkung geht beim Bearbeiten verloren");
+    }
     if (!cuePanel_->goBack() || player_->cueStatus().current != 0) {
         return tr("Cuelist: GO − geht nicht einen Cue zurück");
     }
+    // Fader: von Hand zum nächsten Cue, bei 100 % aktuell, danach erst zurück auf 0
+    for (int i = 0; i < 3; ++i) {
+        tick();  // GO − blendet zu Ende
+    }
+    cuePanel_->setFaderPosition(0.0);
+    cuePanel_->setFaderPosition(0.5);
+    if (player_->cueStatus().manual != 1 || !player_->liveStatus().manual) {
+        return tr("Cuelist: Fader blendet nicht von Hand zum nächsten Cue");
+    }
+    cuePanel_->setFaderPosition(1.0);
+    tick();
+    if (player_->cueStatus().current != 1 || !player_->cueFaderLatched()) {
+        return tr("Cuelist: Fader auf 100 % macht den nächsten Cue nicht aktuell");
+    }
+    cuePanel_->setFaderPosition(0.0);
     stopCues();
     if (player_->cuesRunning() || !livePanel_->trigger(0)) {
         return tr("Cuelist: Stopp gibt die Look-Knöpfe nicht frei");

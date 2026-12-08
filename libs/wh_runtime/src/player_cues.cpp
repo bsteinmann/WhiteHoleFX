@@ -53,7 +53,13 @@ Result<void> Player::setCues(std::vector<project::Cue> cues, const std::vector<i
         return ok;
     }
     if (cueRunner_.running()) {
+        const bool wasManual = cueRunner_.manualIndex() >= 0;
         cueRunner_.replace(cues, origin);  // läuft weiter; aktueller/nächster Cue folgen ihrem Cue
+        if (wasManual && cueRunner_.manualIndex() < 0 && live_) {
+            (void)live_->setManualProgress(0.0);  // das Ziel der Überblendung von Hand wurde gelöscht
+            cueFaderLatched_ = cueFaderPosition_ > 0.0;
+            valuesDirty_ = true;
+        }
     } else {
         cueRunner_.stop();
     }
@@ -114,6 +120,7 @@ Result<void> Player::cuesStart() {
     }
     cueRunner_.load(project_->cues);
     cueRunner_.start(liveNow());
+    cueFaderLatched_ = cueFaderPosition_ > 0.0;  // ein schon hochgeschobener Fader springt nicht sofort in Cue 2
     return {};
 }
 
@@ -129,21 +136,30 @@ Result<void> Player::cueFire(int index) {
     return {};
 }
 
+Result<void> Player::armCue(int index) {
+    const project::Cue& cue = project_->cues[static_cast<std::size_t>(index)];
+    if (cue.look.empty()) {
+        return live_->armBlank();
+    }
+    const int look = findLook(project_->looks, cue.look);
+    if (look < 0) {
+        return Error{ErrorCode::NotFound, "Der Look \"" + cue.look + "\" gibt es nicht"};
+    }
+    return live_->arm(project_->looks[static_cast<std::size_t>(look)], look);
+}
+
 Result<void> Player::executeCue(int index) {
     const project::Cue& cue = project_->cues[static_cast<std::size_t>(index)];
     clearFlash();  // ein Cue schaltet um: ein gehaltenes Flash kehrt danach nicht mehr zurück
-    if (cue.look.empty()) {
-        if (const Result<void> armed = live_->armBlank(); !armed.ok()) {
-            return armed;
-        }
-    } else {
-        const int look = findLook(project_->looks, cue.look);
-        if (look < 0) {
-            return Error{ErrorCode::NotFound, "Der Look \"" + cue.look + "\" gibt es nicht"};
-        }
-        if (const Result<void> armed = live_->arm(project_->looks[static_cast<std::size_t>(look)], look); !armed.ok()) {
-            return armed;
-        }
+    if (live_->status().manual) {
+        // Ein anderer Auslöser beendet die Überblendung von Hand: zurück auf "nur vorgeladen" statt zum Ziel zu springen.
+        (void)live_->setManualProgress(0.0);
+    }
+    if (cueFaderPosition_ > 0.0) {
+        cueFaderLatched_ = true;  // ein hochgeschobener Fader blendet erst nach dem Weg zurück auf 0 wieder
+    }
+    if (const Result<void> armed = armCue(index); !armed.ok()) {
+        return armed;
     }
     const Result<void> go = live_->go(cue.fade);
     if (go.ok()) {
@@ -163,6 +179,10 @@ void Player::advanceCues() {
     CueEvents events;
     events.go = cueGo_;
     cueGo_ = false;
+    if (events.go && cueRunner_.manualIndex() >= 0) {
+        takeOverCueFader();
+        events.go = false;
+    }
     events.keys = std::move(cueKeys_);
     cueKeys_.clear();
     if (library_.audio) {

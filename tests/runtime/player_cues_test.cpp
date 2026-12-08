@@ -2,6 +2,7 @@
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/catch_approx.hpp>
 
+#include <cmath>
 #include <memory>
 
 #include "fake_gpu_device.hpp"
@@ -251,4 +252,100 @@ TEST_CASE("Player/Cues: als Nächsten setzen und Go-", "[player][cues][next]") {
     CHECK(rig.player.cueStatus().current == 1);
     CHECK(rig.player.liveStatus().fadeSeconds == Approx(2.0));
     CHECK(rig.player.cueStatus().next == 2);
+}
+
+TEST_CASE("Player/Cues: Fader blendet von Hand zum nächsten Cue, bei 100 % ist er aktuell", "[player][cues][fader]") {
+    Rig rig;
+    REQUIRE(rig.player.setCues({cue("Ruhig", CueTrigger::Go), cue("Schnell", CueTrigger::Go, 3.0, 2.0),
+                                cue("", CueTrigger::Go, 0.0, 1.0)})
+                .ok());
+    REQUIRE(rig.player.cueFader(0.3).ok());  // vor dem Start: nur gemerkt
+    REQUIRE(rig.player.cuesStart().ok());
+    rig.at(0.1);
+    CHECK(rig.player.cueFaderLatched());     // stand beim Start schon hoch: erst zurück auf 0
+    REQUIRE(rig.player.cueFader(0.6).ok());
+    CHECK_FALSE(rig.player.liveStatus().fading);
+    REQUIRE(rig.player.cueFader(0.0).ok());
+    CHECK_FALSE(rig.player.cueFaderLatched());
+
+    REQUIRE(rig.player.cueFader(0.5).ok());
+    rig.at(0.2);
+    CHECK(rig.player.liveStatus().manual);
+    CHECK(rig.player.liveStatus().incoming == 1);
+    CHECK(rig.player.liveStatus().progress == Approx(0.5));
+    CHECK(rig.player.cueStatus().manual == 1);
+    CHECK(rig.player.cueStatus().current == 0);
+    rig.at(20.0);                                // die Uhr bewegt den Fade nicht
+    CHECK(rig.player.liveStatus().progress == Approx(0.5));
+    REQUIRE(rig.player.cueFader(1.0).ok());      // ohne Delay, sofort aktuell
+    rig.at(20.1);
+    CHECK_FALSE(rig.player.liveStatus().fading);
+    CHECK(rig.player.liveStatus().current == 1);
+    CHECK(rig.player.cueStatus().current == 1);
+    CHECK(rig.player.cueStatus().next == 2);
+    CHECK(rig.player.cueFaderLatched());
+    REQUIRE(rig.player.cueFader(0.4).ok());      // muss erst zurück auf 0
+    CHECK_FALSE(rig.player.liveStatus().fading);
+    CHECK_FALSE(rig.player.cueError().has_value());
+}
+
+TEST_CASE("Player/Cues: Fader zurück auf 0 lässt den Cue stehen, GO übergibt an die Uhr", "[player][cues][fader]") {
+    Rig rig;
+    REQUIRE(rig.player.setCues({cue("Ruhig", CueTrigger::Go), cue("Schnell", CueTrigger::Go, 3.0, 4.0),
+                                cue("Ruhig", CueTrigger::Go, 0.0, 1.0)})
+                .ok());
+    REQUIRE(rig.player.cuesStart().ok());
+    rig.at(0.1);
+    REQUIRE(rig.player.cueFader(0.4).ok());
+    REQUIRE(rig.player.cueFader(0.0).ok());
+    rig.at(0.2);
+    CHECK_FALSE(rig.player.liveStatus().fading);
+    CHECK(rig.player.liveStatus().current == 0);
+    CHECK(rig.player.cueStatus().current == 0);
+    CHECK(rig.player.cueStatus().manual == -1);
+
+    REQUIRE(rig.player.cueFader(0.25).ok());
+    rig.player.cueGo();                          // übernimmt ohne Delay, Rest: 3 s der 4 s
+    rig.at(1.0);
+    CHECK(rig.player.cueStatus().current == 1);
+    CHECK(rig.player.cueStatus().manual == -1);
+    CHECK(rig.player.liveStatus().fading);
+    CHECK_FALSE(rig.player.liveStatus().manual);
+    rig.at(2.5);
+    CHECK(rig.player.liveStatus().progress == Approx(0.625).margin(0.01));
+    rig.at(4.5);
+    CHECK_FALSE(rig.player.liveStatus().fading);
+    CHECK(rig.player.liveStatus().current == 1);
+    CHECK(rig.player.cueFaderLatched());         // Fader stand noch auf 0,25
+    REQUIRE(rig.player.cueFader(0.0).ok());
+    CHECK_FALSE(rig.player.cueFaderLatched());
+}
+
+TEST_CASE("Player/Cues: Fader greift nicht in einen laufenden Zeit-Fade, GO - beendet die Überblendung von Hand", "[player][cues][fader]") {
+    Rig rig;
+    REQUIRE(rig.player.setCues({cue("Ruhig", CueTrigger::Go), cue("Schnell", CueTrigger::Go, 0.0, 2.0),
+                                cue("", CueTrigger::Go, 0.0, 1.0)})
+                .ok());
+    REQUIRE(rig.player.cuesStart().ok());
+    rig.at(0.1);
+    rig.player.cueGo();
+    rig.at(0.5);
+    REQUIRE(rig.player.liveStatus().fading);
+    REQUIRE(rig.player.cueFader(0.5).ok());      // Zeit-Fade läuft: wirkungslos, danach erst ab 0
+    CHECK_FALSE(rig.player.liveStatus().manual);
+    CHECK(rig.player.cueFaderLatched());
+    rig.at(3.0);
+    REQUIRE(rig.player.cueFader(0.0).ok());
+    REQUIRE(rig.player.cueFader(0.5).ok());      // jetzt zu Cue 3 (Schwarz)
+    rig.at(3.1);
+    CHECK(rig.player.liveStatus().manual);
+    CHECK(rig.player.cueStatus().manual == 2);
+    REQUIRE(rig.player.cueBack().ok());          // GO -: zurück zu Cue 1, ohne erst nach Schwarz zu springen
+    rig.at(3.2);
+    CHECK(rig.player.cueStatus().manual == -1);
+    CHECK(rig.player.cueStatus().current == 0);
+    CHECK(rig.player.liveStatus().incoming == 0);
+    CHECK(rig.player.cueFaderLatched());
+    CHECK_FALSE(rig.player.cueError().has_value());
+    CHECK_FALSE(rig.player.cueFader(std::nan("")).ok());
 }

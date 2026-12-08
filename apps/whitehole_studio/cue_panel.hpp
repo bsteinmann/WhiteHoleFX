@@ -20,7 +20,9 @@
 #include "cue_table.hpp"
 #include "whitehole/runtime/player.hpp"
 
+class QLabel;
 class QPushButton;
+class QSlider;
 class QShortcut;
 class QVariant;
 
@@ -50,6 +52,8 @@ public:
     bool setNextSelected();
     /// Ein Cue zurück (GO −).
     bool goBack();
+    /// Stellt den Fader (0..1) wie von Hand; Ziel ist Player::cueFader. Für den Rauchtest und später die Belegung.
+    void setFaderPosition(double position);
     /// Ersetzt den Cue in einer Zeile (der Dialog ruft das auf, der Rauchtest auch).
     bool applyCue(int row, const project::Cue& cue);
     bool editRow(int row);
@@ -72,6 +76,9 @@ private:
     QPushButton* goButton_{nullptr};
     QPushButton* backButton_{nullptr};
     QPushButton* nextButton_{nullptr};
+    QSlider* fader_{nullptr};
+    QLabel* faderLabel_{nullptr};
+    bool faderLatchedShown_{false};
     QPushButton* addButton_{nullptr};
     QPushButton* removeButton_{nullptr};
     QPushButton* editButton_{nullptr};
@@ -82,6 +89,7 @@ private:
     int lastCurrent_{-2};
     int lastNext_{-2};
     int lastPending_{-2};
+    int lastManual_{-2};
 };
 
 }  // namespace whitehole::studio

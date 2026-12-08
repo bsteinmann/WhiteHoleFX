@@ -555,6 +555,15 @@ public:
     [[nodiscard]] bool cuesRunning() const noexcept { return cueRunner_.running(); }
     /// GO: löst den nächsten Cue aus (wirkt beim nächsten step()).
     void cueGo() { cueGo_ = true; }
+    /// Manueller Cue-Fader (Pult-Fader, 0..1): Über 0 lädt er den nächsten Cue vor und blendet von Hand zu ihm; bei 1 wird
+    /// er aktuell, danach muss der Fader erst zurück auf 0, bevor er wieder blendet (ebenso nach GO, Start oder einem
+    /// anderen Auslöser bei hochgeschobenem Fader). Zurück auf 0 vor dem Ende: der aktuelle Cue bleibt. GO während der
+    /// Überblendung von Hand übergibt an die Uhr (Rest der Fadezeit des Cues). Während ein Zeit-Fade oder ein Delay läuft,
+    /// wirkt er nicht. Ohne laufende Cuelist wird nur die Stellung gemerkt. Fehler: InvalidArgument (Wert nicht endlich).
+    Result<void> cueFader(double position);
+    [[nodiscard]] double cueFaderPosition() const noexcept { return cueFaderPosition_; }
+    /// Der Fader wartet darauf, zurück auf 0 gezogen zu werden, bevor er wieder blendet.
+    [[nodiscard]] bool cueFaderLatched() const noexcept { return cueFaderLatched_; }
     /// Eine Taste wurde gedrückt (Name wie im Cue, z. B. "F5"); wirkt beim nächsten step().
     void cueKey(std::string key) { cueKeys_.push_back(std::move(key)); }
     /// Springt zu einem Cue (Doppelklick in der Liste). Fehler: InvalidArgument (läuft nicht), NotFound (Nummer).
@@ -654,6 +663,8 @@ private:
     void pollMasterDmx();
     void pollLiveDmx();
     void advanceCues();
+    Result<void> armCue(int index);  // lädt den Look des Cues (oder Schwarz) ins verdeckte Deck
+    void takeOverCueFader();        // GO während der Überblendung von Hand: an die Uhr übergeben
     Result<void> executeCue(int index);
     /// Zusatzausgänge des Shaders für die geteilte Vorschau (die beiden Decks), sonst leer.
     [[nodiscard]] std::vector<graph::PortRef> previewTargets() const;
@@ -753,6 +764,8 @@ private:
     std::vector<std::string> cueKeys_;
     std::uint64_t cueBeats_{0};  // Zahl der Beats beim letzten Blick (Flanke für den Audio-Auslöser)
     std::optional<Error> cueError_;
+    double cueFaderPosition_{0.0};  // letzte Stellung des Cue-Faders (0..1)
+    bool cueFaderLatched_{false};   // wartet auf 0, siehe cueFaderLatched()
     bool blackout_{false};
     bool incomplete_{false};  // der Weg zum Ausgang hat eine Lücke: LEDs aus (siehe outputIncomplete)
     bool splitPreview_{false};
