@@ -56,6 +56,7 @@ Result<void> Player::adopt(project::Project project, std::string path) {
     liveLast_.reset();
     map_ = std::move(parts.value().map);
     applyLayoutIfMissing(project.graph);
+    loadNotes_ = std::move(project.loadNotes);
     project_.emplace(std::move(project));
     (void)project::stripOutputChains(*project_);
     (void)project::applyOutputTargets(*project_, map_);

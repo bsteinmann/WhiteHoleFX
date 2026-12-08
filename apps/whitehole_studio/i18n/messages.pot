@@ -582,6 +582,10 @@ msgstr ""
 msgid "Als Preset speichern …"
 msgstr ""
 
+#: main_window_file.cpp:97
+msgid "Alte Datei angepasst"
+msgstr ""
+
 #: parameter_panel.cpp:96
 msgid "An Bereich anpassen"
 msgstr ""
@@ -1218,6 +1222,10 @@ msgstr ""
 msgid "Die Änderung wirkt sofort nach „OK“."
 msgstr ""
 
+#: main_window_file.cpp:98
+msgid "Diese Datei stammt aus einer älteren Version. Beim Laden wurde angepasst:\n\n%1\n\nGespeichert wird die angepasste Fassung."
+msgstr ""
+
 #: shape_preview.cpp:73
 msgid "Diese Form ist ungültig."
 msgstr ""
@@ -1302,7 +1310,7 @@ msgstr ""
 msgid "Eigene Überblendzeit:"
 msgstr ""
 
-#: node_editor_edit.cpp:91
+#: node_editor_edit.cpp:93
 msgid "Eigener Name (leer für den Standardnamen):"
 msgstr ""
 
@@ -1762,8 +1770,12 @@ msgstr ""
 msgid "Ganzzahl"
 msgstr ""
 
-#: main_window_file.cpp:87
+#: main_window_file.cpp:88
 msgid "Geladen: %1"
+msgstr ""
+
+#: main_window_file.cpp:95
+msgid "Geladen: %1 (alte Datei angepasst)"
 msgstr ""
 
 #: live_panel_cells.cpp:255 test_panel.cpp:32
@@ -1778,7 +1790,7 @@ msgstr ""
 msgid "Gesamthelligkeit (wirkt auf Vorschau und Ausgabe, nicht im Projekt gespeichert)"
 msgstr ""
 
-#: main_window_file.cpp:153 main_window_file.cpp:181
+#: main_window_file.cpp:168 main_window_file.cpp:196
 msgid "Gespeichert: %1"
 msgstr ""
 
@@ -2566,7 +2578,7 @@ msgstr ""
 msgid "Neues Fixture aus dieser Form …"
 msgstr ""
 
-#: main_window_file.cpp:101
+#: main_window_file.cpp:116
 msgid "Neues Projekt"
 msgstr ""
 
@@ -2578,7 +2590,7 @@ msgstr ""
 msgid "Neues Projekt (Strg+N), Projekt öffnen (Strg+O) oder eine .whfx-Datei hierher ziehen.\n\n%1"
 msgstr ""
 
-#: main_window_file.cpp:105
+#: main_window_file.cpp:120
 msgid "Neues Projekt. Mit Strg+S speichern."
 msgstr ""
 
@@ -2614,7 +2626,7 @@ msgstr ""
 msgid "Node suchen … (Pfeiltasten, Enter)"
 msgstr ""
 
-#: node_editor_edit.cpp:91
+#: node_editor_edit.cpp:93
 msgid "Node umbenennen"
 msgstr ""
 
@@ -2854,15 +2866,15 @@ msgstr ""
 msgid "Profil umbenennen"
 msgstr ""
 
-#: main_window_file.cpp:79
+#: main_window_file.cpp:80
 msgid "Projekt laden"
 msgstr ""
 
-#: main_window_file.cpp:165
+#: main_window_file.cpp:180
 msgid "Projekt speichern unter"
 msgstr ""
 
-#: main_window_file.cpp:121
+#: main_window_file.cpp:136
 msgid "Projekt öffnen"
 msgstr ""
 
@@ -3110,7 +3122,7 @@ msgstr ""
 msgid "Spannt einen Wert von 0 bis 1 über den ganzen Bereich des Parameters"
 msgstr ""
 
-#: main_window_file.cpp:149 main_window_file.cpp:176
+#: main_window_file.cpp:164 main_window_file.cpp:191
 msgid "Speichern"
 msgstr ""
 
@@ -3542,11 +3554,11 @@ msgstr ""
 msgid "WhiteHoleFX-Fixture (*.whfx-fixture);;Alle Dateien (*)"
 msgstr ""
 
-#: main_window_file.cpp:166
+#: main_window_file.cpp:181
 msgid "WhiteHoleFX-Projekte (*.whfx)"
 msgstr ""
 
-#: main_window_file.cpp:122
+#: main_window_file.cpp:137
 msgid "WhiteHoleFX-Projekte (*.whfx);;Alle Dateien (*)"
 msgstr ""
 

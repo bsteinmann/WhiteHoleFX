@@ -582,6 +582,10 @@ msgstr "Зберегти як пресет"
 msgid "Als Preset speichern …"
 msgstr "Зберегти як пресет …"
 
+#: main_window_file.cpp:97
+msgid "Alte Datei angepasst"
+msgstr "Старий файл адаптовано"
+
 #: parameter_panel.cpp:96
 msgid "An Bereich anpassen"
 msgstr "Підігнати під діапазон"
@@ -1218,6 +1222,10 @@ msgstr "Минулий час у секундах, з коефіцієнтом �
 msgid "Die Änderung wirkt sofort nach „OK“."
 msgstr "Зміна набуде чинності одразу після «OK»."
 
+#: main_window_file.cpp:98
+msgid "Diese Datei stammt aus einer älteren Version. Beim Laden wurde angepasst:\n\n%1\n\nGespeichert wird die angepasste Fassung."
+msgstr "Цей файл походить зі старішої версії. Під час завантаження було змінено таке:\n\n%1\n\nЗбережеться адаптована версія."
+
 #: shape_preview.cpp:73
 msgid "Diese Form ist ungültig."
 msgstr "Ця форма недійсна."
@@ -1302,7 +1310,7 @@ msgstr "Ефекти (2D)"
 msgid "Eigene Überblendzeit:"
 msgstr "Власний час переходу:"
 
-#: node_editor_edit.cpp:91
+#: node_editor_edit.cpp:93
 msgid "Eigener Name (leer für den Standardnamen):"
 msgstr "Власна назва (порожньо для стандартної назви):"
 
@@ -1762,9 +1770,13 @@ msgstr "Gamma"
 msgid "Ganzzahl"
 msgstr "Ціле число"
 
-#: main_window_file.cpp:87
+#: main_window_file.cpp:88
 msgid "Geladen: %1"
 msgstr "Завантажено: %1"
+
+#: main_window_file.cpp:95
+msgid "Geladen: %1 (alte Datei angepasst)"
+msgstr "Завантажено: %1 (старий файл адаптовано)"
 
 #: live_panel_cells.cpp:255 test_panel.cpp:32
 msgid "Gelb"
@@ -1778,7 +1790,7 @@ msgstr "Пристрій:"
 msgid "Gesamthelligkeit (wirkt auf Vorschau und Ausgabe, nicht im Projekt gespeichert)"
 msgstr "Загальна яскравість (діє на попередній перегляд і вивід, у проєкті не зберігається)"
 
-#: main_window_file.cpp:153 main_window_file.cpp:181
+#: main_window_file.cpp:168 main_window_file.cpp:196
 msgid "Gespeichert: %1"
 msgstr "Збережено: %1"
 
@@ -2566,7 +2578,7 @@ msgstr "Створити нову фікстуру"
 msgid "Neues Fixture aus dieser Form …"
 msgstr "Нова фікстура з цієї форми …"
 
-#: main_window_file.cpp:101
+#: main_window_file.cpp:116
 msgid "Neues Projekt"
 msgstr "Новий проєкт"
 
@@ -2578,7 +2590,7 @@ msgstr "Новий проєкт (Ctrl+N)"
 msgid "Neues Projekt (Strg+N), Projekt öffnen (Strg+O) oder eine .whfx-Datei hierher ziehen.\n\n%1"
 msgstr "Новий проєкт (Ctrl+N), відкрити проєкт (Ctrl+O) або перетягніть сюди файл .whfx.\n\n%1"
 
-#: main_window_file.cpp:105
+#: main_window_file.cpp:120
 msgid "Neues Projekt. Mit Strg+S speichern."
 msgstr "Новий проєкт. Зберегти — Ctrl+S."
 
@@ -2614,7 +2626,7 @@ msgstr "Знайти ноду …\tCtrl+Пробіл"
 msgid "Node suchen … (Pfeiltasten, Enter)"
 msgstr "Знайти ноду … (стрілки, Enter)"
 
-#: node_editor_edit.cpp:91
+#: node_editor_edit.cpp:93
 msgid "Node umbenennen"
 msgstr "Перейменувати вузол"
 
@@ -2854,15 +2866,15 @@ msgstr "Копіювати профіль"
 msgid "Profil umbenennen"
 msgstr "Перейменувати профіль"
 
-#: main_window_file.cpp:79
+#: main_window_file.cpp:80
 msgid "Projekt laden"
 msgstr "Завантажити проєкт"
 
-#: main_window_file.cpp:165
+#: main_window_file.cpp:180
 msgid "Projekt speichern unter"
 msgstr "Зберегти проєкт як"
 
-#: main_window_file.cpp:121
+#: main_window_file.cpp:136
 msgid "Projekt öffnen"
 msgstr "Відкрити проєкт"
 
@@ -3110,7 +3122,7 @@ msgstr "Стовпці можна переміщувати перетягува�
 msgid "Spannt einen Wert von 0 bis 1 über den ganzen Bereich des Parameters"
 msgstr "Розтягує значення від 0 до 1 на весь діапазон параметра"
 
-#: main_window_file.cpp:149 main_window_file.cpp:176
+#: main_window_file.cpp:164 main_window_file.cpp:191
 msgid "Speichern"
 msgstr "Зберегти"
 
@@ -3542,11 +3554,11 @@ msgstr "WhiteHoleFX – %1%2"
 msgid "WhiteHoleFX-Fixture (*.whfx-fixture);;Alle Dateien (*)"
 msgstr "Фікстура WhiteHoleFX (*.whfx-fixture);;Усі файли (*)"
 
-#: main_window_file.cpp:166
+#: main_window_file.cpp:181
 msgid "WhiteHoleFX-Projekte (*.whfx)"
 msgstr "Проєкти WhiteHoleFX (*.whfx)"
 
-#: main_window_file.cpp:122
+#: main_window_file.cpp:137
 msgid "WhiteHoleFX-Projekte (*.whfx);;Alle Dateien (*)"
 msgstr "Проєкти WhiteHoleFX (*.whfx);;Усі файли (*)"
 

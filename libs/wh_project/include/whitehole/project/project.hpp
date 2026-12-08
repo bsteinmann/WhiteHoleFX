@@ -109,6 +109,10 @@ struct Project {
     /// Die Look-Liste für den Live-Betrieb, in der Reihenfolge der Datei. Namen sind eindeutig.
     std::vector<Look> looks;
 
+    /// Was beim Lesen einer alten Datei umgeschrieben oder weggelassen wurde (entfernte Nodes), je ein deutscher Satz.
+    /// Nicht gespeichert; das Studio zeigt die Liste nach dem Laden. Leer bei einer aktuellen Datei.
+    std::vector<std::string> loadNotes;
+
     /// Das feste Live-Raster mit seinen belegten Feldern (Datei: `livegrid` und `cell`-Zeilen). `columns == 0` heißt:
     /// die Datei hat keines; der Player baut es dann aus den Looks (makeLiveGridFromLooks).
     LiveGrid liveGrid;
