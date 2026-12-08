@@ -43,6 +43,7 @@ public:
     void setModelData(QWidget* editor, QAbstractItemModel* model, const QModelIndex& index) const override;
 
     static constexpr int kLookColumn = 2;
+    static constexpr int kTriggerColumn = 3;  // nicht per Klick bearbeitbar: Rechtsklick wählt den Auslöser
     static constexpr int kDelayColumn = 4;
     static constexpr int kFadeColumn = 5;
 

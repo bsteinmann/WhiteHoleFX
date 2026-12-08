@@ -34,7 +34,6 @@ namespace whitehole::studio {
 namespace {
 
 constexpr int kColumns = 7;
-constexpr int kTriggerColumn = 3;
 constexpr int kFaderSteps = 1000;
 // Mini-Vorschau des Looks in der Look-Spalte (Schritt 6): dasselbe Standbild wie auf dem Look-Knopf im Live-Fenster
 constexpr QSize kThumbnailSize{64, 36};
@@ -144,16 +143,9 @@ CuePanel::CuePanel(runtime::Player& player, QWidget* parent) : QWidget{parent}, 
     connect(nextButton_, &QPushButton::clicked, this, [this]() { setNextSelected(); });
     connect(backButton_, &QPushButton::clicked, this, [this]() { goBack(); });
     connect(table_, &CueTable::rowMoveRequested, this, [this](int from, int to) { moveRow(from, to); });
-    // Der Auslöser hat mehrere Felder und bekommt deshalb seinen Dialog.
-    connect(table_, &QTableWidget::cellClicked, this, [this](int clicked, int clickedColumn) {
-        if (clickedColumn == kTriggerColumn) {
-            editRow(clicked);
-        } else if (clickedColumn != 0) {
-            if (QTableWidgetItem* cell = table_->item(clicked, clickedColumn)) {
-                table_->editItem(cell);  // ein Klick genügt; die Nummernspalte bleibt zum Ziehen frei
-            }
-        }
-    });
+    // Ein Klick öffnet den Editor des Feldes. Frei bleiben die Nummernspalte (Griff zum Ziehen) und der Auslöser: Er wird
+    // nicht per Klick geändert, sondern per Rechtsklick gewählt (showContextMenu); Zeit, Taste und DMX-Kanal stehen im Dialog.
+    connect(table_, &QTableWidget::cellClicked, this, [this](int clicked, int clickedColumn) { clickCell(clicked, clickedColumn); });
     connect(table_, &QTableWidget::itemChanged, this, [this](QTableWidgetItem* item) {
         if (item == nullptr) {
             return;
@@ -170,20 +162,7 @@ CuePanel::CuePanel(runtime::Player& player, QWidget* parent) : QWidget{parent}, 
             }
         });
     });
-    connect(table_, &QTableWidget::customContextMenuRequested, this, [this](const QPoint& at) {
-        const int clicked = table_->rowAt(at.y());
-        if (clicked < 0) {
-            return;
-        }
-        table_->selectRow(clicked);
-        QMenu menu{this};
-        QAction* next = menu.addAction(tr("Als nächsten Cue setzen"));
-        next->setEnabled(player_.cuesRunning());
-        connect(next, &QAction::triggered, this, [this]() { setNextSelected(); });
-        QAction* edit = menu.addAction(tr("Auslöser bearbeiten …"));
-        connect(edit, &QAction::triggered, this, [this]() { editRow(selectedRow()); });
-        menu.exec(table_->viewport()->mapToGlobal(at));
-    });
+    connect(table_, &QTableWidget::customContextMenuRequested, this, [this](const QPoint& at) { showContextMenu(at); });
     connect(table_, &QTableWidget::itemSelectionChanged, this, [this]() { updateButtons(); });
     rebuild();
 }
@@ -207,8 +186,11 @@ void CuePanel::rebuild() {
                                 fromStd(cue.note).simplified()};
         for (int c = 0; c < kColumns; ++c) {
             auto* item = new QTableWidgetItem{cells[c]};
-            if (c == 0 || c == kTriggerColumn) {
-                item->setFlags(item->flags() & ~Qt::ItemIsEditable);  // Nummer = Ziehgriff, Auslöser = Dialog
+            if (c == 0 || c == CueCellDelegate::kTriggerColumn) {
+                item->setFlags(item->flags() & ~Qt::ItemIsEditable);  // Nummer = Ziehgriff, Auslöser = Kontextmenü
+            }
+            if (c == CueCellDelegate::kTriggerColumn) {
+                item->setToolTip(tr("Rechtsklick wählt den Auslöser; Zeit, Taste und DMX-Kanal stehen unter „Bearbeiten …“"));
             }
             if (c == CueCellDelegate::kLookColumn) {
                 item->setIcon(thumbnailOf(static_cast<int>(i)));
