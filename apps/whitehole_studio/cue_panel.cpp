@@ -120,6 +120,9 @@ CuePanel::CuePanel(runtime::Player& player, QWidget* parent) : QWidget{parent}, 
     faderRow->addWidget(faderLabel_);
     faderRow->addWidget(fader_, 1);
     column->addLayout(faderRow);
+    learnRow_ = new QWidget{this};
+    learnRow_->setVisible(false);  // erst mit setLearning (das Hauptfenster gibt MIDI- und DMX-Speicher dazu)
+    column->addWidget(learnRow_);
     connect(fader_, &QSlider::valueChanged, this, [this](int value) {
         if (const Result<void> r = player_.cueFader(static_cast<double>(value) / kFaderSteps); !r.ok()) {
             Q_EMIT failed(fromStd(r.error().message));

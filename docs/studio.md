@@ -576,12 +576,21 @@ Cue aktuell; für den folgenden Cue muss der Fader erst zurück auf 0 („Fader 
 aktuellen Cue stehen. *GO* während der Überblendung blendet mit dem Rest der Fadezeit des Cues zu Ende. Während eine
 Überblendung mit der Uhr oder ein Delay läuft, wirkt der Fader nicht.
 
-**GO, GO − und Fader belegen:** Einstellungen → **Steuerung** (und die Zeile „Steuerung belegen“ im Live-Fenster) legt GO, **GO −
+**GO, GO − und Fader belegen:** Einstellungen → **Steuerung** (und die Zeile „Steuerung belegen“ im Live-Fenster und unter dem
+Fader im Cuelist-Dock) legt GO, **GO −
 (Cue zurück)** und die **manuelle Überblendung** per *Lernen* auf Tasten und Regler eines MIDI-Controllers oder einen DMX-Kanal.
 Bei laufender Cuelist ist die manuelle Überblendung der Cue-Fader (ohne Cuelist blendet sie die Looks von Hand), und der Schieber
 unter der Liste folgt ihm. Dazu stellt der Abschnitt **Tastatur** auf der Seite „Steuerung“ je eine Taste des Rechners für GO
 (Standard Leertaste) und GO − ein: *Lernen*, dann die Taste drücken (Esc bricht ab), *Standard* oder *Aus*. GO − wirkt nur bei
 laufender Cuelist. Details: [MIDI](midi.md).
+
+Im Cuelist-Dock steht die Zeile **Steuerung belegen** direkt unter dem Fader, damit man nicht erst in die Einstellungen wechseln
+muss: je ein **Lernen**-Knopf für *GO*, *GO −* und den *Fader*. Knopf drücken („Warte …“), dann am Controller die Taste anschlagen
+bzw. den Regler bewegen (oder einen DMX-Kanal bewegen); ein zweiter Klick bricht ab. Es ist dieselbe Belegung wie im Live-Fenster
+und im Reiter „Steuerung“: Was hier gelernt wird, steht dort und umgekehrt. Der Tipp an Beschriftung und Knopf nennt die aktuelle
+Belegung („Belegt: MIDI: Note 82, Kanal 1“ bzw. „Noch nicht belegt“). Solange ein Knopf wartet, löst der Controller nichts aus, damit
+die gerade gelernte Taste nicht auch ihre alte Funktion auslöst. Das Cuelist-Fenster hat die Zeile nicht (es soll im Auftritt
+ruhig bleiben); belegt wird im Dock.
 
 **Cuelist-Fenster:** Ansicht → **Cuelist-Fenster** (Strg+F10) zeigt die Cuelist in einem eigenen Fenster, das sich auf einen
 zweiten Bildschirm ziehen lässt: oben links die **Ausgabe**, rechts daneben der **nächste Cue** (er läuft lebendig, weil der Player ihn

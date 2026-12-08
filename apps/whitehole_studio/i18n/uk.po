@@ -118,7 +118,7 @@ msgstr "%1  (%2 LED)"
 msgid "%1  →  %2"
 msgstr "%1  →  %2"
 
-#: main_window_controls.cpp:62 main_window_dmx.cpp:190 main_window_midi_live.cpp:94
+#: main_window_controls.cpp:62 main_window_dmx.cpp:190 main_window_midi_live.cpp:95
 msgid "%1 %"
 msgstr "%1 %"
 
@@ -178,7 +178,7 @@ msgstr "%1 · LED %2 із %3"
 msgid "%1 — %2 (%3 LEDs)"
 msgstr "%1 — %2 (%3 світлодіодів)"
 
-#: main_window_midi_live.cpp:73
+#: main_window_midi_live.cpp:74
 msgid "%1: %2 gelernt"
 msgstr "%1: вивчено %2"
 
@@ -266,11 +266,11 @@ msgstr "&Світіння (адитивно)"
 msgid "&Live"
 msgstr "&Live"
 
-#: main_window_live.cpp:114
+#: main_window_live.cpp:117
 msgid "&Live-Modus"
 msgstr "&Режим Live"
 
-#: main_window_live.cpp:107
+#: main_window_live.cpp:110
 msgid "&Look speichern …"
 msgstr "&Зберегти Look …"
 
@@ -338,7 +338,7 @@ msgstr "&Про WhiteHoleFX"
 msgid "(Bibliothek ist leer)"
 msgstr "(бібліотека порожня)"
 
-#: cue_dialog.cpp:44 cue_panel.cpp:184 cue_panel_edit.cpp:117
+#: cue_dialog.cpp:44 cue_panel.cpp:187 cue_panel_edit.cpp:117
 msgid "(Schwarz)"
 msgstr "(Чорний)"
 
@@ -850,6 +850,10 @@ msgstr "Під час перетягування краї та центр при
 msgid "Beim Ziehen rastet die linke untere Ecke der Fixtures am Raster ein (Alt gedrückt: ohne Einrasten)"
 msgstr "Під час перетягування лівий нижній кут фікстур прилипає до сітки (з Alt: без прилипання)"
 
+#: cue_panel_learn.cpp:67
+msgid "Belegt: %1"
+msgstr "Призначено: %1"
+
 #: user_controller_library.cpp:56
 msgid "Benutzerbibliothek lässt sich nicht lesen: %1"
 msgstr "Не вдається прочитати бібліотеку користувача: %1"
@@ -966,7 +970,7 @@ msgstr "Редагувати Cue"
 msgid "Cue −"
 msgstr "Cue −"
 
-#: main_window_live.cpp:90
+#: main_window_live.cpp:93
 msgid "Cuelist"
 msgstr "Cuelist"
 
@@ -1033,6 +1037,10 @@ msgstr "DMX-канал (значення = BPM, 0 = без змін)"
 #: dmx_monitor_window.cpp:23
 msgid "DMX-Monitor"
 msgstr "Монітор DMX"
+
+#: main_window_cue_learn.cpp:43
+msgid "DMX: %1"
+msgstr "DMX: %1"
 
 #: main_window_update.cpp:91
 msgid "Dabei wird nur die öffentliche Seite des neuesten Releases abgefragt. Gesendet werden Programmname und Versionsnummer (und, wie bei jedem Netzwerkzugriff, deine IP-Adresse), nichts über dich oder deine Projekte. Es wird nichts installiert. Du kannst das jederzeit im Menü Hilfe ändern."
@@ -1114,7 +1122,7 @@ msgstr "Замінити Look «%1» поточним ефектом?"
 msgid "Den Look „%1“ löschen?"
 msgstr "Видалити Look «%1»?"
 
-#: main_window_live.cpp:109
+#: main_window_live.cpp:112
 msgid "Den aktuellen Effekt als Look in die Liste legen (Strg+L)"
 msgstr "Додати поточний ефект до списку як Look (Ctrl+L)"
 
@@ -1434,11 +1442,11 @@ msgstr "Однокольорова поверхня. Найпростіший г
 msgid "Eine feste Zahl. Praktisch, um mehrere Parameter mit demselben Wert zu speisen."
 msgstr "Фіксоване число. Зручно, щоб живити кілька параметрів одним значенням."
 
-#: cue_panel.cpp:94 cue_panel.cpp:261
+#: cue_panel.cpp:94 cue_panel.cpp:264
 msgid "Einen Cue zurück"
 msgstr "Один кью назад"
 
-#: cue_panel.cpp:261
+#: cue_panel.cpp:264
 msgid "Einen Cue zurück (%1)"
 msgstr "Один кью назад (%1)"
 
@@ -1578,7 +1586,7 @@ msgstr "Експортувати …"
 msgid "Fade"
 msgstr "Fade"
 
-#: cue_panel.cpp:115 cue_panel.cpp:274
+#: cue_panel.cpp:115 cue_panel.cpp:277 cue_panel_learn.cpp:42
 msgid "Fader"
 msgstr "Фейдер"
 
@@ -1594,7 +1602,7 @@ msgstr "Фейдер ручного переходу (CC)"
 msgid "Fader Überblendzeit 0–10 s (CC)"
 msgstr "Фейдер часу переходу 0–10 с (CC)"
 
-#: cue_panel.cpp:274
+#: cue_panel.cpp:277
 msgid "Fader ↓ 0"
 msgstr "Фейдер ↓ 0"
 
@@ -1794,11 +1802,11 @@ msgstr "Мерехтіння: окремі комірки спалахують �
 msgid "Färbt ein Bild nach seiner Helligkeit mit bis zu vier Farben um (von dunkel nach hell). „Shift“ lässt die Farben wandern."
 msgstr "Перефарбовує зображення за його яскравістю чотирма кольорами (від темного до світлого). «Shift» зсуває кольори."
 
-#: main_window_live.cpp:137
+#: main_window_live.cpp:140
 msgid "Für den Live-Modus erst Looks speichern (Dock „Looks“)."
 msgstr "Для режиму Live спершу збережіть Look (док «Looks»)."
 
-#: cue_panel.cpp:48 cue_panel.cpp:101 live_learn.cpp:16
+#: cue_panel.cpp:48 cue_panel.cpp:101 cue_panel_learn.cpp:42
 msgid "GO"
 msgstr "GO"
 
@@ -1810,7 +1818,7 @@ msgstr "GO  (%1)"
 msgid "GO (von Hand)"
 msgstr "GO (вручну)"
 
-#: cue_panel.cpp:93
+#: cue_panel.cpp:93 cue_panel_learn.cpp:42
 msgid "GO −"
 msgstr "GO −"
 
@@ -2318,7 +2326,7 @@ msgstr "Ліворуч вихід, праворуч завантажений loo
 msgid "Liste leeren"
 msgstr "Очистити список"
 
-#: main_window_live.cpp:100
+#: main_window_live.cpp:103
 msgid "Live"
 msgstr "Live"
 
@@ -2414,7 +2422,7 @@ msgstr "Перезаписати Look"
 msgid "Look-Auswahl im Live-Betrieb über einen DMX-Kanal steuern"
 msgstr "Керувати вибором луку в live-режимі через канал DMX"
 
-#: main_window_live.cpp:95
+#: main_window_live.cpp:98
 msgid "Looks"
 msgstr "Looks"
 
@@ -2466,7 +2474,7 @@ msgstr "Вхід MIDI"
 msgid "MIDI-Eingang: %1"
 msgstr "Вхід MIDI: %1"
 
-#: main_window_midi_live.cpp:88
+#: main_window_cue_learn.cpp:40 main_window_midi_live.cpp:89
 msgid "MIDI: %1"
 msgstr "MIDI: %1"
 
@@ -2678,6 +2686,10 @@ msgstr "Не надсилати"
 msgid "Noch kein Fixture (Stage Config → Fixtures → Neu)"
 msgstr "Ще немає фікстури (Stage Config → Fixtures → Новий)"
 
+#: cue_panel_learn.cpp:67
+msgid "Noch nicht belegt"
+msgstr "Ще не призначено"
+
 #: fixture_library_page.cpp:256
 msgid "Noch nicht im Layout gepatcht."
 msgstr "Ще не запатчено в розкладці."
@@ -2758,11 +2770,11 @@ msgstr "Лише на вибраних фікстурах"
 msgid "Nur leuchtende LEDs zeichnen: man sieht durch den Cube hindurch"
 msgstr "Малювати лише світні LED: крізь куб видно наскрізь"
 
-#: cue_panel.cpp:102 cue_panel.cpp:260
+#: cue_panel.cpp:102 cue_panel.cpp:263
 msgid "Nächsten Cue auslösen"
 msgstr "Запустити наступний кью"
 
-#: cue_panel.cpp:260
+#: cue_panel.cpp:263
 msgid "Nächsten Cue auslösen (%1)"
 msgstr "Запустити наступний кью (%1)"
 
@@ -3042,7 +3054,7 @@ msgstr "Праворуч"
 msgid "Rechts ⇥"
 msgstr "Праворуч ⇥"
 
-#: cue_panel.cpp:193
+#: cue_panel.cpp:196
 msgid "Rechtsklick wählt den Auslöser; Zeit, Taste und DMX-Kanal stehen unter „Bearbeiten …“"
 msgstr "Права кнопка миші обирає тригер; час, клавіша й канал DMX — у «Редагувати …»"
 
@@ -3266,7 +3278,7 @@ msgstr "Стандартний"
 msgid "Standardgerät des Systems"
 msgstr "Пристрій системи за замовчуванням"
 
-#: cue_panel.cpp:98 cue_panel.cpp:248 main_window.cpp:318
+#: cue_panel.cpp:98 cue_panel.cpp:251 main_window.cpp:318
 msgid "Start"
 msgstr "Старт"
 
@@ -3290,11 +3302,11 @@ msgstr "Зоряне небо: мерехтливі зорі з регульов
 msgid "Steuerung"
 msgstr "Керування"
 
-#: live_panel_looks.cpp:87
+#: cue_panel_learn.cpp:41 live_panel_looks.cpp:87
 msgid "Steuerung belegen:"
 msgstr "Прив’язати керування:"
 
-#: cue_panel.cpp:248
+#: cue_panel.cpp:251
 msgid "Stopp"
 msgstr "Стоп"
 
@@ -3902,7 +3914,7 @@ msgstr "Повернення з власним часом (%1 с) …"
 msgid "Zurückblenden mit eigener Zeit …"
 msgstr "Повернення з власним часом …"
 
-#: main_window_live.cpp:118
+#: main_window_live.cpp:121
 msgid "Zwischen Bearbeiten und Live-Betrieb wechseln (F9)"
 msgstr "Перемикання між редагуванням і режимом Live (F9)"
 

@@ -82,7 +82,7 @@ Live-Steuerung (siehe `docs/studio.md`). Code: `MidiLiveController::handle`/`upd
 
 GO, GO − (ein Cue zurück), Live beenden, Master, Überblendzeit, manuelle Überblendung und Tempo-Tap ([Tempo-Uhr](tempo.md)) lassen sich per **Lernen** auf beliebige Tasten, Regler oder
 DMX-Kanäle legen - im Reiter Einstellungen → **Steuerung** und in der Zeile „Steuerung belegen“ des Live-Fensters (erscheint mit der
-Schaltfläche **Einstellungen** oben rechts); beide schreiben dieselbe Belegung (`runtime::LiveBindings`, Programmeinstellung `midi/liveBindings`). Ohne eigene MIDI-Belegung gilt das Profil;
+Schaltfläche **Einstellungen** oben rechts) und für GO, GO − und den Fader auch im Cuelist-Dock unter dem Fader; alle schreiben dieselbe Belegung (`runtime::LiveBindings`, Programmeinstellung `midi/liveBindings`). Ohne eigene MIDI-Belegung gilt das Profil;
 „Profil“ setzt zurück. DMX: Tasten lösen bei steigender Flanke über 127 aus, Fader wirken bei jeder Änderung; der erste gelesene
 Wert löst nichts aus. Master über DMX ist die vorhandene Einstellung der Seite DMX-Eingang. Solange ein Lernen-Knopf wartet, wirkt
 der Controller im Live-Modus nicht (die zu lernende Taste löst nicht ihre alte Funktion aus).

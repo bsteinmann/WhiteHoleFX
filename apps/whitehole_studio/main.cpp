@@ -251,7 +251,9 @@ int main(int argc, char** argv) {
         std::printf("Cuelist-Fenster: %s\n", cueWindow.isEmpty() ? "ok" : "FEHLER");
         const QString cueTriggers = cueWindow.isEmpty() ? window.exerciseCueTriggers() : QString{};
         std::printf("Cuelist-Auslöser: %s\n", cueTriggers.isEmpty() ? "ok" : "FEHLER");
-        const QString dmxMonitor = cueTriggers.isEmpty() ? window.exerciseDmxMonitor() : QString{};
+        const QString cueLearn = cueTriggers.isEmpty() ? window.exerciseCueLearn() : QString{};
+        std::printf("Cuelist-Anlernen: %s\n", cueLearn.isEmpty() ? "ok" : "FEHLER");
+        const QString dmxMonitor = cueLearn.isEmpty() ? window.exerciseDmxMonitor() : QString{};
         std::printf("DMX-Monitor: %s\n", dmxMonitor.isEmpty() ? "ok" : "FEHLER");
         const QString dmxOutputMonitor = dmxMonitor.isEmpty() ? window.exerciseDmxOutputMonitor() : QString{};
         std::printf("DMX-Ausgangs-Monitor: %s\n", dmxOutputMonitor.isEmpty() ? "ok" : "FEHLER");
@@ -265,7 +267,7 @@ int main(int argc, char** argv) {
         std::printf("Gruppen-Regler: %s\n", groupParams.isEmpty() ? "ok" : "FEHLER");
         const QString splashResult = groupParams.isEmpty() ? studio::splashProblem() : QString{};
         std::printf("Startbild: %s\n", splashResult.isEmpty() ? "ok" : "FEHLER");
-        for (const QString& failure : {selection, created, transparency, controls, dmx, audio, palette, live, settingsResult, stage, view3d, menus, cues, cueWindow, cueTriggers, dmxMonitor, dmxOutputMonitor, languages, update, paramView, groupParams, splashResult}) {
+        for (const QString& failure : {selection, created, transparency, controls, dmx, audio, palette, live, settingsResult, stage, view3d, menus, cues, cueWindow, cueTriggers, cueLearn, dmxMonitor, dmxOutputMonitor, languages, update, paramView, groupParams, splashResult}) {
             if (!failure.isEmpty()) {
                 std::fprintf(stderr, "Rauchtest fehlgeschlagen: %s\n", failure.toUtf8().constData());
                 return 1;
