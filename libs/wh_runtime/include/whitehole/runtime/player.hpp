@@ -541,7 +541,14 @@ public:
     [[nodiscard]] const std::vector<project::Cue>& cues() const;
     /// Ersetzt die Cuelist (hält einen laufenden Ablauf an). Fehler: InvalidArgument (kein Projekt, Zeit außerhalb
     /// 0..3600, Kanal oder Schwelle außerhalb des Bereichs, Taste fehlt), NotFound (Look gibt es nicht).
-    Result<void> setCues(std::vector<project::Cue> cues);
+    /// Setzt die Cuelist. Steht sie still, wird sie nur ersetzt; läuft sie, läuft sie weiter und aktueller/nächster Cue
+    /// folgen ihrem Cue (`origin[i]` = alter Index des neuen Cues i, -1 für neu; leer = Reihenfolge unverändert).
+    /// Änderungen gelten ab dem nächsten Auslösen, ein laufendes Delay/Fade bleibt unberührt.
+    Result<void> setCues(std::vector<project::Cue> cues, const std::vector<int>& origin = {});
+    /// Merkt einen Cue als nächsten vor (GO löst ihn aus); nur bei laufender Cuelist.
+    Result<void> cueSetNext(int index);
+    /// Ein Cue zurück (mit Delay und Fade des Ziel-Cues); nur bei laufender Cuelist und ab dem zweiten Cue.
+    Result<void> cueBack();
     /// Startet Live-Betrieb und Ablauf. Fehler: InvalidArgument (keine Cues, keine Looks), NotFound.
     Result<void> cuesStart();
     void cuesStop();

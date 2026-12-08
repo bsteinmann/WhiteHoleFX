@@ -554,8 +554,18 @@ siehe [Projektdatei](project-format.md)) und wird mit Strg+S gespeichert.
 
 Bedienung: *Start* wechselt in den Live-Modus und zeigt Cue 1. *GO* löst immer den nächsten Cue aus, egal welchen
 Auslöser er hat. *Stopp* beendet nur den Ablauf; das Bild bleibt stehen. Solange die Cuelist läuft, sind die Zifferntasten
-der Looks gesperrt, damit sich nichts dazwischen mischt. Cues hinzufügen, bearbeiten, löschen und verschieben geht im
-Dock; Looks, die umbenannt werden, ziehen die Cues mit, ein gelöschter Look macht den Cue zu Schwarz.
+der Looks gesperrt, damit sich nichts dazwischen mischt. Looks, die umbenannt werden, ziehen die Cues mit, ein gelöschter
+Look macht den Cue zu Schwarz.
+
+**Bearbeiten, auch bei laufender Cuelist:** Ein Klick in ein Feld der Liste öffnet seinen Editor (Name, Look als Auswahl,
+Delay und Fade als Zahlenfeld, Notiz); der Auslöser hat seinen Dialog. Cues lassen sich an der Nummer per Ziehen umsortieren,
+mit *Cue +* / *Cue −* anlegen und löschen. Läuft die Cuelist, bleiben der aktuelle (grün), der wartende (gelb) und der
+nächste Cue (orange) bei ihrem Cue, auch wenn die Reihenfolge sich ändert; wird der aktuelle Cue gelöscht, rückt der
+Nachfolger als nächster nach. Eine Änderung gilt **ab dem nächsten Auslösen**, ein laufendes Delay oder Fade bleibt unberührt.
+
+**Springen und zurück:** Springen geht in zwei Schritten: Cue wählen, *Als Nächsten* (oder Rechtsklick → „Als nächsten Cue
+setzen“), dann GO. Der laufende Cue bleibt dabei ungestört, die Vormerkung gilt bis zum nächsten Auslösen. *GO −* löst den Cue
+vor dem aktuellen aus, mit dessen eigenem Delay und eigener Fadezeit. Ein Doppelklick löst nichts mehr aus.
 
 Das Beispiel `examples/einstieg/cuelist.whfx` zeigt GO, Zeit, Taste F5, Delay/Fade und Schwarz am Ende.
 

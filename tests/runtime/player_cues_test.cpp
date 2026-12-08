@@ -193,3 +193,62 @@ TEST_CASE("Player/Cues: cueFire springt, ein neues Projekt hält den Ablauf an",
     REQUIRE(rig.player.loadText(kProject).ok());
     CHECK_FALSE(rig.player.cuesRunning());
 }
+
+TEST_CASE("Player/Cues: Bearbeiten im Lauf lässt die Cuelist laufen, Änderungen gelten ab dem nächsten Auslösen", "[player][cues][edit]") {
+    Rig rig;
+    REQUIRE(rig.player.setCues({cue("Ruhig", CueTrigger::Go), cue("Schnell", CueTrigger::Go, 0.0, 2.0),
+                                cue("", CueTrigger::Go, 0.0, 1.0)})
+                .ok());
+    REQUIRE(rig.player.cuesStart().ok());
+    rig.at(0.1);
+    rig.player.cueGo();
+    rig.at(1.0);
+    rig.at(4.0);
+    REQUIRE(rig.player.liveStatus().current == 1);  // "Schnell" steht, Cue 2 aktuell
+
+    // Reihenfolge umdrehen und einen Cue am Anfang einfügen: die Cuelist läuft weiter
+    std::vector<Cue> neu{cue("Ruhig", CueTrigger::Go), cue("", CueTrigger::Go, 0.0, 1.0),
+                         cue("Schnell", CueTrigger::Go, 0.0, 2.0), cue("Ruhig", CueTrigger::Go, 0.0, 3.0)};
+    REQUIRE(rig.player.setCues(neu, {-1, 2, 1, 0}).ok());
+    CHECK(rig.player.cuesRunning());
+    CHECK(rig.player.cueStatus().current == 2);  // "Schnell" steht jetzt an Position 3
+    CHECK(rig.player.cueStatus().next == 3);
+    CHECK_FALSE(rig.player.liveStatus().fading);  // die laufende Überblendung wurde nicht berührt
+    CHECK(rig.player.liveStatus().current == 1);
+
+    rig.player.cueGo();
+    rig.at(5.0);
+    CHECK(rig.player.liveStatus().fading);
+    CHECK(rig.player.liveStatus().fadeSeconds == Approx(3.0));  // die neue Fadezeit des Cues 4
+    CHECK(rig.player.cueStatus().current == 3);
+
+    CHECK_FALSE(rig.player.setCues({cue("Gibtsnicht", CueTrigger::Go)}, {0}).ok());  // ungültig: Cuelist bleibt stehen
+    CHECK(rig.player.cuesRunning());
+    CHECK(rig.player.cues().size() == 4);
+}
+
+TEST_CASE("Player/Cues: als Nächsten setzen und Go-", "[player][cues][next]") {
+    Rig rig;
+    CHECK_FALSE(rig.player.cueSetNext(1).ok());  // läuft noch nicht
+    CHECK_FALSE(rig.player.cueBack().ok());
+    REQUIRE(rig.player.setCues({cue("Ruhig", CueTrigger::Go), cue("Schnell", CueTrigger::Go, 0.0, 2.0),
+                                cue("", CueTrigger::Go, 0.0, 1.0)})
+                .ok());
+    REQUIRE(rig.player.cuesStart().ok());
+    rig.at(0.1);
+    CHECK_FALSE(rig.player.cueBack().ok());       // erster Cue
+    CHECK_FALSE(rig.player.cueSetNext(7).ok());
+    REQUIRE(rig.player.cueSetNext(2).ok());
+    CHECK(rig.player.cueStatus().next == 2);
+    CHECK(rig.player.cueStatus().current == 0);   // der laufende Cue bleibt
+    rig.player.cueGo();
+    rig.at(1.0);
+    CHECK(rig.player.liveStatus().fading);
+    CHECK(rig.player.liveStatus().incoming == -1);  // Cue 3 ist Schwarz
+    rig.at(3.0);
+    REQUIRE(rig.player.cueBack().ok());            // zurück zu Cue 2 "Schnell" mit dessen Fade (2 s)
+    rig.at(3.5);
+    CHECK(rig.player.cueStatus().current == 1);
+    CHECK(rig.player.liveStatus().fadeSeconds == Approx(2.0));
+    CHECK(rig.player.cueStatus().next == 2);
+}

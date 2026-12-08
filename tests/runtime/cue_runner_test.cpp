@@ -174,3 +174,107 @@ TEST_CASE("Cuelist: start ohne Cues und stop", "[cue_runner]") {
     CHECK(runner.status(0.0).current == -1);
     CHECK_FALSE(runner.update(1.0, go()).has_value());
 }
+
+namespace {
+
+Cue named(const char* name, CueTrigger trigger = CueTrigger::Go, double delay = 0.0, double fade = 1.0) {
+    Cue c = cue(trigger, delay, fade);
+    c.name = name;
+    return c;
+}
+
+CueRunner started(std::vector<Cue> cues) {
+    CueRunner runner;
+    runner.load(std::move(cues));
+    REQUIRE(runner.start(0.0));
+    return runner;
+}
+
+}  // namespace
+
+TEST_CASE("Cuelist im Lauf umsortieren: aktueller und nächster Cue folgen ihrem Cue", "[cue_runner][edit]") {
+    CueRunner runner = started({named("A"), named("B"), named("C"), named("D")});
+    REQUIRE(runner.update(1.0, go()) == 1);  // B läuft
+    // Neue Reihenfolge: D, C, B, A (origin = alte Indizes)
+    runner.replace({named("D"), named("C"), named("B"), named("A")}, {3, 2, 1, 0});
+    auto s = runner.status(1.0);
+    CHECK(s.current == 2);  // B steht jetzt an Position 2
+    CHECK(s.next == 3);     // und sein Nachfolger ist A
+    CHECK(runner.cues()[static_cast<std::size_t>(s.next)].name == "A");
+}
+
+TEST_CASE("Cuelist im Lauf: Cue davor einfügen und entfernen verschiebt den Zeiger mit", "[cue_runner][edit]") {
+    CueRunner runner = started({named("A"), named("B"), named("C")});
+    REQUIRE(runner.update(1.0, go()) == 1);  // B läuft
+    runner.replace({named("X"), named("A"), named("B"), named("C")}, {-1, 0, 1, 2});  // X neu am Anfang
+    CHECK(runner.status(1.0).current == 2);
+    CHECK(runner.status(1.0).next == 3);
+    runner.replace({named("B"), named("C")}, {2, 3});  // X und A entfernt
+    CHECK(runner.status(1.0).current == 0);
+    CHECK(runner.status(1.0).next == 1);
+}
+
+TEST_CASE("Cuelist im Lauf: wird der aktuelle Cue entfernt, rückt der Nachfolger als nächster nach", "[cue_runner][edit]") {
+    CueRunner runner = started({named("A"), named("B"), named("C")});
+    REQUIRE(runner.update(1.0, go()) == 1);  // B läuft
+    runner.replace({named("A"), named("C")}, {0, 2});
+    CHECK(runner.status(1.0).current == 0);  // der davor erhaltene Cue
+    CHECK(runner.status(1.0).next == 1);     // C
+    CHECK(runner.update(2.0, go()) == 1);
+}
+
+TEST_CASE("Cuelist im Lauf: ein wartender Cue folgt seiner Position, ein entfernter fällt weg", "[cue_runner][edit]") {
+    CueRunner runner = started({named("A"), named("B", CueTrigger::Go, 2.0)});
+    CHECK_FALSE(runner.update(1.0, go()).has_value());  // B wartet im Delay
+    runner.replace({named("X"), named("A"), named("B", CueTrigger::Go, 2.0)}, {-1, 0, 1});
+    CHECK(runner.status(1.0).pending == 2);
+    CHECK(runner.update(3.5, none()) == 2);  // die Wartezeit lief unverändert weiter
+    CueRunner removed = started({named("A"), named("B", CueTrigger::Go, 2.0)});
+    CHECK_FALSE(removed.update(1.0, go()).has_value());
+    removed.replace({named("A")}, {0});
+    CHECK(removed.status(1.0).pending == -1);
+    CHECK_FALSE(removed.update(9.0, none()).has_value());
+}
+
+TEST_CASE("Cuelist: als Nächsten setzen, GO löst ihn aus, der aktuelle läuft weiter", "[cue_runner][next]") {
+    CueRunner runner = started({named("A"), named("B"), named("C"), named("D")});
+    CHECK_FALSE(runner.setNext(9));
+    CHECK(runner.setNext(3));
+    CHECK(runner.status(0.5).next == 3);
+    CHECK(runner.status(0.5).current == 0);  // A läuft unberührt
+    CHECK(runner.update(1.0, go()) == 3);
+    CHECK(runner.status(1.0).current == 3);
+    CHECK(runner.status(1.0).next == -1);  // D war der letzte
+}
+
+TEST_CASE("Cuelist: die Vormerkung gilt nur bis zum nächsten Auslösen", "[cue_runner][next]") {
+    CueRunner runner = started({named("A"), named("B"), named("C"), named("D")});
+    REQUIRE(runner.setNext(2));
+    REQUIRE(runner.fire(1, 1.0));  // Doppelklick auf B verbraucht die Vormerkung
+    CHECK(runner.status(1.0).next == 2);  // regulärer Nachfolger von B (zufällig derselbe) ...
+    REQUIRE(runner.setNext(0));
+    REQUIRE(runner.update(2.0, go()) == 0);
+    CHECK(runner.status(2.0).next == 1);  // ... und nach dem Auslösen wieder der Nachfolger
+}
+
+TEST_CASE("Cuelist: Vormerkung folgt dem Cue beim Umsortieren", "[cue_runner][next][edit]") {
+    CueRunner runner = started({named("A"), named("B"), named("C")});
+    REQUIRE(runner.setNext(2));  // C
+    runner.replace({named("C"), named("A"), named("B")}, {2, 0, 1});
+    CHECK(runner.status(0.0).next == 0);
+    runner.replace({named("A"), named("B")}, {1, 2});  // C entfernt: die Vormerkung fällt weg, B ist wieder dran
+    CHECK(runner.status(0.0).next == 1);
+}
+
+TEST_CASE("Cuelist: Go- löst den Cue davor mit dessen eigener Fadezeit aus", "[cue_runner][back]") {
+    CueRunner runner = started({named("A", CueTrigger::Go, 0.0, 4.0), named("B", CueTrigger::Go, 0.0, 1.0)});
+    CHECK_FALSE(runner.goBack(0.0));  // erster Cue: nichts davor
+    REQUIRE(runner.update(1.0, go()) == 1);
+    REQUIRE(runner.goBack(5.0));
+    CHECK(runner.update(5.0, none()) == 0);
+    const auto s = runner.status(7.0);  // A blendet mit seiner Zeit von 4 s: nach 2 s halb
+    CHECK(s.fading);
+    CHECK(s.fadeProgress == 0.5);
+    CHECK(s.current == 0);
+    CHECK(s.next == 1);  // ein weiteres GO geht wieder vorwärts
+}

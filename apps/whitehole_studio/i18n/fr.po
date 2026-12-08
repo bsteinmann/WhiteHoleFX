@@ -334,7 +334,7 @@ msgstr "À &propos de WhiteHoleFX"
 msgid "(Bibliothek ist leer)"
 msgstr "(la bibliothèque est vide)"
 
-#: cue_dialog.cpp:44 cue_panel.cpp:119
+#: cue_dialog.cpp:44 cue_panel.cpp:176 cue_panel_edit.cpp:112
 msgid "(Schwarz)"
 msgstr "(Noir)"
 
@@ -574,6 +574,10 @@ msgstr "Utiliser comme canal de temps de fondu en direct"
 msgid "Als Masterdimmer-Kanal verwenden"
 msgstr "Utiliser comme canal de gradateur maître"
 
+#: cue_panel.cpp:80
+msgid "Als Nächsten"
+msgstr "Définir comme suivant"
+
 #: node_editor_presets.cpp:52
 msgid "Als Preset speichern"
 msgstr "Enregistrer comme préréglage"
@@ -581,6 +585,10 @@ msgstr "Enregistrer comme préréglage"
 #: node_editor_menu.cpp:77
 msgid "Als Preset speichern …"
 msgstr "Enregistrer comme préréglage …"
+
+#: cue_panel.cpp:151
+msgid "Als nächsten Cue setzen"
+msgstr "Définir comme cue suivant"
 
 #: main_window_file.cpp:97
 msgid "Alte Datei angepasst"
@@ -634,7 +642,7 @@ msgstr "Nombre d’exemplaires que « Patcher » crée en une fois"
 msgid "Anzahl x y z"
 msgstr "Nombre x y z"
 
-#: cue_dialog.cpp:71 cue_panel.cpp:39 dmx_monitor_panel.cpp:37
+#: cue_dialog.cpp:71 cue_panel.cpp:44 dmx_monitor_panel.cpp:37
 msgid "Art-Net"
 msgstr "Art-Net"
 
@@ -662,7 +670,7 @@ msgstr "Port Art-Net (UDP) :"
 msgid "Audio"
 msgstr "Audio"
 
-#: cue_dialog.cpp:56 cue_panel.cpp:43
+#: cue_dialog.cpp:56 cue_panel.cpp:48
 msgid "Audio-Beat"
 msgstr "Beat audio"
 
@@ -770,9 +778,13 @@ msgstr "Sortie : %1"
 msgid "Ausgeschaltete LEDs als sehr dunkle Punkte, nur als Orientierung"
 msgstr "LED éteintes en points très sombres, pour l'orientation seulement"
 
-#: cue_dialog.cpp:58 cue_panel.cpp:53
+#: cue_dialog.cpp:58 cue_panel.cpp:58
 msgid "Auslöser"
 msgstr "Déclencheur"
+
+#: cue_panel.cpp:154
+msgid "Auslöser bearbeiten …"
+msgstr "Modifier le déclencheur …"
 
 #: node_editor_menu.cpp:81
 msgid "Ausschalten\tB"
@@ -810,7 +822,7 @@ msgstr "Barre le long de z"
 msgid "Balken in den Nodes und leuchtende Kabel, solange die Wiedergabe läuft"
 msgstr "Barres dans les nœuds et câbles lumineux pendant la lecture"
 
-#: cue_panel.cpp:64
+#: cue_panel.cpp:84
 msgid "Bearbeiten …"
 msgstr "Modifier …"
 
@@ -930,7 +942,7 @@ msgstr "Contrôleur « %1 » enregistré dans la bibliothèque."
 msgid "Cube"
 msgstr "Cube"
 
-#: cue_panel.cpp:62
+#: cue_panel.cpp:78
 msgid "Cue +"
 msgstr "Cue +"
 
@@ -938,7 +950,7 @@ msgstr "Cue +"
 msgid "Cue bearbeiten"
 msgstr "Modifier le cue"
 
-#: cue_panel.cpp:63
+#: cue_panel.cpp:79
 msgid "Cue −"
 msgstr "Cue −"
 
@@ -946,7 +958,7 @@ msgstr "Cue −"
 msgid "Cuelist"
 msgstr "Liste de cues"
 
-#: cue_panel.cpp:69
+#: cue_panel.cpp:89
 msgid "Cuelist starten: wechselt in den Live-Modus und zeigt Cue 1"
 msgstr "Démarrer la liste de cues : passe en mode live et affiche le cue 1"
 
@@ -966,7 +978,7 @@ msgstr "Décalage DDP (octets)"
 msgid "DMX"
 msgstr "DMX"
 
-#: cue_panel.cpp:38
+#: cue_panel.cpp:43
 msgid "DMX %1 U%2 K%3 ab %4"
 msgstr "DMX %1 U%2 C%3 dès %4"
 
@@ -1074,7 +1086,7 @@ msgstr "Impossible d'enregistrer le fichier : %1"
 msgid "Dauer der Überblendung; der vorige Look blendet im selben Zug aus"
 msgstr "Durée du fondu enchaîné ; le look précédent disparaît en même temps"
 
-#: cue_dialog.cpp:87 cue_panel.cpp:53
+#: cue_dialog.cpp:87 cue_panel.cpp:58
 msgid "Delay"
 msgstr "Délai"
 
@@ -1402,6 +1414,10 @@ msgstr "A single solid color. The simplest generator, good as a background or fo
 msgid "Eine feste Zahl. Praktisch, um mehrere Parameter mit demselben Wert zu speisen."
 msgstr "A fixed number. Handy for feeding the same value to several parameters."
 
+#: cue_panel.cpp:83
+msgid "Einen Cue zurück"
+msgstr "Un cue en arrière"
+
 #: output_form.cpp:58
 msgid "Einen gespeicherten Controller als neuen Controller in dieses Projekt holen"
 msgstr "Ajouter un contrôleur enregistré à ce projet comme nouveau contrôleur"
@@ -1530,7 +1546,7 @@ msgstr "Rien n'a encore été envoyé sur cet univers."
 msgid "Export …"
 msgstr "Exporter …"
 
-#: cue_dialog.cpp:88 cue_panel.cpp:53
+#: cue_dialog.cpp:88 cue_panel.cpp:58
 msgid "Fade"
 msgstr "Fondu"
 
@@ -1746,7 +1762,7 @@ msgstr "Recolors an image by its brightness with up to four colors (dark to brig
 msgid "Für den Live-Modus erst Looks speichern (Dock „Looks“)."
 msgstr "Pour le mode live, enregistrez d'abord des looks (panneau « Looks »)."
 
-#: cue_panel.cpp:34 cue_panel.cpp:70 live_learn.cpp:16
+#: cue_panel.cpp:39 cue_panel.cpp:90 live_learn.cpp:16
 msgid "GO"
 msgstr "GO"
 
@@ -1757,6 +1773,10 @@ msgstr "GO  (barre d'espace)"
 #: cue_dialog.cpp:56
 msgid "GO (von Hand)"
 msgstr "GO (manuel)"
+
+#: cue_panel.cpp:82
+msgid "GO −"
+msgstr "GO −"
 
 #: main.cpp:112
 msgid "GPU wird vorbereitet …"
@@ -1809,6 +1829,10 @@ msgstr "Aligner les fixtures sélectionnées côte à côte (celle de gauche res
 #: output_form.cpp:47
 msgid "Gewählten Controller −"
 msgstr "Supprimer le contrôleur choisi −"
+
+#: cue_panel.cpp:81
+msgid "Gewählten Cue als nächsten vormerken: GO löst ihn aus, der laufende Cue bleibt (Rechtsklick geht auch)"
+msgstr "Marquer le cue sélectionné comme suivant : GO le déclenche, le cue en cours reste (clic droit possible)"
 
 #: dmx_patch_table.cpp:63
 msgid "Gewählten Patch −"
@@ -2298,7 +2322,7 @@ msgstr "Démarrer le mode live  ▶"
 msgid "Localhost"
 msgstr "Localhost"
 
-#: cue_dialog.cpp:53 cue_panel.cpp:53
+#: cue_dialog.cpp:53 cue_panel.cpp:58
 msgid "Look"
 msgstr "Look"
 
@@ -2498,7 +2522,7 @@ msgstr "Exposer (afficher sur la tuile)"
 msgid "Nach je so vielen LEDs werden Pixel übersprungen (0 = nie), etwa ein Verstärker am Ende jeder Reihe: hier die Spaltenzahl eintragen."
 msgstr "Après ce nombre de LED, des pixels sont sautés (0 = jamais), par ex. un amplificateur en fin de rangée : indiquez ici le nombre de colonnes."
 
-#: add_fixture_dialog.cpp:55 cue_dialog.cpp:35 cue_panel.cpp:53
+#: add_fixture_dialog.cpp:55 cue_dialog.cpp:35 cue_panel.cpp:58
 msgid "Name"
 msgstr "Nom"
 
@@ -2662,7 +2686,7 @@ msgstr "note %1 désactivée"
 msgid "Note %1, Kanal %2"
 msgstr "Note %1, canal %2"
 
-#: cue_dialog.cpp:41 cue_panel.cpp:53
+#: cue_dialog.cpp:41 cue_panel.cpp:58
 msgid "Notiz"
 msgstr "Note"
 
@@ -2670,7 +2694,7 @@ msgstr "Note"
 msgid "Notiz zum Cue (zum Beispiel Regieanweisung)"
 msgstr "Note pour le cue (par exemple une indication de régie)"
 
-#: cue_panel.cpp:53
+#: cue_panel.cpp:58
 msgid "Nr."
 msgstr "N°"
 
@@ -2682,7 +2706,7 @@ msgstr "Seulement sur les fixtures sélectionnés"
 msgid "Nur leuchtende LEDs zeichnen: man sieht durch den Cube hindurch"
 msgstr "Dessiner seulement les LED allumées : on voit à travers le cube"
 
-#: cue_panel.cpp:71
+#: cue_panel.cpp:91
 msgid "Nächsten Cue auslösen (Leertaste)"
 msgstr "Déclencher le cue suivant (barre d’espace)"
 
@@ -3174,7 +3198,7 @@ msgstr "Par défaut"
 msgid "Standardgerät des Systems"
 msgstr "Périphérique par défaut du système"
 
-#: cue_panel.cpp:67 cue_panel.cpp:145 main_window.cpp:318
+#: cue_panel.cpp:87 cue_panel.cpp:214 main_window.cpp:318
 msgid "Start"
 msgstr "Démarrer"
 
@@ -3198,7 +3222,7 @@ msgstr "Commandes"
 msgid "Steuerung belegen:"
 msgstr "Affecter les commandes :"
 
-#: cue_panel.cpp:145
+#: cue_panel.cpp:214
 msgid "Stopp"
 msgstr "Stop"
 
@@ -3262,7 +3286,7 @@ msgstr "Tap (bouton TAP ou fonction « Tap tempo »)"
 msgid "Taste"
 msgstr "Touche"
 
-#: cue_panel.cpp:36
+#: cue_panel.cpp:41
 msgid "Taste %1"
 msgstr "Touche %1"
 
@@ -3706,7 +3730,7 @@ msgstr "Durée du retour au relâchement (s) :"
 msgid "Zeit-Auslöser: Wartezeit"
 msgstr "Déclencheur temps : attente"
 
-#: cue_panel.cpp:35
+#: cue_panel.cpp:40
 msgid "Zeit: %1 nach dem vorigen"
 msgstr "Temps : %1 après le précédent"
 
@@ -3854,7 +3878,7 @@ msgstr "en haut à droite"
 msgid "rechts (x max)"
 msgstr "droite (x max)"
 
-#: cue_dialog.cpp:71 cue_panel.cpp:39 dmx_monitor_panel.cpp:38
+#: cue_dialog.cpp:71 cue_panel.cpp:44 dmx_monitor_panel.cpp:38
 msgid "sACN"
 msgstr "sACN"
 

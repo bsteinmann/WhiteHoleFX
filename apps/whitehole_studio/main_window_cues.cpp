@@ -112,6 +112,23 @@ QString MainWindow::exerciseCues() {
     if (player_->cueStatus().current != 2 || player_->liveStatus().current != 1 || player_->cueError()) {
         return tr("Cuelist: GO schaltet nicht zum dritten Cue");
     }
+    // Bearbeiten im Ablauf: die Cuelist läuft weiter, aktueller Cue folgt seinem Cue (Liste: CueA, Schwarz, CueB)
+    if (!cuePanel_->moveRow(2, 0) || !player_->cuesRunning() || player_->cueStatus().current != 0 ||
+        player_->cues()[0].look != "CueB") {
+        return tr("Cuelist: Umsortieren im Ablauf scheitert");
+    }
+    if (!cuePanel_->moveRow(0, 1) || player_->cueStatus().current != 1 || player_->cues()[1].look != "CueB") {
+        return tr("Cuelist: Ziehen in der Liste verliert den aktuellen Cue");
+    }
+    if (!cuePanel_->editCell(1, 4, 0.5) || player_->cues()[1].delay != 0.5 || !player_->cuesRunning()) {
+        return tr("Cuelist: Feld lässt sich im Ablauf nicht ändern");
+    }
+    if (!cuePanel_->setNextSelected() || player_->cueStatus().next != 1) {
+        return tr("Cuelist: Cue lässt sich nicht als nächster vormerken");
+    }
+    if (!cuePanel_->goBack() || player_->cueStatus().current != 0) {
+        return tr("Cuelist: GO − geht nicht einen Cue zurück");
+    }
     stopCues();
     if (player_->cuesRunning() || !livePanel_->trigger(0)) {
         return tr("Cuelist: Stopp gibt die Look-Knöpfe nicht frei");
