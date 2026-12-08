@@ -79,6 +79,9 @@ void MainWindow::buildLive() {
                             [this](runtime::LiveFunction function, const LearnedSource& found) { learnLiveControl(function, found); });
 
     cuePanel_ = new CuePanel{*player_, this};
+    cuePanel_->setLearning(library_->midi, library_->dmx,
+                           [this](runtime::LiveFunction function, const LearnedSource& found) { learnLiveControl(function, found); });
+    applyCueLearnHints();
     applyCueKeys();  // beide Panels stehen jetzt: die gespeicherten Tasten für GO und GO −
     connect(cuePanel_, &CuePanel::failed, this, toStatus);
     connect(cuePanel_, &CuePanel::changed, this, [this]() {

@@ -118,7 +118,7 @@ msgstr "%1  (%2 LED)"
 msgid "%1  →  %2"
 msgstr "%1  →  %2"
 
-#: main_window_controls.cpp:62 main_window_dmx.cpp:190 main_window_midi_live.cpp:94
+#: main_window_controls.cpp:62 main_window_dmx.cpp:190 main_window_midi_live.cpp:95
 msgid "%1 %"
 msgstr "%1 %"
 
@@ -178,7 +178,7 @@ msgstr "%1 · LED %2 de %3"
 msgid "%1 — %2 (%3 LEDs)"
 msgstr "%1 — %2 (%3 LED)"
 
-#: main_window_midi_live.cpp:73
+#: main_window_midi_live.cpp:74
 msgid "%1: %2 gelernt"
 msgstr "%1: %2 aprendido"
 
@@ -266,11 +266,11 @@ msgstr "&Brillo (aditivo)"
 msgid "&Live"
 msgstr "&Live"
 
-#: main_window_live.cpp:114
+#: main_window_live.cpp:117
 msgid "&Live-Modus"
 msgstr "Modo &live"
 
-#: main_window_live.cpp:107
+#: main_window_live.cpp:110
 msgid "&Look speichern …"
 msgstr "&Guardar look …"
 
@@ -338,7 +338,7 @@ msgstr "&Acerca de WhiteHoleFX"
 msgid "(Bibliothek ist leer)"
 msgstr "(la biblioteca está vacía)"
 
-#: cue_dialog.cpp:44 cue_panel.cpp:184 cue_panel_edit.cpp:117
+#: cue_dialog.cpp:44 cue_panel.cpp:187 cue_panel_edit.cpp:117
 msgid "(Schwarz)"
 msgstr "(Negro)"
 
@@ -850,6 +850,10 @@ msgstr "Al arrastrar, los bordes y el centro se ajustan a los bordes y centros d
 msgid "Beim Ziehen rastet die linke untere Ecke der Fixtures am Raster ein (Alt gedrückt: ohne Einrasten)"
 msgstr "Al arrastrar, la esquina inferior izquierda de los fixtures se ajusta a la cuadrícula (con Alt: sin ajustar)"
 
+#: cue_panel_learn.cpp:67
+msgid "Belegt: %1"
+msgstr "Asignado: %1"
+
 #: user_controller_library.cpp:56
 msgid "Benutzerbibliothek lässt sich nicht lesen: %1"
 msgstr "No se puede leer la biblioteca de usuario: %1"
@@ -966,7 +970,7 @@ msgstr "Editar cue"
 msgid "Cue −"
 msgstr "Cue −"
 
-#: main_window_live.cpp:90
+#: main_window_live.cpp:93
 msgid "Cuelist"
 msgstr "Lista de cues"
 
@@ -1033,6 +1037,10 @@ msgstr "Canal DMX (valor = BPM, 0 = sin cambio)"
 #: dmx_monitor_window.cpp:23
 msgid "DMX-Monitor"
 msgstr "Monitor DMX"
+
+#: main_window_cue_learn.cpp:43
+msgid "DMX: %1"
+msgstr "DMX: %1"
 
 #: main_window_update.cpp:91
 msgid "Dabei wird nur die öffentliche Seite des neuesten Releases abgefragt. Gesendet werden Programmname und Versionsnummer (und, wie bei jedem Netzwerkzugriff, deine IP-Adresse), nichts über dich oder deine Projekte. Es wird nichts installiert. Du kannst das jederzeit im Menü Hilfe ändern."
@@ -1114,7 +1122,7 @@ msgstr "¿Sustituir el look «%1» por el efecto actual?"
 msgid "Den Look „%1“ löschen?"
 msgstr "¿Eliminar el look «%1»?"
 
-#: main_window_live.cpp:109
+#: main_window_live.cpp:112
 msgid "Den aktuellen Effekt als Look in die Liste legen (Strg+L)"
 msgstr "Añadir el efecto actual a la lista como look (Ctrl+L)"
 
@@ -1434,11 +1442,11 @@ msgstr "A single solid color. The simplest generator, good as a background or fo
 msgid "Eine feste Zahl. Praktisch, um mehrere Parameter mit demselben Wert zu speisen."
 msgstr "A fixed number. Handy for feeding the same value to several parameters."
 
-#: cue_panel.cpp:94 cue_panel.cpp:261
+#: cue_panel.cpp:94 cue_panel.cpp:264
 msgid "Einen Cue zurück"
 msgstr "Un cue atrás"
 
-#: cue_panel.cpp:261
+#: cue_panel.cpp:264
 msgid "Einen Cue zurück (%1)"
 msgstr "Un cue atrás (%1)"
 
@@ -1578,7 +1586,7 @@ msgstr "Exportar …"
 msgid "Fade"
 msgstr "Fundido"
 
-#: cue_panel.cpp:115 cue_panel.cpp:274
+#: cue_panel.cpp:115 cue_panel.cpp:277 cue_panel_learn.cpp:42
 msgid "Fader"
 msgstr "Fader"
 
@@ -1594,7 +1602,7 @@ msgstr "Fader de fundido manual (CC)"
 msgid "Fader Überblendzeit 0–10 s (CC)"
 msgstr "Fader de tiempo de fundido 0–10 s (CC)"
 
-#: cue_panel.cpp:274
+#: cue_panel.cpp:277
 msgid "Fader ↓ 0"
 msgstr "Fader ↓ 0"
 
@@ -1794,11 +1802,11 @@ msgstr "Destellos: celdas sueltas se encienden y se apagan, cada una a su ritmo.
 msgid "Färbt ein Bild nach seiner Helligkeit mit bis zu vier Farben um (von dunkel nach hell). „Shift“ lässt die Farben wandern."
 msgstr "Recolors an image by its brightness with up to four colors (dark to bright). \"Shift\" makes the colors travel."
 
-#: main_window_live.cpp:137
+#: main_window_live.cpp:140
 msgid "Für den Live-Modus erst Looks speichern (Dock „Looks“)."
 msgstr "Para el modo live, guarda primero looks (panel «Looks»)."
 
-#: cue_panel.cpp:48 cue_panel.cpp:101 live_learn.cpp:16
+#: cue_panel.cpp:48 cue_panel.cpp:101 cue_panel_learn.cpp:42
 msgid "GO"
 msgstr "GO"
 
@@ -1810,7 +1818,7 @@ msgstr "GO  (%1)"
 msgid "GO (von Hand)"
 msgstr "GO (manual)"
 
-#: cue_panel.cpp:93
+#: cue_panel.cpp:93 cue_panel_learn.cpp:42
 msgid "GO −"
 msgstr "GO −"
 
@@ -2318,7 +2326,7 @@ msgstr "A la izquierda la salida, a la derecha el look precargado (durante el fu
 msgid "Liste leeren"
 msgstr "Vaciar lista"
 
-#: main_window_live.cpp:100
+#: main_window_live.cpp:103
 msgid "Live"
 msgstr "Live"
 
@@ -2414,7 +2422,7 @@ msgstr "Sobrescribir look"
 msgid "Look-Auswahl im Live-Betrieb über einen DMX-Kanal steuern"
 msgstr "Controlar la selección del look en modo en vivo mediante un canal DMX"
 
-#: main_window_live.cpp:95
+#: main_window_live.cpp:98
 msgid "Looks"
 msgstr "Looks"
 
@@ -2466,7 +2474,7 @@ msgstr "Entrada MIDI"
 msgid "MIDI-Eingang: %1"
 msgstr "Entrada MIDI: %1"
 
-#: main_window_midi_live.cpp:88
+#: main_window_cue_learn.cpp:40 main_window_midi_live.cpp:89
 msgid "MIDI: %1"
 msgstr "MIDI: %1"
 
@@ -2678,6 +2686,10 @@ msgstr "No enviar"
 msgid "Noch kein Fixture (Stage Config → Fixtures → Neu)"
 msgstr "Aún no hay fixture (Stage Config → Fixtures → Nuevo)"
 
+#: cue_panel_learn.cpp:67
+msgid "Noch nicht belegt"
+msgstr "Aún sin asignar"
+
 #: fixture_library_page.cpp:256
 msgid "Noch nicht im Layout gepatcht."
 msgstr "Aún no patcheado en el layout."
@@ -2758,11 +2770,11 @@ msgstr "Solo en los fixtures seleccionados"
 msgid "Nur leuchtende LEDs zeichnen: man sieht durch den Cube hindurch"
 msgstr "Dibujar solo los LED encendidos: se ve a través del cubo"
 
-#: cue_panel.cpp:102 cue_panel.cpp:260
+#: cue_panel.cpp:102 cue_panel.cpp:263
 msgid "Nächsten Cue auslösen"
 msgstr "Lanzar el siguiente cue"
 
-#: cue_panel.cpp:260
+#: cue_panel.cpp:263
 msgid "Nächsten Cue auslösen (%1)"
 msgstr "Lanzar el siguiente cue (%1)"
 
@@ -3042,7 +3054,7 @@ msgstr "Derecha"
 msgid "Rechts ⇥"
 msgstr "Derecha ⇥"
 
-#: cue_panel.cpp:193
+#: cue_panel.cpp:196
 msgid "Rechtsklick wählt den Auslöser; Zeit, Taste und DMX-Kanal stehen unter „Bearbeiten …“"
 msgstr "El clic derecho elige el disparador; tiempo, tecla y canal DMX están en «Editar …»"
 
@@ -3266,7 +3278,7 @@ msgstr "Predeterminado"
 msgid "Standardgerät des Systems"
 msgstr "Dispositivo predeterminado del sistema"
 
-#: cue_panel.cpp:98 cue_panel.cpp:248 main_window.cpp:318
+#: cue_panel.cpp:98 cue_panel.cpp:251 main_window.cpp:318
 msgid "Start"
 msgstr "Inicio"
 
@@ -3290,11 +3302,11 @@ msgstr "Cielo estrellado: estrellas titilantes con densidad, tamaño y velocidad
 msgid "Steuerung"
 msgstr "Controles"
 
-#: live_panel_looks.cpp:87
+#: cue_panel_learn.cpp:41 live_panel_looks.cpp:87
 msgid "Steuerung belegen:"
 msgstr "Asignar controles:"
 
-#: cue_panel.cpp:248
+#: cue_panel.cpp:251
 msgid "Stopp"
 msgstr "Parar"
 
@@ -3902,7 +3914,7 @@ msgstr "Retorno con tiempo propio (%1 s) …"
 msgid "Zurückblenden mit eigener Zeit …"
 msgstr "Retorno con tiempo propio …"
 
-#: main_window_live.cpp:118
+#: main_window_live.cpp:121
 msgid "Zwischen Bearbeiten und Live-Betrieb wechseln (F9)"
 msgstr "Cambiar entre edición y funcionamiento live (F9)"
 

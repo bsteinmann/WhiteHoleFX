@@ -12,15 +12,23 @@
 // Jede Zeile zeigt in der Look-Spalte ein Mini-Bild des Looks (das Standbild vom Speichern, wie auf dem Look-Knopf im
 // Live-Fenster); Schwarz-Cues haben keins.
 //
+// Unter dem Fader steht die Zeile "Steuerung belegen": je ein Lernen-Knopf für GO, GO − und den Fader. Er legt die Funktion auf eine
+// MIDI-Taste bzw. einen Regler oder einen DMX-Kanal - dieselbe Belegung wie im Live-Fenster und im Reiter "Steuerung".
+//
 // Start und Stopp erledigt das Hauptfenster (es muss dafür in den Live-Modus wechseln); das Panel meldet nur den
 // Wunsch. Tasten-Cues bekommen beim Start je ein Tastenkürzel, das beim Stopp wieder verschwindet.
 #pragma once
 
+#include <QString>
 #include <QWidget>
 
+#include <array>
+#include <functional>
+#include <memory>
 #include <vector>
 
 #include "cue_table.hpp"
+#include "live_learn.hpp"
 #include "whitehole/runtime/player.hpp"
 
 class QIcon;
@@ -66,6 +74,18 @@ public:
     void setFaderPosition(double position);
     /// Zeigt die Tasten für GO und GO − (Tastenkürzel im PortableText, leer = keine) in den Tipps der Knöpfe.
     void setKeyHints(const QString& goKey, const QString& backKey);
+    using LearnHandler = std::function<void(runtime::LiveFunction, const LearnedSource&)>;
+    /// Legt die Zeile "Steuerung belegen" an (GO, GO −, Fader); `handler` bekommt die gelernte Quelle (das Hauptfenster schreibt sie
+    /// in die Belegung). Ohne MIDI- und DMX-Speicher sind die Knöpfe gesperrt. Ein zweiter Aufruf ersetzt die Zeile.
+    void setLearning(std::shared_ptr<midi::MidiStore> midi, std::shared_ptr<const input::DmxStore> dmx, LearnHandler handler);
+    /// Zeigt in den Tipps der Zeile, worauf GO, GO − und der Fader gerade belegt sind (je ein Satz wie "MIDI: Note 82, Kanal 1";
+    /// leer = nicht belegt).
+    void setBindingHints(const QString& go, const QString& back, const QString& fader);
+    /// Der Lernen-Knopf für GO, GO − bzw. den Fader (LiveFunction::Go, Back, Crossfade); nullptr für andere Funktionen oder vor
+    /// setLearning. Für den Rauchtest.
+    [[nodiscard]] QPushButton* learnButton(runtime::LiveFunction function) const;
+    /// Der Tipp der Beschriftung zu der Funktion (zeigt die Belegung); leer vor setLearning. Für den Rauchtest.
+    [[nodiscard]] QString bindingHint(runtime::LiveFunction function) const;
     /// Stellung des Schiebers 0..1 (für den Rauchtest).
     [[nodiscard]] double faderValue() const;
     /// Ersetzt den Cue in einer Zeile (der Dialog ruft das auf, der Rauchtest auch).
@@ -94,6 +114,7 @@ private:
     void updateButtons();
     void showContextMenu(const QPoint& at);
     [[nodiscard]] QIcon thumbnailOf(int row) const;
+    [[nodiscard]] static int learnSlot(runtime::LiveFunction function) noexcept;
 
     runtime::Player& player_;
     CueTable* table_{nullptr};
@@ -104,6 +125,10 @@ private:
     QSlider* fader_{nullptr};
     QLabel* faderLabel_{nullptr};
     bool faderLatchedShown_{false};
+    QWidget* learnRow_{nullptr};                      // "Steuerung belegen", gefüllt von setLearning
+    std::array<QLabel*, 3> learnLabels_{};            // GO, GO −, Fader
+    std::array<QPushButton*, 3> learnButtons_{};
+    std::array<QString, 3> learnTips_{};              // Grundtext des Knopf-Tipps (die Belegung kommt darunter)
     QPushButton* addButton_{nullptr};
     QPushButton* removeButton_{nullptr};
     QPushButton* editButton_{nullptr};

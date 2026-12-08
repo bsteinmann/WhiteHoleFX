@@ -118,7 +118,7 @@ msgstr ""
 msgid "%1  →  %2"
 msgstr ""
 
-#: main_window_controls.cpp:62 main_window_dmx.cpp:190 main_window_midi_live.cpp:94
+#: main_window_controls.cpp:62 main_window_dmx.cpp:190 main_window_midi_live.cpp:95
 msgid "%1 %"
 msgstr ""
 
@@ -178,7 +178,7 @@ msgstr ""
 msgid "%1 — %2 (%3 LEDs)"
 msgstr ""
 
-#: main_window_midi_live.cpp:73
+#: main_window_midi_live.cpp:74
 msgid "%1: %2 gelernt"
 msgstr ""
 
@@ -266,11 +266,11 @@ msgstr ""
 msgid "&Live"
 msgstr ""
 
-#: main_window_live.cpp:114
+#: main_window_live.cpp:117
 msgid "&Live-Modus"
 msgstr ""
 
-#: main_window_live.cpp:107
+#: main_window_live.cpp:110
 msgid "&Look speichern …"
 msgstr ""
 
@@ -338,7 +338,7 @@ msgstr ""
 msgid "(Bibliothek ist leer)"
 msgstr ""
 
-#: cue_dialog.cpp:44 cue_panel.cpp:184 cue_panel_edit.cpp:117
+#: cue_dialog.cpp:44 cue_panel.cpp:187 cue_panel_edit.cpp:117
 msgid "(Schwarz)"
 msgstr ""
 
@@ -850,6 +850,10 @@ msgstr ""
 msgid "Beim Ziehen rastet die linke untere Ecke der Fixtures am Raster ein (Alt gedrückt: ohne Einrasten)"
 msgstr ""
 
+#: cue_panel_learn.cpp:67
+msgid "Belegt: %1"
+msgstr ""
+
 #: user_controller_library.cpp:56
 msgid "Benutzerbibliothek lässt sich nicht lesen: %1"
 msgstr ""
@@ -966,7 +970,7 @@ msgstr ""
 msgid "Cue −"
 msgstr ""
 
-#: main_window_live.cpp:90
+#: main_window_live.cpp:93
 msgid "Cuelist"
 msgstr ""
 
@@ -1032,6 +1036,10 @@ msgstr ""
 
 #: dmx_monitor_window.cpp:23
 msgid "DMX-Monitor"
+msgstr ""
+
+#: main_window_cue_learn.cpp:43
+msgid "DMX: %1"
 msgstr ""
 
 #: main_window_update.cpp:91
@@ -1114,7 +1122,7 @@ msgstr ""
 msgid "Den Look „%1“ löschen?"
 msgstr ""
 
-#: main_window_live.cpp:109
+#: main_window_live.cpp:112
 msgid "Den aktuellen Effekt als Look in die Liste legen (Strg+L)"
 msgstr ""
 
@@ -1434,11 +1442,11 @@ msgstr ""
 msgid "Eine feste Zahl. Praktisch, um mehrere Parameter mit demselben Wert zu speisen."
 msgstr ""
 
-#: cue_panel.cpp:94 cue_panel.cpp:261
+#: cue_panel.cpp:94 cue_panel.cpp:264
 msgid "Einen Cue zurück"
 msgstr ""
 
-#: cue_panel.cpp:261
+#: cue_panel.cpp:264
 msgid "Einen Cue zurück (%1)"
 msgstr ""
 
@@ -1578,7 +1586,7 @@ msgstr ""
 msgid "Fade"
 msgstr ""
 
-#: cue_panel.cpp:115 cue_panel.cpp:274
+#: cue_panel.cpp:115 cue_panel.cpp:277 cue_panel_learn.cpp:42
 msgid "Fader"
 msgstr ""
 
@@ -1594,7 +1602,7 @@ msgstr ""
 msgid "Fader Überblendzeit 0–10 s (CC)"
 msgstr ""
 
-#: cue_panel.cpp:274
+#: cue_panel.cpp:277
 msgid "Fader ↓ 0"
 msgstr ""
 
@@ -1794,11 +1802,11 @@ msgstr ""
 msgid "Färbt ein Bild nach seiner Helligkeit mit bis zu vier Farben um (von dunkel nach hell). „Shift“ lässt die Farben wandern."
 msgstr ""
 
-#: main_window_live.cpp:137
+#: main_window_live.cpp:140
 msgid "Für den Live-Modus erst Looks speichern (Dock „Looks“)."
 msgstr ""
 
-#: cue_panel.cpp:48 cue_panel.cpp:101 live_learn.cpp:16
+#: cue_panel.cpp:48 cue_panel.cpp:101 cue_panel_learn.cpp:42
 msgid "GO"
 msgstr ""
 
@@ -1810,7 +1818,7 @@ msgstr ""
 msgid "GO (von Hand)"
 msgstr ""
 
-#: cue_panel.cpp:93
+#: cue_panel.cpp:93 cue_panel_learn.cpp:42
 msgid "GO −"
 msgstr ""
 
@@ -2318,7 +2326,7 @@ msgstr ""
 msgid "Liste leeren"
 msgstr ""
 
-#: main_window_live.cpp:100
+#: main_window_live.cpp:103
 msgid "Live"
 msgstr ""
 
@@ -2414,7 +2422,7 @@ msgstr ""
 msgid "Look-Auswahl im Live-Betrieb über einen DMX-Kanal steuern"
 msgstr ""
 
-#: main_window_live.cpp:95
+#: main_window_live.cpp:98
 msgid "Looks"
 msgstr ""
 
@@ -2466,7 +2474,7 @@ msgstr ""
 msgid "MIDI-Eingang: %1"
 msgstr ""
 
-#: main_window_midi_live.cpp:88
+#: main_window_cue_learn.cpp:40 main_window_midi_live.cpp:89
 msgid "MIDI: %1"
 msgstr ""
 
@@ -2678,6 +2686,10 @@ msgstr ""
 msgid "Noch kein Fixture (Stage Config → Fixtures → Neu)"
 msgstr ""
 
+#: cue_panel_learn.cpp:67
+msgid "Noch nicht belegt"
+msgstr ""
+
 #: fixture_library_page.cpp:256
 msgid "Noch nicht im Layout gepatcht."
 msgstr ""
@@ -2758,11 +2770,11 @@ msgstr ""
 msgid "Nur leuchtende LEDs zeichnen: man sieht durch den Cube hindurch"
 msgstr ""
 
-#: cue_panel.cpp:102 cue_panel.cpp:260
+#: cue_panel.cpp:102 cue_panel.cpp:263
 msgid "Nächsten Cue auslösen"
 msgstr ""
 
-#: cue_panel.cpp:260
+#: cue_panel.cpp:263
 msgid "Nächsten Cue auslösen (%1)"
 msgstr ""
 
@@ -3042,7 +3054,7 @@ msgstr ""
 msgid "Rechts ⇥"
 msgstr ""
 
-#: cue_panel.cpp:193
+#: cue_panel.cpp:196
 msgid "Rechtsklick wählt den Auslöser; Zeit, Taste und DMX-Kanal stehen unter „Bearbeiten …“"
 msgstr ""
 
@@ -3266,7 +3278,7 @@ msgstr ""
 msgid "Standardgerät des Systems"
 msgstr ""
 
-#: cue_panel.cpp:98 cue_panel.cpp:248 main_window.cpp:318
+#: cue_panel.cpp:98 cue_panel.cpp:251 main_window.cpp:318
 msgid "Start"
 msgstr ""
 
@@ -3290,11 +3302,11 @@ msgstr ""
 msgid "Steuerung"
 msgstr ""
 
-#: live_panel_looks.cpp:87
+#: cue_panel_learn.cpp:41 live_panel_looks.cpp:87
 msgid "Steuerung belegen:"
 msgstr ""
 
-#: cue_panel.cpp:248
+#: cue_panel.cpp:251
 msgid "Stopp"
 msgstr ""
 
@@ -3902,7 +3914,7 @@ msgstr ""
 msgid "Zurückblenden mit eigener Zeit …"
 msgstr ""
 
-#: main_window_live.cpp:118
+#: main_window_live.cpp:121
 msgid "Zwischen Bearbeiten und Live-Betrieb wechseln (F9)"
 msgstr ""
 

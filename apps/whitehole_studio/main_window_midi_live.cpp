@@ -40,6 +40,7 @@ void MainWindow::applyMidiProfile() {
     if (const runtime::LiveBindings bindings = runtime::parseBindings(lines); !(bindings == midiLive_->bindings())) {
         midiLive_->setBindings(bindings);
     }
+    applyCueLearnHints();  // die Anlern-Zeile der Cuelist zeigt dieselbe Belegung
 }
 
 void MainWindow::learnLiveControl(runtime::LiveFunction function, const LearnedSource& found) {

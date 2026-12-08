@@ -131,6 +131,7 @@ public:
     QString exerciseCueWindow();
     /// Rauchtest: Auslöser-Spalte der Cuelist (Klick öffnet nichts, Rechtsklick wählt; main_window_cue_triggers.cpp).
     QString exerciseCueTriggers();
+    QString exerciseCueLearn();  // Anlern-Knöpfe der Cuelist (main_window_cue_learn.cpp)
     /// Rauchtest: Fenster "DMX-Monitor" (main_window_dmx_monitor.cpp) öffnet sich mit den Reitern Eingang/
     /// Ausgang; der Eingangs-Reiter zeigt geschriebene Werte an der richtigen Zelle.
     QString exerciseDmxMonitor();
@@ -261,6 +262,7 @@ private:
     /// Live-Look über DMX (main_window_dmx.cpp, DMX-Fernsteuerung für Live-Modus): gibt die Wahl aus appSettings_
     /// an den Player; der Kanal wählt den Look, solange der Live-Betrieb läuft.
     void applyLiveDmx();
+    void applyCueLearnHints();  // zeigt im Cuelist-Dock, worauf GO, GO − und der Fader belegt sind (main_window_cue_learn.cpp)
     void applyCueKeys();  // Tasten für GO und GO − (AppSettings) an Live-Fenster und Cuelist-Dock (main_window_cues.cpp)
     [[nodiscard]] QString dmxStatusText() const;
     /// Rechtsklick im DMX-Monitor (Eingang), Schritt 3 des DMX-Patch/Monitor-Gitters (siehe CLAUDE.md):

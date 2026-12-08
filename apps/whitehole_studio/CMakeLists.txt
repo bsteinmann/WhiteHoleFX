@@ -80,7 +80,9 @@ add_executable(whitehole_studio
     look_thumbnail.cpp
     main_window_cue_window.cpp
     main_window_cue_triggers.cpp
+    main_window_cue_learn.cpp
     cue_panel_edit.cpp
+    cue_panel_learn.cpp
     cue_table.cpp
     cue_table.hpp
     cue_panel.hpp
