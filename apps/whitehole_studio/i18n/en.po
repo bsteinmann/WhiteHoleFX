@@ -66,7 +66,7 @@ msgstr " (copy)"
 msgid " + sACN"
 msgstr " + sACN"
 
-#: live_controls_page.cpp:113
+#: live_controls_page.cpp:159
 msgid " BPM"
 msgstr " BPM"
 
@@ -114,11 +114,11 @@ msgstr "Delete \"%1\" from the library?"
 msgid "%1  (%2 LEDs)"
 msgstr "%1  (%2 LEDs)"
 
-#: live_panel.cpp:294
+#: live_panel.cpp:297
 msgid "%1  →  %2"
 msgstr "%1  →  %2"
 
-#: main_window_controls.cpp:62 main_window_dmx.cpp:190 main_window_midi_live.cpp:91
+#: main_window_controls.cpp:62 main_window_dmx.cpp:190 main_window_midi_live.cpp:94
 msgid "%1 %"
 msgstr "%1 %"
 
@@ -130,7 +130,7 @@ msgstr "%1 (%2 LEDs)"
 msgid "%1 (%2)"
 msgstr "%1 (%2)"
 
-#: live_controls_page.cpp:194
+#: live_controls_page.cpp:240
 msgid "%1 (Profil)"
 msgstr "%1 (profile)"
 
@@ -162,7 +162,7 @@ msgstr "%1 LEDs, frame %2 (dropped %3), packets %4, send errors %5"
 msgid "%1 LEDs, angehalten"
 msgstr "%1 LEDs, stopped"
 
-#: live_panel.cpp:212
+#: live_panel.cpp:215
 msgid "%1 Look(s) hätten im kleineren Raster keinen Platz mehr und würden aus dem Raster genommen (die Looks bleiben im Projekt und lassen sich wieder auf ein Feld legen). Trotzdem verkleinern?"
 msgstr "%1 look(s) would no longer fit in the smaller grid and would be removed from the grid (the looks stay in the project and can be placed on a cell again). Shrink anyway?"
 
@@ -178,7 +178,7 @@ msgstr "%1 · LED %2 of %3"
 msgid "%1 — %2 (%3 LEDs)"
 msgstr "%1 — %2 (%3 LEDs)"
 
-#: main_window_midi_live.cpp:70
+#: main_window_midi_live.cpp:73
 msgid "%1: %2 gelernt"
 msgstr "%1: learned %2"
 
@@ -262,11 +262,11 @@ msgstr "&Glow (additive)"
 msgid "&Live"
 msgstr "&Live"
 
-#: main_window_live.cpp:109
+#: main_window_live.cpp:110
 msgid "&Live-Modus"
 msgstr "&Live mode"
 
-#: main_window_live.cpp:103
+#: main_window_live.cpp:104
 msgid "&Look speichern …"
 msgstr "&Save look …"
 
@@ -334,7 +334,7 @@ msgstr "&About WhiteHoleFX"
 msgid "(Bibliothek ist leer)"
 msgstr "(library is empty)"
 
-#: cue_dialog.cpp:44 cue_panel.cpp:197 cue_panel_edit.cpp:112
+#: cue_dialog.cpp:44 cue_panel.cpp:198 cue_panel_edit.cpp:112
 msgid "(Schwarz)"
 msgstr "(Black)"
 
@@ -342,7 +342,7 @@ msgstr "(Black)"
 msgid "(eigene Form)"
 msgstr "(own shape)"
 
-#: live_panel.cpp:294
+#: live_panel.cpp:297
 msgid "(kein Look)"
 msgstr "(no look)"
 
@@ -450,7 +450,7 @@ msgstr "<b>2D matrix</b>"
 msgid "<b>3D-Matrix</b>"
 msgstr "<b>3D matrix</b>"
 
-#: live_controls_page.cpp:56
+#: live_controls_page.cpp:72
 msgid "<b>DMX</b>"
 msgstr "<b>DMX</b>"
 
@@ -458,7 +458,7 @@ msgstr "<b>DMX</b>"
 msgid "<b>Fixtures</b>"
 msgstr "<b>Fixtures</b>"
 
-#: live_controls_page.cpp:54
+#: live_controls_page.cpp:70
 msgid "<b>Funktion</b>"
 msgstr "<b>Function</b>"
 
@@ -466,7 +466,7 @@ msgstr "<b>Function</b>"
 msgid "<b>Kreis</b>"
 msgstr "<b>Circle</b>"
 
-#: live_controls_page.cpp:55
+#: live_controls_page.cpp:71
 msgid "<b>MIDI</b>"
 msgstr "<b>MIDI</b>"
 
@@ -485,6 +485,10 @@ msgstr "<b>Strip</b>"
 #: shape_form.cpp:193
 msgid "<b>Säule</b> (Ringe übereinander)"
 msgstr "<b>Pillar</b> (rings stacked on top of each other)"
+
+#: live_controls_page.cpp:118
+msgid "<b>Tastatur</b> (im Live-Modus; GO − nur bei laufender Cuelist)"
+msgstr "<b>Keyboard</b> (in live mode; GO − only while the cue list is running)"
 
 #: main_window_help.cpp:112
 msgid "<b>WhiteHoleFX Studio</b> %1<br><br>Steuerung für LED-Matrizen, Cubes und Pixel mit einem Node-Editor.<br>Lizenz: GPL-3.0<br><br><a href=\"%2\">%2</a>"
@@ -574,7 +578,7 @@ msgstr "Use as Live fade-time channel"
 msgid "Als Masterdimmer-Kanal verwenden"
 msgstr "Use as master dimmer channel"
 
-#: cue_panel.cpp:84
+#: cue_panel.cpp:85
 msgid "Als Nächsten"
 msgstr "Set as next"
 
@@ -586,7 +590,7 @@ msgstr "Save as preset"
 msgid "Als Preset speichern …"
 msgstr "Save as preset …"
 
-#: cue_panel.cpp:172
+#: cue_panel.cpp:173
 msgid "Als nächsten Cue setzen"
 msgstr "Set as next cue"
 
@@ -642,7 +646,7 @@ msgstr "Number of instances that “Patch” creates at once"
 msgid "Anzahl x y z"
 msgstr "Count x y z"
 
-#: cue_dialog.cpp:71 cue_panel.cpp:48 dmx_monitor_panel.cpp:37
+#: cue_dialog.cpp:71 cue_panel.cpp:49 dmx_monitor_panel.cpp:37
 msgid "Art-Net"
 msgstr "Art-Net"
 
@@ -670,11 +674,11 @@ msgstr "Art-Net port (UDP):"
 msgid "Audio"
 msgstr "Audio"
 
-#: cue_dialog.cpp:56 cue_panel.cpp:52
+#: cue_dialog.cpp:56 cue_panel.cpp:53
 msgid "Audio-Beat"
 msgstr "Audio beat"
 
-#: live_controls_page.cpp:105
+#: live_controls_page.cpp:151
 msgid "Audio-Beat (jeder erkannte Schlag ist ein Beat)"
 msgstr "Audio beat (every detected beat is a beat)"
 
@@ -710,7 +714,7 @@ msgstr "Hide on the tile"
 msgid "Auf der Kachel ausblenden (Kabel nach außen vorhanden)"
 msgstr "Hide on the tile (has a cable to the outside)"
 
-#: live_controls_page.cpp:72
+#: live_controls_page.cpp:88
 msgid "Auf die Belegung des MIDI-Profils zurücksetzen"
 msgstr "Reset to the MIDI profile’s assignment"
 
@@ -726,7 +730,7 @@ msgstr "Apply to selected"
 msgid "Aufnahmegeräte lassen sich nicht auflisten: %1"
 msgstr "Cannot list capture devices: %1"
 
-#: live_controls_page.cpp:84 midi_settings_page.cpp:27 settings_dialog.cpp:210
+#: live_controls_page.cpp:100 live_controls_page.cpp:136 midi_settings_page.cpp:27
 msgid "Aus"
 msgstr "Off"
 
@@ -778,11 +782,11 @@ msgstr "Output: %1"
 msgid "Ausgeschaltete LEDs als sehr dunkle Punkte, nur als Orientierung"
 msgstr "Switched-off LEDs as very dark dots, for orientation only"
 
-#: cue_dialog.cpp:58 cue_panel.cpp:62
+#: cue_dialog.cpp:58 cue_panel.cpp:63
 msgid "Auslöser"
 msgstr "Trigger"
 
-#: cue_panel.cpp:175
+#: cue_panel.cpp:176
 msgid "Auslöser bearbeiten …"
 msgstr "Edit trigger …"
 
@@ -822,7 +826,7 @@ msgstr "Bar along z"
 msgid "Balken in den Nodes und leuchtende Kabel, solange die Wiedergabe läuft"
 msgstr "Bars in the nodes and glowing wires while playback is running"
 
-#: cue_panel.cpp:88
+#: cue_panel.cpp:89
 msgid "Bearbeiten …"
 msgstr "Edit …"
 
@@ -854,7 +858,7 @@ msgstr "User library cannot be written: %1"
 msgid "Benutzerbibliothek lässt sich nicht speichern: %1"
 msgstr "User library cannot be saved: %1"
 
-#: live_panel.cpp:295
+#: live_panel.cpp:298
 msgid "Bereit: %1 - GO drücken"
 msgstr "Ready: %1 - press GO"
 
@@ -942,7 +946,7 @@ msgstr "Controller “%1” saved to the library."
 msgid "Cube"
 msgstr "Cube"
 
-#: cue_panel.cpp:82
+#: cue_panel.cpp:83
 msgid "Cue +"
 msgstr "Cue +"
 
@@ -950,15 +954,15 @@ msgstr "Cue +"
 msgid "Cue bearbeiten"
 msgstr "Edit cue"
 
-#: cue_panel.cpp:83
+#: cue_panel.cpp:84
 msgid "Cue −"
 msgstr "Cue −"
 
-#: main_window_live.cpp:86
+#: main_window_live.cpp:87
 msgid "Cuelist"
 msgstr "Cue list"
 
-#: cue_panel.cpp:93
+#: cue_panel.cpp:94
 msgid "Cuelist starten: wechselt in den Live-Modus und zeigt Cue 1"
 msgstr "Start the cue list: switches to live mode and shows cue 1"
 
@@ -978,7 +982,7 @@ msgstr "DDP offset (bytes)"
 msgid "DMX"
 msgstr "DMX"
 
-#: cue_panel.cpp:47
+#: cue_panel.cpp:48
 msgid "DMX %1 U%2 K%3 ab %4"
 msgstr "DMX %1 U%2 Ch%3 from %4"
 
@@ -1010,7 +1014,7 @@ msgstr "DMX input: %1"
 msgid "DMX-Kanal"
 msgstr "DMX channel"
 
-#: live_controls_page.cpp:106
+#: live_controls_page.cpp:152
 msgid "DMX-Kanal (Wert = BPM, 0 = unverändert)"
 msgstr "DMX channel (value = BPM, 0 = unchanged)"
 
@@ -1086,7 +1090,7 @@ msgstr "Can't save file: %1"
 msgid "Dauer der Überblendung; der vorige Look blendet im selben Zug aus"
 msgstr "Duration of the crossfade; the previous look fades out at the same time"
 
-#: cue_dialog.cpp:87 cue_panel.cpp:62
+#: cue_dialog.cpp:87 cue_panel.cpp:63
 msgid "Delay"
 msgstr "Delay"
 
@@ -1098,7 +1102,7 @@ msgstr "Replace the look “%1” with the current effect?"
 msgid "Den Look „%1“ löschen?"
 msgstr "Delete the look “%1”?"
 
-#: main_window_live.cpp:105
+#: main_window_live.cpp:106
 msgid "Den aktuellen Effekt als Look in die Liste legen (Strg+L)"
 msgstr "Put the current effect into the list as a look (Ctrl+L)"
 
@@ -1158,11 +1162,11 @@ msgstr "The answer from GitHub could not be read."
 msgid "Die Bibliothek enthält schon eine Gruppe \"%1\". Ersetzen?"
 msgstr "The library already contains a group \"%1\". Replace it?"
 
-#: main_window_cues.cpp:27
+#: main_window_cues.cpp:29
 msgid "Die Cuelist ist leer. Erst Cues anlegen (Dock „Cuelist“)."
 msgstr "The cue list is empty. Create cues first (Cue list dock)."
 
-#: live_panel.cpp:321 live_panel_looks.cpp:61
+#: live_panel.cpp:324 live_panel_looks.cpp:61
 msgid "Die Cuelist läuft und schaltet die Looks selbst. Erst in der Cuelist auf Stopp drücken."
 msgstr "The cue list is running and switches the looks itself. Press Stop in the cue list first."
 
@@ -1335,8 +1339,8 @@ msgid "Ein Kabel lässt sich nur zwischen passenden Typen ziehen."
 msgstr "A cable can only be drawn between matching types."
 
 #: live_panel.cpp:136
-msgid "Ein Klick lädt den Look nur vor. GO (Leertaste) startet dann die Überblendung."
-msgstr "A click only preloads the look. GO (Space) then starts the fade."
+msgid "Ein Klick lädt den Look nur vor. GO startet dann die Überblendung."
+msgstr "One click only preloads the look. GO then starts the crossfade."
 
 #: node_info_texts.cpp:112
 msgid "Ein Kopf läuft die gewählte Achse entlang, dahinter ein verblassender Schweif. „Speed“ sind Durchläufe pro Sekunde (negativ = rückwärts), „Ping-pong“ lässt ihn an den Enden umkehren. Für Strips."
@@ -1414,9 +1418,13 @@ msgstr "A single solid color. The simplest generator, good as a background or fo
 msgid "Eine feste Zahl. Praktisch, um mehrere Parameter mit demselben Wert zu speisen."
 msgstr "A fixed number. Handy for feeding the same value to several parameters."
 
-#: cue_panel.cpp:87
+#: cue_panel.cpp:88 cue_panel.cpp:249
 msgid "Einen Cue zurück"
 msgstr "One cue back"
+
+#: cue_panel.cpp:249
+msgid "Einen Cue zurück (%1)"
+msgstr "One cue back (%1)"
 
 #: output_form.cpp:58
 msgid "Einen gespeicherten Controller als neuen Controller in dieses Projekt holen"
@@ -1546,11 +1554,11 @@ msgstr "Nothing has been sent to this universe yet."
 msgid "Export …"
 msgstr "Export …"
 
-#: cue_dialog.cpp:88 cue_panel.cpp:62
+#: cue_dialog.cpp:88 cue_panel.cpp:63
 msgid "Fade"
 msgstr "Fade"
 
-#: cue_panel.cpp:108 cue_panel.cpp:246
+#: cue_panel.cpp:109 cue_panel.cpp:262
 msgid "Fader"
 msgstr "Fader"
 
@@ -1566,7 +1574,7 @@ msgstr "Manual crossfade fader (CC)"
 msgid "Fader Überblendzeit 0–10 s (CC)"
 msgstr "Fade time fader 0–10 s (CC)"
 
-#: cue_panel.cpp:246
+#: cue_panel.cpp:262
 msgid "Fader ↓ 0"
 msgstr "Fader ↓ 0"
 
@@ -1626,11 +1634,11 @@ msgstr "Reset window &layout"
 msgid "Fensteranordnung zurückgesetzt: Sie gilt ab dem nächsten Start."
 msgstr "Window layout reset: it applies from the next start."
 
-#: live_controls_page.cpp:104
+#: live_controls_page.cpp:150
 msgid "Fester Wert"
 msgstr "Fixed value"
 
-#: live_controls_page.cpp:141
+#: live_controls_page.cpp:187
 msgid "Fester Wert:"
 msgstr "Fixed value:"
 
@@ -1766,25 +1774,29 @@ msgstr "Sparkle: single cells flash and fade, each at its own pace. Set “Cells
 msgid "Färbt ein Bild nach seiner Helligkeit mit bis zu vier Farben um (von dunkel nach hell). „Shift“ lässt die Farben wandern."
 msgstr "Recolors an image by its brightness with up to four colors (dark to bright). \"Shift\" makes the colors travel."
 
-#: main_window_live.cpp:132
+#: main_window_live.cpp:133
 msgid "Für den Live-Modus erst Looks speichern (Dock „Looks“)."
 msgstr "For live mode, save looks first (dock “Looks”)."
 
-#: cue_panel.cpp:43 cue_panel.cpp:94 live_learn.cpp:16
+#: cue_panel.cpp:44 cue_panel.cpp:95 live_learn.cpp:16
 msgid "GO"
 msgstr "GO"
 
-#: live_panel.cpp:148
-msgid "GO  (Leertaste)"
-msgstr "GO  (Space)"
+#: live_panel.cpp:369
+msgid "GO  (%1)"
+msgstr "GO  (%1)"
 
 #: cue_dialog.cpp:56
 msgid "GO (von Hand)"
 msgstr "GO (manual)"
 
-#: cue_panel.cpp:86
+#: cue_panel.cpp:87
 msgid "GO −"
 msgstr "GO −"
+
+#: live_learn.cpp:16
+msgid "GO − (Cue zurück)"
+msgstr "GO − (cue back)"
 
 #: main.cpp:112
 msgid "GPU wird vorbereitet …"
@@ -1838,7 +1850,7 @@ msgstr "Line up the selected fixtures horizontally (the leftmost one stays)"
 msgid "Gewählten Controller −"
 msgstr "Remove selected controller −"
 
-#: cue_panel.cpp:85
+#: cue_panel.cpp:86
 msgid "Gewählten Cue als nächsten vormerken: GO löst ihn aus, der laufende Cue bleibt (Rechtsklick geht auch)"
 msgstr "Mark the selected cue as next: GO fires it, the running cue stays (right-click works too)"
 
@@ -2022,7 +2034,7 @@ msgstr "Show or hide the cable path with arrows, start LED and LED numbers"
 msgid "Kaleidoskop: Spiegelt einen Ausschnitt um einen Mittelpunkt zu einem Muster mit mehreren Segmenten."
 msgstr "Kaleidoscope: mirrors a slice around a center into a pattern with several segments."
 
-#: live_controls_page.cpp:137
+#: live_controls_page.cpp:183
 msgid "Kanal"
 msgstr "Channel"
 
@@ -2094,11 +2106,15 @@ msgstr "No DMX value nodes in the project"
 msgid "Keine Datei geladen"
 msgstr "No file loaded"
 
+#: live_controls_page.cpp:137
+msgid "Keine Taste für diese Funktion"
+msgstr "No key for this function"
+
 #: parameter_panel.cpp:209
 msgid "Keine Treffer."
 msgstr "No matches."
 
-#: live_controls_page.cpp:85
+#: live_controls_page.cpp:101
 msgid "Keinen DMX-Kanal für diese Funktion"
 msgstr "No DMX channel for this function"
 
@@ -2186,6 +2202,10 @@ msgstr "Map layout onto cube"
 msgid "Leeres Feld. Klick oder Rechtsklick: Look hierher legen"
 msgstr "Empty cell. Click or right-click: put a look here"
 
+#: live_controls_page.cpp:131
+msgid "Leertaste"
+msgstr "Space bar"
+
 #: fixture_library_page.cpp:245
 msgid "Lege mit „Neu“ ein Fixture an. Im Reiter Layout patchst du es dann auf die Bühne."
 msgstr "Create a fixture with . On the Layout tab you then patch it onto the stage."
@@ -2198,7 +2218,7 @@ msgstr "Port legend"
 msgid "Legt Bild B über Bild A. Der Modus bestimmt die Verrechnung (Addieren, Multiplizieren, Screen, Subtrahieren, Differenz …), „Amount“ blendet zwischen A und dem Ergebnis."
 msgstr "Lays image B over image A. The mode sets how they combine (add, multiply, screen, subtract, difference ...); \"Amount\" fades between A and the result."
 
-#: live_learn.cpp:50 parameter_panel_midi.cpp:53
+#: key_learn_button.cpp:11 key_learn_button.cpp:22 live_learn.cpp:50
 msgid "Lernen"
 msgstr "Learn"
 
@@ -2274,7 +2294,7 @@ msgstr "Output on the left, the loaded look on the right (while fading, the one 
 msgid "Liste leeren"
 msgstr "Clear list"
 
-#: main_window_live.cpp:96
+#: main_window_live.cpp:97
 msgid "Live"
 msgstr "Live"
 
@@ -2330,7 +2350,7 @@ msgstr "Start live mode  ▶"
 msgid "Localhost"
 msgstr "Localhost"
 
-#: cue_dialog.cpp:53 cue_panel.cpp:62
+#: cue_dialog.cpp:53 cue_panel.cpp:63
 msgid "Look"
 msgstr "Look"
 
@@ -2370,7 +2390,7 @@ msgstr "Overwrite look"
 msgid "Look-Auswahl im Live-Betrieb über einen DMX-Kanal steuern"
 msgstr "Control look selection in live mode via a DMX channel"
 
-#: main_window_live.cpp:91
+#: main_window_live.cpp:92
 msgid "Looks"
 msgstr "Looks"
 
@@ -2410,7 +2430,7 @@ msgstr "MIDI output"
 msgid "MIDI-Ausgang: %1"
 msgstr "MIDI output: %1"
 
-#: live_controls_page.cpp:107
+#: live_controls_page.cpp:153
 msgid "MIDI-Clock (MIDI-Eingang der Seite MIDI)"
 msgstr "MIDI clock (MIDI input on the MIDI page)"
 
@@ -2422,7 +2442,7 @@ msgstr "MIDI input"
 msgid "MIDI-Eingang: %1"
 msgstr "MIDI input: %1"
 
-#: main_window_midi_live.cpp:85
+#: main_window_midi_live.cpp:88
 msgid "MIDI: %1"
 msgstr "MIDI: %1"
 
@@ -2443,14 +2463,14 @@ msgid "Manuell"
 msgstr "Manual"
 
 #: live_learn.cpp:17
-msgid "Manuelle Überblendung"
-msgstr "Manual crossfade"
+msgid "Manuelle Überblendung (Cue-Fader)"
+msgstr "Manual crossfade (cue fader)"
 
 #: dmx_monitor_panel.cpp:139
 msgid "Master"
 msgstr "Master"
 
-#: live_controls_page.cpp:94
+#: live_controls_page.cpp:110
 msgid "Master über DMX ist dieselbe Einstellung wie auf der Seite DMX-Eingang. DMX-Tasten lösen aus, wenn der Kanal über 50 % steigt."
 msgstr "Master via DMX is the same setting as on the DMX input page. DMX buttons fire when the channel rises above 50 %."
 
@@ -2530,7 +2550,7 @@ msgstr "Expose (show on the tile)"
 msgid "Nach je so vielen LEDs werden Pixel übersprungen (0 = nie), etwa ein Verstärker am Ende jeder Reihe: hier die Spaltenzahl eintragen."
 msgstr "After every this many LEDs pixels are skipped (0 = never), e.g. a booster at the end of each row: enter the column count here."
 
-#: add_fixture_dialog.cpp:55 cue_dialog.cpp:35 cue_panel.cpp:62
+#: add_fixture_dialog.cpp:55 cue_dialog.cpp:35 cue_panel.cpp:63
 msgid "Name"
 msgstr "Name"
 
@@ -2694,7 +2714,7 @@ msgstr "note %1 off"
 msgid "Note %1, Kanal %2"
 msgstr "Note %1, channel %2"
 
-#: cue_dialog.cpp:41 cue_panel.cpp:62
+#: cue_dialog.cpp:41 cue_panel.cpp:63
 msgid "Notiz"
 msgstr "Note"
 
@@ -2702,7 +2722,7 @@ msgstr "Note"
 msgid "Notiz zum Cue (zum Beispiel Regieanweisung)"
 msgstr "Note for the cue (for example a stage direction)"
 
-#: cue_panel.cpp:62
+#: cue_panel.cpp:63
 msgid "Nr."
 msgstr "No."
 
@@ -2714,9 +2734,13 @@ msgstr "Only on selected fixtures"
 msgid "Nur leuchtende LEDs zeichnen: man sieht durch den Cube hindurch"
 msgstr "Draw only lit LEDs: you can see through the cube"
 
-#: cue_panel.cpp:95
-msgid "Nächsten Cue auslösen (Leertaste)"
-msgstr "Fire the next cue (space bar)"
+#: cue_panel.cpp:96 cue_panel.cpp:248
+msgid "Nächsten Cue auslösen"
+msgstr "Fire the next cue"
+
+#: cue_panel.cpp:248
+msgid "Nächsten Cue auslösen (%1)"
+msgstr "Fire the next cue (%1)"
 
 #: layout_panel_groups.cpp:204 stage_view.cpp:95
 msgid "Oben"
@@ -2886,7 +2910,7 @@ msgstr "Delete preset …"
 msgid "Presets"
 msgstr "Presets"
 
-#: live_controls_page.cpp:71
+#: live_controls_page.cpp:87
 msgid "Profil"
 msgstr "Profile"
 
@@ -2954,7 +2978,7 @@ msgstr "Grid"
 msgid "Raster in der Vorschau anzeigen"
 msgstr "Show grid in the preview"
 
-#: live_panel.cpp:211
+#: live_panel.cpp:214
 msgid "Raster verkleinern"
 msgstr "Shrink grid"
 
@@ -3198,7 +3222,7 @@ msgstr "Language"
 msgid "Stage Config"
 msgstr "Stage Config"
 
-#: live_panel_cells.cpp:254 parameter_file_editor.cpp:68 parameter_file_editor.cpp:116
+#: live_controls_page.cpp:130 live_panel_cells.cpp:254 parameter_file_editor.cpp:68
 msgid "Standard"
 msgstr "Default"
 
@@ -3206,7 +3230,7 @@ msgstr "Default"
 msgid "Standardgerät des Systems"
 msgstr "System default device"
 
-#: cue_panel.cpp:91 cue_panel.cpp:235 main_window.cpp:318
+#: cue_panel.cpp:92 cue_panel.cpp:236 main_window.cpp:318
 msgid "Start"
 msgstr "Start"
 
@@ -3230,7 +3254,7 @@ msgstr "Controls"
 msgid "Steuerung belegen:"
 msgstr "Assign controls:"
 
-#: cue_panel.cpp:235
+#: cue_panel.cpp:236
 msgid "Stopp"
 msgstr "Stop"
 
@@ -3274,7 +3298,7 @@ msgstr "Pillar (rings)"
 msgid "Säule 12x20"
 msgstr "Pillar 12x20"
 
-#: live_panel.cpp:298
+#: live_panel.cpp:301
 msgid "TAP  %1 BPM"
 msgstr "TAP  %1 BPM"
 
@@ -3286,7 +3310,7 @@ msgstr "TEST MODE: %1"
 msgid "Taktgeber: Liefert im eingestellten Tempo (BPM) Impulse, Phase und Zähler. Läuft ohne Audio; mit „Global tempo“ im Takt der gemeinsamen Tempo-Uhr (alle Looks gleich)."
 msgstr "Clock: outputs ticks, phase and a counter at the set tempo (BPM). Runs without audio; with “Global tempo” in time with the shared tempo clock (the same in all looks)."
 
-#: live_controls_page.cpp:103
+#: live_controls_page.cpp:149
 msgid "Tap (Taste TAP oder Funktion „Tempo-Tap“)"
 msgstr "Tap (TAP button or function “Tempo tap”)"
 
@@ -3294,7 +3318,7 @@ msgstr "Tap (TAP button or function “Tempo tap”)"
 msgid "Taste"
 msgstr "Key"
 
-#: cue_panel.cpp:45
+#: cue_panel.cpp:46
 msgid "Taste %1"
 msgstr "Key %1"
 
@@ -3305,6 +3329,10 @@ msgstr "GO button (note)"
 #: midi_profile_box.cpp:90
 msgid "Taste Live beenden (Note)"
 msgstr "End live button (note)"
+
+#: key_learn_button.cpp:22
+msgid "Taste drücken …"
+msgstr "Press a key …"
 
 #: cue_dialog.cpp:67
 msgid "Taste drücken, die den Cue auslösen soll"
@@ -3322,7 +3350,7 @@ msgstr "Keyboard shortcuts"
 msgid "Tempo"
 msgstr "Speed"
 
-#: live_controls_page.cpp:142
+#: live_controls_page.cpp:188
 msgid "Tempo über DMX:"
 msgstr "Tempo via DMX:"
 
@@ -3330,7 +3358,7 @@ msgstr "Tempo via DMX:"
 msgid "Tempo-Tap"
 msgstr "Tempo tap"
 
-#: live_controls_page.cpp:140
+#: live_controls_page.cpp:186
 msgid "Tempo-Uhr:"
 msgstr "Tempo clock:"
 
@@ -3402,7 +3430,7 @@ msgstr "Unexpected end last time"
 msgid "Ungespeicherte Änderungen"
 msgstr "Unsaved changes"
 
-#: add_fixture_dialog.cpp:176 dmx_patch_table.cpp:46 live_controls_page.cpp:135
+#: add_fixture_dialog.cpp:176 dmx_patch_table.cpp:46 live_controls_page.cpp:181
 msgid "Universe"
 msgstr "Universe"
 
@@ -3482,7 +3510,7 @@ msgstr "Version %1 is available (installed: %2)."
 msgid "Volumen (3D, Standard)"
 msgstr "Volume (3D, default)"
 
-#: cue_panel.cpp:111
+#: cue_panel.cpp:112
 msgid "Von Hand zum nächsten Cue überblenden: bei 100 % ist er aktuell, für den folgenden Cue zurück auf 0. GO während der Überblendung blendet mit der Fadezeit des Cues zu Ende."
 msgstr "Crossfade to the next cue by hand: at 100 % it becomes current; move back to 0 for the following cue. GO during the crossfade finishes it with the cue's fade time."
 
@@ -3546,6 +3574,10 @@ msgstr "Waits for the next key on the MIDI device or a DMX channel that moves."
 msgid "Wartet auf die nächste Taste am MIDI-Controller und trägt Kanal und Note ein."
 msgstr "Waits for the next key or pad press on the MIDI controller and enters channel and note."
 
+#: key_learn_button.cpp:13
+msgid "Wartet auf die nächste Taste der Tastatur (Esc bricht ab)."
+msgstr "Waits for the next key on the keyboard (Esc cancels)."
+
 #: cue_dialog.cpp:62
 msgid "Wartezeit nach dem Ende der vorigen Überblendung"
 msgstr "Wait after the previous crossfade has finished"
@@ -3574,9 +3606,9 @@ msgstr "Which channels the fixture uses: universe and first to last channel (one
 msgid "Wellenringe wie Wassertropfen: Ringe breiten sich von zufälligen Punkten aus (Tropfen pro Sekunde, Tempo, Ringbreite)."
 msgstr "Ripples like water drops: rings spread from random points (drops per second, speed, ring width)."
 
-#: live_controls_page.cpp:47
-msgid "Wer im Live-Modus GO, Ende, Master und Überblendung steuert. „Lernen“ wartet auf die nächste Taste, den nächsten Regler oder einen DMX-Kanal, der sich bewegt. Ohne eigene Belegung gilt das MIDI-Profil (Seite MIDI). Dieselbe Belegung lässt sich auch im Live-Fenster lernen."
-msgstr "What controls GO, end, master and crossfade in live mode. “Learn” waits for the next key, the next controller or a DMX channel that moves. Without your own assignment the MIDI profile applies (MIDI page). The same assignment can also be learned in the live window."
+#: live_controls_page.cpp:63
+msgid "Wer im Live-Modus GO, GO −, Ende, Master und Überblendung steuert. „Lernen“ wartet auf die nächste Taste, den nächsten Regler oder einen DMX-Kanal, der sich bewegt. Ohne eigene Belegung gilt das MIDI-Profil (Seite MIDI). Dieselbe Belegung lässt sich auch im Live-Fenster lernen."
+msgstr "Who controls GO, GO −, End, Master and crossfade in live mode. “Learn” waits for the next key, the next fader or a DMX channel that moves. Without its own assignment the MIDI profile applies (MIDI page). The same assignment can also be learned in the live window."
 
 #: main_window.cpp:129 main_window.cpp:171
 msgid "WhiteHoleFX"
@@ -3654,7 +3686,7 @@ msgstr "Controlled by a connection in the graph."
 msgid "Wird geladen …"
 msgstr "Loading …"
 
-#: live_controls_page.cpp:109
+#: live_controls_page.cpp:155
 msgid "Woher die gemeinsame Tempo-Uhr ihr Tempo nimmt (Node „Tempo“)"
 msgstr "Where the shared tempo clock takes its tempo from (node “Tempo”)"
 
@@ -3742,7 +3774,7 @@ msgstr "Time to fade back on release (s):"
 msgid "Zeit-Auslöser: Wartezeit"
 msgstr "Time trigger: wait"
 
-#: cue_panel.cpp:44
+#: cue_panel.cpp:45
 msgid "Zeit: %1 nach dem vorigen"
 msgstr "Time: %1 after the previous one"
 
@@ -3826,7 +3858,7 @@ msgstr "Fade back with own time (%1 s) …"
 msgid "Zurückblenden mit eigener Zeit …"
 msgstr "Fade back with own time …"
 
-#: main_window_live.cpp:113
+#: main_window_live.cpp:114
 msgid "Zwischen Bearbeiten und Live-Betrieb wechseln (F9)"
 msgstr "Switch between editing and live operation (F9)"
 
@@ -3842,7 +3874,7 @@ msgstr "Counting direction"
 msgid "an oder aus"
 msgstr "on or off"
 
-#: live_controls_page.cpp:199 live_learn.cpp:31 midi_profile_box.cpp:78
+#: live_controls_page.cpp:245 live_controls_page.cpp:267 live_learn.cpp:31
 msgid "aus"
 msgstr "off"
 
@@ -3874,6 +3906,10 @@ msgstr "a single colour"
 msgid "im Uhrzeigersinn"
 msgstr "clockwise"
 
+#: live_controls_page.cpp:131
+msgid "keine Taste"
+msgstr "no key"
+
 #: add_fixture_dialog.cpp:143 shape_form.cpp:127
 msgid "oben (y max)"
 msgstr "top (y max)"
@@ -3890,7 +3926,7 @@ msgstr "top right"
 msgid "rechts (x max)"
 msgstr "right (x max)"
 
-#: cue_dialog.cpp:71 cue_panel.cpp:48 dmx_monitor_panel.cpp:38
+#: cue_dialog.cpp:71 cue_panel.cpp:49 dmx_monitor_panel.cpp:38
 msgid "sACN"
 msgstr "sACN"
 

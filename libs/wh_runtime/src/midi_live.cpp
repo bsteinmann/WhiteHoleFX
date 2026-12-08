@@ -133,8 +133,11 @@ void MidiLiveController::act(LiveFunction function, int value, const MidiLiveOpt
             fadeFader_ = value / 127.0 * kMaxFadeSeconds;  // auch außerhalb des Live-Betriebs merken
             return;
         case LiveFunction::Crossfade:
-            if (live) {
-                handleCrossfade(value, result);
+            // Die Stellung geht immer an den Cue-Fader des Players (auch ohne laufende Cuelist und außerhalb des
+            // Live-Betriebs): Beim Start der Cuelist entscheidet sie, ob der Fader erst zurück auf 0 muss.
+            report(player_.cueFader(value <= kPickupThreshold ? 0.0 : value / 127.0), result);
+            if (live && !player_.cuesRunning()) {
+                handleCrossfade(value, result);  // ohne Cuelist: manuelle Überblendung der Looks
             }
             crossfade_ = value;
             return;
@@ -151,6 +154,11 @@ void MidiLiveController::act(LiveFunction function, int value, const MidiLiveOpt
                 } else {
                     report(player_.liveGo(fadeFader_ ? fadeFader_ : options.fadeOverride), result);
                 }
+            }
+            return;
+        case LiveFunction::Back:
+            if (live && player_.cuesRunning()) {
+                report(player_.cueBack(), result);  // ein Cue zurück, mit der Fadezeit des Ziel-Cues
             }
             return;
         case LiveFunction::Stop:
@@ -233,6 +241,7 @@ void MidiLiveController::updateLeds(bool live) {
     if (live) {
         const bool cueMode = player_.cuesRunning();
         bool goBlinks = false;
+        bool backLit = false;  // GO− leuchtet, solange es einen Cue davor gibt (nur bei laufender Cuelist)
         if (cueMode) {
             // Cuelist: ein Pad je Cue. Aktuell grün, im Delay grün blinkend, der nächste gelb blinkend, die übrigen gelb.
             const CueRunnerStatus cues = player_.cueStatus();
@@ -253,6 +262,7 @@ void MidiLiveController::updateLeds(bool live) {
                 wanted[*note] = static_cast<int>(led);
             }
             goBlinks = cues.next >= 0;  // GO löst den nächsten Cue aus: es gibt einen
+            backLit = cues.current >= 1;
         } else if (const project::LiveGrid& grid = player_.liveGrid(); grid.defined()) {
             // Raster: ein Pad je Feld (Raster des Profils links oben im Raster); leere Felder bleiben dunkel
             const LiveStatus status = player_.liveStatus();
@@ -304,9 +314,13 @@ void MidiLiveController::updateLeds(bool live) {
         }
         // Tasten-LEDs nur auf Kanal 1 (dort sitzt der Controller); eine Belegung auf anderem Kanal bleibt dunkel
         const MidiBinding go = effectiveMidi(bindings_, profile_, LiveFunction::Go);
+        const MidiBinding back = effectiveMidi(bindings_, profile_, LiveFunction::Back);
         const MidiBinding stop = effectiveMidi(bindings_, profile_, LiveFunction::Stop);
         if (go.channel == kChannel && go.number >= 0) {
             wanted[static_cast<std::size_t>(go.number)] = goBlinks ? kButtonBlink : 0;
+        }
+        if (back.channel == kChannel && back.number >= 0) {
+            wanted[static_cast<std::size_t>(back.number)] = backLit ? kButtonOn : 0;
         }
         if (stop.channel == kChannel && stop.number >= 0) {
             wanted[static_cast<std::size_t>(stop.number)] = kButtonOn;

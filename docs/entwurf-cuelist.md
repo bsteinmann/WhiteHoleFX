@@ -36,7 +36,7 @@ liegt (Muster wie `entwurf-midi.md` und `entwurf-live-fenster.md`).
    `Player::cueFader` (eigene Datei `player_cue_fader.cpp`) setzt das Mischverhältnis über `LiveDecks::setManualProgress`.
    Regler „Fader“ im Cue-Panel. **Erledigt.**
 4. **Lernbare Bedienelemente** (Punkt 2): GO+, GO−, Regler als Live-Funktionen mit MIDI/DMX/Taste, nach dem Muster der
-   bestehenden Belegung (`docs/midi.md`).
+   bestehenden Belegung (`docs/midi.md`). **Erledigt**, siehe Abschnitt 6.
 5. **Cuelist-Fenster** (Punkt 1): `CueWindow` mit Ausgabe, Vorschau des nächsten Cues und der Liste.
 6. **Mini-Vorschau je Zeile** (Punkt 3): Standbild des Looks.
 
@@ -62,3 +62,18 @@ liegt (Muster wie `entwurf-midi.md` und `entwurf-live-fenster.md`).
 - Läuft ein Zeit-Fade oder ein Delay, wirkt der Fader nicht (und muss danach erst zurück auf 0), damit nichts springt.
   Steht er beim Start der Cuelist oder nach einem anderen Auslöser hoch, gilt dasselbe.
 - Wird das Ziel gelöscht, endet die Überblendung von Hand; ein verschobenes Ziel bleibt Ziel.
+
+## 6. Verhalten der Bedienelemente (Schritt 4)
+
+- **GO+** ist die vorhandene Funktion GO (bei laufender Cuelist löst sie den nächsten Cue aus). **GO −** ist neu: `LiveFunction::Back`
+  (Taste, kein Profil-Eintrag, nur eigene Belegung per MIDI oder DMX), ruft `Player::cueBack` und wirkt nur im Live-Betrieb bei
+  laufender Cuelist. Seine LED (nur auf einer Taste des Controllers, Kanal 1) leuchtet, solange es einen Cue davor gibt.
+- **Regler für den Fade:** kein neuer Regler, sondern die vorhandene „manuelle Überblendung“ (`LiveFunction::Crossfade`). Bei laufender
+  Cuelist ruft sie `Player::cueFader` (Pult-Fader, Abschnitt 5), sonst wie bisher die manuelle Überblendung der Looks. Die Stellung
+  geht immer an den Player (auch ohne Cuelist), damit ein beim Start schon oben stehender Regler erst zurück auf 0 muss. Werte bis
+  3 gelten als 0 (Abholschwelle wie bei den Looks). Der Schieber im Cue-Panel folgt der Stellung im Player.
+- **Tasten:** Annahme (nicht abgefragt): „Tasten“ sind Tasten des Computers. GO und GO − haben je ein Tastenkürzel
+  (`AppSettings::cueGoKey` Standard Leertaste, `cueBackKey` Standard leer), gelernt im Reiter „Steuerung“ (`KeyLearnButton`) und
+  wirksam im Live-Fenster (`LivePanel::setCueKeys`). Einen Tasten-Auslöser für den Fader gibt es nicht (ein Regler lässt sich nicht
+  sinnvoll auf eine Taste legen).
+- Tests: `tests/runtime/cue_controls_test.cpp`; Rauchtests `exerciseMidiLive`, `exerciseCues`, `exerciseSettings`.

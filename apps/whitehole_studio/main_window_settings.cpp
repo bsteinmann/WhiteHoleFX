@@ -86,6 +86,7 @@ QString MainWindow::applySettings(const AppSettings& wanted, bool persist) {
     const QString audioBefore = appSettings_.audioSource;
     const AppSettings settingsBefore = appSettings_;
     appSettings_ = next;
+    applyCueKeys();
     applyMasterDmx();
     applyLiveDmx();
     applyTempo();
@@ -139,6 +140,8 @@ QString MainWindow::exerciseSettings() {
     probe.midiProfile = QStringLiteral("Test-Profil");
     probe.midiProfiles = QStringList{QStringLiteral("Test-Profil|apcmini1|8|-1|-1|56|48|49")};
     probe.liveBindings = QStringList{QStringLiteral("go midi 3 12"), QStringLiteral("crossfade dmx sacn 7 512")};
+    probe.cueGoKey = QStringLiteral("F5");
+    probe.cueBackKey = QStringLiteral("Ctrl+Left");
     probe.tempoSource = 4;
     probe.tempoFixedBpm = 90.5;
     probe.tempoDmxProtocol = 1;

@@ -4,9 +4,11 @@
 // (zwei Decks mit Überblendung); Start wechselt dorthin, Stopp lässt den Live-Modus stehen, damit man danach
 // mit den Look-Knöpfen weitermachen kann. Zurück zum Editor geht wie immer mit F9 oder Esc.
 #include <QApplication>
+#include <QKeySequence>
 #include <QDockWidget>
 #include <QStatusBar>
 
+#include <cmath>
 #include <string>
 
 #include "cue_panel.hpp"
@@ -47,6 +49,15 @@ void MainWindow::startCues() {
     }
     cueDock_->show();
     cuePanel_->rebuild();
+}
+
+void MainWindow::applyCueKeys() {
+    if (livePanel_ != nullptr) {
+        livePanel_->setCueKeys(appSettings_.cueGoKey, appSettings_.cueBackKey);
+    }
+    if (cuePanel_ != nullptr) {
+        cuePanel_->setKeyHints(appSettings_.cueGoKey, appSettings_.cueBackKey);
+    }
 }
 
 void MainWindow::stopCues() {
@@ -147,6 +158,33 @@ QString MainWindow::exerciseCues() {
         return tr("Cuelist: Fader auf 100 % macht den nächsten Cue nicht aktuell");
     }
     cuePanel_->setFaderPosition(0.0);
+    // Tasten und Regler am Controller: GO − per eingestellter Taste, der Schieber folgt dem Fader des Players
+    const AppSettings keysBefore = appSettings_;
+    appSettings_.cueGoKey = QStringLiteral("F8");
+    appSettings_.cueBackKey = QStringLiteral("Ctrl+Left");
+    applyCueKeys();
+    const bool keysSet = livePanel_->goKey() == QKeySequence{QStringLiteral("F8")} &&
+                         livePanel_->backKey() == QKeySequence{QStringLiteral("Ctrl+Left")};
+    appSettings_ = keysBefore;
+    applyCueKeys();
+    if (!keysSet || livePanel_->goKey() != QKeySequence{Qt::Key_Space} || !livePanel_->backKey().isEmpty()) {
+        return tr("Cuelist: Die Tasten für GO und GO − kommen nicht im Live-Fenster an");
+    }
+    if (!livePanel_->goBack() || player_->cueStatus().current != 0) {
+        return tr("Cuelist: GO − vom Live-Fenster geht nicht einen Cue zurück");
+    }
+    for (int i = 0; i < 3; ++i) {
+        tick();  // GO − blendet zu Ende
+    }
+    if (const Result<void> moved = player_->cueFader(0.25); !moved.ok()) {
+        return tr("Cuelist: Fader des Players lässt sich nicht stellen: %1").arg(fromStd(moved.error().message));
+    }
+    cuePanel_->refresh();
+    if (std::abs(cuePanel_->faderValue() - 0.25) > 0.002) {
+        return tr("Cuelist: Der Schieber folgt dem Fader des Players nicht");
+    }
+    static_cast<void>(player_->cueFader(0.0));
+    cuePanel_->refresh();
     stopCues();
     if (player_->cuesRunning() || !livePanel_->trigger(0)) {
         return tr("Cuelist: Stopp gibt die Look-Knöpfe nicht frei");

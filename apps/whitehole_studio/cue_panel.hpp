@@ -52,8 +52,13 @@ public:
     bool setNextSelected();
     /// Ein Cue zurück (GO −).
     bool goBack();
-    /// Stellt den Fader (0..1) wie von Hand; Ziel ist Player::cueFader. Für den Rauchtest und später die Belegung.
+    /// Stellt den Fader (0..1) wie von Hand; Ziel ist Player::cueFader. Für den Rauchtest; ein Regler am MIDI-Controller oder
+    /// DMX-Kanal stellt Player::cueFader selbst, der Schieber hier folgt ihm (refresh).
     void setFaderPosition(double position);
+    /// Zeigt die Tasten für GO und GO − (Tastenkürzel im PortableText, leer = keine) in den Tipps der Knöpfe.
+    void setKeyHints(const QString& goKey, const QString& backKey);
+    /// Stellung des Schiebers 0..1 (für den Rauchtest).
+    [[nodiscard]] double faderValue() const;
     /// Ersetzt den Cue in einer Zeile (der Dialog ruft das auf, der Rauchtest auch).
     bool applyCue(int row, const project::Cue& cue);
     bool editRow(int row);

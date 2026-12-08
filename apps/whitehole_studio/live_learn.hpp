@@ -1,4 +1,4 @@
-// live_learn.hpp: "Lernen" für die Live-Steuerung (GO, Live beenden, Master, Überblendzeit, manuelle Überblendung) und
+// live_learn.hpp: "Lernen" für die Live-Steuerung (GO, GO −, Live beenden, Master, Überblendzeit, manuelle Überblendung) und
 // die Texte, mit denen Reiter "Steuerung" und Live-Fenster eine Belegung anzeigen.
 //
 // Warum es das gibt: Reiter und Live-Fenster schreiben dieselbe Belegung (runtime::LiveBindings) und sollen sich gleich
@@ -24,7 +24,7 @@ struct LearnedSource {
     std::optional<input::DmxAddress> dmx;
 };
 
-/// Name der Funktion für die Oberfläche ("GO", "Live beenden", ...).
+/// Name der Funktion für die Oberfläche ("GO", "GO − (Cue zurück)", "Live beenden", ...).
 [[nodiscard]] QString liveFunctionName(runtime::LiveFunction function);
 /// "Note 82, Kanal 1" bzw. "Regler 48, Kanal 1"; "aus" bei Nummer -1.
 [[nodiscard]] QString describeMidi(const runtime::MidiBinding& binding, runtime::LiveFunction function);

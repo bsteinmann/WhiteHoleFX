@@ -82,6 +82,8 @@ add_executable(whitehole_studio
     cue_panel.hpp
     live_controls_page.cpp
     live_controls_page.hpp
+    key_learn_button.cpp
+    key_learn_button.hpp
     live_learn.cpp
     live_learn.hpp
     live_panel.cpp

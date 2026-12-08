@@ -1,7 +1,8 @@
-// live_controls_page.hpp: der Reiter "Steuerung" im Einstellungsfenster - Belegung der Live-Funktionen auf MIDI und DMX.
+// live_controls_page.hpp: der Reiter "Steuerung" im Einstellungsfenster - Belegung der Live-Funktionen auf MIDI und DMX,
+// dazu die Tasten des Rechners für GO und GO − der Cuelist.
 //
-// Warum es das gibt: GO, Live beenden, Master, Überblendzeit und manuelle Überblendung sollen ohne Zahlenraten auf eine
-// Taste, einen Regler oder einen DMX-Kanal kommen. Je Funktion eine Zeile: MIDI (Profil oder gelernt, "Auf Profil
+// Warum es das gibt: GO, GO −, Live beenden, Master, Überblendzeit und manuelle Überblendung (bei laufender Cuelist der
+// Cue-Fader) sollen ohne Zahlenraten auf eine Taste, einen Regler oder einen DMX-Kanal kommen. Je Funktion eine Zeile: MIDI (Profil oder gelernt, "Auf Profil
 // zurücksetzen") und DMX (gelernt oder aus). Dieselbe Belegung schreibt auch das Live-Fenster (runtime::LiveBindings).
 // Master über DMX ist die schon vorhandene Einstellung der Seite "DMX-Eingang"; die Zeile hier zeigt und ändert genau sie
 // (Signal masterDmxChanged, das Einstellungsfenster gleicht beide Seiten ab). Darunter die Quelle der gemeinsamen
@@ -26,6 +27,8 @@ class QSpinBox;
 
 namespace whitehole::studio {
 
+class KeyLearnButton;
+
 class LiveControlsPage : public QWidget {
     Q_OBJECT
 
@@ -44,6 +47,12 @@ public:
     void clearDmx(runtime::LiveFunction function);
     [[nodiscard]] QString midiText(runtime::LiveFunction function) const;
     [[nodiscard]] QString dmxText(runtime::LiveFunction function) const;
+    /// Tasten des Rechners (nur GO und GO −; Tastenkürzel im PortableText, leer = keine Taste), auch für den Rauchtest.
+    [[nodiscard]] QString cueKey(runtime::LiveFunction function) const;
+    void setCueKey(runtime::LiveFunction function, const QString& key);
+    /// Der Lernen-Knopf der Taste (nur GO und GO −), für den Rauchtest.
+    [[nodiscard]] KeyLearnButton* keyLearnButton(runtime::LiveFunction function) const;
+    [[nodiscard]] QString cueKeyText(runtime::LiveFunction function) const;
     /// Gemeinsame Tempo-Uhr: Quelle (0 = Tap, 1 = fester Wert, 2 = Audio-Beat, 3 = DMX-Kanal, 4 = MIDI-Clock) und fester
     /// Wert in BPM.
     [[nodiscard]] int tempoSource() const;
@@ -59,12 +68,16 @@ Q_SIGNALS:
 
 private:
     void showRow(runtime::LiveFunction function);
+    void showKey(runtime::LiveFunction function);
 
     runtime::LiveBindings bindings_;
     midi::LiveProfile profile_;
     std::optional<input::DmxAddress> master_;
     std::array<QLabel*, runtime::kLiveFunctionCount> midiLabels_{};
     std::array<QLabel*, runtime::kLiveFunctionCount> dmxLabels_{};
+    std::array<QLabel*, 2> keyLabels_{};  // GO, GO −
+    std::array<KeyLearnButton*, 2> keyButtons_{};
+    std::array<QString, 2> keys_;
     QComboBox* tempoSource_{nullptr};
     QDoubleSpinBox* tempoBpm_{nullptr};
     QComboBox* tempoDmxProtocol_{nullptr};

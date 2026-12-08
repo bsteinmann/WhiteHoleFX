@@ -9,15 +9,18 @@
 #include <QSpinBox>
 #include <QLabel>
 #include <QPushButton>
+#include <QKeySequence>
 #include <QVBoxLayout>
 
 #include <algorithm>
 #include <cstddef>
 #include <initializer_list>
+#include <optional>
 #include <string>
 #include <utility>
 #include <vector>
 
+#include "key_learn_button.hpp"
 #include "live_learn.hpp"
 #include "midi_profile_box.hpp"
 
@@ -26,6 +29,18 @@ namespace whitehole::studio {
 namespace {
 
 std::size_t at(runtime::LiveFunction function) { return static_cast<std::size_t>(function); }
+
+/// Tasten des Rechners gibt es nur für GO (0) und GO − (1).
+constexpr std::array<runtime::LiveFunction, 2> kKeyFunctions{runtime::LiveFunction::Go, runtime::LiveFunction::Back};
+
+std::optional<std::size_t> keySlot(runtime::LiveFunction function) {
+    for (std::size_t i = 0; i < kKeyFunctions.size(); ++i) {
+        if (kKeyFunctions[i] == function) {
+            return i;
+        }
+    }
+    return std::nullopt;
+}
 
 }  // namespace
 
@@ -44,7 +59,8 @@ LiveControlsPage::LiveControlsPage(const AppSettings& current, std::shared_ptr<m
     }
 
     auto* layout = new QVBoxLayout{this};
-    auto* intro = new QLabel{tr("Wer im Live-Modus GO, Ende, Master und Überblendung steuert. „Lernen“ wartet auf die nächste "
+    keys_ = {current.cueGoKey, current.cueBackKey};
+    auto* intro = new QLabel{tr("Wer im Live-Modus GO, GO −, Ende, Master und Überblendung steuert. „Lernen“ wartet auf die nächste "
                                 "Taste, den nächsten Regler oder einen DMX-Kanal, der sich bewegt. Ohne eigene Belegung gilt "
                                 "das MIDI-Profil (Seite MIDI). Dieselbe Belegung lässt sich auch im Live-Fenster lernen."),
                              this};
@@ -96,6 +112,36 @@ LiveControlsPage::LiveControlsPage(const AppSettings& current, std::shared_ptr<m
                             this};
     note->setWordWrap(true);
     layout->addWidget(note);
+
+    // Tasten des Rechners für GO und GO − (Live-Fenster und Cuelist)
+    auto* keyGrid = new QGridLayout;
+    keyGrid->addWidget(new QLabel{tr("<b>Tastatur</b> (im Live-Modus; GO − nur bei laufender Cuelist)"), this}, 0, 0, 1, 5);
+    int keyRow = 1;
+    for (std::size_t slot = 0; slot < kKeyFunctions.size(); ++slot) {
+        const runtime::LiveFunction function = kKeyFunctions[slot];
+        keyGrid->addWidget(new QLabel{liveFunctionName(function), this}, keyRow, 0);
+        keyLabels_[slot] = new QLabel{this};
+        keyGrid->addWidget(keyLabels_[slot], keyRow, 1);
+        keyButtons_[slot] = new KeyLearnButton{this};
+        connect(keyButtons_[slot], &KeyLearnButton::keyLearned, this, [this, function](const QKeySequence& key) {
+            setCueKey(function, key.toString(QKeySequence::PortableText));
+        });
+        keyGrid->addWidget(keyButtons_[slot], keyRow, 2);
+        auto* standard = new QPushButton{tr("Standard"), this};
+        standard->setToolTip(function == runtime::LiveFunction::Go ? tr("Leertaste") : tr("keine Taste"));
+        connect(standard, &QPushButton::clicked, this, [this, function]() {
+            setCueKey(function, function == runtime::LiveFunction::Go ? QStringLiteral("Space") : QString{});
+        });
+        keyGrid->addWidget(standard, keyRow, 3);
+        auto* keyOff = new QPushButton{tr("Aus"), this};
+        keyOff->setToolTip(tr("Keine Taste für diese Funktion"));
+        connect(keyOff, &QPushButton::clicked, this, [this, function]() { setCueKey(function, QString{}); });
+        keyGrid->addWidget(keyOff, keyRow, 4);
+        showKey(function);
+        ++keyRow;
+    }
+    keyGrid->setColumnStretch(1, 1);
+    layout->addLayout(keyGrid);
 
     // Gemeinsame Tempo-Uhr (Node "Tempo"): überlebt Look-Wechsel, alle Looks teilen BPM und Beat
     auto* tempo = new QFormLayout;
@@ -197,6 +243,34 @@ QString LiveControlsPage::midiText(runtime::LiveFunction function) const {
 QString LiveControlsPage::dmxText(runtime::LiveFunction function) const {
     const std::optional<input::DmxAddress>& address = runtime::hasDmxBinding(function) ? bindings_.dmxOf(function) : master_;
     return address ? describeDmx(*address) : tr("aus");
+}
+
+QString LiveControlsPage::cueKey(runtime::LiveFunction function) const {
+    const auto slot = keySlot(function);
+    return slot ? keys_[*slot] : QString{};
+}
+
+void LiveControlsPage::setCueKey(runtime::LiveFunction function, const QString& key) {
+    if (const auto slot = keySlot(function)) {
+        keys_[*slot] = key;
+        showKey(function);
+    }
+}
+
+KeyLearnButton* LiveControlsPage::keyLearnButton(runtime::LiveFunction function) const {
+    const auto slot = keySlot(function);
+    return slot ? keyButtons_[*slot] : nullptr;
+}
+
+QString LiveControlsPage::cueKeyText(runtime::LiveFunction function) const {
+    const QString key = QKeySequence{cueKey(function), QKeySequence::PortableText}.toString(QKeySequence::NativeText);
+    return key.isEmpty() ? tr("aus") : key;
+}
+
+void LiveControlsPage::showKey(runtime::LiveFunction function) {
+    if (const auto slot = keySlot(function); slot && keyLabels_[*slot] != nullptr) {
+        keyLabels_[*slot]->setText(cueKeyText(function));
+    }
 }
 
 void LiveControlsPage::showRow(runtime::LiveFunction function) {

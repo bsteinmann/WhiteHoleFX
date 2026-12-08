@@ -312,6 +312,8 @@ AppSettings SettingsDialog::settings() const {
     for (const std::string& line : runtime::serializeBindings(controlsPage_->bindings())) {
         result.liveBindings << QString::fromStdString(line);
     }
+    result.cueGoKey = controlsPage_->cueKey(runtime::LiveFunction::Go);
+    result.cueBackKey = controlsPage_->cueKey(runtime::LiveFunction::Back);
     result.tempoSource = controlsPage_->tempoSource();
     result.tempoFixedBpm = controlsPage_->tempoFixedBpm();
     result.tempoDmxProtocol = controlsPage_->tempoDmxProtocol();

@@ -41,6 +41,8 @@ AppSettings loadAppSettings() {
     result.midiProfile = s.value(QStringLiteral("midi/profile")).toString();
     result.midiProfiles = s.value(QStringLiteral("midi/profiles")).toStringList();
     result.liveBindings = s.value(QStringLiteral("midi/liveBindings")).toStringList();
+    result.cueGoKey = s.value(QStringLiteral("cues/goKey"), result.cueGoKey).toString();
+    result.cueBackKey = s.value(QStringLiteral("cues/backKey"), result.cueBackKey).toString();
     result.tempoSource = std::clamp(s.value(QStringLiteral("tempo/source"), 0).toInt(), 0, 4);
     result.tempoDmxProtocol = std::clamp(s.value(QStringLiteral("tempo/dmxProtocol"), 0).toInt(), 0, 1);
     result.tempoDmxUniverse = std::clamp(s.value(QStringLiteral("tempo/dmxUniverse"), 0).toInt(), 0, 63999);
@@ -88,6 +90,8 @@ void saveAppSettings(const AppSettings& settings) {
     s.setValue(QStringLiteral("midi/profile"), settings.midiProfile);
     s.setValue(QStringLiteral("midi/profiles"), settings.midiProfiles);
     s.setValue(QStringLiteral("midi/liveBindings"), settings.liveBindings);
+    s.setValue(QStringLiteral("cues/goKey"), settings.cueGoKey);
+    s.setValue(QStringLiteral("cues/backKey"), settings.cueBackKey);
     s.setValue(QStringLiteral("tempo/source"), settings.tempoSource);
     s.setValue(QStringLiteral("tempo/fixedBpm"), settings.tempoFixedBpm);
     s.setValue(QStringLiteral("tempo/dmxProtocol"), settings.tempoDmxProtocol);

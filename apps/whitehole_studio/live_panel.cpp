@@ -133,7 +133,7 @@ LivePanel::LivePanel(runtime::Player& player, QWidget* parent) : QWidget{parent}
 
     auto* options = new QHBoxLayout;
     useGo_ = new QCheckBox{tr("Mit GO (vorladen)"), this};
-    useGo_->setToolTip(tr("Ein Klick lädt den Look nur vor. GO (Leertaste) startet dann die Überblendung."));
+    useGo_->setToolTip(tr("Ein Klick lädt den Look nur vor. GO startet dann die Überblendung."));
     customFade_ = new QCheckBox{tr("Eigene Überblendzeit:"), this};
     customFade_->setToolTip(tr("Statt der Zeit, die beim Look gespeichert ist"));
     fade_ = new QDoubleSpinBox{this};
@@ -145,7 +145,7 @@ LivePanel::LivePanel(runtime::Player& player, QWidget* parent) : QWidget{parent}
     fade_->setSuffix(tr(" s"));
     fade_->setEnabled(false);
     connect(customFade_, &QCheckBox::toggled, fade_, &QWidget::setEnabled);
-    goButton_ = new QPushButton{tr("GO  (Leertaste)"), this};
+    goButton_ = new QPushButton{tr("GO"), this};
     goButton_->setMinimumHeight(48);
     goButton_->setStyleSheet(styleFor(QStringLiteral("#2468c4")));
     goButton_->setEnabled(false);
@@ -170,8 +170,11 @@ LivePanel::LivePanel(runtime::Player& player, QWidget* parent) : QWidget{parent}
     connect(useGo_, &QCheckBox::toggled, this, [this](bool) { refresh(); });
 
     // Tasten gelten, solange das Panel sichtbar ist (das Panel liegt im Hauptfenster).
-    auto* space = new QShortcut{QKeySequence{Qt::Key_Space}, this};
-    connect(space, &QShortcut::activated, this, [this]() { go(); });
+    goShortcut_ = new QShortcut{QKeySequence{Qt::Key_Space}, this};  // die Taste ist einstellbar (setCueKeys)
+    connect(goShortcut_, &QShortcut::activated, this, [this]() { go(); });
+    backShortcut_ = new QShortcut{QKeySequence{}, this};
+    connect(backShortcut_, &QShortcut::activated, this, [this]() { goBack(); });
+    setCueKeys(QStringLiteral("Space"), QString{});
     auto* escape = new QShortcut{QKeySequence{Qt::Key_Escape}, this};
     connect(escape, &QShortcut::activated, this, [this]() { Q_EMIT leaveRequested(); });
     for (int i = 0; i < 9; ++i) {
@@ -347,5 +350,27 @@ bool LivePanel::go() {
     refresh();
     return true;
 }
+
+bool LivePanel::goBack() {
+    if (!player_.cuesRunning()) {
+        return false;
+    }
+    if (const Result<void> r = player_.cueBack(); !r.ok()) {
+        Q_EMIT failed(fromStd(r.error().message));
+        return false;
+    }
+    return true;
+}
+
+void LivePanel::setCueKeys(const QString& goKey, const QString& backKey) {
+    const QKeySequence go{goKey, QKeySequence::PortableText};
+    goShortcut_->setKey(go);
+    backShortcut_->setKey(QKeySequence{backKey, QKeySequence::PortableText});
+    goButton_->setText(go.isEmpty() ? tr("GO") : tr("GO  (%1)").arg(go.toString(QKeySequence::NativeText)));
+}
+
+QKeySequence LivePanel::goKey() const { return goShortcut_->key(); }
+
+QKeySequence LivePanel::backKey() const { return backShortcut_->key(); }
 
 }  // namespace whitehole::studio

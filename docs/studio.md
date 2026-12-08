@@ -546,7 +546,7 @@ siehe [Projektdatei](project-format.md)) und wird mit Strg+S gespeichert.
 
 | Auslöser | Wann der Cue läuft |
 |---|---|
-| GO | auf Knopf GO oder Leertaste |
+| GO | auf Knopf GO, die GO-Taste (Standard Leertaste) oder einen gelernten MIDI-/DMX-Eingang |
 | Zeit | selbsttätig die eingestellten Sekunden, nachdem der vorige Cue fertig eingeblendet ist |
 | Taste | wenn die Taste gedrückt wird, von jedem Stand aus (auch Cues überspringen oder zurückspringen) |
 | DMX | wenn ein DMX-Kanal (Art-Net oder sACN) auf den Schwellwert steigt; nur die steigende Flanke zählt |
@@ -571,6 +571,13 @@ vor dem aktuellen aus, mit dessen eigenem Delay und eigener Fadezeit. Ein Doppel
 Cue aktuell; für den folgenden Cue muss der Fader erst zurück auf 0 („Fader ↓ 0“). Zurück auf 0 vor dem Ende lässt den
 aktuellen Cue stehen. *GO* während der Überblendung blendet mit dem Rest der Fadezeit des Cues zu Ende. Während eine
 Überblendung mit der Uhr oder ein Delay läuft, wirkt der Fader nicht.
+
+**GO, GO − und Fader belegen:** Einstellungen → **Steuerung** (und die Zeile „Steuerung belegen“ im Live-Fenster) legt GO, **GO −
+(Cue zurück)** und die **manuelle Überblendung** per *Lernen* auf Tasten und Regler eines MIDI-Controllers oder einen DMX-Kanal.
+Bei laufender Cuelist ist die manuelle Überblendung der Cue-Fader (ohne Cuelist blendet sie die Looks von Hand), und der Schieber
+unter der Liste folgt ihm. Dazu stellt der Abschnitt **Tastatur** auf der Seite „Steuerung“ je eine Taste des Rechners für GO
+(Standard Leertaste) und GO − ein: *Lernen*, dann die Taste drücken (Esc bricht ab), *Standard* oder *Aus*. GO − wirkt nur bei
+laufender Cuelist. Details: [MIDI](midi.md).
 
 Das Beispiel `examples/einstieg/cuelist.whfx` zeigt GO, Zeit, Taste F5, Delay/Fade und Schwarz am Ende.
 
