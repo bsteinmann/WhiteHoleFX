@@ -172,25 +172,39 @@ Result<void> Player::patchDmxOutputValueNode(std::uint16_t poolChannel, std::uin
 }
 
 output::FixturePatch Player::suggestPatch(std::uint64_t leds) const {
-    (void)leds;  // die Größe des neuen Fixtures bestimmt nur, was hinter ihm frei ist
     output::FixturePatch patch;
     // Der Vorschlag folgt dem Protokoll von Controller 0 (der neue Patch landet dort).
     if (project_ && !project_->destinations.empty()) {
         patch.protocol = project_->destinations[0].protocol;
     }
-    std::uint64_t next = output::firstUniverse(patch.protocol);
+    const std::uint64_t first = output::firstUniverse(patch.protocol);
+    const std::uint64_t last = std::max<std::uint64_t>(output::lastUniverse(patch.protocol), first);
+    std::uint64_t next = first;
+    std::vector<output::ChannelBlock> used;
     if (project_) {
         for (const output::FixturePatch& existing : project_->patches) {
+            const mapping::Fixture* fixture = project_->layout.find(existing.fixture);
+            const std::uint64_t count = fixture != nullptr ? mapping::ledCount(fixture->shape) : 0;
+            const std::vector<output::ChannelBlock> blocks = output::channelBlocks(existing, static_cast<std::uint32_t>(count));
+            used.insert(used.end(), blocks.begin(), blocks.end());
             if (existing.protocol == output::Protocol::Ddp || existing.destination != 0) {
                 continue;
             }
-            const mapping::Fixture* fixture = project_->layout.find(existing.fixture);
-            const std::uint64_t count = fixture != nullptr ? mapping::ledCount(fixture->shape) : 0;
             next = std::max<std::uint64_t>(next, existing.universe + (count + 169) / 170);
         }
     }
-    patch.universe = static_cast<std::uint16_t>(
-        std::min<std::uint64_t>(next, std::max<std::uint16_t>(output::lastUniverse(patch.protocol), output::firstUniverse(patch.protocol))));
+    // Ab dem ersten Universe hinter den anderen suchen und den ersten Platz nehmen, an dem das Fixture ohne Überschneidung hinpasst.
+    // Bei fortlaufend adressierten Fixtures läuft das letzte in das "freie" Universe über; dort würde ein Patch auf Kanal 1
+    // abgelehnt (der Haken "Senden" ließ sich nicht setzen, neue Fixtures nicht anlegen).
+    for (std::uint64_t universe = std::min(next, last); universe <= last; ++universe) {
+        output::FixturePatch candidate = patch;
+        candidate.universe = static_cast<std::uint16_t>(universe);
+        if (const auto channel = output::fitChannel(candidate, static_cast<std::uint32_t>(leds), used)) {
+            candidate.channel = *channel;
+            return candidate;
+        }
+    }
+    patch.universe = static_cast<std::uint16_t>(std::min(next, last));
     return patch;
 }
 

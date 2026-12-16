@@ -3486,9 +3486,9 @@ msgstr "Незбережені зміни"
 msgid "Universe"
 msgstr "Universe"
 
-#: add_fixture_dialog.cpp:284
-msgid "Universe %1 ab Kanal 1"
-msgstr "Universe %1 з каналу 1"
+#: add_fixture_dialog.cpp:285
+msgid "Universe %1 ab Kanal %2"
+msgstr "Universe %1 з каналу %2"
 
 #: patch_table.cpp:49
 msgid "Universe (Art-Net ab 0, sACN ab 1)"
