@@ -3486,8 +3486,8 @@ msgstr ""
 msgid "Universe"
 msgstr ""
 
-#: add_fixture_dialog.cpp:284
-msgid "Universe %1 ab Kanal 1"
+#: add_fixture_dialog.cpp:285
+msgid "Universe %1 ab Kanal %2"
 msgstr ""
 
 #: patch_table.cpp:49

@@ -355,3 +355,48 @@ output verlauf.out
         }
     }
 }
+
+TEST_CASE("Layout: Haken Senden wieder setzen bei fortlaufend über Universen gepatchten Fixtures", "[player][layout]") {
+    // 4 Matrizen 9x14 = 126 LEDs = 378 Kanäle, fortlaufend adressiert: jede läuft ins nächste Universe über
+    // (eine LED teilt sich nie auf zwei Universes: höchstens 510 Kanäle je Universe).
+    const char* const kText = R"(whitehole-project 1
+destination 0 10.0.0.5
+fixture A
+  matrix 9 14
+  patch artnet destination 0 universe 0 channel 1
+end
+fixture B
+  matrix 9 14
+  patch artnet destination 0 universe 0 channel 379
+end
+fixture C
+  matrix 9 14
+  patch artnet destination 0 universe 1 channel 247
+end
+fixture D
+  matrix 9 14
+  patch artnet destination 0 universe 2 channel 115
+end
+node g wh.generator.gradient
+end
+output g.out
+)";
+    auto library = nodes::BuiltinLibrary::create().value();
+    FakeGpuDevice device;
+    RecordingSink recording;
+    runtime::GatedPacketSink gate{recording};
+    runtime::Player player{&device, *library, gate};
+    const auto loaded = player.loadText(kText);
+    INFO(std::string{loaded.ok() ? "" : loaded.error().message});
+    REQUIRE(loaded.ok());
+    const mapping::FixtureId last = player.project()->layout.fixtures().back().id;
+    const std::uint64_t leds = 126;
+    // Haken aus und wieder an, wie in der Patch-Tabelle: der Vorschlag muss frei sein und sich setzen lassen
+    REQUIRE(player.setPatch(last, std::nullopt).ok());
+    const output::FixturePatch suggested = player.suggestPatch(leds);
+    CHECK(player.setPatch(last, suggested).ok());
+    // Auch für ein Fixture in der Mitte: freier Platz hinter allen anderen, nicht mitten in einem Überlauf
+    const mapping::FixtureId second = player.project()->layout.fixtures()[1].id;
+    REQUIRE(player.setPatch(second, std::nullopt).ok());
+    CHECK(player.setPatch(second, player.suggestPatch(leds)).ok());
+}

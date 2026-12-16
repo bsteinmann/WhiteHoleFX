@@ -3486,9 +3486,9 @@ msgstr "Cambios sin guardar"
 msgid "Universe"
 msgstr "Universo"
 
-#: add_fixture_dialog.cpp:284
-msgid "Universe %1 ab Kanal 1"
-msgstr "Universo %1 desde el canal 1"
+#: add_fixture_dialog.cpp:285
+msgid "Universe %1 ab Kanal %2"
+msgstr "Universo %1 desde el canal %2"
 
 #: patch_table.cpp:49
 msgid "Universe (Art-Net ab 0, sACN ab 1)"

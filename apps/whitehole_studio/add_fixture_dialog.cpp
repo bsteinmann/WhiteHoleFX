@@ -281,7 +281,8 @@ void AddFixtureDialog::refresh() {
                             number(static_cast<double>(box.max.z - box.min.z)))
                        .arg(leds * 3U)
                        .arg((leds + 169U) / 170U));
-    autoInfo_->setText(tr("Universe %1 ab Kanal 1").arg(player_.suggestPatch(leds).universe));
+    const output::FixturePatch suggestion = player_.suggestPatch(leds);
+    autoInfo_->setText(tr("Universe %1 ab Kanal %2").arg(suggestion.universe).arg(suggestion.channel));
 }
 
 QString AddFixtureDialog::exercise() {
