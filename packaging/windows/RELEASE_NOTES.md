@@ -1,4 +1,4 @@
-**Version 1.2.0 für Windows (64 Bit) und Linux.** Alle Einzelheiten stehen in `CHANGELOG.md`.
+**Version 1.3.0 für Windows (64 Bit) und Linux.** Alle Einzelheiten stehen in `CHANGELOG.md`.
 
 **Windows:** ZIP herunterladen, in einen eigenen Ordner entpacken, `whitehole_studio.exe` starten.
 
@@ -22,12 +22,14 @@ keinen Ruf, nicht dass etwas daran auffällig wäre. So gehst du vor:
 
 Stimmt die Prüfsumme nicht, bitte nicht starten und melden.
 
-### Neu in 1.2.0
+### Neu in 1.3.0
 
-- **MIDI:** Eingang und Ausgang (Einstellungen → MIDI), neue Nodes **MIDI CC** und **MIDI Note** mit Knopf „Lernen“, Akai APC mini (mk1) im Live-Modus mit Pad-Farben, Tasten und Fadern.
-- **Live-Modus:** festes Raster mit frei belegbaren Feldern, Looks flashen (nur solange gehalten), Vorschaubilder auf den Knöpfen, geteilte Vorschau, manuelle Überblendung, frei belegbare Steuerung per MIDI oder DMX (auch Cue-Sprung), Schaltfläche „Einstellungen“ im Live-Fenster.
-- **Benchmark:** `whitehole_benchmark` (Doppelklick, ohne Projekt) und `whitehole_cli --benchmark` messen Projektion und LED-Ausgabe.
-- **Fehlerbehebungen:** Kein Stocken mehr beim Drücken, Loslassen und Vorladen von Looks. Animationen (z. B. Labyrinth) und die Werte-Nodes Time, LFO und Random springen nicht mehr, wenn man Tempo, Frequenz oder Rate verstellt. Dazu die Korrekturen aus 1.1.1 (Node-Editor-Stillstand, scrollendes Look-Raster).
+- **Cuelist:** eigenes Fenster mit Ausgabe und nächstem Cue, GO, GO − und Fader per MIDI, DMX oder Taste belegbar, manueller Fader, Cues auch bei laufender Liste bearbeiten.
+- **Live-Modus:** Flash als Overlay, Live-Fenster bleibt bearbeitbar, Felder in frei wählbaren Farben.
+- **Tempo-Uhr:** gemeinsame Uhr mit Quellen Tap, Audio-Beat, DMX-Kanal und MIDI-Clock, Option „Globales Tempo“ an Clock, Beat und Shot.
+- **Neue Nodes:** Mesh (3D-Modelle aus OBJ oder STL), SVG Shape (Form aus einer SVG-Datei), Divide (jeden N-ten Treffer).
+- **Benchmark:** `whitehole_benchmark` ist im Paket.
+- **Fehlerbehebungen:** Leere Bühne, UTF-8-BOM-Projekte, Umbenennen von Fixtures, Auto-Count, mehrere Patch- und Anzeige-Korrekturen. Details stehen in `CHANGELOG.md`.
 
 ### Hinweise
 

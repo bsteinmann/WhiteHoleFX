@@ -1,6 +1,6 @@
 # Änderungen
 
-## Unreleased
+## 1.3.0
 
 - **Rauchtest der Patch-Tabelle erkennt eine fehlende Markierung.** Der Test der roten Überschneidungs-Markierung prüfte `background().color().alpha() > 0`; ein nie gesetzter Pinsel hat Alpha 255, die fehlende Markierung wäre also durchgegangen. Jetzt `background().style() != Qt::NoBrush`. Nur Test, nur in der CI prüfbar (Qt).
 - **Fix: DMX-Auswahl von Looks und Cues erreicht jetzt jeden Eintrag.** `lookIndexFromDmxValue` teilte die Werte 1..255 in aufgerundete, gleich breite Stufen; bei 30, 40, 50 oder 100 Einträgen (z. B. ein 10×10-Live-Raster) blieben dadurch die letzten 1, 3, 7 bzw. 15 Einträge unerreichbar. Jetzt proportional: Stufe = (Wert − 1) · Anzahl / 255, Wert 255 wählt immer den letzten Eintrag (bis 255 Einträge ist jeder erreichbar). Bei 1, 2, 3, 8, 16, 64 und 128 Einträgen ändert sich nichts. Test in `tests/runtime/live_dmx_test.cpp`.
