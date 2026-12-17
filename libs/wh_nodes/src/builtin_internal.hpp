@@ -235,19 +235,19 @@ ColorRgba adjustColor(const ColorRgba& color, double hueShift, double saturation
 /// Der Node "Color Ramp" (wh.value.colorramp): überblendet zwischen 2 bis 4 Farben.
 values::CpuNodeDefinition colorRampNode();
 
-/// Parameter "Count until" für Nodes mit Ausgang "Count" (Clock, Tempo, Shot): 0 = unbegrenzt zählen (wie bisher, ab 0),
+/// Parameter "Count until" für Nodes mit Ausgang "Count" (Clock, Tempo, Shot): 0 = unbegrenzt zählen (ab 1),
 /// N > 0 = der Zähler läuft 1 .. N und beginnt dann wieder bei 1. Ohne das wächst der Zähler ewig und ist ab einer gewissen
 /// Größe zum Schalten nicht mehr brauchbar (z. B. "der wievielte Beat im Takt", "welcher von vier Zuständen").
 inline graph::ParameterDescriptor countUntil() {
     return integer("countUntil", "Count until (0 = no limit; otherwise counts 1 ... N, then starts over)", 0, 0.0, 100000.0);
 }
 
-/// Zählerstand eines Nodes, der eine laufende Position zählt (Clock, Tempo: Stand 0 = der erste Takt/Beat läuft gerade):
-/// mit `until` > 0 ist das der wievielte von `until` (1 .. until), sonst der unveränderte Wert. Nur für den Ausgang; interne
-/// Zähler laufen unverändert weiter.
+/// Zählerstand eines Nodes, der eine laufende Position zählt (Clock, Tempo: `position` 0 = der erste Takt/Beat läuft gerade).
+/// Alle Zähler-Ausgänge beginnen bei 1: mit `until` > 0 ist das der wievielte von `until` (1 .. until), sonst Position + 1.
+/// Nur für den Ausgang; interne Zähler laufen unverändert weiter.
 [[nodiscard]] inline std::int64_t wrapCount(std::int64_t position, std::int64_t until) {
     if (until <= 0) {
-        return position;
+        return position + 1;
     }
     const std::int64_t wrapped = position % until;
     return (wrapped < 0 ? wrapped + until : wrapped) + 1;

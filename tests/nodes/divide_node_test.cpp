@@ -125,25 +125,25 @@ TEST_CASE("Sequencer: every schaltet nur bei jedem N-ten Treffer weiter, reset z
     lab.set(seq, "steps", std::int64_t{4});
     lab.set(seq, "every", std::int64_t{2});
     lab.run(0.0, 0.125);
-    CHECK(whole(lab, seq, "step") == 0);
+    CHECK(whole(lab, seq, "step") == 1);
 
     hit(lab, seq, "advance");
-    CHECK(whole(lab, seq, "step") == 0);
+    CHECK(whole(lab, seq, "step") == 1);
     CHECK_FALSE(flag(lab, seq, "trigger"));
     hit(lab, seq, "advance");
-    CHECK(whole(lab, seq, "step") == 1);
+    CHECK(whole(lab, seq, "step") == 2);
     CHECK(flag(lab, seq, "trigger"));
     hit(lab, seq, "advance");
-    CHECK(whole(lab, seq, "step") == 1);
+    CHECK(whole(lab, seq, "step") == 2);
     hit(lab, seq, "reset");  // zurück auf Schritt 1, halb gezählter Treffer verfällt
-    CHECK(whole(lab, seq, "step") == 0);
+    CHECK(whole(lab, seq, "step") == 1);
     lab.set(seq, "reset", false);
     hit(lab, seq, "advance");
-    CHECK(whole(lab, seq, "step") == 0);
-    hit(lab, seq, "advance");
     CHECK(whole(lab, seq, "step") == 1);
+    hit(lab, seq, "advance");
+    CHECK(whole(lab, seq, "step") == 2);
 
     lab.set(seq, "every", std::int64_t{1});  // Vorgabe: jeder Treffer
     hit(lab, seq, "advance");
-    CHECK(whole(lab, seq, "step") == 2);
+    CHECK(whole(lab, seq, "step") == 3);
 }

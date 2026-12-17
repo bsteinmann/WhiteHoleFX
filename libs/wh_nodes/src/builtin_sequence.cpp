@@ -209,7 +209,7 @@ public:
         const double value = in.number(kStepKeys[static_cast<std::size_t>(index)], 0.0);
 
         outputs.set("value", value);
-        outputs.set("step", index);
+        outputs.set("step", index + 1);  // wie die Regler "Step 1..8" und trig1..8: 1-basiert
         outputs.set("trigger", moved && !resetEdge_.rose());
         const bool entered = moved && !resetEdge_.rose();
         outputs.set("hit", entered && value > 0.0);

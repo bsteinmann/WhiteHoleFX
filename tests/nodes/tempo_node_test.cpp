@@ -33,7 +33,7 @@ TEST_CASE("Tempo-Node: BPM, Beat, Phase und Zähler aus der gemeinsamen Uhr", "[
     lab.feed(second, "count");
     lab.tempo->update(7.25);
     lab.run(2.25);
-    CHECK(std::get<std::int64_t>(*lab.store.value(second, "count")) == 2);
+    CHECK(std::get<std::int64_t>(*lab.store.value(second, "count")) == 3);
     CHECK(lab.number(second, "phase") == Approx(lab.number(first, "phase")));
     CHECK(lab.number(second, "phase") == Approx(0.25));
 }
@@ -56,7 +56,7 @@ TEST_CASE("Globales Tempo: Clock folgt Phase und Zähler der gemeinsamen Uhr", "
     lab.tempo->update(0.5);
     lab.run(0.5);
     CHECK(std::get<bool>(*lab.store.value(clock, "tick")));
-    CHECK(std::get<std::int64_t>(*lab.store.value(clock, "count")) == 1);
+    CHECK(std::get<std::int64_t>(*lab.store.value(clock, "count")) == 2);
 
     // Ein zweiter Clock (z. B. in einem später geladenen Look) steht sofort an derselben Stelle
     const NodeId other = lab.add("wh.value.clock");
@@ -66,13 +66,13 @@ TEST_CASE("Globales Tempo: Clock folgt Phase und Zähler der gemeinsamen Uhr", "
     lab.tempo->update(1.6);
     lab.run(1.6);
     CHECK(lab.number(other, "phase") == Approx(lab.number(clock, "phase")));
-    CHECK(std::get<std::int64_t>(*lab.store.value(other, "count")) == 3);
+    CHECK(std::get<std::int64_t>(*lab.store.value(other, "count")) == 4);
 
     // Running aus hält an
     lab.set(clock, "running", false);
     lab.tempo->update(2.6);
     lab.run(2.6);
-    CHECK(std::get<std::int64_t>(*lab.store.value(clock, "count")) == 3);
+    CHECK(std::get<std::int64_t>(*lab.store.value(clock, "count")) == 4);
     CHECK_FALSE(std::get<bool>(*lab.store.value(clock, "tick")));
 }
 
