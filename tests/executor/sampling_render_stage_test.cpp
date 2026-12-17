@@ -234,6 +234,14 @@ TEST_CASE("Karte ohne Graph: der Frame entfällt und wird gezählt") {
     CHECK(fx.stage->stats().framesSkipped == 1U);
 }
 
+TEST_CASE("Ohne LEDs läuft der Werte-Graph trotzdem, gezeichnet wird nichts") {
+    SamplingFixture fx{64};
+    REQUIRE(fx.stage->setGraph(fx.lab.graph).ok());
+    fx.render();  // keine Karte: kein Dispatch, aber die CPU-Nodes werden ausgewertet (kein Fehler, Frame gezählt)
+    CHECK(fx.device.dispatches().empty());
+    CHECK(fx.stage->stats().framesSkipped == 1U);
+}
+
 TEST_CASE("Der Dispatch bindet Feldbibliothek (Gruppe 0) und LED-Puffer (Gruppe 1)") {
     SamplingFixture fx{512};
     REQUIRE(fx.stage->setGraph(fx.lab.graph).ok());
