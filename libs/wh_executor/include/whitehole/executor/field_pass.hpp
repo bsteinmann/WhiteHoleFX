@@ -98,6 +98,11 @@ public:
     bool record(const FrameTime& time, gpu::ICommandRecorder& recorder,
                 std::span<const gpu::Binding> consumerBindings, const DispatchSize& size);
 
+    /// Nur Schritt 1 von record(): wertet die CPU-Nodes (Werte-Graph) aus, ohne etwas hochzuladen oder aufzuzeichnen. Für
+    /// eine Bühne ohne LEDs: DMX-/MIDI-Ausgänge und andere Werte-Nodes sollen auch dann laufen, wenn es nichts zu zeichnen gibt.
+    /// Liefert false, solange noch kein Graph bereit ist.
+    bool evaluateValues(const FrameTime& time);
+
     /// Meldet dem Shader, ob die LED-Karte räumlich ist (WhFrame.volume, Platzhalter @volume). Standard: nein.
     void setVolume(bool volume) noexcept { volume_ = volume; }
 

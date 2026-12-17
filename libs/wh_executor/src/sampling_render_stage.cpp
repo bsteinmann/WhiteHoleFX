@@ -176,6 +176,9 @@ Result<void> SamplingRenderStage::selectExtra(std::uint32_t extra, std::uint32_t
 void SamplingRenderStage::record(const FrameTime& time, gpu::ICommandRecorder& recorder) {
     if (ledCount_ == 0U) {
         ++framesWithoutMap_;
+        // Nichts zu zeichnen, aber die CPU-Nodes laufen weiter (DMX-Ausgang, MIDI, Tempo ...): sonst bliebe die Kanaltabelle
+        // auf einer leeren Bühne leer und es gingen keine DMX-Pakete raus.
+        pass_->evaluateValues(time);
         return;
     }
     const std::array<gpu::Binding, 3> bindings{
