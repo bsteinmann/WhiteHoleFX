@@ -84,7 +84,7 @@ TEST_CASE("Layout: abgelehnte Änderungen lassen alles unverändert", "[player][
     CHECK_FALSE(rig.player.modified());
 }
 
-TEST_CASE("Layout: Fixture entfernen löscht seinen Patch; das letzte gepatchte bleibt", "[player][layout]") {
+TEST_CASE("Layout: Fixture entfernen löscht seinen Patch, auch das letzte", "[player][layout]") {
     Rig rig;
     const auto deck = rig.player.addFixture("Decke", Vec3{}, strip(30), patchOn(2));
     REQUIRE(deck.ok());
@@ -92,9 +92,9 @@ TEST_CASE("Layout: Fixture entfernen löscht seinen Patch; das letzte gepatchte 
     CHECK(rig.fixtures() == 1);
     CHECK(rig.player.project()->patches.size() == 1);
 
-    const auto r = rig.player.removeFixture(rig.panel());  // wäre das einzige gepatchte
-    REQUIRE_FALSE(r.ok());
-    CHECK(rig.fixtures() == 1);
+    REQUIRE(rig.player.removeFixture(rig.panel()).ok());  // das letzte: die Bühne ist dann leer
+    CHECK(rig.fixtures() == 0);
+    CHECK(rig.player.project()->patches.empty());
     CHECK(rig.player.removeFixture(mapping::FixtureId{99}).error().code == ErrorCode::NotFound);
 }
 
@@ -139,7 +139,7 @@ TEST_CASE("Layout: Patch setzen und entfernen", "[player][layout]") {
     CHECK(rig.player.project()->patches.back().color.order == output::ColorOrder::GRB);
     REQUIRE(rig.player.setPatch(deck.value(), std::nullopt).ok());
     CHECK(rig.player.project()->patches.size() == 1);
-    CHECK_FALSE(rig.player.setPatch(rig.panel(), std::nullopt).ok());  // der einzige Patch
+    CHECK(rig.player.setPatch(rig.panel(), std::nullopt).ok());  // auch der einzige Patch: das Fixture sendet dann nicht
     CHECK(rig.player.setPatch(mapping::FixtureId{99}, patchOn(5)).error().code == ErrorCode::NotFound);
 }
 
@@ -399,4 +399,36 @@ output g.out
     const mapping::FixtureId second = player.project()->layout.fixtures()[1].id;
     REQUIRE(player.setPatch(second, std::nullopt).ok());
     CHECK(player.setPatch(second, player.suggestPatch(leds)).ok());
+}
+
+TEST_CASE("Layout: ohne Fixtures und ohne Controller geht (leere Bühne)", "[player][layout]") {
+    Rig rig;
+    const mapping::FixtureId panel = rig.panel();
+    // Das einzige Fixture entfernen: früher abgelehnt ("Das Projekt enthält kein Fixture")
+    REQUIRE(rig.player.removeFixture(panel).ok());
+    CHECK(rig.fixtures() == 0);
+    CHECK(rig.leds() == 0);
+    CHECK(rig.player.project()->patches.empty());
+    // Controller entfernen
+    REQUIRE(rig.player.setDestinations({}).ok());
+    CHECK(rig.player.project()->destinations.empty());
+    // Die Vorschau meldet statt eines Bildes, was fehlt (die Oberfläche zeigt den Text an)
+    const auto none = rig.player.image({});
+    REQUIRE_FALSE(none.ok());
+    CHECK(none.error().message.find("Fixtures") != std::string::npos);
+    // Die Session läuft trotzdem weiter
+    CHECK_FALSE(rig.player.status().lastError.has_value());
+    // Speichern und Laden einer leeren Bühne
+    const std::filesystem::path path = std::filesystem::temp_directory_path() / "wh_leere_buehne.whfx";
+    REQUIRE(rig.player.save(path.string()).ok());
+    Rig other;
+    REQUIRE(other.player.load(path.string()).ok());
+    CHECK(other.fixtures() == 0);
+    CHECK(other.player.project()->destinations.empty());
+    std::filesystem::remove(path);
+    // Danach lässt sich wieder ein Fixture mit Controller anlegen
+    REQUIRE(rig.player.setDestinations({{"10.0.0.5", 0}}).ok());
+    const auto id = rig.player.addFixture("Neu", Vec3{}, strip(10), rig.player.suggestPatch(10));
+    REQUIRE(id.ok());
+    CHECK(rig.leds() == 10);
 }

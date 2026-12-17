@@ -39,7 +39,7 @@ public:
         : next_{next}, map_{std::move(map)}, ledCount_{map_.size()}, keepLatest_{keepLatest} {}
 
     void publish(engine::PixelFrame frame) override {
-        if (frame.bytes.size() >= ledCount_ * sizeof(ColorRgba)) {
+        if (ledCount_ > 0 && frame.bytes.size() >= ledCount_ * sizeof(ColorRgba)) {  // ohne LEDs gibt es keine Farben zu ändern
             TestPattern pattern;
             std::chrono::steady_clock::time_point since;
             {
@@ -160,12 +160,8 @@ private:
 
 Result<OutputParts> buildOutput(const project::Project& project, output::IPacketSink& sink,
                                 output::SentDmxStore* sentDmx) {
-    if (project.layout.fixtures().empty()) {
-        return Error{ErrorCode::InvalidArgument, "Das Projekt enthält kein Fixture"};
-    }
-    if (project.patches.empty()) {
-        return Error{ErrorCode::InvalidArgument, "Kein Fixture ist gepatcht; es gäbe keine Ausgabe"};
-    }
+    // Keine Fixtures, kein Patch oder kein Controller sind erlaubt: dann gibt es keine LEDs bzw. keine Pakete (die Bühne ist
+    // leer, nur die DMX-Nodes und der Kanal-Pool senden), und Session::create legt einen Platzhalter für die GPU an.
     auto map = project.layout.bake(project.normalize);
     if (!map.ok()) {
         return map.error();
@@ -201,15 +197,19 @@ Result<std::unique_ptr<Session>> Session::create(const project::Project& project
 
     executor::SamplingStageConfig stageConfig;
     stageConfig.target = *project.target;
-    stageConfig.ledCapacity = static_cast<std::uint32_t>(map.world.size());
+    // Die GPU-Puffer dürfen nicht leer sein: ohne LEDs bekommt die Stage Platz für eine, bleibt aber ohne Karte (ledCount 0)
+    // und überspringt jeden Frame.
+    stageConfig.ledCapacity = std::max<std::uint32_t>(1U, static_cast<std::uint32_t>(map.world.size()));
     stageConfig.secondary = options.secondaryColors;
     auto created = executor::SamplingRenderStage::create(deps.device, deps.snippets, deps.kernels, stageConfig);
     if (!created.ok()) {
         return created.error();
     }
     std::shared_ptr<executor::SamplingRenderStage> stage{std::move(created).value()};
-    if (const Result<void> r = stage->setMap(map); !r.ok()) {
-        return r.error();
+    if (!map.world.empty()) {
+        if (const Result<void> r = stage->setMap(map); !r.ok()) {
+            return r.error();
+        }
     }
     // Ein Graph, der sich nicht übersetzen lässt, soll beim Start auffallen und nicht erst als
     // schwarzes Bild: setGraph meldet den Fehler und merkt ihn sich zusätzlich in der Stage.

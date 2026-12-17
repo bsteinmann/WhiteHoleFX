@@ -124,9 +124,7 @@ const Fixture* Layout::find(FixtureId id) const noexcept {
 }
 
 Result<LedMap> Layout::bake(NormalizeMode mode) const {
-    if (fixtures_.empty()) {
-        return Error{ErrorCode::InvalidArgument, "Das Layout enthält keine Fixtures"};
-    }
+    // Ein Layout ohne Fixtures ist gültig (eine leere Bühne, z. B. nur mit DMX-Nodes): die Karte hat dann keine LEDs.
     std::uint64_t total = 0;
     for (const Fixture& fixture : fixtures_) {
         total += ledCount(fixture.shape);

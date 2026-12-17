@@ -126,12 +126,12 @@ TEST_CASE("Bericht: Multicast, eigener Port und DDP werden benannt", "[cli]") {
     CHECK(contains(report.value(), "FEHLT"));
 }
 
-TEST_CASE("Bericht: Konfigurationsfehler kommen als Fehler an", "[cli]") {
+TEST_CASE("Bericht: ein Fixture ohne Patch ist keine Fehler mehr (es sendet nur nicht)", "[cli]") {
     auto library = nodes::BuiltinLibrary::create().value();
     const auto parsed = project::parseProject(
         "whitehole-project 1\nfixture A\n  matrix 2 2\nend\n", library->registry);
     REQUIRE(parsed.ok());
-    CHECK_FALSE(runtime::summarize(parsed.value()).ok());
+    CHECK(runtime::summarize(parsed.value()).ok());
 }
 
 TEST_CASE("Kommandozeile: --dmx-in wählt die Protokolle", "[cli][dmx]") {

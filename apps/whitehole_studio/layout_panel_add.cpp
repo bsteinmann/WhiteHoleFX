@@ -118,13 +118,19 @@ void LayoutPanel::addFixture(const NewFixture& fixture) {
     }
     if (template_) {
         // Das neue Fixture ist jetzt das einzige: Es bekommt das erste Universe, es sei denn, der Nutzer hat
-        // einen Patch vorgegeben. "Nicht senden" geht hier nicht, ein Projekt braucht mindestens ein gepatchtes Fixture.
+        // einen Patch vorgegeben; "Nicht senden" lässt es ungepatcht (ein Projekt darf auch ganz ohne Patch sein).
+        std::optional<output::FixturePatch> finalPatch = output::FixturePatch{};
+        if (fixture.patchMode == PatchMode::Manual) {
+            finalPatch = fixture.patch;
+        } else if (fixture.patchMode == PatchMode::None) {
+            finalPatch.reset();
+        }
         Result<void> r = player_.removeFixture(*template_);
         if (r.ok()) {
             r = player_.moveFixture(id.value(), fixture.origin);
         }
         if (r.ok()) {
-            r = player_.setPatch(id.value(), fixture.patchMode == PatchMode::Manual ? fixture.patch : output::FixturePatch{});
+            r = player_.setPatch(id.value(), finalPatch);
         }
         if (!r.ok()) {
             Q_EMIT failed(fromStd(r.error().message));

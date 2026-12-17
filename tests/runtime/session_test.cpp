@@ -57,18 +57,18 @@ struct Rig {
 
 }  // namespace
 
-TEST_CASE("buildOutput: ein Projekt ohne Fixtures oder ohne Patches wird abgelehnt", "[runtime]") {
+TEST_CASE("buildOutput: ein Projekt ohne Fixtures oder ohne Patches ist eine gültige leere Bühne", "[runtime]") {
     Rig rig;
     RecordingSink sink;
     project::Project empty{rig.library->registry};
     auto r = runtime::buildOutput(empty, sink);
-    REQUIRE_FALSE(r.ok());
-    CHECK(r.error().message.find("kein Fixture") != std::string::npos);
+    REQUIRE(r.ok());
+    CHECK(r.value().map.world.empty());
 
     project::Project unpatched = rig.load("whitehole-project 1\nfixture A\n  matrix 2 2\nend\n");
     r = runtime::buildOutput(unpatched, sink);
-    REQUIRE_FALSE(r.ok());
-    CHECK(r.error().message.find("gepatcht") != std::string::npos);
+    REQUIRE(r.ok());
+    CHECK(r.value().map.world.size() == 4);  // die LEDs gibt es, sie senden nur nicht
 }
 
 TEST_CASE("buildOutput: Konfigurationsfehler beim Patchen fallen vor dem Start auf", "[runtime]") {

@@ -260,7 +260,7 @@ void drawAxes(Image& image, const Projector& projector, const Bounds3d& b) {
 Result<Image> renderPreview3d(const mapping::LedMap& map, std::span<const ColorRgba> colors, const Camera3d& camera,
                               const PreviewOptions& options) {
     if (map.world.empty()) {
-        return Error{ErrorCode::InvalidArgument, "Die LED-Karte ist leer"};
+        return Error{ErrorCode::InvalidArgument, "Noch keine Fixtures auf der Bühne (Stage Config → Fixtures → Neu)"};
     }
     if (colors.size() != map.world.size()) {
         return Error{ErrorCode::InvalidArgument, "Die Zahl der Farben passt nicht zur LED-Karte"};
