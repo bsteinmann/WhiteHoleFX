@@ -6,6 +6,7 @@
 // Fixture-Patch-Tabelle (ein Fixture je Zeile) und die DMX-Kanal-Pool-Tabelle (dmx_patch_table.hpp) zusammen.
 #pragma once
 
+#include <QLabel>
 #include <QString>
 #include <QWidget>
 
@@ -53,6 +54,7 @@ protected:
 private:
     OutputForm* form_;
     PatchTable* patches_;
+    QLabel* warning_{nullptr};  // Überschneidungswarnung über der Patch-Tabelle
     DmxPatchTable* dmxPatches_;
     bool dirty_{false};
     bool editing_{false};  // Änderung kommt von dieser Seite: die Zellen nicht unter dem Cursor austauschen

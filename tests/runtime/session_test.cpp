@@ -79,12 +79,12 @@ TEST_CASE("buildOutput: Konfigurationsfehler beim Patchen fallen vor dem Start a
         "whitehole-project 1\ndestination 0 10.0.0.5\nfixture A\n  matrix 2 2\n  patch artnet destination 5\nend\n");
     CHECK_FALSE(runtime::buildOutput(p, sink).ok());
 
-    // Zwei Fixtures auf denselben Kanälen.
+    // Zwei Fixtures auf denselben Kanälen sind erlaubt (falscher Patch muss möglich sein, die Oberfläche warnt).
     p = rig.load(
         "whitehole-project 1\ndestination 0 10.0.0.5\n"
         "fixture A\n  matrix 2 2\n  patch artnet destination 0 universe 1\nend\n"
         "fixture B\n  matrix 2 2\n  patch artnet destination 0 universe 1\nend\n");
-    CHECK_FALSE(runtime::buildOutput(p, sink).ok());
+    CHECK(runtime::buildOutput(p, sink).ok());
 }
 
 TEST_CASE("buildOutput: Karte und Pipeline passen zum Layout", "[runtime]") {

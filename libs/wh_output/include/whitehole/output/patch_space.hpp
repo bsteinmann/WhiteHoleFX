@@ -10,6 +10,8 @@
 //   - `addressSpan`: erster und letzter belegter Kanal eines Patches (für die Anzeige).
 //   - `channelBlocks`: die belegten Kanalbereiche je Universe (für die Prüfung auf Überlappung).
 //   - `fitChannel`: wo ein Patch hinpasst, wenn sein Wunschkanal belegt ist.
+//   - `findPatchConflicts`: welche Fixtures sich Kanäle teilen. Das ist kein Fehler (ein falscher Patch muss möglich
+//     sein, z. B. beim Umbauen), die Ausgabe schreibt dann das spätere Fixture über das frühere - die Oberfläche warnt.
 //
 // Abhängigkeiten: output_plan.hpp (FixturePatch).
 #pragma once
@@ -46,6 +48,22 @@ struct AddressSpan {
 
 /// Erster und letzter belegter Kanal. Leer bei 0 LEDs.
 [[nodiscard]] std::optional<AddressSpan> addressSpan(const FixturePatch& patch, std::uint32_t ledCount);
+
+/// Zwei Fixtures, die sich Kanäle teilen: dieselbe Adresse oder ein Überlauf ins nächste Universe, der in das Nachbar-Fixture
+/// hineinragt. Je Paar und Universe ein Eintrag; die Kanäle (1..512) sind die gemeinsamen. DDP kennt keine Universes und
+/// taucht nie auf.
+struct PatchConflict {
+    mapping::FixtureId first;   // das frühere in der Patch-Liste (die Ausgabe wird vom späteren überschrieben)
+    mapping::FixtureId second;
+    Protocol protocol{Protocol::ArtNet};
+    std::uint32_t destination{0};
+    std::uint32_t universe{0};
+    std::uint32_t firstChannel{1};
+    std::uint32_t lastChannel{1};
+};
+
+/// Alle Überschneidungen der Patches (LED-Zahlen aus `map`).
+[[nodiscard]] std::vector<PatchConflict> findPatchConflicts(const mapping::LedMap& map, std::span<const FixturePatch> patches);
 
 /// Der Kanal, auf dem `wanted` (Protokoll, Ziel, Universe gesetzt) frei liegt: der Wunschkanal, wenn nichts anderes
 /// dort liegt, sonst direkt hinter dem letzten belegten Kanal des Universe. Leer, wenn das Fixture dort nirgends passt.

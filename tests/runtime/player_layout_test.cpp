@@ -75,7 +75,6 @@ TEST_CASE("Layout: abgelehnte Änderungen lassen alles unverändert", "[player][
     CHECK(rig.player.addFixture("Panel", Vec3{}, strip(3), patchOn(2)).error().code == ErrorCode::InvalidArgument);  // Name doppelt
     CHECK_FALSE(rig.player.addFixture("", Vec3{}, strip(3), patchOn(2)).ok());                                      // Name leer
     CHECK_FALSE(rig.player.addFixture("Null", Vec3{}, strip(0), patchOn(2)).ok());                                  // Form ungültig
-    CHECK_FALSE(rig.player.addFixture("Kollision", Vec3{}, strip(3), patchOn(1)).ok());                             // Kanäle belegt
     CHECK_FALSE(rig.player.addFixture("Ziel", Vec3{}, strip(3), patchOn(2, 7)).ok());                               // Ziel 7 gibt es nicht
     CHECK(rig.fixtures() == 1);
     CHECK(rig.leds() == 8);
@@ -172,10 +171,16 @@ TEST_CASE("Layout: fitPatch legt ein Fixture hinter ein anderes im selben Univer
     REQUIRE(pixel.ok());
     // Wunsch: Universe 1, Kanal 1 - belegt, also direkt hinter dem Panel (Kanal 25)
     output::FixturePatch wanted = patchOn(1);
-    CHECK_FALSE(rig.player.setPatch(pixel.value(), wanted).ok());
+    // Ein Patch auf belegten Kanälen ist erlaubt (falscher Patch muss möglich sein), meldet sich aber als Überschneidung
+    CHECK(rig.player.patchConflicts().empty());
+    REQUIRE(rig.player.setPatch(pixel.value(), wanted).ok());
+    REQUIRE(rig.player.patchConflicts().size() == 1);
+    CHECK(rig.player.patchConflicts()[0].firstChannel == 1);
+    CHECK(rig.player.patchConflicts()[0].lastChannel == 3);
     const output::FixturePatch fitted = rig.player.fitPatch(pixel.value(), wanted);
     CHECK(fitted.channel == 25);
     CHECK(rig.player.setPatch(pixel.value(), fitted).ok());
+    CHECK(rig.player.patchConflicts().empty());
     // Ein freier Wunschkanal bleibt, wie er ist
     wanted.channel = 100;
     CHECK(rig.player.fitPatch(pixel.value(), wanted).channel == 100);
@@ -431,4 +436,32 @@ TEST_CASE("Layout: ohne Fixtures und ohne Controller geht (leere Bühne)", "[pla
     const auto id = rig.player.addFixture("Neu", Vec3{}, strip(10), rig.player.suggestPatch(10));
     REQUIRE(id.ok());
     CHECK(rig.leds() == 10);
+}
+
+TEST_CASE("Layout: Überschneidungen werden gemeldet und die Ausgabe läuft trotzdem", "[player][layout]") {
+    Rig rig;
+    // Panel 4x2 = 8 LEDs = Universe 1, Kanal 1..24. Zwei weitere mit derselben Adresse und eine mit Überlauf.
+    const auto a = rig.player.addFixture("A", Vec3{}, strip(8), patchOn(1));  // exakt dieselbe Adresse wie das Panel
+    REQUIRE(a.ok());
+    CHECK(rig.player.patchConflicts().size() == 1);
+    const auto conflict = rig.player.patchConflicts()[0];
+    CHECK(conflict.universe == 1);
+    CHECK(conflict.firstChannel == 1);
+    CHECK(conflict.lastChannel == 24);
+    CHECK(conflict.first == rig.panel());
+    CHECK(conflict.second == a.value());
+    // Teilweise Überschneidung: ab Kanal 13 (die zweite Hälfte der LEDs des Panels)
+    output::FixturePatch shifted = patchOn(1);
+    shifted.channel = 13;
+    REQUIRE(rig.player.setPatch(a.value(), shifted).ok());
+    REQUIRE(rig.player.patchConflicts().size() == 1);
+    CHECK(rig.player.patchConflicts()[0].firstChannel == 13);
+    CHECK(rig.player.patchConflicts()[0].lastChannel == 24);
+    // Frei: keine Meldung mehr
+    shifted.channel = 25;
+    REQUIRE(rig.player.setPatch(a.value(), shifted).ok());
+    CHECK(rig.player.patchConflicts().empty());
+    // Anderes Universe oder anderer Controller überschneidet sich nie
+    REQUIRE(rig.player.setPatch(a.value(), patchOn(2)).ok());
+    CHECK(rig.player.patchConflicts().empty());
 }

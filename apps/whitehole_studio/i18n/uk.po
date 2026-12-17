@@ -170,6 +170,10 @@ msgstr "%1 лук(ів) більше не поміщається в меншу �
 msgid "%1 Universe %2, Kanal %3"
 msgstr "%1 юніверс %2, канал %3"
 
+#: patch_table.cpp:251
+msgid "%1 und %2 überschneiden sich: Universe %3, Kanal %4–%5"
+msgstr "%1 і %2 перекриваються: всесвіт %3, канали %4–%5"
+
 #: stage_view.cpp:230
 msgid "%1 · LED %2 von %3"
 msgstr "%1 · LED %2 із %3"
@@ -342,7 +346,7 @@ msgstr "(бібліотека порожня)"
 msgid "(Schwarz)"
 msgstr "(Чорний)"
 
-#: patch_table.cpp:113
+#: patch_table.cpp:115
 msgid "(eigene Form)"
 msgstr "(власна форма)"
 
@@ -522,6 +526,10 @@ msgstr "Відстань між фікстурами при розміщенні
 msgid "Absturz beim letzten Mal"
 msgstr "Збій минулого разу"
 
+#: output_page.cpp:58
+msgid "Achtung, Patch überschneidet sich:\n%1"
+msgstr "Увага, патч перекривається:\n%1"
+
 #: node_info_texts.cpp:29
 msgid "Addiert zwei Bilder: Das Licht summiert sich wie bei zwei Scheinwerfern."
 msgstr "Додає два зображення: світло складається, як у двох прожекторів."
@@ -530,7 +538,7 @@ msgstr "Додає два зображення: світло складаєть�
 msgid "Adresse (leer = Multicast, nur sACN)"
 msgstr "Адреса (порожня = multicast, лише sACN)"
 
-#: patch_table.cpp:49
+#: patch_table.cpp:51
 msgid "Adressraum"
 msgstr "Діапазон адрес"
 
@@ -662,7 +670,7 @@ msgstr "Приймати Art-Net"
 msgid "Art-Net zählt Universen ab 0 (bis 32767), sACN ab 1 (bis 63999)."
 msgstr "Art-Net рахує універси з 0 (до 32767), sACN з 1 (до 63999)."
 
-#: patch_table.cpp:60
+#: patch_table.cpp:62
 msgid "Art-Net zählt Universen ab 0 (bis 32767), sACN ab 1 (bis 63999). Bei DDP gibt es keine Universen."
 msgstr "Art-Net рахує універси з 0 (до 32767), sACN з 1 (до 63999). У DDP універсів немає."
 
@@ -930,7 +938,7 @@ msgstr "Коробка (проєкція ззовні на коробку усі
 msgid "Breite"
 msgstr "Ширина"
 
-#: patch_table.cpp:216
+#: patch_table.cpp:219
 msgid "Byte %1–%2"
 msgstr "Байт %1–%2"
 
@@ -938,7 +946,7 @@ msgstr "Байт %1–%2"
 msgid "Bänder aus Licht laufen die gewählte Achse entlang. „Frequency“ ist die Zahl der Wellen über die Länge, „Sharpness“ macht aus der weichen Welle schmale Pulse. Für Strips."
 msgstr "Смуги світла біжать уздовж вибраної осі. «Frequency» — кількість хвиль на довжині, «Sharpness» перетворює м’яку хвилю на вузькі імпульси. Для стрічок."
 
-#: dmx_patch_table.cpp:45 output_form.cpp:26 patch_table.cpp:48
+#: dmx_patch_table.cpp:45 output_form.cpp:26 patch_table.cpp:50
 msgid "Controller"
 msgstr "Контролер"
 
@@ -986,7 +994,7 @@ msgstr "Запустити Cuelist: перемикає в режим Live і п�
 msgid "Cyan"
 msgstr "Блакитний"
 
-#: patch_table.cpp:49
+#: patch_table.cpp:51
 msgid "DDP-Offset"
 msgstr "Зміщення DDP"
 
@@ -1142,7 +1150,7 @@ msgstr "Канал вибору ділиться на стільки рівни�
 msgid "Der Controller bestimmt das Protokoll. Pool-Kanäle ohne Patch werden nicht gesendet."
 msgstr "Протокол визначає контролер. Канали пулу без патчу не надсилаються."
 
-#: patch_table.cpp:57
+#: patch_table.cpp:59
 msgid "Der Controller bestimmt das Protokoll. Wechselst du auf einen Controller mit anderem Protokoll, wird die Universe-Nummer zwischen Art-Net und sACN um 1 verschoben."
 msgstr "Контролер визначає протокол. Якщо перейти на контролер з іншим протоколом, номер універсу зсувається на 1 між Art-Net і sACN."
 
@@ -1542,7 +1550,7 @@ msgstr "Перша вісь = біжить найшвидше вздовж ка�
 msgid "Erste LED bei (Grad)"
 msgstr "Перший світлодіод на (градусів)"
 
-#: add_fixture_dialog.cpp:177 dmx_patch_table.cpp:46 patch_table.cpp:49
+#: add_fixture_dialog.cpp:177 dmx_patch_table.cpp:46 patch_table.cpp:51
 msgid "Erster Kanal"
 msgstr "Перший канал"
 
@@ -1638,7 +1646,7 @@ msgstr "Послідовність кольорів R G B W"
 msgid "Farbige Punkte vor den Nodes in der Palette: was der Node liefert"
 msgstr "Кольорові точки перед нодами в палітрі: що нода віддає"
 
-#: add_fixture_dialog.cpp:179 patch_table.cpp:51 test_panel.cpp:40
+#: add_fixture_dialog.cpp:179 patch_table.cpp:53 test_panel.cpp:40
 msgid "Farbreihenfolge"
 msgstr "Порядок кольорів"
 
@@ -1678,7 +1686,7 @@ msgstr "Field"
 msgid "Filtert die Gruppen nach Node- oder Parametername (über alle Nodes)"
 msgstr "Фільтрує групи за назвою нода або параметра (серед усіх нод)"
 
-#: fixture_form.cpp:84 patch_table.cpp:48
+#: fixture_form.cpp:84 patch_table.cpp:50
 msgid "Fixture"
 msgstr "Фікстура"
 
@@ -1686,7 +1694,7 @@ msgstr "Фікстура"
 msgid "Fixture &hinzufügen …"
 msgstr "&Додати фікстуру …"
 
-#: patch_table.cpp:126
+#: patch_table.cpp:128
 msgid "Fixture an die Ausgabe schicken"
 msgstr "Надсилати фікстуру на вивід"
 
@@ -1722,7 +1730,7 @@ msgstr "Фікстуру «%1» експортовано до: %2"
 msgid "Fixture-Patch bearbeiten: %1…"
 msgstr "Редагувати патч фікстури: %1…"
 
-#: patch_table.cpp:48
+#: patch_table.cpp:50
 msgid "Fixture-Typ"
 msgstr "Тип фікстури"
 
@@ -1830,7 +1838,7 @@ msgstr "GO − (кью назад)"
 msgid "GPU wird vorbereitet …"
 msgstr "Підготовка GPU …"
 
-#: patch_table.cpp:51
+#: patch_table.cpp:53
 msgid "Gamma"
 msgstr "Gamma"
 
@@ -1982,7 +1990,7 @@ msgstr "Зелений"
 msgid "Haken setzen, was auf der Kachel erscheinen soll. Verbundene Anschlüsse nach außen erscheinen immer. In der Spalte \"In der Parameterliste\" wählst du, welche Eingänge als Regler im Fenster \"Parameter\" stehen."
 msgstr "Позначте, що має з'явитися на плитці. З'єднання назовні показуються завжди. У стовпці \"У списку параметрів\" оберіть, які входи з'являться як регулятори у вікні \"Параметри\"."
 
-#: patch_table.cpp:51
+#: patch_table.cpp:53
 msgid "Helligkeit"
 msgstr "Яскравість"
 
@@ -2182,7 +2190,7 @@ msgstr "Криві аудіовходу: спектр (32 смуги) для «A
 msgid "LED-Steuerung für Matrizen, Cubes und Pixelinstallationen"
 msgstr "Керування LED-матрицями, кубами та піксельними інсталяціями"
 
-#: add_fixture_dialog.cpp:122 patch_table.cpp:48 shape_form.cpp:110
+#: add_fixture_dialog.cpp:122 patch_table.cpp:50 shape_form.cpp:110
 msgid "LEDs"
 msgstr "LED"
 
@@ -2526,7 +2534,7 @@ msgstr "Master: протокол:"
 msgid "Master: Universe:"
 msgstr "Master: universe:"
 
-#: layout_panel_add.cpp:35 layout_panel_add.cpp:142
+#: layout_panel_add.cpp:35 layout_panel_add.cpp:148
 msgid "Matrix"
 msgstr "Матриця"
 
@@ -2566,7 +2574,7 @@ msgstr "Центр"
 msgid "Modus"
 msgstr "Режим"
 
-#: dmx_patch_table.cpp:82 output_form_library.cpp:133 patch_table.cpp:134
+#: dmx_patch_table.cpp:82 output_form_library.cpp:133 patch_table.cpp:136
 msgid "Multicast"
 msgstr "Multicast"
 
@@ -2578,7 +2586,7 @@ msgstr "Перевіряти оновлення?"
 msgid "Nach außen führen (auf der Kachel zeigen)"
 msgstr "Винести назовні (показати на плитці)"
 
-#: patch_table.cpp:54
+#: patch_table.cpp:56
 msgid "Nach je so vielen LEDs werden Pixel übersprungen (0 = nie), etwa ein Verstärker am Ende jeder Reihe: hier die Spaltenzahl eintragen."
 msgstr "Після кожної такої кількості світлодіодів пропускаються пікселі (0 = ніколи), напр. підсилювач у кінці кожного ряду: вкажіть тут кількість стовпців."
 
@@ -2890,7 +2898,7 @@ msgstr "Смуга рівня: заповнює обрану вісь до «Lev
 msgid "Perspektive"
 msgstr "Перспектива"
 
-#: patch_table.cpp:52
+#: patch_table.cpp:54
 msgid "Pixel am Kabel vor der ersten LED, die nicht leuchten (zum Beispiel ein Pixel als Signalverstärker). Sie bekommen Schwarz und belegen ihre Kanäle."
 msgstr "Пікселі на кабелі перед першим світлодіодом, які не світяться (наприклад, піксель-підсилювач сигналу). Вони отримують чорний і займають свої канали."
 
@@ -3158,7 +3166,7 @@ msgstr "Відкрити сторінку"
 msgid "Seitenverhältnis halten (KeepAspect)"
 msgstr "Зберігати пропорції (KeepAspect)"
 
-#: patch_table.cpp:48
+#: patch_table.cpp:50
 msgid "Senden"
 msgstr "Надсилати"
 
@@ -3218,7 +3226,7 @@ msgstr "Стовпці"
 msgid "Spalten (senkrecht)"
 msgstr "Стовпці (вертикально)"
 
-#: patch_table.cpp:67
+#: patch_table.cpp:69
 msgid "Spalten lassen sich an der Kopfzeile verschieben"
 msgstr "Стовпці можна переміщувати перетягуванням заголовка"
 
@@ -3458,11 +3466,11 @@ msgstr "Ефект тунелю: зображення спотворюється
 msgid "Tutorial"
 msgstr "Туторіал"
 
-#: patch_table.cpp:220
+#: patch_table.cpp:223
 msgid "U%1: %2 – U%3: %4"
 msgstr "U%1: %2 – U%3: %4"
 
-#: patch_table.cpp:218
+#: patch_table.cpp:221
 msgid "U%1: %2–%3"
 msgstr "U%1: %2–%3"
 
@@ -3490,7 +3498,7 @@ msgstr "Universe"
 msgid "Universe %1 ab Kanal %2"
 msgstr "Universe %1 з каналу %2"
 
-#: patch_table.cpp:49
+#: patch_table.cpp:51
 msgid "Universe (Art-Net ab 0, sACN ab 1)"
 msgstr "Універс (Art-Net з 0, sACN з 1)"
 
@@ -3582,7 +3590,7 @@ msgstr "Попередній перегляд"
 msgid "Vorschau teilen"
 msgstr "Розділений перегляд"
 
-#: patch_table.cpp:50
+#: patch_table.cpp:52
 msgid "Vorweg überspringen"
 msgstr "Пропустити спочатку"
 
@@ -3654,7 +3662,7 @@ msgstr "Додатково"
 msgid "Weiß"
 msgstr "Білий"
 
-#: patch_table.cpp:62
+#: patch_table.cpp:64
 msgid "Welche Kanäle das Fixture belegt: Universe und erster bis letzter Kanal (eine LED belegt drei Kanäle). Läuft es über, steht das letzte Universe dahinter."
 msgstr "Які канали займає фікстура: всесвіт і перший-останній канал (один світлодіод займає три канали). Якщо вона переходить далі, вказано останній всесвіт."
 
@@ -3706,7 +3714,7 @@ msgstr "Скільки разів спіраль обвиває колону (0 
 msgid "Wie viele Look-Knöpfe nebeneinander stehen; mehr Spalten brauchen weniger Höhe"
 msgstr "Скільки кнопок Look стоїть поруч; більше стовпців потребує менше висоти"
 
-#: patch_table.cpp:56
+#: patch_table.cpp:58
 msgid "Wie viele Pixel nach je N LEDs übersprungen werden."
 msgstr "Скільки пікселів пропускається після кожних N світлодіодів."
 
@@ -4086,11 +4094,11 @@ msgstr "Застосувати"
 msgid "Überschreibt Name, Protokoll, Adresse und Port des gewählten Controllers mit einem gespeicherten Eintrag. Die Patches bleiben auf dem Controller (dasselbe Gerät, andere Einstellungen)."
 msgstr "Перезаписує назву, протокол, адресу й порт вибраного контролера збереженим записом. Патчі залишаються на контролері (той самий пристрій, інші налаштування)."
 
-#: patch_table.cpp:50
+#: patch_table.cpp:52
 msgid "Überspringen nach je"
 msgstr "Пропускати після кожних"
 
-#: patch_table.cpp:50
+#: patch_table.cpp:52
 msgid "Übersprungene Pixel"
 msgstr "Пропущені пікселі"
 

@@ -8,7 +8,10 @@
 // welches Fixture sendet wohin, wo überlappen sich Universen. Früher stand der Patch im Formular des einzelnen Fixtures;
 // jetzt gehört er zur Ausgabe. Jede Zeile ist ein Fixture, jede Zelle ein Feld; eine Änderung geht über den Player,
 // der den Ausgabeplan prüft. Wird sie abgelehnt (Universe belegt ...), meldet `failed` den Grund und die Zeile springt
-// auf den gespeicherten Wert zurück. Die Spalten lassen sich verschieben; die Reihenfolge wird gemerkt.
+// auf den gespeicherten Wert zurück. Überschneidet sich der Adressraum zweier Fixtures (gleiche Adresse oder teilweise
+// belegte Kanäle), ist das ausdrücklich erlaubt (ein bewusst oder vorübergehend falscher Patch muss möglich sein); die
+// betroffenen Zeilen werden rot hinterlegt, und `conflictsChanged` liefert den Warntext für die Ausgabeseite.
+// Die Spalten lassen sich verschieben; die Reihenfolge wird gemerkt.
 #pragma once
 
 #include <QString>
@@ -38,6 +41,8 @@ public:
 Q_SIGNALS:
     void edited();
     void failed(const QString& message);
+    /// Warntext zu allen Überschneidungen (mehrzeilig); leer, wenn keine bestehen.
+    void conflictsChanged(const QString& text);
 
 private:
     // Protocol ist nur eine Anzeige: das Protokoll gehört zum Controller (Spalte Destination), nicht zum Fixture.
@@ -54,6 +59,8 @@ private:
     /// Das Protokoll, das die Zeile gerade anzeigt (kommt vom Controller; im Item der Spalte Protocol gemerkt).
     [[nodiscard]] output::Protocol protocolAt(int row) const;
     void saveHeader() const;
+    /// Färbt Zeilen mit Überschneidung rot (Name + Adressraum, Tooltip nennt den Partner) und meldet den Warntext.
+    void updateConflicts();
 
     runtime::Player& player_;
     bool populating_{false};

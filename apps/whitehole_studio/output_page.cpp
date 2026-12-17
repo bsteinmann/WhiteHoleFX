@@ -1,6 +1,7 @@
 // output_page.cpp: Umsetzung zu output_page.hpp.
 #include "output_page.hpp"
 
+#include <QLabel>
 #include <QScrollArea>
 #include <QShowEvent>
 #include <QSplitter>
@@ -25,7 +26,17 @@ OutputPage::OutputPage(runtime::Player& player, QWidget* parent)
     scroll->setWidgetResizable(true);
     scroll->setWidget(form_);
     split->addWidget(scroll);
-    split->addWidget(patches_);
+    // Patch-Tabelle mit Warnzeile darüber (Überschneidungen sind erlaubt, werden aber gemeldet)
+    auto* patchBox = new QWidget;
+    auto* patchLayout = new QVBoxLayout{patchBox};
+    patchLayout->setContentsMargins(0, 0, 0, 0);
+    warning_ = new QLabel;
+    warning_->setWordWrap(true);
+    warning_->setStyleSheet(QStringLiteral("QLabel { background: rgba(200,60,60,70); border: 1px solid #c83c3c; padding: 4px; }"));
+    warning_->hide();
+    patchLayout->addWidget(warning_);
+    patchLayout->addWidget(patches_);
+    split->addWidget(patchBox);
     split->addWidget(dmxPatches_);
     split->setStretchFactor(0, 0);
     split->setStretchFactor(1, 1);
@@ -42,6 +53,10 @@ OutputPage::OutputPage(runtime::Player& player, QWidget* parent)
         forwardEdit();
         patches_->rebuild();     // ein Ziel kam hinzu oder fiel weg: Zielnummern in der Tabelle bleiben gültig
         dmxPatches_->rebuild();  // dito für die Controller-Auswahl im DMX-Kanal-Pool
+    });
+    connect(patches_, &PatchTable::conflictsChanged, this, [this](const QString& text) {
+        warning_->setText(text.isEmpty() ? QString{} : tr("Achtung, Patch überschneidet sich:\n%1").arg(text));
+        warning_->setVisible(!text.isEmpty());
     });
     connect(patches_, &PatchTable::edited, this, forwardEdit);
     connect(dmxPatches_, &DmxPatchTable::edited, this, forwardEdit);
