@@ -43,6 +43,9 @@ void PreviewWidget::setImage(const QImage& image) {
 
 void PreviewWidget::setMessage(const QString& message) {
     message_ = message;
+    if (!message.isEmpty()) {
+        image_ = QImage{};  // eine Meldung ersetzt das Bild: sonst bliebe z. B. das zuletzt entfernte Fixture stehen
+    }
     update();
 }
 

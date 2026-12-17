@@ -179,6 +179,10 @@ bool StageView::renderNow() {
                            : player_.stageImage3d(camera_, options, selection_);
     if (!image.ok()) {
         view_->setMessage(fromStd(image.error().message));
+        last_ = QImage{};  // kein altes Bild, keine Kabelwege und keine gewählte LED stehen lassen
+        wires_.clear();
+        picked_.reset();
+        view_->update();
         return false;
     }
     const preview::Image& img = image.value();

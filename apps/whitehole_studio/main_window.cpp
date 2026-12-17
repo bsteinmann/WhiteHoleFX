@@ -398,6 +398,9 @@ void MainWindow::refreshImage() {
                              : (preview_->view3d() ? player_->image3d(preview_->camera(), options) : player_->image(options));
     if (!image.ok()) {
         preview_->setMessage(fromStd(image.error().message));
+        if (previewController_ != nullptr) {
+            previewController_->imageLost();
+        }
         return;
     }
     const preview::Image& img = image.value();
