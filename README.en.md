@@ -8,7 +8,7 @@ flat matrices and for LEDs placed in 3D space.
 
 > **Status: early, but usable.** Projects can be edited in a Qt interface (parameter sliders, node editor
 > with node presets, layout editor, test mode, master/blackout, undo/redo), previewed live and sent as
-> Art-Net, sACN or DDP; DMX from the network (Art-Net, sACN) can be read in through nodes; without the
+> Art-Net, sACN or DDP; DMX from the network (Art-Net, sACN) can be read in through nodes; MIDI controllers (e.g. Akai APC mini) can be connected; without the
 > interface, `whitehole_cli` does the job. It builds and runs in CI on Linux and Windows (the GPU is only
 > checked there with a software adapter). Building and installing (Linux .deb, Windows package):
 > [BUILDING.md](BUILDING.md). See the [roadmap](#roadmap) and the [project file](docs/project-format.md).
@@ -31,7 +31,9 @@ exactly there.
 | `wh_graph` | Graph model, node catalogue, parameters and modulation |
 | `wh_values` | Evaluates CPU nodes (time, LFO, random, ...) once per frame |
 | `wh_input` | DMX input: receives Art-Net and sACN, keeps the latest state per universe (for the DMX nodes) |
+| `wh_midi` | MIDI: input and output (RtMidi), last messages, learn, live-mode mapping (Akai APC mini mk1) |
 | `wh_audio` | Audio input: capture (miniaudio) or WAV file, FFT, 32-band spectrum, level, beat and tempo (for the audio nodes) |
+| `wh_geometry` | Geometry: OBJ and SVG readers, distance field for 3D models and shapes (for the Mesh and SVG Shape nodes) |
 | `wh_compiler` | Translates field nodes to WGSL |
 | `wh_nodes` | Bundled nodes |
 | `wh_engine` | Render loop, readback ring, stages |
@@ -40,6 +42,7 @@ exactly there.
 | `wh_output` | Colour conversion, patching onto universes, Art-Net / sACN / DDP, output thread, UDP |
 | `wh_project` | Project file (text): read and write layout, effect graph, output |
 | `wh_preview` | LED preview as an image (CPU) and PNG writer |
+| `wh_i18n` | Interface languages and choice of the start language |
 | `wh_runtime` | Session and player: assembles the project into running output, edits graph/layout/parameters, undo; check report |
 | `apps/whitehole_studio` | Qt 6 interface: preview, parameters, node editor, layout editor, undo (optional, see [interface](docs/studio.md)) |
 | `apps/whitehole_cli` | Console runner: `--check`, render and send |
@@ -69,6 +72,7 @@ With GPU and interface, Windows and all the pitfalls: **[BUILDING.md](BUILDING.m
 - [Project file and console runner](docs/project-format.md)
 - [Building and starting](BUILDING.md)
 - [Interface (Qt)](docs/studio.md)
+- [MIDI (controllers, learn, APC mini)](docs/midi.md)
 - [Tutorial](docs/tutorial/en.md) ([Deutsch](docs/tutorial/de.md), [Français](docs/tutorial/fr.md), [Español](docs/tutorial/es.md), [Українська](docs/tutorial/uk.md))
 - [Example projects](docs/examples.md)
 - [Languages and translating](docs/translating.md)
@@ -94,8 +98,9 @@ input is **off** by default; switch it on in the Studio via *Input → Audio*, o
 
 - [x] 1–4: architecture, graph, compiler, value graph, GPU execution
 - [x] 5: mapping and sampling pass
-- [x] 6: output (Art-Net, sACN, DDP; WLED via DDP/Art-Net). Serial, TPM2.net, MQTT, Hyperion follow later; MIDI and OSC are postponed
+- [x] 6: output (Art-Net, sACN, DDP; WLED via DDP/Art-Net). Serial, TPM2.net, MQTT, Hyperion follow later; OSC is postponed, MIDI is implemented (see below)
 - [x] DMX input via Art-Net and sACN (nodes "DMX Channel" and "DMX Color")
+- [x] MIDI: input and output, learn, Akai APC mini mk1 in live mode (see [MIDI](docs/midi.md))
 - [ ] 7: plugins and scripts
 - [x] 8: interface (Qt 6): live preview, parameter sliders, node editor, layout editor, undo/redo; looks and live mode with crossfade; node palette with drag & drop
 - [x] GPU backend runs in CI on software Vulkan (Linux) and a software adapter (Windows); checking on a real GPU is still pending

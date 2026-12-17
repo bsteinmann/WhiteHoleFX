@@ -11,7 +11,7 @@ Effekte gelten für flache Matrizen und für LEDs im 3D-Raum.
 > **Status: früh, aber benutzbar.** Projekte lassen sich in einer Qt-Oberfläche bearbeiten
 > (Parameterregler, Node-Editor mit Node-Presets, Layout-Editor, Testmodus, Master/Blackout,
 > Rückgängig/Wiederholen), live ansehen und als Art-Net, sACN oder DDP senden; DMX aus dem Netz
-> (Art-Net, sACN) lässt sich über Nodes einlesen; ohne Oberfläche geht es mit `whitehole_cli`. Läuft in der CI auf
+> (Art-Net, sACN) lässt sich über Nodes einlesen; MIDI-Controller (z. B. Akai APC mini) lassen sich einbinden; ohne Oberfläche geht es mit `whitehole_cli`. Läuft in der CI auf
 > Linux und Windows (GPU dort nur als Software-Adapter geprüft). Bauen und Installieren (Linux-.deb, Windows-Paket): [BUILDING.md](BUILDING.md).
 > Siehe [Fahrplan](#fahrplan) und [Projektdatei](docs/project-format.md).
 
@@ -31,7 +31,9 @@ Raum sitzt, und tastet die Funktion genau dort ab.
 | `wh_graph` | Graph-Modell, Node-Verzeichnis, Parameter und Modulation |
 | `wh_values` | CPU-Nodes (Zeit, LFO, Zufall, ...) pro Frame auswerten |
 | `wh_input` | DMX-Eingang: Art-Net und sACN empfangen, letzter Stand je Universe (für die DMX-Nodes) |
+| `wh_midi` | MIDI-Anbindung: Eingang und Ausgang (RtMidi), letzte Nachrichten, „Lernen“, Belegung für den Live-Modus (Akai APC mini mk1) |
 | `wh_audio` | Audio-Eingang: Aufnahme (miniaudio) oder WAV-Datei, FFT, 32-Band-Spektrum, Pegel, Beat und Tempo (für die Audio-Nodes) |
+| `wh_geometry` | Geometrie: OBJ- und SVG-Leser, Distanzfeld für 3D-Modelle und Formen (für die Nodes Mesh und SVG Shape) |
 | `wh_compiler` | Field-Nodes zu WGSL übersetzen |
 | `wh_nodes` | mitgelieferte Nodes |
 | `wh_engine` | Renderloop, Readback-Ring, Stages |
@@ -40,6 +42,7 @@ Raum sitzt, und tastet die Funktion genau dort ab.
 | `wh_output` | Farbumrechnung, Patch auf Universen, Art-Net / sACN / DDP, Ausgabe-Thread, UDP |
 | `wh_project` | Projektdatei (Text): Layout, Effektgraph, Ausgabe lesen und schreiben |
 | `wh_preview` | LED-Vorschau als Bild (CPU) und PNG-Schreiber |
+| `wh_i18n` | Sprachen der Oberfläche und Wahl der Startsprache |
 | `wh_runtime` | Session und Player: Projekt zu laufender Ausgabe zusammensetzen, Graph/Layout/Parameter bearbeiten, Rückgängig; Prüfbericht |
 | `apps/whitehole_studio` | Qt-6-Oberfläche: Vorschau, Parameter, Node-Editor, Layout-Editor, Rückgängig (optional, siehe [Oberfläche](docs/studio.md)) |
 | `apps/whitehole_cli` | Konsolen-Runner: `--check`, rendern und senden |
@@ -70,7 +73,7 @@ Mit GPU und Oberfläche, Windows und alle Fallstricke: **[BUILDING.md](BUILDING.
 - [Projektdatei und Konsolen-Runner](docs/project-format.md)
 - [Bauen und Starten](BUILDING.md)
 - [Oberfläche (Qt)](docs/studio.md)
-- [MIDI (Controller, Stand Stufe 1)](docs/midi.md)
+- [MIDI (Controller, Lernen, APC mini)](docs/midi.md)
 - [Tutorial](docs/tutorial/de.md) ([English](docs/tutorial/en.md), [Français](docs/tutorial/fr.md), [Español](docs/tutorial/es.md), [Українська](docs/tutorial/uk.md))
 - [Beispielprojekte](docs/examples.md)
 - [Sprachen und Übersetzen](docs/translating.md)
@@ -96,8 +99,9 @@ Eingang ist standardmäßig **aus**; einschalten im Studio über *Eingang → Au
 
 - [x] 1–4: Architektur, Graph, Compiler, Werte-Graph, GPU-Ausführung
 - [x] 5: Mapping und Abtast-Pass
-- [x] 6: Ausgabe (Art-Net, sACN, DDP; WLED über DDP/Art-Net). Serial, TPM2.net, MQTT, Hyperion folgen später; MIDI und OSC sind zurückgestellt
+- [x] 6: Ausgabe (Art-Net, sACN, DDP; WLED über DDP/Art-Net). Serial, TPM2.net, MQTT, Hyperion folgen später; OSC ist zurückgestellt, MIDI ist umgesetzt (siehe unten)
 - [x] DMX-Eingang über Art-Net und sACN (Nodes „DMX Channel“ und „DMX Color“)
+- [x] MIDI: Eingang und Ausgang, „Lernen“, Akai APC mini mk1 im Live-Modus (siehe [MIDI](docs/midi.md))
 - [ ] 7: Plugins und Skripte
 - [x] 8: Oberfläche (Qt 6): Live-Vorschau, Parameterregler, Node-Editor, Layout-Editor, Rückgängig/Wiederholen; Looks und Live-Modus mit Überblendung; Node-Palette per Drag & Drop
 - [x] GPU-Backend läuft in der CI auf Software-Vulkan (Linux) und Software-Adapter (Windows); Prüfung auf echter GPU steht aus
