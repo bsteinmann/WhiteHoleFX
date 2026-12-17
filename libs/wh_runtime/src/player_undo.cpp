@@ -4,6 +4,7 @@
 // Das ist einfach und fehlerarm; ein Projekt ist klein (Fixtures sind Beschreibungen, keine LED-
 // Listen). Gleichartige Änderungen in Folge (Regler ziehen) teilen sich eine Kopie.
 #include "whitehole/project/output_target.hpp"
+#include "whitehole/project/project.hpp"
 #include "whitehole/runtime/player.hpp"
 
 #include "whitehole/output/packet_sink.hpp"
@@ -37,6 +38,14 @@ void followFixtureRenames(project::Project& project, const std::vector<std::pair
             project::renameFixtureRefs(project, oldName, now->name);
         }
     }
+}
+
+/// Hat eine Änderung das Projekt wirklich verändert? Verglichen wird die gespeicherte Form (das, was auch in der Datei
+/// landet); lässt sie sich nicht erzeugen, gilt die Änderung vorsichtshalber als echt.
+bool modifiedByEdit(const project::Project& before, const project::Project& after) {
+    const Result<std::string> a = project::writeProject(before);
+    const Result<std::string> b = project::writeProject(after);
+    return !a.ok() || !b.ok() || a.value() != b.value();
 }
 
 }  // namespace
@@ -158,6 +167,9 @@ Result<void> Player::editProject(const std::string& key,
     if (!r.ok()) {
         *project_ = std::move(backup);
         return r;
+    }
+    if (before && !modifiedByEdit(backup, *project_)) {
+        return {};  // nichts geändert (gleicher Wert, gleiche Stelle): kein Undo-Schritt, kein "geändert", kein Neuaufbau
     }
     map_ = std::move(*map);
     // Output-Nodes mit Ziel folgen dem Layout (verschobene oder geänderte Fixtures ändern ihr Rechteck).
