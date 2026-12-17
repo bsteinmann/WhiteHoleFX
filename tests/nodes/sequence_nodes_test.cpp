@@ -169,7 +169,7 @@ TEST_CASE("Compare: Equal erkennt den Schritt eines Sequencers") {
     const NodeId is3 = lab.add("wh.value.compare");
     lab.feed(is3, "out");
     lab.set(is3, "mode", std::int64_t{3});
-    lab.set(is3, "threshold", 2.0);  // dritter Schritt (Zählung ab 0)
+    lab.set(is3, "threshold", 3.0);  // dritter Schritt (Zählung ab 1)
     lab.set(is3, "tolerance", 0.5);
     lab.connect(seq, "step", is3, "value");
     lab.run(0.0, 0.125);
@@ -211,11 +211,11 @@ TEST_CASE("Clock: Ticks im Takt, Phase und Zähler") {
         }
         if (frame == 2) {
             CHECK(lab.number(clock, "phase") == Approx(0.5));
-            CHECK(whole(lab, clock, "count") == 0);
+            CHECK(whole(lab, clock, "count") == 1);  // der erste Schlag läuft: Zählung ab 1
         }
     }
     CHECK(tickFrames == std::vector<int>{4, 8});
-    CHECK(whole(lab, clock, "count") == 2);
+    CHECK(whole(lab, clock, "count") == 3);
     CHECK(lab.number(clock, "phase") == Approx(0.25));
 }
 
@@ -252,7 +252,7 @@ TEST_CASE("Clock: Verhältnis, Tempowechsel, Stopp und Reset") {
     lab.set(clock, "reset", true);
     lab.run(0.0, 0.125);
     CHECK(lab.number(clock, "phase") == Approx(0.0));
-    CHECK(whole(lab, clock, "count") == 0);
+    CHECK(whole(lab, clock, "count") == 1);
     CHECK_FALSE(flag(lab, clock, "tick"));
 }
 
@@ -342,7 +342,7 @@ TEST_CASE("Sequencer: Schritte, Wert, Trigger und Hit") {
 
     lab.run(0.0, 0.125);
     CHECK(lab.number(seq, "value") == Approx(1.0));
-    CHECK(whole(lab, seq, "step") == 0);
+    CHECK(whole(lab, seq, "step") == 1);
     CHECK_FALSE(flag(lab, seq, "trigger"));  // der Start ist kein Weiterschalten
 
     const std::vector<double> values{0.0, 0.5, 0.0, 1.0};
@@ -350,12 +350,12 @@ TEST_CASE("Sequencer: Schritte, Wert, Trigger und Hit") {
     for (std::size_t i = 0; i < values.size(); ++i) {
         pulse(lab, seq, "advance");
         CHECK(lab.number(seq, "value") == Approx(values[i]));
-        CHECK(whole(lab, seq, "step") == static_cast<std::int64_t>((i + 1) % 4));
+        CHECK(whole(lab, seq, "step") == static_cast<std::int64_t>((i + 1) % 4 + 1));
         CHECK(flag(lab, seq, "trigger"));
         CHECK(flag(lab, seq, "hit") == hits[i]);
     }
     lab.run(0.0, 0.125);  // Gate bleibt an: kein weiterer Schritt
-    CHECK(whole(lab, seq, "step") == 0);
+    CHECK(whole(lab, seq, "step") == 1);
     CHECK_FALSE(flag(lab, seq, "trigger"));
 }
 
@@ -422,14 +422,14 @@ TEST_CASE("Sequencer: Richtungen und Reset") {
         lab.set(seq, "advance", false);
         return visited;
     };
-    CHECK(walk(0, 5) == std::vector<std::int64_t>{0, 1, 2, 3, 0, 1});
-    CHECK(walk(1, 5) == std::vector<std::int64_t>{3, 2, 1, 0, 3, 2});  // rückwärts beginnt am letzten Schritt
-    CHECK(walk(2, 7) == std::vector<std::int64_t>{0, 1, 2, 3, 2, 1, 0, 1});
+    CHECK(walk(0, 5) == std::vector<std::int64_t>{1, 2, 3, 4, 1, 2});
+    CHECK(walk(1, 5) == std::vector<std::int64_t>{4, 3, 2, 1, 4, 3});  // rückwärts beginnt am letzten Schritt
+    CHECK(walk(2, 7) == std::vector<std::int64_t>{1, 2, 3, 4, 3, 2, 1, 2});
     const std::vector<std::int64_t> random = walk(3, 12);
-    CHECK(random.front() == 0);
+    CHECK(random.front() == 1);
     for (const std::int64_t step : random) {
-        CHECK(step >= 0);
-        CHECK(step < 4);
+        CHECK(step >= 1);
+        CHECK(step <= 4);
     }
     CHECK(walk(3, 12) == random);  // gleicher Seed, gleiche Folge
     lab.set(seq, "seed", std::int64_t{5});
@@ -451,7 +451,7 @@ TEST_CASE("Sequencer: eine Steuerung durch Clock, Tick schaltet weiter") {
         lab.run(0.0, 0.125);
         steps.push_back(whole(lab, seq, "step"));
     }
-    CHECK(steps == std::vector<std::int64_t>{0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3});
+    CHECK(steps == std::vector<std::int64_t>{1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4});
 }
 
 // --- Shot -------------------------------------------------------------------------------------
@@ -616,10 +616,10 @@ TEST_CASE("Count until: Clock, Tempo und Shot zählen 0 bis N-1 und beginnen dan
     }
     CHECK(counts == std::vector<std::int64_t>{2, 3, 1, 2, 3, 1});
 
-    // 0 = unbegrenzt wie bisher
+    // 0 = unbegrenzt (ab 1)
     lab.set(clock, "countUntil", std::int64_t{0});
     lab.run(3.5, 0.5);
-    CHECK(whole(lab, clock, "count") == 7);
+    CHECK(whole(lab, clock, "count") == 8);
 
     // Shot: vier Auslösungen mit "Count until" 3 ergeben 1, 2, 3, 1 (vor der ersten bleibt es 0); der Wechselausgang folgt weiter
     // dem echten Zählerstand
