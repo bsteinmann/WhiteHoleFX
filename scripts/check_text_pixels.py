@@ -13,7 +13,9 @@ from PIL import Image
 
 def main() -> int:
     image = Image.open(sys.argv[1]).convert("RGB")
-    yellow = sum(1 for r, g, b in image.getdata() if r > 200 and g > 150 and b < 140)
+    # Pillow 12.1+ nennt es get_flattened_data; getdata() ist dort veraltet und fällt in Pillow 14 weg.
+    pixels = image.get_flattened_data() if hasattr(image, "get_flattened_data") else image.getdata()
+    yellow = sum(1 for r, g, b in pixels if r > 200 and g > 150 and b < 140)
     print(f"{sys.argv[1]}: {image.width}x{image.height}, gelbe Bildpunkte: {yellow}")
     if yellow < 20:
         print(f"::error title=Kein Text im Fensterbild::{sys.argv[1]} enthält nur {yellow} gelbe Bildpunkte (Issue 13)")
