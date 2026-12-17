@@ -70,6 +70,8 @@ Dateityp `.whfx`) und `whitehole_cli`; Beispielprojekte liegen unter `/usr/share
 und im Studio-Menü Datei → Beispiele. Ohne Grafikkarte hilft `mesa-vulkan-drivers` (Software-Vulkan).
 Entfernen: `sudo apt remove whiteholefx`.
 
+Das Paket aus dem CI-Lauf wird auf Ubuntu 22.04 mit `g++-12` gebaut; der Installationstest läuft auf 22.04 und 24.04. Wer selbst baut, nimmt den Compiler aus den Voraussetzungen oben (GCC 13+).
+
 Selbst bauen:
 
 ```bash
