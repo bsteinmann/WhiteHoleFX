@@ -356,7 +356,7 @@ Result<preview::Image> Player::stageImage3d(const preview::Camera3d& camera, con
         return Error{ErrorCode::InvalidArgument, "Es ist kein Projekt geladen"};
     }
     if (map_.world.empty()) {
-        return Error{ErrorCode::InvalidArgument, "Das Layout hat keine LEDs"};
+        return Error{ErrorCode::InvalidArgument, "Noch keine Fixtures auf der Bühne (Stage Config → Fixtures → Neu)"};
     }
     const std::vector<ColorRgba> colors = preview::stageColors(map_, selected);
     return preview::renderPreview3d(map_, colors, camera, options);

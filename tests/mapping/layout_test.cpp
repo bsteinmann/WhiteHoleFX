@@ -83,11 +83,13 @@ TEST_CASE("Ungültige Eingaben ändern das Layout nicht") {
     CHECK(layout.replaceShape(unknown, matrix(1, 1)).error().code == ErrorCode::NotFound);
 }
 
-TEST_CASE("Ein leeres Layout lässt sich nicht backen") {
+TEST_CASE("Ein leeres Layout lässt sich backen und hat keine LEDs") {
     const Layout layout;
     const auto baked = layout.bake();
-    REQUIRE_FALSE(baked.ok());
-    CHECK(baked.error().code == ErrorCode::InvalidArgument);
+    REQUIRE(baked.ok());
+    CHECK(baked.value().world.empty());
+    CHECK(baked.value().ranges.empty());
+    CHECK(baked.value().unit.empty());
 }
 
 TEST_CASE("Eine Matrix trifft dieselben Punkte wie die Pixel des Canvas") {

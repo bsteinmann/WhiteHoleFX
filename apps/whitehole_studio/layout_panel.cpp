@@ -312,8 +312,8 @@ void LayoutPanel::removeSelected() {
     if (player_.project() == nullptr || ids.empty()) {
         return;
     }
-    // Jedes gewählte Fixture, nicht nur das zuletzt angelegte; beim ersten Fehler (z. B. das letzte
-    // gepatchte Fixture) wird abgebrochen und der Grund gemeldet.
+    // Jedes gewählte Fixture, nicht nur das zuletzt angelegte; beim ersten Fehler wird abgebrochen und der Grund gemeldet.
+    // Auch das letzte Fixture lässt sich entfernen (leere Bühne).
     for (const mapping::FixtureId id : ids) {
         const Result<void> r = player_.removeFixture(id);
         if (!r.ok()) {

@@ -48,6 +48,10 @@ Startkanal (1..510), Farbeinstellungen. Regeln:
   je Universe. Der Rest läuft ab Kanal 1 im nächsten Universe weiter.
 - Mehrere Fixtures dürfen sich ein Universe teilen, solange ihre Kanäle frei sind.
 - DDP kennt keine Universen: ein Fixture ist ein Strom ab `ddpOffset`.
+- Es gibt keine Mindestzahl: Ein Projekt darf **keine Fixtures**, **keinen Patch** (alle Fixtures „Nicht senden“) und
+  **keinen Controller** haben (leere Bühne, z. B. nur mit DMX-Output-Nodes und Kanal-Pool). Ohne LEDs überspringt die
+  Abtast-Stage jeden Frame, die Vorschau zeigt „Noch keine Fixtures auf der Bühne“; ein Patch braucht aber weiterhin
+  einen Controller, auf den er zeigt (`setDestinations` lehnt ab, solange ein Patch auf ein wegfallendes Ziel zeigt).
 - Übersprungene Pixel (`skipFirst`, `skipEvery`/`skipCount`): Pixel am Kabel, die nicht leuchten, zum Beispiel
   ein Pixel als Signalverstärker vor dem Strip oder nach jeder Reihe. Sie bekommen Schwarz, belegen aber ihre
   Kanäle (auch beim Prüfen auf Überlappung), und die Adressen der LEDs dahinter rücken weiter. `skipCount` 0 heißt: nichts überspringen (auch bei gesetztem `skipEvery`). Die Rechnung steht
