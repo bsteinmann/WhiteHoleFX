@@ -2,7 +2,7 @@
 
 Ce tutoriel vous mène en une demi-heure environ du premier démarrage à votre propre effet sur vos LED. Le même tutoriel existe
 en [allemand](de.md), en [anglais](en.md) et en [espagnol](es.md). Dans le programme, vous le trouvez sous **Aide → Tutoriel**,
-dans la langue choisie sous **Aide → Sprache / Language**.
+dans la langue choisie sous **Aide → Langue**.
 
 ## 1. Ce que fait WhiteHoleFX
 
@@ -77,7 +77,7 @@ choisissez avec quelles valeurs démarrent les nouveaux nœuds.
 ## 6. La 3D
 
 Tous les générateurs connaissent la profondeur (z). En 2D (une matrice), cela ne change rien ; dans un cube, l'effet remplit
-l'espace. Essayez les cinq exemples 3D sous **Fichier → Exemples → 3D** :
+l'espace. Essayez les exemples 3D sous **Fichier → Exemples → 3D** :
 
 - **ausrichtung :** vérifie les axes et le câblage (Position Test).
 - **plasma-wuerfel :** un plasma qui traverse la profondeur, avec dégradé de couleurs et rotation.
@@ -104,7 +104,7 @@ lumière. Des exemples se trouvent sous **Fichier → Exemples → Audio**.
 
 ## 9. Changer de langue
 
-**Aide → Sprache / Language** propose Deutsch, English, Français et Español. Le choix est mémorisé ; si vous le souhaitez, le
+**Aide → Langue** propose Deutsch, English, Français et Español. Le choix est mémorisé ; si vous le souhaitez, le
 programme redémarre aussitôt et rouvre votre projet. Les noms des nœuds et des paramètres restent en anglais pour que les guides
 et les projets de toutes les langues soient compatibles.
 

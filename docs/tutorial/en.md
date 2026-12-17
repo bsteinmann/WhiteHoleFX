@@ -2,7 +2,7 @@
 
 This tutorial takes you from the first start to your own effect on your LEDs in about 30 minutes. The same tutorial exists in
 [German](de.md), [French](fr.md) and [Spanish](es.md). In the program you find it under **Help → Tutorial**, in the language you
-chose under **Help → Sprache / Language**.
+chose under **Help → Language**.
 
 ## 1. What WhiteHoleFX does
 
@@ -74,7 +74,7 @@ symbol restores the default value. Under **Edit → Settings → Node defaults**
 
 ## 6. 3D
 
-All generators know depth (z). In 2D (a matrix) this changes nothing; in a cube the effect fills the space. Try the five 3D
+All generators know depth (z). In 2D (a matrix) this changes nothing; in a cube the effect fills the space. Try the 3D
 examples under **File → Examples → 3D**:
 
 - **ausrichtung:** checks axes and wiring (Position Test).
@@ -102,7 +102,7 @@ beat, spectrum, oscilloscope) then react to music; DMX nodes read values from a 
 
 ## 9. Changing the language
 
-**Help → Sprache / Language** offers Deutsch, English, Français and Español. The choice is saved; if you like, the program
+**Help → Language** offers Deutsch, English, Français and Español. The choice is saved; if you like, the program
 restarts at once and reopens your project. Names of nodes and parameters stay English so that guides and projects in all
 languages fit together.
 

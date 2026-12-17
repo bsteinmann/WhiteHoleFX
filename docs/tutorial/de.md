@@ -2,7 +2,7 @@
 
 Dieses Tutorial führt dich in etwa 30 Minuten vom ersten Start bis zu einem eigenen Effekt auf deinen LEDs. Es gibt
 dasselbe Tutorial auch auf [Englisch](en.md), [Französisch](fr.md) und [Spanisch](es.md). Im Programm findest du es unter
-**Hilfe → Tutorial**, in der Sprache, die du unter **Hilfe → Sprache / Language** gewählt hast.
+**Hilfe → Tutorial**, in der Sprache, die du unter **Hilfe → Sprache** gewählt hast.
 
 ## 1. Was WhiteHoleFX macht
 
@@ -81,7 +81,7 @@ legst du fest, mit welchen Werten neue Nodes starten.
 ## 6. 3D
 
 Alle Generatoren kennen die Tiefe (z). In 2D (eine Matrix) ändert sich dadurch nichts; in einem Cube füllt der Effekt den Raum.
-Probiere die fünf 3D-Beispiele unter **Datei → Beispiele → 3D**:
+Probiere die 3D-Beispiele unter **Datei → Beispiele → 3D**:
 
 - **ausrichtung:** prüft Achsen und Verkabelung (Position Test).
 - **plasma-wuerfel:** Plasma, das durch die Tiefe läuft, mit Farbverlauf und Drehung.
@@ -109,7 +109,7 @@ Beat, Spektrum, Oszilloskop) reagieren dann auf Musik; DMX-Nodes lesen Werte von
 
 ## 9. Sprache wechseln
 
-**Hilfe → Sprache / Language** bietet Deutsch, English, Français und Español an. Die Wahl wird gespeichert; die Oberfläche
+**Hilfe → Sprache** bietet Deutsch, English, Français und Español an. Die Wahl wird gespeichert; die Oberfläche
 startet auf Wunsch sofort neu und öffnet dein Projekt wieder. Namen von Nodes und Parametern bleiben englisch, damit
 Anleitungen und Projekte in allen Sprachen zusammenpassen.
 
