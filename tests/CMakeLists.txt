@@ -130,6 +130,7 @@ add_executable(wh_tests
     runtime/player_layout_test.cpp
     runtime/player_dmxpatch_test.cpp
     runtime/session_empty_stage_dmx_test.cpp
+    runtime/player_noop_edit_test.cpp
     runtime/live_dmx_test.cpp
     runtime/player_targets_test.cpp
     runtime/player_arrange_test.cpp
