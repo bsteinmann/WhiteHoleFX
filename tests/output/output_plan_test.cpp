@@ -5,6 +5,7 @@
 #include <vector>
 
 #include "whitehole/output/output_plan.hpp"
+#include "whitehole/output/patch_space.hpp"
 
 using namespace whitehole;
 using namespace whitehole::mapping;
@@ -117,11 +118,51 @@ TEST_CASE("Die Slotlänge reicht bis zum letzten belegten Kanal, egal in welcher
     CHECK(plan.slots()[0].runs.size() == 2);
 }
 
-TEST_CASE("Überlappende Kanäle werden abgelehnt", "[output][plan]") {
-    CHECK(failureOf(mapOf({10, 10}), {artnet(1, 0, 1), artnet(2, 0, 30)}) == ErrorCode::AlreadyExists);
-    // Auch in umgekehrter Reihenfolge und bei Überlauf aus dem Vorgänger-Universe.
-    CHECK(failureOf(mapOf({10, 10}), {artnet(2, 0, 30), artnet(1, 0, 1)}) == ErrorCode::AlreadyExists);
-    CHECK(failureOf(mapOf({200, 10}), {artnet(1, 0, 1), artnet(2, 1, 1)}) == ErrorCode::AlreadyExists);
+TEST_CASE("Überlappende Kanäle sind erlaubt, das spätere Fixture schreibt über das frühere", "[output][plan]") {
+    // Ein falscher Patch muss möglich sein (die Oberfläche warnt über findPatchConflicts); der Plan wird trotzdem gebaut.
+    const LedMap map = mapOf({10, 10});
+    const std::vector<FixturePatch> patches{artnet(1, 0, 1), artnet(2, 0, 30)};  // Fixture 2 beginnt in den Kanälen von Fixture 1
+    const OutputPlan plan = planOf(map, patches);
+    CHECK(plan.slots().size() == 1);
+    CHECK(plan.slots()[0].length == 59);
+    std::vector<ColorRgba> colors(20, ColorRgba{0.0F, 0.0F, 0.0F, 1.0F});
+    for (std::size_t i = 0; i < 10; ++i) {
+        colors[i] = ColorRgba{1.0F, 1.0F, 1.0F, 1.0F};  // Fixture 1 weiß
+    }
+    std::vector<Bytes> out;
+    REQUIRE(plan.render(colors, out).ok());
+    CHECK(out[0][0] == 255);   // nur Fixture 1
+    CHECK(out[0][29] == 0);    // Kanal 30: Fixture 2 (schwarz) liegt darüber
+    // Andere Reihenfolge und Überlauf aus dem Vorgänger-Universe werden ebenfalls gebaut
+    CHECK(OutputPlan::create(map, std::vector<FixturePatch>{artnet(2, 0, 30), artnet(1, 0, 1)}).ok());
+    CHECK(OutputPlan::create(mapOf({200, 10}), std::vector<FixturePatch>{artnet(1, 0, 1), artnet(2, 1, 1)}).ok());
+}
+
+TEST_CASE("findPatchConflicts: gleiche Adresse, Teilüberschneidung, Überlauf, keine Meldung bei freien Kanälen", "[output][plan]") {
+    const LedMap map = mapOf({10, 10});
+    // Dieselbe Adresse: Kanäle 1..30
+    auto same = findPatchConflicts(map, std::vector<FixturePatch>{artnet(1, 0, 1), artnet(2, 0, 1)});
+    REQUIRE(same.size() == 1);
+    CHECK(same[0].firstChannel == 1);
+    CHECK(same[0].lastChannel == 30);
+    CHECK(same[0].universe == 0);
+    // Teilweise: Fixture 2 ab Kanal 16 (Byte 15) gegen 1..30 -> 16..30
+    auto partial = findPatchConflicts(map, std::vector<FixturePatch>{artnet(1, 0, 1), artnet(2, 0, 16)});
+    REQUIRE(partial.size() == 1);
+    CHECK(partial[0].firstChannel == 16);
+    CHECK(partial[0].lastChannel == 30);
+    // Überlauf: 200 LEDs (170 + 30 im nächsten Universe, Kanal 1..90) gegen Fixture 2 in Universe 1 ab Kanal 1
+    auto overflow = findPatchConflicts(mapOf({200, 10}), std::vector<FixturePatch>{artnet(1, 0, 1), artnet(2, 1, 1)});
+    REQUIRE(overflow.size() == 1);
+    CHECK(overflow[0].universe == 1);
+    CHECK(overflow[0].firstChannel == 1);
+    CHECK(overflow[0].lastChannel == 30);
+    // Frei: direkt hintereinander, anderes Universe, anderes Ziel
+    CHECK(findPatchConflicts(map, std::vector<FixturePatch>{artnet(1, 0, 1), artnet(2, 0, 31)}).empty());
+    CHECK(findPatchConflicts(map, std::vector<FixturePatch>{artnet(1, 0, 1), artnet(2, 1, 1)}).empty());
+    FixturePatch other = artnet(2, 0, 1);
+    other.destination = 1;
+    CHECK(findPatchConflicts(map, std::vector<FixturePatch>{artnet(1, 0, 1), other}).empty());
 }
 
 TEST_CASE("Gleiches Universe an verschiedenen Zielen oder Protokollen sind getrennte Slots", "[output][plan]") {
@@ -307,9 +348,10 @@ TEST_CASE("Übersprungene Pixel lassen Lücken im Datenstrom und rücken die Adr
     CHECK(out[0][3] == 255);
     CHECK(out[0][15] == 0);   // Platz 5: übersprungen
     CHECK(out[0][18] == 255);
-    // Ein zweites Fixture darf die Kanäle eines übersprungenen Pixels nicht benutzen (es hängt ja am selben Kabel).
+    // Die Kanäle eines übersprungenen Pixels gehören weiter dem Fixture (es hängt am selben Kabel): ein zweites Fixture
+    // darauf wird als Überschneidung gemeldet (erlaubt, aber die Oberfläche warnt).
     FixturePatch other = artnet(2, 0, 16);  // Kanal 16..18 = Platz 5
-    CHECK(failureOf(mapOf({10, 1}), {p, other}) == ErrorCode::AlreadyExists);
+    CHECK(findPatchConflicts(mapOf({10, 1}), std::vector<FixturePatch>{p, other}).size() == 1);
 }
 
 TEST_CASE("Übersprungene Pixel zählen beim Universe-Umbruch mit", "[output][plan][skip]") {

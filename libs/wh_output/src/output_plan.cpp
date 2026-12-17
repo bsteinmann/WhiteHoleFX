@@ -49,8 +49,6 @@ Result<OutputPlan> OutputPlan::create(const mapping::LedMap& map,
     std::set<std::uint64_t> patched;
     // Schlüssel: Protokoll, Ziel, Universe. DDP-Ströme brauchen keinen Schlüssel.
     std::map<std::tuple<Protocol, std::uint32_t, std::uint32_t>, std::size_t> slotIndex;
-    // Belegte Byte-Bereiche je Slot (auch die übersprungener Pixel, die keinen Lauf bekommen).
-    std::map<std::tuple<Protocol, std::uint32_t, std::uint32_t>, std::vector<std::pair<std::uint32_t, std::uint32_t>>> occupied;
 
     for (const FixturePatch& patch : patches) {
         if (Result<void> ok = validate(patch); !ok.ok()) {
@@ -97,8 +95,9 @@ Result<OutputPlan> OutputPlan::create(const mapping::LedMap& map,
             continue;
         }
 
-        // Belegte Kanäle prüfen: alle Plätze des Datenstroms, übersprungene Pixel eingeschlossen (sie hängen am selben
-        // Kabel, ein anderes Fixture darf ihre Kanäle nicht bekommen). Danach entstehen die Läufe je LED-Gruppe.
+        // Slots anlegen und die Länge bestimmen: alle Plätze des Datenstroms, übersprungene Pixel eingeschlossen.
+        // Überschneiden sich zwei Fixtures, ist das erlaubt (ein falscher Patch muss möglich sein, die Oberfläche warnt, siehe
+        // findPatchConflicts): das spätere schreibt über das frühere. Danach entstehen die Läufe je LED-Gruppe.
         {
             std::uint32_t remaining = dataSlots(patch, count);
             std::uint32_t universe = patch.universe;
@@ -119,13 +118,6 @@ Result<OutputPlan> OutputPlan::create(const mapping::LedMap& map,
                     plan.slots_.push_back(std::move(slot));
                 }
                 const std::uint32_t bytes = fit * kBytesPerLed;
-                std::vector<std::pair<std::uint32_t, std::uint32_t>>& taken = occupied[key];
-                for (const auto& [from, to] : taken) {
-                    if (byteOffset < to && from < byteOffset + bytes) {
-                        return Error{ErrorCode::AlreadyExists, "Zwei Fixtures belegen dieselben Kanäle"};
-                    }
-                }
-                taken.emplace_back(byteOffset, byteOffset + bytes);
                 plan.slots_[it->second].length = std::max(plan.slots_[it->second].length, byteOffset + bytes);
                 remaining -= fit;
                 byteOffset = 0;

@@ -57,7 +57,13 @@ Startkanal (1..510), Farbeinstellungen. Regeln:
   Kanäle (auch beim Prüfen auf Überlappung), und die Adressen der LEDs dahinter rücken weiter. `skipCount` 0 heißt: nichts überspringen (auch bei gesetztem `skipEvery`). Die Rechnung steht
   einmal in `dataSlot()` (output_plan.hpp) und gilt für den Plan, `ledAddress()` und `channelBlocks()`.
 - Fixtures ohne Patch werden nicht ausgegeben.
-- Alle Fehler (unbekanntes Fixture, doppelter Patch, Überlappung, Universe außerhalb
+- **Überschneidungen sind erlaubt.** Belegen zwei Fixtures dieselben Kanäle (gleiche Adresse, teilweise Überdeckung oder
+  Überlauf des einen in das Universe des anderen), wird der Patch trotzdem gesetzt und gesendet; das spätere Fixture in
+  der Patch-Reihenfolge schreibt über das frühere. `output::findPatchConflicts` (patch_space.hpp, im Player
+  `patchConflicts()`) listet sie je Universe und Kanalbereich; das Studio hinterlegt die betroffenen Zeilen der
+  Patch-Tabelle (Stage Config → Ausgabe) rot und zeigt darüber eine Warnung. DDP kennt keine Universes und überschneidet
+  sich nie; Überlappungen mit dem DMX-Kanal-Pool bleiben Fehler.
+- Die übrigen Fehler (unbekanntes Fixture, doppelter Patch, Universe außerhalb
   des Bereichs) fallen beim Erstellen des Plans auf, nicht im laufenden Betrieb.
 
 ## Ziele (Controller)

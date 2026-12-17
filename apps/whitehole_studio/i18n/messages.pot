@@ -170,6 +170,10 @@ msgstr ""
 msgid "%1 Universe %2, Kanal %3"
 msgstr ""
 
+#: patch_table.cpp:251
+msgid "%1 und %2 überschneiden sich: Universe %3, Kanal %4–%5"
+msgstr ""
+
 #: stage_view.cpp:230
 msgid "%1 · LED %2 von %3"
 msgstr ""
@@ -342,7 +346,7 @@ msgstr ""
 msgid "(Schwarz)"
 msgstr ""
 
-#: patch_table.cpp:113
+#: patch_table.cpp:115
 msgid "(eigene Form)"
 msgstr ""
 
@@ -522,6 +526,10 @@ msgstr ""
 msgid "Absturz beim letzten Mal"
 msgstr ""
 
+#: output_page.cpp:58
+msgid "Achtung, Patch überschneidet sich:\n%1"
+msgstr ""
+
 #: node_info_texts.cpp:29
 msgid "Addiert zwei Bilder: Das Licht summiert sich wie bei zwei Scheinwerfern."
 msgstr ""
@@ -530,7 +538,7 @@ msgstr ""
 msgid "Adresse (leer = Multicast, nur sACN)"
 msgstr ""
 
-#: patch_table.cpp:49
+#: patch_table.cpp:51
 msgid "Adressraum"
 msgstr ""
 
@@ -662,7 +670,7 @@ msgstr ""
 msgid "Art-Net zählt Universen ab 0 (bis 32767), sACN ab 1 (bis 63999)."
 msgstr ""
 
-#: patch_table.cpp:60
+#: patch_table.cpp:62
 msgid "Art-Net zählt Universen ab 0 (bis 32767), sACN ab 1 (bis 63999). Bei DDP gibt es keine Universen."
 msgstr ""
 
@@ -930,7 +938,7 @@ msgstr ""
 msgid "Breite"
 msgstr ""
 
-#: patch_table.cpp:216
+#: patch_table.cpp:219
 msgid "Byte %1–%2"
 msgstr ""
 
@@ -938,7 +946,7 @@ msgstr ""
 msgid "Bänder aus Licht laufen die gewählte Achse entlang. „Frequency“ ist die Zahl der Wellen über die Länge, „Sharpness“ macht aus der weichen Welle schmale Pulse. Für Strips."
 msgstr ""
 
-#: dmx_patch_table.cpp:45 output_form.cpp:26 patch_table.cpp:48
+#: dmx_patch_table.cpp:45 output_form.cpp:26 patch_table.cpp:50
 msgid "Controller"
 msgstr ""
 
@@ -986,7 +994,7 @@ msgstr ""
 msgid "Cyan"
 msgstr ""
 
-#: patch_table.cpp:49
+#: patch_table.cpp:51
 msgid "DDP-Offset"
 msgstr ""
 
@@ -1142,7 +1150,7 @@ msgstr ""
 msgid "Der Controller bestimmt das Protokoll. Pool-Kanäle ohne Patch werden nicht gesendet."
 msgstr ""
 
-#: patch_table.cpp:57
+#: patch_table.cpp:59
 msgid "Der Controller bestimmt das Protokoll. Wechselst du auf einen Controller mit anderem Protokoll, wird die Universe-Nummer zwischen Art-Net und sACN um 1 verschoben."
 msgstr ""
 
@@ -1542,7 +1550,7 @@ msgstr ""
 msgid "Erste LED bei (Grad)"
 msgstr ""
 
-#: add_fixture_dialog.cpp:177 dmx_patch_table.cpp:46 patch_table.cpp:49
+#: add_fixture_dialog.cpp:177 dmx_patch_table.cpp:46 patch_table.cpp:51
 msgid "Erster Kanal"
 msgstr ""
 
@@ -1638,7 +1646,7 @@ msgstr ""
 msgid "Farbige Punkte vor den Nodes in der Palette: was der Node liefert"
 msgstr ""
 
-#: add_fixture_dialog.cpp:179 patch_table.cpp:51 test_panel.cpp:40
+#: add_fixture_dialog.cpp:179 patch_table.cpp:53 test_panel.cpp:40
 msgid "Farbreihenfolge"
 msgstr ""
 
@@ -1678,7 +1686,7 @@ msgstr ""
 msgid "Filtert die Gruppen nach Node- oder Parametername (über alle Nodes)"
 msgstr ""
 
-#: fixture_form.cpp:84 patch_table.cpp:48
+#: fixture_form.cpp:84 patch_table.cpp:50
 msgid "Fixture"
 msgstr ""
 
@@ -1686,7 +1694,7 @@ msgstr ""
 msgid "Fixture &hinzufügen …"
 msgstr ""
 
-#: patch_table.cpp:126
+#: patch_table.cpp:128
 msgid "Fixture an die Ausgabe schicken"
 msgstr ""
 
@@ -1722,7 +1730,7 @@ msgstr ""
 msgid "Fixture-Patch bearbeiten: %1…"
 msgstr ""
 
-#: patch_table.cpp:48
+#: patch_table.cpp:50
 msgid "Fixture-Typ"
 msgstr ""
 
@@ -1830,7 +1838,7 @@ msgstr ""
 msgid "GPU wird vorbereitet …"
 msgstr ""
 
-#: patch_table.cpp:51
+#: patch_table.cpp:53
 msgid "Gamma"
 msgstr ""
 
@@ -1982,7 +1990,7 @@ msgstr ""
 msgid "Haken setzen, was auf der Kachel erscheinen soll. Verbundene Anschlüsse nach außen erscheinen immer. In der Spalte \"In der Parameterliste\" wählst du, welche Eingänge als Regler im Fenster \"Parameter\" stehen."
 msgstr ""
 
-#: patch_table.cpp:51
+#: patch_table.cpp:53
 msgid "Helligkeit"
 msgstr ""
 
@@ -2182,7 +2190,7 @@ msgstr ""
 msgid "LED-Steuerung für Matrizen, Cubes und Pixelinstallationen"
 msgstr ""
 
-#: add_fixture_dialog.cpp:122 patch_table.cpp:48 shape_form.cpp:110
+#: add_fixture_dialog.cpp:122 patch_table.cpp:50 shape_form.cpp:110
 msgid "LEDs"
 msgstr ""
 
@@ -2526,7 +2534,7 @@ msgstr ""
 msgid "Master: Universe:"
 msgstr ""
 
-#: layout_panel_add.cpp:35 layout_panel_add.cpp:142
+#: layout_panel_add.cpp:35 layout_panel_add.cpp:148
 msgid "Matrix"
 msgstr ""
 
@@ -2566,7 +2574,7 @@ msgstr ""
 msgid "Modus"
 msgstr ""
 
-#: dmx_patch_table.cpp:82 output_form_library.cpp:133 patch_table.cpp:134
+#: dmx_patch_table.cpp:82 output_form_library.cpp:133 patch_table.cpp:136
 msgid "Multicast"
 msgstr ""
 
@@ -2578,7 +2586,7 @@ msgstr ""
 msgid "Nach außen führen (auf der Kachel zeigen)"
 msgstr ""
 
-#: patch_table.cpp:54
+#: patch_table.cpp:56
 msgid "Nach je so vielen LEDs werden Pixel übersprungen (0 = nie), etwa ein Verstärker am Ende jeder Reihe: hier die Spaltenzahl eintragen."
 msgstr ""
 
@@ -2890,7 +2898,7 @@ msgstr ""
 msgid "Perspektive"
 msgstr ""
 
-#: patch_table.cpp:52
+#: patch_table.cpp:54
 msgid "Pixel am Kabel vor der ersten LED, die nicht leuchten (zum Beispiel ein Pixel als Signalverstärker). Sie bekommen Schwarz und belegen ihre Kanäle."
 msgstr ""
 
@@ -3158,7 +3166,7 @@ msgstr ""
 msgid "Seitenverhältnis halten (KeepAspect)"
 msgstr ""
 
-#: patch_table.cpp:48
+#: patch_table.cpp:50
 msgid "Senden"
 msgstr ""
 
@@ -3218,7 +3226,7 @@ msgstr ""
 msgid "Spalten (senkrecht)"
 msgstr ""
 
-#: patch_table.cpp:67
+#: patch_table.cpp:69
 msgid "Spalten lassen sich an der Kopfzeile verschieben"
 msgstr ""
 
@@ -3458,11 +3466,11 @@ msgstr ""
 msgid "Tutorial"
 msgstr ""
 
-#: patch_table.cpp:220
+#: patch_table.cpp:223
 msgid "U%1: %2 – U%3: %4"
 msgstr ""
 
-#: patch_table.cpp:218
+#: patch_table.cpp:221
 msgid "U%1: %2–%3"
 msgstr ""
 
@@ -3490,7 +3498,7 @@ msgstr ""
 msgid "Universe %1 ab Kanal %2"
 msgstr ""
 
-#: patch_table.cpp:49
+#: patch_table.cpp:51
 msgid "Universe (Art-Net ab 0, sACN ab 1)"
 msgstr ""
 
@@ -3582,7 +3590,7 @@ msgstr ""
 msgid "Vorschau teilen"
 msgstr ""
 
-#: patch_table.cpp:50
+#: patch_table.cpp:52
 msgid "Vorweg überspringen"
 msgstr ""
 
@@ -3654,7 +3662,7 @@ msgstr ""
 msgid "Weiß"
 msgstr ""
 
-#: patch_table.cpp:62
+#: patch_table.cpp:64
 msgid "Welche Kanäle das Fixture belegt: Universe und erster bis letzter Kanal (eine LED belegt drei Kanäle). Läuft es über, steht das letzte Universe dahinter."
 msgstr ""
 
@@ -3706,7 +3714,7 @@ msgstr ""
 msgid "Wie viele Look-Knöpfe nebeneinander stehen; mehr Spalten brauchen weniger Höhe"
 msgstr ""
 
-#: patch_table.cpp:56
+#: patch_table.cpp:58
 msgid "Wie viele Pixel nach je N LEDs übersprungen werden."
 msgstr ""
 
@@ -4086,11 +4094,11 @@ msgstr ""
 msgid "Überschreibt Name, Protokoll, Adresse und Port des gewählten Controllers mit einem gespeicherten Eintrag. Die Patches bleiben auf dem Controller (dasselbe Gerät, andere Einstellungen)."
 msgstr ""
 
-#: patch_table.cpp:50
+#: patch_table.cpp:52
 msgid "Überspringen nach je"
 msgstr ""
 
-#: patch_table.cpp:50
+#: patch_table.cpp:52
 msgid "Übersprungene Pixel"
 msgstr ""
 

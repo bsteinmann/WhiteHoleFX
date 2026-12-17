@@ -35,6 +35,7 @@
 #include "whitehole/graph/node_placement.hpp"
 #include "whitehole/nodes/builtin_library.hpp"
 #include "whitehole/output/packet_sink.hpp"
+#include "whitehole/output/patch_space.hpp"
 #include "whitehole/output/sent_dmx_store.hpp"
 #include "whitehole/preview/preview.hpp"
 #include "whitehole/preview/view3d.hpp"
@@ -326,6 +327,9 @@ public:
     /// (Art-Net, Reihenfolge RGB). `leds` ist die Zahl der LEDs des neuen Fixtures; der Vorschlag
     /// geht davon aus, dass je Universe 170 LEDs passen. Ohne Projekt Universe 0.
     [[nodiscard]] output::FixturePatch suggestPatch(std::uint64_t leds) const;
+    /// Fixtures, die sich Kanäle teilen (dieselbe Adresse oder Überlauf in ein Nachbar-Fixture). Kein Fehler: ein falscher Patch
+    /// bleibt möglich, die Oberfläche warnt nur. Leer ohne Projekt.
+    [[nodiscard]] std::vector<output::PatchConflict> patchConflicts() const;
 
     /// Passt den Wunschkanal von `wanted` für das Fixture `id` an: Liegt er schon bei einem anderen Fixture im selben
     /// Universe, kommt das Fixture direkt hinter dessen letzten Kanal (die Matrix und dahinter ein einzelner Pixel im

@@ -208,6 +208,13 @@ output::FixturePatch Player::suggestPatch(std::uint64_t leds) const {
     return patch;
 }
 
+std::vector<output::PatchConflict> Player::patchConflicts() const {
+    if (!project_) {
+        return {};
+    }
+    return output::findPatchConflicts(map_, project_->patches);
+}
+
 output::FixturePatch Player::fitPatch(mapping::FixtureId id, output::FixturePatch wanted) const {
     if (!project_) {
         return wanted;

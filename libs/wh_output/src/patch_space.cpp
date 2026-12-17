@@ -48,6 +48,35 @@ std::vector<ChannelBlock> channelBlocks(const FixturePatch& patch, std::uint32_t
     return blocks;
 }
 
+std::vector<PatchConflict> findPatchConflicts(const mapping::LedMap& map, std::span<const FixturePatch> patches) {
+    std::vector<std::vector<ChannelBlock>> blocks;
+    blocks.reserve(patches.size());
+    for (const FixturePatch& patch : patches) {
+        const auto range = std::find_if(map.ranges.begin(), map.ranges.end(),
+                                        [&](const mapping::FixtureRange& r) { return r.fixture == patch.fixture; });
+        blocks.push_back(range == map.ranges.end() ? std::vector<ChannelBlock>{} : channelBlocks(patch, range->count));
+    }
+    std::vector<PatchConflict> conflicts;
+    for (std::size_t i = 0; i < patches.size(); ++i) {
+        for (std::size_t j = i + 1; j < patches.size(); ++j) {
+            for (const ChannelBlock& a : blocks[i]) {
+                for (const ChannelBlock& b : blocks[j]) {
+                    if (a.protocol != b.protocol || a.destination != b.destination || a.universe != b.universe) {
+                        continue;
+                    }
+                    const std::uint32_t from = std::max(a.firstByte, b.firstByte);
+                    const std::uint32_t to = std::min(a.endByte, b.endByte);
+                    if (from < to) {
+                        conflicts.push_back({patches[i].fixture, patches[j].fixture, a.protocol, a.destination, a.universe,
+                                             from + 1U, to});
+                    }
+                }
+            }
+        }
+    }
+    return conflicts;
+}
+
 std::optional<AddressSpan> addressSpan(const FixturePatch& patch, std::uint32_t ledCount) {
     if (ledCount == 0) {
         return std::nullopt;

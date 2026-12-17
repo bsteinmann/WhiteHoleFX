@@ -2,11 +2,13 @@
 #include "patch_table.hpp"
 
 #include <QCheckBox>
+#include <QColor>
 #include <QComboBox>
 #include <QDoubleSpinBox>
 #include <QHeaderView>
 #include <QSettings>
 #include <QSpinBox>
+#include <QStringList>
 #include <QTimer>
 
 #include <algorithm>
@@ -181,6 +183,7 @@ void PatchTable::rebuild() {
     }
     resizeColumnsToContents();
     populating_ = false;
+    updateConflicts();
 }
 
 void PatchTable::selectFixture(mapping::FixtureId id) {
@@ -222,6 +225,50 @@ void PatchTable::updateRange(int row) {
     }
 }
 
+void PatchTable::updateConflicts() {
+    const project::Project* project = player_.project();
+    // Erst alle Zeilen zurücksetzen
+    for (int row = 0; row < rowCount(); ++row) {
+        for (const int column : {Name, Range}) {
+            if (QTableWidgetItem* cell = item(row, column); cell != nullptr) {
+                cell->setData(Qt::BackgroundRole, QVariant{});
+            }
+        }
+        if (QTableWidgetItem* cell = item(row, Name); cell != nullptr) {
+            cell->setToolTip(QString{});
+        }
+        if (QTableWidgetItem* cell = item(row, Range); cell != nullptr) {
+            cell->setToolTip(QString{});
+        }
+    }
+    QStringList lines;
+    if (project != nullptr) {
+        const auto nameOf = [&](mapping::FixtureId id) {
+            const mapping::Fixture* fixture = project->layout.find(id);
+            return fixture != nullptr ? fromStd(fixture->name) : QString{};
+        };
+        for (const output::PatchConflict& conflict : player_.patchConflicts()) {
+            const QString text = tr("%1 und %2 überschneiden sich: Universe %3, Kanal %4–%5")
+                                     .arg(nameOf(conflict.first), nameOf(conflict.second))
+                                     .arg(conflict.universe).arg(conflict.firstChannel).arg(conflict.lastChannel);
+            lines << text;
+            for (const mapping::FixtureId id : {conflict.first, conflict.second}) {
+                const int row = rowOf(id);
+                if (row < 0) {
+                    continue;
+                }
+                for (const int column : {Name, Range}) {
+                    if (QTableWidgetItem* cell = item(row, column); cell != nullptr) {
+                        cell->setBackground(QColor{200, 60, 60, 110});
+                        cell->setToolTip(cell->toolTip().isEmpty() ? text : cell->toolTip() + QLatin1Char('\n') + text);
+                    }
+                }
+            }
+        }
+    }
+    Q_EMIT conflictsChanged(lines.join(QLatin1Char('\n')));
+}
+
 void PatchTable::updateEnabled(int row) {
     if (row < 0) {
         return;
@@ -246,6 +293,7 @@ void PatchTable::updateEnabled(int row) {
 void PatchTable::report(const Result<void>& result, bool rebuildAfter) {
     if (result.ok()) {
         Q_EMIT edited();
+        updateConflicts();
         if (rebuildAfter) {
             QTimer::singleShot(0, this, [this]() { rebuild(); });
         }
@@ -353,6 +401,44 @@ QString PatchTable::exercise() {
         return QStringLiteral("Patch-Tabelle: Überspringen wurde nicht übernommen oder ändert den Adressraum nicht");
     }
     qobject_cast<QSpinBox*>(cellWidget(row, SkipFirst))->setValue(0);
+    // Ein falscher Patch muss möglich sein: ein zweites Fixture auf dieselbe Adresse legen, der Patch wird gesetzt, die
+    // Zeile ist markiert und der Warntext kommt an. Danach der Rückweg.
+    if (rowCount() >= 2 && patchOf() != nullptr && patchOf()->protocol != output::Protocol::Ddp) {
+        int otherRow = -1;
+        for (int r = 0; r < rowCount(); ++r) {
+            const auto* sendBox = qobject_cast<QCheckBox*>(cellWidget(r, Send));
+            if (r != row && sendBox != nullptr && sendBox->isChecked() && protocolAt(r) == protocolAt(row)) {
+                otherRow = r;
+            }
+        }
+        if (otherRow >= 0) {
+            const mapping::FixtureId otherId = idAt(otherRow);
+            const output::FixturePatch* before = nullptr;
+            for (const output::FixturePatch& candidate : player_.project()->patches) {
+                if (candidate.fixture == otherId) {
+                    before = &candidate;
+                }
+            }
+            const output::FixturePatch saved = *before;
+            output::FixturePatch clash = *patchOf();
+            clash.fixture = otherId;
+            QString lastWarning;
+            const QMetaObject::Connection connection =
+                connect(this, &PatchTable::conflictsChanged, this, [&lastWarning](const QString& text) { lastWarning = text; });
+            report(player_.setPatch(otherId, clash), false);
+            disconnect(connection);
+            const bool marked = item(otherRow, Range) != nullptr && item(otherRow, Range)->background().color().alpha() > 0;
+            const auto restored = player_.setPatch(otherId, saved);
+            rebuild();
+            if (!marked || lastWarning.isEmpty()) {
+                return QStringLiteral("Patch-Tabelle: eine Überschneidung wird nicht markiert oder gemeldet");
+            }
+            if (!restored.ok() || !player_.patchConflicts().empty()) {
+                return QStringLiteral("Patch-Tabelle: Überschneidung lässt sich nicht zurücknehmen");
+            }
+            row = rowOf(id);
+        }
+    }
     // Spalte verschieben: die logischen Spalten bleiben, die Zellen finden ihre Widgets weiter
     const int originalVisual = horizontalHeader()->visualIndex(Order);
     horizontalHeader()->moveSection(originalVisual, 0);
