@@ -41,6 +41,8 @@ passen.
 | Farbe | `Color` | |
 | Vec2, Vec3, Text | (keiner) | |
 
+**Auswahlfelder** (Ganzzahl mit Namen wie Mode, Shape, Palette, Space, Axis): Ein `Integer` vom Kabel zählt **ab 1**, also 1 = erste Option, 2 = zweite usw.; 0 und kleiner bleiben bei der ersten, zu große Zahlen bei der letzten Option. Damit passen die Zähler (`count` von Clock, Beat und Shot, `step` des Sequencers, `position` von Divide) direkt an jedes Auswahlfeld. Ein `Scalar` bleibt eine bewusst skalierte Zahl: gerundet und **0-basiert** (0 = erste Option), ebenso ein Integer, der am Kabel skaliert wurde. Im Projekt (`set mode 1`) und im Dropdown zählt die Auswahl unverändert ab 0.
+
 Regeln, die immer gelten:
 
 - **Zahlen werden auf den Bereich des Parameters begrenzt.** Eine Quelle kann einen
