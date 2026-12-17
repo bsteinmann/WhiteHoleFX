@@ -427,7 +427,7 @@ QString PatchTable::exercise() {
                 connect(this, &PatchTable::conflictsChanged, this, [&lastWarning](const QString& text) { lastWarning = text; });
             report(player_.setPatch(otherId, clash), false);
             disconnect(connection);
-            const bool marked = item(otherRow, Range) != nullptr && item(otherRow, Range)->background().color().alpha() > 0;
+            const bool marked = item(otherRow, Range) != nullptr && item(otherRow, Range)->background().style() != Qt::NoBrush;
             const auto restored = player_.setPatch(otherId, saved);
             rebuild();
             if (!marked || lastWarning.isEmpty()) {
