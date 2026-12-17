@@ -277,3 +277,25 @@ TEST_CASE("Skalierung am Kabel: Wert * Faktor + Offset vor dem Begrenzen") {
         CHECK_FALSE(graph.connections().front().isScaled());
     }
 }
+
+TEST_CASE("convertForParameter: Integer an einem Auswahlfeld zählt 1-basiert") {
+    // Drei Optionen (intern 0, 1, 2); ein Zähler wie Clock-count oder Sequencer-step liefert ab 1.
+    ParameterDescriptor choice{"mode", "Mode", std::int64_t{0}, 0.0, 2.0};
+    choice.choices = {"A", "B", "C"};
+    const auto index = [&](std::int64_t value) {
+        return std::get<std::int64_t>(*convertForParameter(ParameterValue{value}, choice));
+    };
+    CHECK(index(1) == 0);   // erste Option
+    CHECK(index(2) == 1);
+    CHECK(index(3) == 2);
+    CHECK(index(0) == 0);   // "noch nichts passiert" (Shot, Divide) bleibt bei der ersten Option
+    CHECK(index(-5) == 0);
+    CHECK(index(4) == 2);   // zu groß: letzte Option
+    CHECK(index(1000) == 2);
+    // Scalar bleibt eine bewusst skalierte Zahl: gerundet und 0-basiert, wie bisher
+    CHECK(std::get<std::int64_t>(*convertForParameter(ParameterValue{1.0}, choice)) == 1);
+    CHECK(std::get<std::int64_t>(*convertForParameter(ParameterValue{9.0}, choice)) == 2);
+    // Ein Integer-Parameter ohne Auswahl wird nicht verschoben
+    const ParameterDescriptor plain{"count", "Count", std::int64_t{1}, 0.0, 8.0};
+    CHECK(std::get<std::int64_t>(*convertForParameter(ParameterValue{std::int64_t{3}}, plain)) == 3);
+}

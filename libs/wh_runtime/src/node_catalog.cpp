@@ -121,6 +121,7 @@ Result<std::string> describeNode(const graph::INodeRegistry& registry, std::stri
             for (std::size_t i = 0; i < parameter.choices.size(); ++i) {
                 out << " " << i << "=" << parameter.choices[i];
             }
+            out << "  (in der Datei 0-basiert; ein Integer-Kabel am Eingang zählt ab 1)";
         }
         out << "\n";
     }

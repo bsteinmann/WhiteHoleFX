@@ -103,6 +103,13 @@ std::optional<ParameterValue> convertForParameter(const ParameterValue& source,
         if (integer == nullptr) {
             return std::nullopt;
         }
+        if (!target.choices.empty()) {
+            // Auswahlfeld: ein Integer vom Kabel zählt 1-basiert (1 = erste Option), wie alle Zähler-Ausgänge (Clock, Beat,
+            // Sequencer-Step ...). 0 und kleiner bleiben bei der ersten, zu große Zahlen bei der letzten Option. Der gespeicherte
+            // Wert und das Dropdown bleiben 0-basiert.
+            const std::int64_t last = static_cast<std::int64_t>(target.choices.size()) - 1;
+            return ParameterValue{std::clamp<std::int64_t>(*integer - 1, 0, last)};
+        }
         if (!target.minValue.has_value() && !target.maxValue.has_value()) {
             return source;  // keine Grenzen: Wert unverändert, kein Umweg über double
         }

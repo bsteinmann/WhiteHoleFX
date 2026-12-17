@@ -49,6 +49,8 @@ struct ParameterDescriptor {
     std::optional<double> minValue;
     std::optional<double> maxValue;
     /// Bei einer Ganzzahl: Namen der Auswahlmöglichkeiten, der Wert ist der Index (0 = erster Name).
+    /// Ein Integer-Kabel an diesem Eingang zählt 1-basiert (1 = erster Name, siehe convertForParameter); der gespeicherte
+    /// Wert bleibt der 0-basierte Index.
     /// Die Oberfläche zeigt dann ein Auswahlfeld statt einer Zahl. Leer = gewöhnliche Zahl.
     std::vector<std::string> choices{};
     /// Nur für die Oberfläche (der Kernel ignoriert dies): Dieser Parameter wird im Parameterfenster nur
