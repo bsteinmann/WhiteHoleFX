@@ -45,6 +45,8 @@ public:
     [[nodiscard]] std::optional<preview::ViewFrame> frozenFrame() const { return frozen_; }
     /// Meldet den Ausschnitt des zuletzt gezeichneten Bildes und frischt die Rahmen auf.
     void imageRendered(const preview::ViewFrame& frame);
+    /// Das Hauptfenster konnte kein Bild liefern (z. B. leere Bühne): Rahmen und Griffe des letzten Bildes verwerfen.
+    void imageLost();
     /// Zeichnet Auswahl- und Bereichsrahmen neu (nach Auswahl- oder Projektänderung).
     void refreshOverlay();
     /// Blendet die Bearbeitungsrahmen (Fixture-Auswahl, Bereich) aus, solange der Live-Betrieb die Vorschau nur zeigt.
