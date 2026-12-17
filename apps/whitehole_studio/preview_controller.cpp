@@ -101,6 +101,11 @@ void PreviewController::imageRendered(const preview::ViewFrame& frame) {
     refreshOverlay();
 }
 
+void PreviewController::imageLost() {
+    haveFrame_ = false;  // ohne Bild keine Rahmen und Ziehgriffe auf alten Koordinaten
+    refreshOverlay();
+}
+
 QRectF PreviewController::wallRect() const {
     mapping::Box flat = player_.wallBox();
     flat.max.z = flat.min.z;  // der Bereich liegt in der Ebene der Wand
