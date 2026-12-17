@@ -341,6 +341,19 @@ Result<void> FieldPass::setParameters(const graph::Graph& graph) {
     return {};
 }
 
+bool FieldPass::evaluateValues(const FrameTime& time) {
+    frameError_.reset();
+    pollPending();
+    pollPrefetches();
+    if (!ready()) {
+        return false;
+    }
+    if (const Result<void> evaluated = evaluator_.evaluate(*graph_, time, store_); !evaluated.ok()) {
+        frameError_ = evaluated.error();
+    }
+    return true;
+}
+
 bool FieldPass::record(const FrameTime& time, gpu::ICommandRecorder& recorder,
                        std::span<const gpu::Binding> consumerBindings, const DispatchSize& size) {
     frameError_.reset();

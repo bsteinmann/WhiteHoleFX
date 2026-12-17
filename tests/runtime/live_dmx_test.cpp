@@ -4,6 +4,7 @@
 #include <catch2/catch_approx.hpp>
 #include <catch2/catch_test_macros.hpp>
 
+#include <algorithm>
 #include <vector>
 
 #include "fake_gpu_device.hpp"
@@ -38,9 +39,27 @@ TEST_CASE("lookIndexFromDmxValue: gleich große Stufen über die Look-Zahl verte
     CHECK(runtime::lookIndexFromDmxValue(255, 3) == 2);
 }
 
-TEST_CASE("lookIndexFromDmxValue: bleibt innerhalb des Bereichs, auch wenn die letzte Stufe kleiner ist", "[live_dmx]") {
-    // 7 Looks: Stufe 37 (aufgerundet von 255/7); die letzte Stufe ist kürzer, darf aber nicht über Index 6 gehen
+TEST_CASE("lookIndexFromDmxValue: bleibt innerhalb des Bereichs", "[live_dmx]") {
     CHECK(runtime::lookIndexFromDmxValue(255, 7) == 6);
+}
+
+TEST_CASE("lookIndexFromDmxValue: jeder Eintrag ist erreichbar, in aufsteigender Reihenfolge", "[live_dmx]") {
+    // Früher fehlten bei 30, 40, 50 und 100 Einträgen die letzten (aufgerundete Stufenbreite).
+    for (const std::size_t count : {1u, 2u, 3u, 7u, 8u, 16u, 30u, 40u, 50u, 64u, 100u, 128u, 200u, 255u}) {
+        std::vector<bool> reached(count, false);
+        int previous = 0;
+        for (int value = 1; value <= 255; ++value) {
+            const auto index = runtime::lookIndexFromDmxValue(static_cast<std::uint8_t>(value), count);
+            REQUIRE(index.has_value());
+            REQUIRE(*index >= previous);
+            REQUIRE(*index < static_cast<int>(count));
+            previous = *index;
+            reached[static_cast<std::size_t>(*index)] = true;
+        }
+        CAPTURE(count);
+        CHECK(std::count(reached.begin(), reached.end(), false) == 0);
+        CHECK(*runtime::lookIndexFromDmxValue(255, count) == static_cast<int>(count) - 1);
+    }
 }
 
 namespace {
