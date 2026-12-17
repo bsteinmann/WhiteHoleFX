@@ -275,11 +275,17 @@ jobs:
           python -m pip install aqtinstall
           python -m aqt install-qt windows desktop $env:QT_VERSION win64_msvc2022_64 --outputdir C:\Qt
       - uses: ./.github/actions/wgpu-native
+      # Compiler-Cache wie bei den Linux-Jobs (ccache). Der Bau dauert sonst fast den ganzen Lauf.
+      - name: Compiler-Cache einrichten (sccache)
+        uses: mozilla-actions/sccache-action@v0.0.9
       - name: Konfigurieren
         run: >
           cmake -S . -B build -DWHITEHOLEFX_BUILD_STUDIO=ON -DWHITEHOLEFX_WEBGPU=ON
+          -DCMAKE_C_COMPILER_LAUNCHER=sccache -DCMAKE_CXX_COMPILER_LAUNCHER=sccache
           "-DWGPU_NATIVE_ROOT=$PWD/third_party/wgpu-native"
           "-DCMAKE_PREFIX_PATH=C:/Qt/$env:QT_VERSION/msvc2022_64"
+        env:
+          SCCACHE_GHA_ENABLED: "true"
       - name: Bauen (Release)
         # Fehler zusätzlich als Annotation ausgeben, damit sie ohne Log-Download lesbar sind.
         run: |
